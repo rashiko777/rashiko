@@ -1,0 +1,1 @@
+Mars is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. Your energy is steady and productive, well suited to building assets, farming, design or any work that grows over time.

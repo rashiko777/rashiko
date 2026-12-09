@@ -1,0 +1,1 @@
+Mercury is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. Your mind is receptive and retentive, gifted for languages, teaching and communication; you remember what you hear and pass it on accurately.

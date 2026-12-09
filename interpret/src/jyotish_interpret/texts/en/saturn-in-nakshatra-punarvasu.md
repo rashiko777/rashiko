@@ -1,0 +1,1 @@
+Saturn is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. Your work progresses in cycles of effort and renewal; steady patience brings lasting returns.

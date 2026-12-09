@@ -1,0 +1,34 @@
+# Caddy: the only public entry point. It obtains and renews the HTTPS certificate by itself.
+# No access log: request addresses can carry order links. SITE_ADDRESS (deploy/.env) is e.g. "rashiko.com, www.rashiko.com"; www is sent to the bare domain.
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} permanent
+
+	# On every response, the API's too (the website sets the same ones itself).
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Every request the site takes is small (forms, rule texts); refuse anything big.
+	request_body {
+		max_size 1MB
+	}
+
+	# The API directly (payments, webhooks, orders); everything else is the website.
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

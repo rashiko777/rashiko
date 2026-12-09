@@ -1,0 +1,1 @@
+Mars is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. Your energy is single-minded and competitive; you can achieve a great deal in a chosen field.

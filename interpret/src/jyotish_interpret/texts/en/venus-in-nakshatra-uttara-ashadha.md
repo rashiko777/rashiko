@@ -1,0 +1,1 @@
+Venus is in Uttara Ashadha nakshatra, ruled by the Sun and associated with the Vishvadevas, the universal gods, and stands for lasting victory and principles. You are loyal and responsible in love and value integrity in a partner.

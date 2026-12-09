@@ -1,0 +1,17 @@
+id: venus-in-leo
+version: 1
+name: Venus in Leo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Venus
+  signs: [Leo]
+effect:
+  domains: [relationships, personality]
+  polarity: mixed
+  strength: medium
+text: venus-in-leo

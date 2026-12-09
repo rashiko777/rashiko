@@ -1,0 +1,92 @@
+[project]
+name = "jyotish"
+version = "0.0.0"
+description = "Workspace root for the Jyotish engine, interpretation layer and server."
+requires-python = ">=3.12"
+dependencies = ["jyotish-engine", "jyotish-interpret", "jyotish-server"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["engine", "interpret", "server"]
+
+[tool.uv.sources]
+jyotish-engine = { workspace = true }
+jyotish-interpret = { workspace = true }
+jyotish-server = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "import-linter>=2.1",
+    "pre-commit>=4",
+    "types-PyYAML",
+    "pypdf>=5",
+]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["engine/tests", "interpret/tests", "server/tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-ra"]
+xfail_strict = true
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",  # pycodestyle, pyflakes
+    "I",            # import sorting
+    "B",            # bugbear
+    "UP",           # pyupgrade
+    "N",            # naming
+    "SIM",          # simplify
+    "C4",           # comprehensions
+    "PT",           # pytest style
+    "DTZ",          # naive datetimes — critical in an astrology engine
+    "RUF",
+]
+# Typographic prime marks are deliberately accepted when parsing pasted angles.
+allowed-confusables = ["′", "″"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["jyotish_engine", "jyotish_interpret", "jyotish_server"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+files = ["engine/src", "interpret/src", "server/src", "engine/tests", "interpret/tests", "server/tests", "scripts", "conftest.py"]
+mypy_path = ["engine/src", "interpret/src", "server/src"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["tzdata", "swisseph", "weasyprint", "weasyprint.*"]  # ship no type hints
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# ---------------------------------------------------------------- import-linter
+# Enforces the dependency rule from docs/adr/0002: engine <- interpret <- server.
+[tool.importlinter]
+root_packages = ["jyotish_engine", "jyotish_interpret", "jyotish_server"]
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture: server -> interpret -> engine"
+type = "layers"
+layers = ["jyotish_server", "jyotish_interpret", "jyotish_engine"]
+
+# ---------------------------------------------------------------- pyright (editor integration)
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

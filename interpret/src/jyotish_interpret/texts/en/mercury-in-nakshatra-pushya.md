@@ -1,0 +1,1 @@
+Mercury is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. You think carefully and respect learning; teaching, counselling and advisory work suit your mind.

@@ -1,0 +1,1 @@
+Venus is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. In love you are caring and dependable; you show affection by looking after the people you love.

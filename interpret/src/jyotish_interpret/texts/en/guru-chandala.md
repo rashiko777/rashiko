@@ -1,0 +1,1 @@
+Jupiter and Rahu share a sign in your chart, a combination tradition calls Guru-Chandala Dosha. It is read as unconventional thinking about belief, learning and guidance: you may question received wisdom or learn from unusual teachers. Choosing teachers and principles with care lets this become independent wisdom rather than confusion.

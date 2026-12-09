@@ -1,0 +1,1 @@
+Mercury is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. Mercury is at home here: your mind is shrewd, perceptive and persuasive, gifted for research, psychology and negotiation.

@@ -1,0 +1,1 @@
+Mars is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. Your energy renews itself; you try again where others give up, and protective work for family or community suits you.

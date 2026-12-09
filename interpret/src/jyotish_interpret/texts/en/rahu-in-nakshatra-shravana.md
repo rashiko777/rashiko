@@ -1,0 +1,1 @@
+Rahu is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. You may seek influence through media and information; truthful use of it brings success.

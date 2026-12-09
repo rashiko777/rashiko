@@ -1,0 +1,1 @@
+Venus is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. Venus is exalted in Pisces, where this nakshatra falls: you love tenderly and devotedly, and beauty and compassion are central to you.

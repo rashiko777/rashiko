@@ -1,0 +1,83 @@
+# Ashtakoota (Guna Milan) marriage matching: eight kootas, 36 points, from the Moon of each person.
+# Tables differ between sources (notably Vashya, Gana and Yoni). This variant follows the tables
+# most software uses; points tables are read BRIDE ROW x GROOM COLUMN, as printed in the sources.
+# STATUS: to be verified against the verifier's reference (Jagannatha Hora or a printed panchang
+# Guna Milan table) before Kundli Milan is sold. See docs/plans/kundli-milan.md.
+variant: common-north-indian
+source:
+  text: Muhurta Chintamani (vivaha prakarana); tables as reproduced by onlinejyotish.com
+  chapter: "Vivaha prakarana (marriage), koota matching"
+  verse: "to be verified"
+  note: >-
+    Vashya, Gana and Varna tables as printed by onlinejyotish.com (bride rows, groom columns).
+    The Yoni 14x14 table is the one most matching software uses (same 4, friendly 3, neutral 2,
+    hostile 1, sworn enemies 0); its friendly/neutral/hostile split is to be verified.
+
+varna:
+  order: [Brahmin, Kshatriya, Vaishya, Shudra] # highest first
+  signs:
+    Brahmin: [Cancer, Scorpio, Pisces]
+    Kshatriya: [Aries, Leo, Sagittarius]
+    Vaishya: [Taurus, Virgo, Capricorn]
+    Shudra: [Gemini, Libra, Aquarius]
+
+vashya:
+  groups: [Chatushpada, Nara, Jalachara, Vanachara, Keeta]
+  # Each sign, or the two halves of a sign (first: 0-15°, second: 15-30°).
+  signs:
+    Aries: Chatushpada
+    Taurus: Chatushpada
+    Gemini: Nara
+    Cancer: Jalachara
+    Leo: Vanachara
+    Virgo: Nara
+    Libra: Nara
+    Scorpio: Keeta
+    Sagittarius: {first: Nara, second: Chatushpada}
+    Capricorn: {first: Chatushpada, second: Jalachara}
+    Aquarius: Nara
+    Pisces: Jalachara
+  points: # bride row, groom column, in the order of `groups`
+    Chatushpada: [2, 1, 1, 0, 1]
+    Nara: [1, 2, 0.5, 0, 1]
+    Jalachara: [1, 0.5, 2, 1, 1]
+    Vanachara: [0, 0, 1, 2, 0]
+    Keeta: [1, 0, 1, 0, 2]
+
+yoni:
+  animals: [Horse, Elephant, Sheep, Serpent, Dog, Cat, Rat, Cow, Buffalo, Tiger, Deer, Monkey, Mongoose, Lion]
+  nakshatras: # in nakshatra order, Ashwini..Revati
+    [Horse, Elephant, Sheep, Serpent, Serpent, Dog, Cat, Sheep, Cat, Rat, Rat, Cow, Buffalo, Tiger,
+     Buffalo, Tiger, Deer, Deer, Dog, Monkey, Mongoose, Monkey, Lion, Horse, Lion, Cow, Elephant]
+  points: # symmetric; rows and columns in the order of `animals`
+    Horse:    [4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 3, 3, 2, 1]
+    Elephant: [2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0]
+    Sheep:    [2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 2, 0, 3, 1]
+    Serpent:  [3, 3, 2, 4, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2]
+    Dog:      [2, 2, 1, 2, 4, 2, 1, 2, 2, 1, 0, 2, 1, 1]
+    Cat:      [2, 2, 2, 1, 2, 4, 0, 2, 2, 1, 3, 3, 2, 1]
+    Rat:      [2, 2, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 1, 2]
+    Cow:      [1, 2, 3, 1, 2, 2, 2, 4, 3, 0, 3, 2, 2, 1]
+    Buffalo:  [0, 3, 3, 1, 2, 2, 2, 3, 4, 1, 2, 2, 2, 1]
+    Tiger:    [1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1]
+    Deer:     [3, 2, 2, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1]
+    Monkey:   [3, 3, 0, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2]
+    Mongoose: [2, 2, 3, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2]
+    Lion:     [1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4]
+
+gana:
+  groups: [Deva, Manushya, Rakshasa]
+  nakshatras: # Ashwini..Revati
+    [Deva, Manushya, Rakshasa, Manushya, Deva, Manushya, Deva, Deva, Rakshasa, Rakshasa, Manushya,
+     Manushya, Deva, Rakshasa, Deva, Rakshasa, Deva, Rakshasa, Rakshasa, Manushya, Manushya, Deva,
+     Rakshasa, Rakshasa, Manushya, Manushya, Deva]
+  points: # bride row, groom column
+    Deva: [6, 6, 0]
+    Manushya: [5, 6, 0]
+    Rakshasa: [1, 0, 6]
+
+nadi:
+  groups: [Adi, Madhya, Antya]
+  nakshatras: # Ashwini..Revati
+    [Adi, Madhya, Antya, Antya, Madhya, Adi, Adi, Madhya, Antya, Antya, Madhya, Adi, Adi, Madhya,
+     Antya, Antya, Madhya, Adi, Adi, Madhya, Antya, Antya, Madhya, Adi, Adi, Madhya, Antya]

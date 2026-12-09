@@ -1,0 +1,1 @@
+Venus is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. You love grandly and loyally and value respect in relationships; humility keeps affection warm.

@@ -1,0 +1,13 @@
+{% macro table(t, css="") -%}
+<div class="tbl">
+<h3>{{ t.title }}</h3>
+<table class="{{ css }}">
+  <thead><tr>{% for h in t.header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {%- for r in t.rows %}
+    <tr{% if r.highlight %} class="highlight"{% endif %}>{% for c in r.cells %}<td>{{ c }}</td>{% endfor %}</tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}

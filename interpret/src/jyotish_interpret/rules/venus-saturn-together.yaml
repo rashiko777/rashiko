@@ -1,0 +1,16 @@
+id: venus-saturn-together
+version: 1
+name: Venus and Saturn together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Venus, Saturn]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: venus-saturn-together

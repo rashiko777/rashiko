@@ -1,0 +1,1 @@
+Ketu is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. You may hear inner guidance clearly, be drawn to sacred learning and chant, and learn more from quiet listening than from books.

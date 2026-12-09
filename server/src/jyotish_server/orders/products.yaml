@@ -1,0 +1,64 @@
+# What customers can buy. Business data, not code: change names, prices and availability here.
+# Amounts are in the currency's minor unit (INR: paise; 49900 = ₹499.00).
+currency: INR
+retention_days: 365 # personal data and reports are deleted this long after the order
+unpaid_expiry_hours: 24 # an unpaid order expires after this long
+expired_retention_days: 7 # an expired (never paid) order's data is deleted after this long
+free_retention_days: 30 # the free site (FREE_ORDERS=true): data and reports deleted after this long
+prefer_country: IN # place search ranks this country first among equal matches
+# The live chart on the home page: the sky over this place right now. Ujjain is the traditional
+# prime meridian of Indian astronomy.
+sky_place: {label: Ujjain, latitude: 23.18239, longitude: 75.77643, timezone: Asia/Kolkata}
+products:
+  # Three tiers: the free preview on the site, the Janma Kundli and the Brihat Kundli (plus Kundli
+  # Milan for two people). Prices decided 2026-12-07.
+  - id: janma-kundli
+    name: Janma Kundli
+    description: >-
+      Your birth chart read in full: your Lagna, Moon sign and nakshatra, every planet and every
+      house, yogas and doshas, Manglik and Sade Sati, numerology, and every dasha period of your
+      life, with all the calculations.
+    amount: 49900
+    report: janma-kundli
+    available: true
+    highlights:
+      - Your Lagna, Moon sign and nakshatra in depth
+      - Every planet and every house, read
+      - Yogas, doshas, Manglik and Sade Sati, explained calmly
+      - Every dasha period of your life, and the year ahead
+      - All the charts and tables, checked against Jagannatha Hora
+  - id: brihat-kundli
+    name: Brihat Kundli
+    description: >-
+      The complete report: everything in the Janma Kundli plus all sixteen divisional charts read,
+      Jaimini, Yogini dasha, your next ten years year by year, the next twelve months month by
+      month, and Varshaphal (annual charts) for five years.
+    amount: 99900
+    report: brihat-kundli
+    available: false # on sale once Varshaphal and Shadbala are verified against JH
+    free_release: true # offered on the free site meanwhile, with the note below
+    beta_note: >-
+      Beta: the annual charts (Varshaphal) and planetary strength (Shadbala) pages are still being
+      checked against reference software.
+    highlights:
+      - Everything in the Janma Kundli
+      - All sixteen divisional charts, drawn and read
+      - Your next ten years, year by year
+      - The next twelve months, month by month
+      - Varshaphal for five years, Jaimini and Yogini dasha
+    coming_note: Coming soon.
+  - id: kundli-milan
+    name: Kundli Milan
+    description: >-
+      Marriage matching of two birth charts: all eight kootas (36 gunas) with the working, Nadi,
+      Bhakoot and Mangal dosha with their classical exceptions, and both Rasi and Navamsa charts.
+    amount: 10000
+    report: kundli-milan
+    people: 2
+    available: false # on sale after the koota tables are verified (docs/plans/kundli-milan-and-strength.md)
+    highlights:
+      - Both charts, side by side
+      - All eight kootas with the working, out of 36
+      - Nadi, Bhakoot and Mangal dosha, with classical exceptions
+      - Explained plainly, without alarm
+    coming_note: Coming soon.

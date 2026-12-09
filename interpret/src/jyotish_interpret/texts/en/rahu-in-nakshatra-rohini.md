@@ -1,0 +1,1 @@
+Rahu is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. You want the good things of life in abundance; enjoying them without excess keeps the pleasure from becoming attachment.

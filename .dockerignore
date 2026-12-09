@@ -1,0 +1,26 @@
+# Keep secrets, personal data and local build output out of Docker images.
+.git
+.env
+.env.*
+**/.env
+**/__pycache__
+**/*.pyc
+.venv
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.hypothesis
+.import_linter_cache
+.ephe
+ephe
+ephe.zip
+.geonames
+out
+var
+private
+web/node_modules
+web/.next
+web/.next-e2e
+web/test-results
+web/playwright-report
+web/tsconfig.tsbuildinfo

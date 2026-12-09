@@ -1,0 +1,1 @@
+Venus is in Hasta nakshatra, ruled by the Moon and associated with Savitar, the sun as giver of skill, and stands for craft, dexterity and cleverness. You show love through attentive, practical care and enjoy creating beauty with your hands.

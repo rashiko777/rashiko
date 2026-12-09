@@ -1,0 +1,17 @@
+id: sun-in-virgo
+version: 1
+name: Sun in Virgo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Sun
+  signs: [Virgo]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: medium
+text: sun-in-virgo

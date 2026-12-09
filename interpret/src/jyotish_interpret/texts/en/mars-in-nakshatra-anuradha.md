@@ -1,0 +1,1 @@
+Mars is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. Your energy is loyal and persistent, good in teams and in long efforts far from home.

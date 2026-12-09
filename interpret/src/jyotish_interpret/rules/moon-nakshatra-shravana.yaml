@@ -1,0 +1,16 @@
+id: moon-nakshatra-shravana
+version: 1
+name: Moon in Shravana nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra descriptions
+  chapter: "Deities from the Vedic nakshatra lists; qualities from later Jyotisha works, text to be confirmed by the verifier"
+when:
+  block: point_in_nakshatra
+  point: Moon
+  nakshatras: [Shravana]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: moon-nakshatra-shravana

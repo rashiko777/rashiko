@@ -1,0 +1,1 @@
+Saturn in the fourth sign from your Moon (Kantaka Shani) touches home, property, vehicles and peace of mind. Domestic duties or changes may call for attention, and comfort can feel harder to find. Keeping home life simple and orderly helps.

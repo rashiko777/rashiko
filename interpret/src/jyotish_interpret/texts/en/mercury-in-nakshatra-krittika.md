@@ -1,0 +1,1 @@
+Mercury is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. Your mind is incisive and critical, good at finding errors and refining ideas; you speak plainly and value accuracy.

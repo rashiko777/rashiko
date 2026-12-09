@@ -1,0 +1,1 @@
+A planet stands in the second sign from your Moon, with the twelfth empty, forming Sunapha Yoga. Classical texts link it with self-earned wealth, a good reputation and an intelligent, resourceful mind: the Moon has support ahead of it. Its effects depend on which planet forms it and come forward most in that planet's periods.

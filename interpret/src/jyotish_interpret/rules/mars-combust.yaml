@@ -1,0 +1,16 @@
+id: mars-combust
+version: 1
+name: Mars combust
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combust planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_combust
+  planet: Mars
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: mars-combust

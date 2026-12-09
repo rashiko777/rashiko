@@ -1,0 +1,15 @@
+id: ex-aries-strong
+note: >-
+  Aries Lagna. Mars in Aries (own, 1st), Jupiter in Cancer (exalted, 4th), Saturn in Libra
+  (exalted, 7th). Mercury debilitated in Pisces, but its dispositor Jupiter is in a kendra.
+  Mars and Saturn (lords of the 1st and 10th, 1st and 11th) aspect each other.
+lagna: Aries 10
+planets:
+  Sun: Leo 5
+  Moon: Taurus 10
+  Mars: Aries 15
+  Mercury: Pisces 3
+  Jupiter: Cancer 5
+  Venus: Capricorn 10
+  Saturn: Libra 20
+  Rahu: Gemini 10

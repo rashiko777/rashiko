@@ -1,0 +1,1 @@
+The Sun is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. You grow through learning and listening; you are respected as someone who knows and remembers.

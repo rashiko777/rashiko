@@ -1,0 +1,1 @@
+The Sun is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. You value independence and find your own way; you thrive with freedom to move and decide.

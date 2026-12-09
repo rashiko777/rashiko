@@ -1,0 +1,1 @@
+Rahu is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. You are sharp and strategic in pursuit of goals; using your insight openly and fairly keeps it a strength.

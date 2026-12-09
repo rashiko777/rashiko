@@ -1,0 +1,7 @@
+{# The last page of every report: how it was calculated, then the disclaimer. #}
+<div class="section methodology">
+<h2>How this report is calculated</h2>
+<table class="facts">{% for k, v in c.methodology %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<p>{{ c.methodology_note }}</p>
+<p class="disclaimer">{{ c.disclaimer }}</p>
+</div>

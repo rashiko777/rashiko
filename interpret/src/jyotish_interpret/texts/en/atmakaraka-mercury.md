@@ -1,0 +1,1 @@
+Mercury is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With Mercury in this role, the life lesson turns on learning, speech and discernment. You are curious, quick and drawn to ideas and communication. The growth asked of you is to use words honestly and to let knowledge deepen into understanding.

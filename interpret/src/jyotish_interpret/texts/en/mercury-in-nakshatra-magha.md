@@ -1,0 +1,1 @@
+Mercury is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. You speak with authority and may be drawn to history, heritage, administration or public speaking.

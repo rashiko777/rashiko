@@ -1,0 +1,1 @@
+A planet stands in the second sign from your Sun, forming Vesi Yoga. Classical texts describe it as giving a balanced, truthful nature and steady effort: what follows the Sun supports your will and purpose. Its results depend on which planet forms it, benefics giving the gentler results.

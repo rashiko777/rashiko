@@ -1,0 +1,17 @@
+id: sun-in-capricorn
+version: 1
+name: Sun in Capricorn
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Sun
+  signs: [Capricorn]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: medium
+text: sun-in-capricorn

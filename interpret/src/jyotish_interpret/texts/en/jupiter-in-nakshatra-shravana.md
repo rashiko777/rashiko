@@ -1,0 +1,1 @@
+Jupiter is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. Your wisdom comes from listening; you may be drawn to scripture, teaching or counselling.

@@ -1,0 +1,1 @@
+Jupiter is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. Jupiter is at home here: you are generous, wise and devoted, and your faith restores people around you.

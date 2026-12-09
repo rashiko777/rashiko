@@ -1,0 +1,1 @@
+Mercury is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. Your mind is purposeful and persuasive, good at planning and arguing a case.

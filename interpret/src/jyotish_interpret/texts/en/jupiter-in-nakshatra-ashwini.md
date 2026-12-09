@@ -1,0 +1,1 @@
+Jupiter is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. Your wisdom is practical and helpful: you learn by trying and teach by example, and guidance you give tends to get people moving again.

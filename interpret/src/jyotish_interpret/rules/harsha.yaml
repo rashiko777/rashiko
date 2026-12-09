@@ -1,0 +1,24 @@
+id: harsha
+version: 1
+name: Harsha Yoga (Viparita Raja)
+kind: yoga
+source:
+  text: Phaladeepika
+  chapter: "Viparita Raja yogas: Harsha, Sarala and Vimala (chapter number to be verified)"
+  verse: "to be verified"
+  note: >-
+    Brihat Parashara Hora Shastra describes the principle of dusthana lords in dusthanas without
+    these names.
+variant: "Lord of the 6th house in the 6th, 8th or 12th house"
+when:
+  block: house_lord_in_house
+  house: 6
+  houses: [6, 8, 12]
+effect:
+  domains: [career, wealth]
+  polarity: positive
+  strength: medium
+text: harsha
+examples:
+  fires_on: [ex-aries-strong, ex-dusthana-lords]
+  not_on: [ex-gemini-strong]

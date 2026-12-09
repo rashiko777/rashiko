@@ -1,0 +1,1 @@
+Mars is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. Your energy is bold and protective, suited to leadership, security and difficult tasks.

@@ -1,0 +1,20 @@
+id: ketu-in-nakshatra-mrigashira
+version: 1
+name: Ketu in Mrigashira nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Ketu
+  nakshatras: [Mrigashira]
+effect:
+  domains: [spirituality]
+  polarity: mixed
+  strength: weak
+text: ketu-in-nakshatra-mrigashira
+examples:
+  fires_on: []
+  not_on: []

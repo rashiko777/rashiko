@@ -1,0 +1,20 @@
+# Graha drishti (planetary aspects), whole-sign: a planet aspects the signs this many houses from
+# its own sign (its own sign being house 1), and every planet in them.
+# Rahu and Ketu are left out on purpose: texts and software disagree on whether they aspect and
+# which houses (see docs/verification.md, "Open discrepancies").
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Aspects of the planets (numbered 26 in the R. Santhanam translation)"
+  verse: "to be verified against a printed edition"
+  note: >-
+    Every planet fully aspects the 7th house. Mars, Jupiter and Saturn also fully aspect the
+    houses listed for them. The text's partial aspects (quarter, half, three-quarter) are a
+    strength measure, used later for Shadbala, not a yes/no aspect.
+houses:
+  Sun:     [7]
+  Moon:    [7]
+  Mars:    [4, 7, 8]
+  Mercury: [7]
+  Jupiter: [5, 7, 9]
+  Venus:   [7]
+  Saturn:  [3, 7, 10]

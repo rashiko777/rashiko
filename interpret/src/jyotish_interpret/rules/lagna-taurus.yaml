@@ -1,0 +1,17 @@
+id: lagna-taurus
+version: 1
+name: Lagna in Taurus
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Zodiacal signs and their nature (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: point_in_sign
+  point: Lagna
+  signs: [Taurus]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: lagna-taurus

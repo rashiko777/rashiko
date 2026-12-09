@@ -1,0 +1,1 @@
+Saturn is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. Saturn steadies the search: you research deeply and patiently, and practical, careful exploration is your strength.

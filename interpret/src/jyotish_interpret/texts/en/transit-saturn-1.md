@@ -1,0 +1,1 @@
+Saturn passes over your Moon sign: the central part of Sade Sati. Responsibilities tend to gather and life asks for patience, structure and realistic plans. Rest, routine and not taking on too much at once help most; what is built steadily now tends to last.

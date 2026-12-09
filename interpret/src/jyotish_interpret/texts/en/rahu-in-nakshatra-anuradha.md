@@ -1,0 +1,1 @@
+Rahu is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. You may seek influence through networks and organisations; sincerity in them secures your standing.

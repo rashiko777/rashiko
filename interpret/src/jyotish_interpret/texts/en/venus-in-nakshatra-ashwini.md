@@ -1,0 +1,1 @@
+Venus is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. In love you are spontaneous and warm, drawn to lively people and new experiences; giving a relationship time to deepen after the first spark serves you well.

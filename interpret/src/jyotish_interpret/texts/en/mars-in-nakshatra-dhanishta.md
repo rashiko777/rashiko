@@ -1,0 +1,1 @@
+Mars is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. Mars is strong here: your energy is ambitious and rhythmic, good at sport, music and enterprise.

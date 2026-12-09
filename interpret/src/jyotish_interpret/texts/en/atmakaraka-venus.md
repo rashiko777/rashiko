@@ -1,0 +1,1 @@
+Venus is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With Venus in this role, the life lesson turns on love, beauty and relationships. You are drawn to harmony, art and the pleasures of life. The growth asked of you is to enjoy without excess and to let love be generous rather than possessive.

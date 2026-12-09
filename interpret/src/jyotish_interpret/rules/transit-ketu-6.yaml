@@ -1,0 +1,15 @@
+id: transit-ketu-6
+version: 1
+name: Ketu transiting the 6th sign from the Moon
+kind: transit
+source:
+  text: Phaladeepika
+  chapter: "Results of transits (gochara) (chapter number to be verified)"
+  note: Counted from the Moon's sign at birth, as gochara is traditionally read.
+when:
+  block: always
+effect:
+  domains: [personality]
+  polarity: positive
+  strength: medium
+text: transit-ketu-6

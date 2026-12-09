@@ -1,0 +1,42 @@
+# Each Lagna's functional benefics, malefics and yogakaraka (BPHS, "Effects for each ascendant"),
+# for the Lagna chapter. (Temperament, work and health are in the lagna-* readings.) Our own words;
+# to be reviewed by the jyotishi. Content, not code.
+Aries: >-
+  For Aries rising, BPHS counts the Sun and Jupiter as benefic (lords of the 5th and 9th) and
+  Mars, the Lagna lord, as supportive. Saturn, Mercury and Venus are counted as malefic for this
+  Lagna. Their periods and placements are read with this in mind.
+Taurus: >-
+  For Taurus rising, BPHS makes Saturn the yogakaraka (lord of the 9th and 10th), the most
+  beneficial planet, and counts the Sun as benefic. Jupiter, Venus and the Moon are counted as
+  malefic for this Lagna, Venus despite being its lord because it also rules the 6th.
+Gemini: >-
+  For Gemini rising, BPHS counts Venus as the main benefic (lord of the 5th and 12th) and Mars,
+  Jupiter and the Sun as malefic for this Lagna.
+Cancer: >-
+  For Cancer rising, BPHS makes Mars the yogakaraka (lord of the 5th and 10th) and counts Jupiter
+  as benefic. Venus and Mercury are counted as malefic for this Lagna.
+Leo: >-
+  For Leo rising, BPHS makes Mars the yogakaraka (lord of the 4th and 9th) and counts Jupiter and
+  the Sun as benefic. Mercury, Venus and Saturn are counted as malefic for this Lagna.
+Virgo: >-
+  For Virgo rising, BPHS counts Venus as the main benefic (lord of the 2nd and 9th) and Mercury,
+  the Lagna lord, as supportive. Mars, Jupiter and the Moon are counted as malefic for this Lagna.
+Libra: >-
+  For Libra rising, BPHS makes Saturn the yogakaraka (lord of the 4th and 5th) and counts Mercury
+  as benefic. Jupiter, the Sun and Mars are counted as malefic for this Lagna.
+Scorpio: >-
+  For Scorpio rising, BPHS counts Jupiter and the Moon as benefic, and the Sun and the Moon
+  together as producing yoga. Venus, Mercury and Saturn are counted as malefic for this Lagna.
+Sagittarius: >-
+  For Sagittarius rising, BPHS counts Mars and the Sun as benefic and the Sun and Mercury together
+  as producing yoga. Venus is counted as the main malefic for this Lagna.
+Capricorn: >-
+  For Capricorn rising, BPHS makes Venus the yogakaraka (lord of the 5th and 10th) and counts
+  Mercury as benefic. Mars, Jupiter and the Moon are counted as malefic for this Lagna.
+Aquarius: >-
+  For Aquarius rising, BPHS makes Venus the yogakaraka (lord of the 4th and 9th) and counts
+  Saturn, the Lagna lord, as benefic. Jupiter, the Moon and Mars are counted as malefic for this
+  Lagna.
+Pisces: >-
+  For Pisces rising, BPHS counts Mars and the Moon as benefic, and Mars and Jupiter together as
+  producing yoga. Saturn, Venus, the Sun and Mercury are counted as malefic for this Lagna.

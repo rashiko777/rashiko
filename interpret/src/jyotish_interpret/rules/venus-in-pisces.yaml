@@ -1,0 +1,18 @@
+id: venus-in-pisces
+version: 1
+name: Venus in Pisces
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: exalted"
+when:
+  block: planet_in_sign
+  planet: Venus
+  signs: [Pisces]
+effect:
+  domains: [relationships, personality]
+  polarity: positive
+  strength: strong
+text: venus-in-pisces

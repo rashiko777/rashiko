@@ -1,0 +1,1 @@
+Mars is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. Your energy is protective and disciplined, well suited to service, administration and protecting people in your charge.

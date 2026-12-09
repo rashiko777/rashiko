@@ -1,0 +1,18 @@
+id: saturn-in-aquarius
+version: 1
+name: Saturn in Aquarius
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Aquarius]
+effect:
+  domains: [career, wellbeing]
+  polarity: positive
+  strength: medium
+text: saturn-in-aquarius

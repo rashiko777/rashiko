@@ -1,0 +1,16 @@
+id: jupiter-retrograde
+version: 1
+name: Jupiter retrograde
+kind: placement
+source:
+  text: Phaladeepika
+  chapter: "Strength of retrograde planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_retrograde
+  planet: Jupiter
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: jupiter-retrograde

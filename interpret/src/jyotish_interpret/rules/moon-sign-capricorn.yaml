@@ -1,0 +1,17 @@
+id: moon-sign-capricorn
+version: 1
+name: Moon in Capricorn
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "The Moon in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: point_in_sign
+  point: Moon
+  signs: [Capricorn]
+effect:
+  domains: [personality, wellbeing]
+  polarity: mixed
+  strength: medium
+text: moon-sign-capricorn

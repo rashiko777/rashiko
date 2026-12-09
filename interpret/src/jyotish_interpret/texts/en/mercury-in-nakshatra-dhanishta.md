@@ -1,0 +1,1 @@
+Mercury is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. Your mind has a sense of rhythm and timing, good at music, finance and organisation.

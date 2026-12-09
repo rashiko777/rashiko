@@ -1,0 +1,1 @@
+The Sun is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. You carry responsibility seriously and can bear heavy loads; your authority grows from discipline and from facing difficult truths without flinching.

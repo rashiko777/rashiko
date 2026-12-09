@@ -1,0 +1,21 @@
+id: raja-kendra-trikona
+version: 1
+name: Raja Yoga (kendra and trikona lords)
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Raja yogas (chapter number to be verified)"
+  verse: "to be verified"
+variant: "A lord of a kendra (1, 4, 7, 10) and a lord of a trikona (1, 5, 9), two different planets, are conjunct, in mutual aspect or exchange signs"
+when:
+  block: house_lords_related
+  houses_a: [1, 4, 7, 10]
+  houses_b: [1, 5, 9]
+effect:
+  domains: [career, wealth]
+  polarity: positive
+  strength: medium
+text: raja-kendra-trikona
+examples:
+  fires_on: [ex-aries-strong, ex-gemini-strong]
+  not_on: [ex-no-lord-links]

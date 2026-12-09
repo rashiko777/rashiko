@@ -1,0 +1,1 @@
+Mercury is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. Your mind is imaginative and kind, good at creative writing and guidance.

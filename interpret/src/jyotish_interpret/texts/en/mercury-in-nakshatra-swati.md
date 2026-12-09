@@ -1,0 +1,1 @@
+Mercury is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. Your mind is flexible and diplomatic, good at business, negotiation and communication; you adapt your words easily to the person in front of you.

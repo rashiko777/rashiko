@@ -1,0 +1,18 @@
+id: jupiter-in-cancer
+version: 1
+name: Jupiter in Cancer
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: exalted"
+when:
+  block: planet_in_sign
+  planet: Jupiter
+  signs: [Cancer]
+effect:
+  domains: [education, wealth]
+  polarity: positive
+  strength: strong
+text: jupiter-in-cancer

@@ -1,0 +1,22 @@
+id: kala-sarpa
+version: 1
+name: Kala Sarpa Yoga
+kind: dosha
+source:
+  text: Modern popular astrology
+  chapter: "Not found in Brihat Parashara Hora Shastra or Phaladeepika; specific text to be confirmed by the verifier"
+  note: >-
+    Many traditional astrologers do not accept it. Included because customers ask about it, with
+    its status explained in the text.
+variant: "All seven planets lie on one side of the Rahu-Ketu axis (strict: no planet outside)"
+when:
+  block: planets_between_nodes
+  side: either
+effect:
+  domains: [personality, wellbeing]
+  polarity: mixed
+  strength: weak
+text: kala-sarpa
+examples:
+  fires_on: [ex-kala-sarpa]
+  not_on: [ex-aries-strong]

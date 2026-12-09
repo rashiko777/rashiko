@@ -1,0 +1,17 @@
+id: mars-in-leo
+version: 1
+name: Mars in Leo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Mars
+  signs: [Leo]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: medium
+text: mars-in-leo

@@ -1,0 +1,25 @@
+id: gajakesari
+version: 1
+name: Gajakesari Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combinations (yogas); chapter number to be verified in the cited edition"
+  verse: "to be verified"
+  note: >-
+    Also in Phaladeepika (chapter 6). Some authors add conditions (Jupiter not debilitated,
+    combust or in an enemy's sign; aspected by benefics); this rule uses the core definition.
+variant: "Jupiter in a kendra (1st, 4th, 7th or 10th house) from the Moon"
+when:
+  block: planet_in_house
+  planet: Jupiter
+  from: Moon
+  houses: [1, 4, 7, 10]
+effect:
+  domains: [personality, wealth, career]
+  polarity: positive
+  strength: medium
+text: gajakesari
+examples:
+  fires_on: [ex-jupiter-4th-from-moon, ex-jupiter-with-moon]
+  not_on: [ex-jupiter-3rd-from-moon]

@@ -1,0 +1,1 @@
+The Sun is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. Your confidence grows from creating and cultivating; you attract support easily and lead through charm rather than force.

@@ -1,0 +1,100 @@
+# Varshaphal (Tajika annual chart) readings, after Tajika Neelakanthi, in our own words, as
+# tendencies; to be reviewed by the jyotishi. Content, not code.
+intro: >-
+  Varshaphal ("fruits of the year") is the Tajika method of yearly prediction. Each year, at the
+  moment the Sun returns to the exact position it held at your birth, a new chart is cast: the
+  annual chart, valid from that birthday to the next. Its Lagna sets the tone of the year; the
+  Muntha, a point that moves one sign a year from your birth Lagna, shows where the year's focus
+  falls; and the Mudda dasha divides the year into nine periods ruled by the planets in turn. Read
+  the annual chart together with your running Vimshottari dasha and the slow planets' transits:
+  the birth chart gives the promise, the year shows what ripens.
+officials: >-
+  Tajika names five office-bearers for each year: the lords of the birth Lagna, of the year's
+  Lagna and of the Muntha, the tri-rashi lord and the lord of the Sun's sign (in a day year) or the
+  Moon's (in a night year). The strongest of them that aspects the year's Lagna becomes the year
+  lord; the five are listed here.
+muntha:
+  1: >-
+    The Muntha in the 1st house of the annual chart puts the year's focus on you: health, image,
+    new beginnings and personal initiative. Tajika counts this a favourable position, bringing
+    recognition and the energy to start things, provided its lord is well placed.
+  2: >-
+    The Muntha in the 2nd house puts the focus on money, family and speech. It favours savings,
+    family occasions and gains through effort; keep spending and words measured.
+  3: >-
+    The Muntha in the 3rd house puts the focus on courage, effort, siblings and short journeys.
+    Tajika counts this favourable: initiative is rewarded, skills grow and communication goes well.
+  4: >-
+    The Muntha in the 4th house puts the focus on home, property, mother and peace of mind. Tajika
+    counts this a position calling for care: domestic matters need attention and steadiness.
+  5: >-
+    The Muntha in the 5th house puts the focus on children, learning, creativity and romance. It
+    generally favours study, new ideas and good judgement; speculation needs caution.
+  6: >-
+    The Muntha in the 6th house puts the focus on work, health, debts and competition. Tajika counts
+    this a difficult position: look after health and avoid disputes, while hard work still wins.
+  7: >-
+    The Muntha in the 7th house puts the focus on partnership, marriage and dealings with others.
+    Tajika treats this with caution: relationships and contracts need patience and clarity.
+  8: >-
+    The Muntha in the 8th house puts the focus on the unforeseen: sudden changes, joint finances and
+    health. Tajika counts this the most delicate position; caution and steady habits protect you.
+  9: >-
+    The Muntha in the 9th house puts the focus on fortune, faith, teachers and long journeys. Tajika
+    counts this very favourable: luck, blessings and higher learning come more easily.
+  10: >-
+    The Muntha in the 10th house puts the focus on career and status. Tajika counts this very
+    favourable: advancement, recognition and the support of those in authority are likely.
+  11: >-
+    The Muntha in the 11th house puts the focus on gains, wishes and friends. Tajika counts this
+    among the best positions: income rises and long-held hopes move forward.
+  12: >-
+    The Muntha in the 12th house puts the focus on expenses, travel and retreat. Tajika counts this a
+    difficult position: spending and fatigue need watching, though foreign travel and spiritual
+    practice are favoured.
+lagna:
+  Aries: An Aries annual Lagna gives an active, enterprising year with new starts and quick decisions; patience keeps the pace sustainable.
+  Taurus: A Taurus annual Lagna gives a steady, practical year for building resources and enjoying comforts; avoid getting stuck.
+  Gemini: A Gemini annual Lagna gives a busy, communicative year of learning, travel and contacts; focus helps.
+  Cancer: A Cancer annual Lagna gives a year centred on home, family and feelings; emotional steadiness is its key.
+  Leo: A Leo annual Lagna gives a year of visibility and leadership, with recognition for confident effort.
+  Virgo: A Virgo annual Lagna gives a year of work, detail and improvement; health routines and service matter.
+  Libra: A Libra annual Lagna gives a year of partnerships, negotiation and balance; relationships take centre stage.
+  Scorpio: A Scorpio annual Lagna gives an intense, transformative year; research and hidden matters come forward.
+  Sagittarius: A Sagittarius annual Lagna gives an expansive year of learning, travel and faith; keep plans realistic.
+  Capricorn: A Capricorn annual Lagna gives a serious, ambitious year where disciplined work builds lasting results.
+  Aquarius: An Aquarius annual Lagna gives a year of networks, ideas and change; friends and groups help.
+  Pisces: A Pisces annual Lagna gives a reflective, creative year; intuition and compassion guide it well.
+mudda:
+  Sun: The Sun's period brings matters of status, authority and the father forward; confidence and responsibility are rewarded.
+  Moon: The Moon's period brings home, mother, feelings and the public forward; comfort and care are its themes.
+  Mars: Mars's period brings energy, competition, property and quick action; channel it and avoid haste.
+  Rahu: Rahu's period brings ambition, unusual opportunities and some restlessness; keep ethics clear.
+  Jupiter: Jupiter's period brings growth, learning, good advice and family blessings; a favourable stretch.
+  Saturn: Saturn's period brings hard work, duty and slower progress; patience and discipline pay.
+  Mercury: Mercury's period brings communication, study, trade and contacts; a good time for paperwork and learning.
+  Ketu: Ketu's period brings detachment, introspection and sudden turns; simplify and look inward.
+  Venus: Venus's period brings relationships, comforts, art and pleasures; enjoy them in proportion.
+planet_year:
+  Sun: brings authority, recognition and responsibility
+  Moon: brings feeling, care and changing circumstances
+  Mars: brings energy, competition and quick action
+  Mercury: brings learning, communication and trade
+  Jupiter: brings growth, protection and good counsel
+  Venus: brings comfort, affection and enjoyment
+  Saturn: brings delay, effort and lasting structure
+  Rahu: brings ambition, novelty and unrest
+  Ketu: brings detachment, insight and sudden turns
+house_year:
+  1: to you personally, your health and your outlook this year
+  2: to money, family and speech this year
+  3: to effort, courage, siblings and short travel this year
+  4: to home, property, vehicles and peace of mind this year
+  5: to children, study, creativity and romance this year
+  6: to work, health, debts and competition this year
+  7: to partnership, marriage and dealings with others this year
+  8: to sudden events, joint money and health matters this year
+  9: to fortune, faith, teachers and long journeys this year
+  10: to career, status and reputation this year
+  11: to income, gains, friends and wishes this year
+  12: to expenses, travel, sleep and retreat this year

@@ -1,0 +1,123 @@
+# Numerology (Chaldean system, as the larger Indian reports give it). Not part of jyotish proper; added
+# 2026-12-07 at the owner's request. Our own words, as tendencies; no remedies. Content, not code.
+intro: >-
+  Numerology is not part of classical jyotish, but it is a popular companion to it in India, and
+  many readers like to see their numbers. It reduces your date of birth and your name to single
+  digits, each linked to one of the nine planets. Three numbers are given here: your birth number
+  (from the day of the month you were born), your destiny number (from the whole date) and your
+  name number (from the letters of your name, by the Chaldean values). Read them as a light second
+  view alongside the chart, not as a replacement for it.
+planets: {1: Sun, 2: Moon, 3: Jupiter, 4: Rahu, 5: Mercury, 6: Venus, 7: Ketu, 8: Saturn, 9: Mars}
+friendly:
+  1: [1, 2, 3, 9]
+  2: [1, 2, 7]
+  3: [1, 3, 6, 9]
+  4: [1, 4, 5, 6, 8]
+  5: [1, 4, 5, 6]
+  6: [3, 5, 6, 9]
+  7: [1, 2, 7]
+  8: [4, 5, 6, 8]
+  9: [1, 3, 6, 9]
+birth:
+  1: >-
+    Birth number 1 belongs to the Sun. You are independent, ambitious and happiest when you lead or
+    work on your own terms. You have strong opinions, a sense of dignity and the drive to finish
+    what you start, and people often look to you to take charge. Your challenge is to listen as
+    well as you lead and to let others share the credit.
+  2: >-
+    Birth number 2 belongs to the Moon. You are gentle, imaginative and sensitive to the feelings of
+    others, a natural partner and peacemaker. You work best in cooperation and in calm
+    surroundings, and your intuition is often right. Your challenge is to trust yourself and not to
+    let moods or others' opinions unsettle you.
+  3: >-
+    Birth number 3 belongs to Jupiter. You are optimistic, principled and keen to learn and to
+    teach, with a natural dignity and a liking for order. People trust your advice and you rise
+    through knowledge and good conduct. Your challenge is to stay open to views that differ from
+    your own.
+  4: >-
+    Birth number 4 belongs to Rahu. You see things differently from most people, question rules and
+    are drawn to new ideas, technology and reform. You work hard and can carry heavy loads, though
+    progress may come through unexpected turns. Your challenge is to choose your battles and to
+    build steadily rather than in bursts.
+  5: >-
+    Birth number 5 belongs to Mercury. You are quick, clever and adaptable, a good communicator who
+    enjoys variety, travel and people. You think fast and can turn almost any situation to
+    advantage. Your challenge is to slow down enough to finish things and to keep your energy from
+    scattering.
+  6: >-
+    Birth number 6 belongs to Venus. You are warm, artistic and fond of beauty, comfort and
+    harmony, with a gift for making people feel at ease. Home, family and relationships matter
+    deeply to you, and you often bring people together. Your challenge is to keep generosity and
+    enjoyment in balance.
+  7: >-
+    Birth number 7 belongs to Ketu. You are thoughtful, intuitive and independent, drawn to
+    philosophy, research and the deeper questions of life. You may feel a little apart from the
+    crowd and need time alone to recharge. Your challenge is to share your insights and to stay
+    grounded in practical matters.
+  8: >-
+    Birth number 8 belongs to Saturn. You are serious, patient and determined, someone who earns
+    success slowly and keeps it. Responsibility comes early and you handle it, and your judgement
+    matures with time. Your challenge is to avoid pessimism and to let yourself enjoy the results of
+    your work.
+  9: >-
+    Birth number 9 belongs to Mars. You are energetic, courageous and generous, ready to fight for
+    what you believe and to protect others. You have stamina, initiative and a strong will. Your
+    challenge is to control impatience and to direct your force where it builds rather than breaks.
+destiny:
+  1: >-
+    Destiny number 1 points to a life of leadership and self-reliance: you are meant to start
+    things, take initiative and make your own way. Recognition tends to come when you trust your
+    own judgement and act on it.
+  2: >-
+    Destiny number 2 points to a life of partnership and diplomacy: your path runs through
+    cooperation, care and the ability to bring people together. Success often comes through the
+    right alliances.
+  3: >-
+    Destiny number 3 points to a life of learning and expression: teaching, advising and sharing
+    knowledge bring out your best, and your optimism opens doors.
+  4: >-
+    Destiny number 4 points to a life of building and reform: you are meant to create structures,
+    systems or new ways of doing things, often through hard work and unexpected turns.
+  5: >-
+    Destiny number 5 points to a life of movement and communication: trade, travel, media and
+    change suit you, and you learn best through experience.
+  6: >-
+    Destiny number 6 points to a life of responsibility and harmony: family, home, the arts and
+    service to others are central, and you are often the one others rely on.
+  7: >-
+    Destiny number 7 points to a life of inquiry and inner growth: research, study and spiritual
+    practice bring meaning, and your insight deepens with age.
+  8: >-
+    Destiny number 8 points to a life of achievement through effort: authority, organisation and
+    material success come with patience, and setbacks tend to make you stronger.
+  9: >-
+    Destiny number 9 points to a life of courage and service: you are meant to act, protect and
+    give, and your energy is best spent on causes larger than yourself.
+name:
+  1: >-
+    Name number 1 gives your name an air of authority and independence: others see you as capable,
+    confident and someone who leads.
+  2: >-
+    Name number 2 gives your name a gentle, approachable quality: others see you as kind,
+    cooperative and easy to trust.
+  3: >-
+    Name number 3 gives your name a dignified, knowledgeable quality: others see you as wise,
+    principled and worth listening to.
+  4: >-
+    Name number 4 gives your name an unconventional quality: others see you as original,
+    hard-working and a little unpredictable.
+  5: >-
+    Name number 5 gives your name a lively, adaptable quality: others see you as quick, clever and
+    good company.
+  6: >-
+    Name number 6 gives your name a warm, attractive quality: others see you as charming,
+    responsible and fond of harmony.
+  7: >-
+    Name number 7 gives your name a thoughtful, reserved quality: others see you as deep,
+    independent and perceptive.
+  8: >-
+    Name number 8 gives your name a serious, solid quality: others see you as reliable, ambitious
+    and strong under pressure.
+  9: >-
+    Name number 9 gives your name an energetic, forceful quality: others see you as bold,
+    determined and protective.

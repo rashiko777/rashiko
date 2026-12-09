@@ -1,0 +1,1 @@
+Jupiter is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. Your wisdom is compassionate; you may guide others through life's journeys, especially in times of loss or change, and teaching gives you deep satisfaction.

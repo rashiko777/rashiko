@@ -1,0 +1,1 @@
+Rahu is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. You may chase strong experiences and test limits; choosing worthwhile commitments turns this hunger into accomplishment.

@@ -1,0 +1,1 @@
+Planets stand on both sides of your Sun, forming Ubhayachari Yoga. Classical texts link it with eloquence, capability and a respected position: your will and purpose are supported on both sides. The planets that form it colour how it shows.

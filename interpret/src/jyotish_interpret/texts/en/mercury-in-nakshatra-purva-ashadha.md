@@ -1,0 +1,1 @@
+Mercury is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. Your mind is persuasive and expansive, good at debate, philosophy and public speaking.

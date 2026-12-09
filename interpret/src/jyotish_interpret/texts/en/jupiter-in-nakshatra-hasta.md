@@ -1,0 +1,1 @@
+Jupiter is in Hasta nakshatra, ruled by the Moon and associated with Savitar, the sun as giver of skill, and stands for craft, dexterity and cleverness. Your wisdom is practical; you teach skills and offer help that works.

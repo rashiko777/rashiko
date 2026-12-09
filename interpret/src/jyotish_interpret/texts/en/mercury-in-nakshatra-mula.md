@@ -1,0 +1,1 @@
+Mercury is in Mula nakshatra, ruled by Ketu and associated with Nirriti, the goddess of dissolution, and stands for roots, investigation and uprooting. Your mind is investigative and philosophical, good at research and getting to the bottom of questions.

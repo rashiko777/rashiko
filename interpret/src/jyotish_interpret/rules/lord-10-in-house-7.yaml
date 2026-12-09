@@ -1,0 +1,18 @@
+id: lord-10-in-house-7
+version: 1
+name: Lord of the 10th in the 7th house
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Effects of the house lords (chapter number to be verified)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: house_lord_in_house
+  house: 10
+  houses: [7]
+effect:
+  domains: [career]
+  polarity: positive
+  strength: medium
+text: lord-10-in-house-7

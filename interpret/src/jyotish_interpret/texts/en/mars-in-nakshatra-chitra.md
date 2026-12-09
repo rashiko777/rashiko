@@ -1,0 +1,1 @@
+Mars is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. Mars is energised here: you build, design and construct with flair, and technical and creative work both suit you.

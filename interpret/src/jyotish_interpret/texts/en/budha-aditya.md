@@ -1,0 +1,1 @@
+The Sun and Mercury share a sign in your chart, forming Budha-Aditya Yoga. Tradition links it with intelligence, clear expression and skill in learning and administration. It is common, since Mercury never strays far from the Sun, and it is strongest when Mercury is not too close to the Sun and the sign is a good one for both.

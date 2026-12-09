@@ -1,0 +1,17 @@
+id: jupiter-in-aries
+version: 1
+name: Jupiter in Aries
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Jupiter
+  signs: [Aries]
+effect:
+  domains: [education, wealth]
+  polarity: mixed
+  strength: medium
+text: jupiter-in-aries

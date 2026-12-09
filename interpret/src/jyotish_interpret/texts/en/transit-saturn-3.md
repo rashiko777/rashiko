@@ -1,0 +1,1 @@
+Saturn in the third sign from your Moon is one of its best positions in transit. Effort pays off, courage and stamina grow, and obstacles give way to persistence. A good time to push long projects forward and to take on work others find too hard.

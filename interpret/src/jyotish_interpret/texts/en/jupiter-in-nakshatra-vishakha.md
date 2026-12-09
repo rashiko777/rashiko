@@ -1,0 +1,1 @@
+Jupiter is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. Your wisdom is that of the committed seeker; faith and purpose sustain long efforts.

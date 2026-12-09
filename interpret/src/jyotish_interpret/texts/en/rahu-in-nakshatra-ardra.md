@@ -1,0 +1,1 @@
+Rahu is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. Rahu is strong here: you are drawn to cutting-edge, unconventional and intense pursuits, and can transform a field you enter.

@@ -1,0 +1,21 @@
+# Mirrors Jagannatha Hora 8.0's settings, MEASURED against a JH printout (2026-11-22: all 8 bodies
+# + Lagna match to <= 0.01") and CONFIRMED against the verifier's JH preference screens
+# (2026-11-26): Drik siddhanta, True Lahiri/Chitrapaksha with no correction, geocentric true
+# positions, mean nodes. Full list of captured JH settings: docs/verification.md.
+id: jh-default
+description: Jagannatha Hora default settings
+ayanamsa: true_chitrapaksha
+node_type: mean
+position_type: "true"
+# CONFIRMED: JH "The center of Sun's disk is truly on the eastern horizon" (no refraction).
+sunrise: hindu
+# MEASURED: 13 Vimshottari dates from a JH printout match within a day (only) with Sun-based years.
+dasha_year: solar
+# CONFIRMED: JH's house table (2026-11-26) has 30° houses with the Lagna degree as the middle
+# ("cusp") of the 1st; it places Mercury in the 4th where Sripati would give the 5th.
+bhava_system: equal
+# CONFIRMED: JH D-2 = "Re-interpreted Parasara Hora (Uma-Shambhu)", printed "D-2 (US)"; all other
+# vargas use the Parashara rules (JH D-8 "continuous and regular" and D-11 "zodiacal Rudramsa" are
+# what varga.py computes; all 20 match a JH printout).
+varga_methods:
+  2: uma_shambhu_hora

@@ -1,0 +1,1 @@
+The Sun is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. You understand people and situations deeply, and your strength lies in strategy and perception rather than display.

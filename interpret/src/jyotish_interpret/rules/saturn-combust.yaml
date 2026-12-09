@@ -1,0 +1,16 @@
+id: saturn-combust
+version: 1
+name: Saturn combust
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combust planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_combust
+  planet: Saturn
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: saturn-combust

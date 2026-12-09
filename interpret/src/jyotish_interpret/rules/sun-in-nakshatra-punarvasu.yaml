@@ -1,0 +1,20 @@
+id: sun-in-nakshatra-punarvasu
+version: 1
+name: Sun in Punarvasu nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Sun
+  nakshatras: [Punarvasu]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: weak
+text: sun-in-nakshatra-punarvasu
+examples:
+  fires_on: []
+  not_on: []

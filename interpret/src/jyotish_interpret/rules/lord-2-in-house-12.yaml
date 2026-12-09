@@ -1,0 +1,18 @@
+id: lord-2-in-house-12
+version: 1
+name: Lord of the 2nd in the 12th house
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Effects of the house lords (chapter number to be verified)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: house_lord_in_house
+  house: 2
+  houses: [12]
+effect:
+  domains: [wealth]
+  polarity: mixed
+  strength: medium
+text: lord-2-in-house-12

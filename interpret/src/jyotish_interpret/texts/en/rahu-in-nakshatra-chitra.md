@@ -1,0 +1,1 @@
+Rahu is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. You desire to make a striking impression; using it for genuine creation brings recognition.

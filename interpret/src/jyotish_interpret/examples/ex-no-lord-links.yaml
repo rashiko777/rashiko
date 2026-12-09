@@ -1,0 +1,15 @@
+id: ex-no-lord-links
+note: >-
+  Aries Lagna built so that no lord of a kendra (Mars, Moon, Venus, Saturn) is conjunct with, in
+  mutual aspect with, or in exchange with a lord of a trikona (Mars, Sun, Jupiter), and the lords
+  of the 2nd and 11th (Venus, Saturn) have no such link with them either.
+lagna: Aries 10
+planets:
+  Sun: Aries 10
+  Moon: Gemini 10
+  Mars: Cancer 10
+  Mercury: Aries 20
+  Jupiter: Virgo 10
+  Venus: Taurus 5
+  Saturn: Sagittarius 10
+  Rahu: Capricorn 10

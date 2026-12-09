@@ -1,0 +1,1 @@
+Mars is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. Your energy cuts straight to the point; you are a fierce worker and protector, and softer words help your strength be received well.

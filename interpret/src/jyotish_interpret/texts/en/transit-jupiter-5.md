@@ -1,0 +1,1 @@
+Jupiter in the fifth sign from your Moon is one of its happiest transits. Children, learning, creativity and good judgement are favoured, and advice from mentors helps. Good for study, new ideas and family growth.

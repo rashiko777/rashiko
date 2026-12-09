@@ -1,0 +1,1 @@
+Rahu is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. Rahu is at home here: you pursue independence and enterprise, and may succeed in trade or abroad.

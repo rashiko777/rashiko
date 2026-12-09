@@ -1,0 +1,1 @@
+A planet stands in the twelfth sign from your Sun, forming Vasi Yoga. Classical texts associate it with skill, charity and the ability to win support: the planet behind the Sun prepares the way for it. Its results depend on which planet forms it, benefics giving the gentler results.

@@ -1,0 +1,1 @@
+The Sun is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. You are kind and protective, and your confidence shows in looking after others; you guide people gently through transitions and endings.

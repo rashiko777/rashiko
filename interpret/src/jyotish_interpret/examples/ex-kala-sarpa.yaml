@@ -1,0 +1,12 @@
+id: ex-kala-sarpa
+note: Rahu at Aries 1 and Ketu at Libra 1, with all seven planets in between.
+lagna: Leo 10
+planets:
+  Sun: Taurus 5
+  Moon: Gemini 5
+  Mars: Cancer 5
+  Mercury: Leo 5
+  Jupiter: Virgo 5
+  Venus: Virgo 20
+  Saturn: Aries 20
+  Rahu: Aries 1

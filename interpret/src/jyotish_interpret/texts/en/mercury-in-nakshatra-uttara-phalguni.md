@@ -1,0 +1,1 @@
+Mercury is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. You communicate clearly and fairly and are good at contracts, organisation and mediation.

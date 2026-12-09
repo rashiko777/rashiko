@@ -1,0 +1,113 @@
+# The chapters of the interpreted report: what each planet and each house stands for. Content, not
+# code: written in our own words from Brihat Parashara Hora Shastra (karakatvas and bhava
+# significations); to be reviewed by the jyotishi with the other texts.
+planets:
+  Sun: >-
+    The Sun is the soul of the chart: your sense of self, your vitality and the light by which you
+    want to be seen. Classical texts make it the significator of the father, of authority and
+    government, of status and of the bones and the heart. A well-placed Sun gives confidence,
+    leadership and a clear sense of purpose; a strained one can show as pride, conflict with those
+    in charge, or a self-image that depends too much on recognition. Its sign shows the style of
+    your will, its house the area of life where you most want to shine, and its nakshatra the
+    finer colouring of both.
+  Moon: >-
+    The Moon is the mind: your feelings, moods, memory and the way you take in the world. It
+    signifies the mother, nourishment, home and comfort, and in Vedic astrology it matters at least
+    as much as the Lagna, which is why so much (the nakshatra, the dashas, Sade Sati) is counted
+    from it. A strong Moon gives emotional steadiness, a good memory and an easy way with people;
+    a troubled one shows as restlessness or worry. Its waxing or waning state, its sign and the
+    planets near it describe your emotional climate.
+  Mars: >-
+    Mars is energy and courage: the drive to act, to compete and to protect. It signifies younger
+    siblings, land and property, technical and physical skill, surgery and the blood. A well-placed
+    Mars gives initiative, stamina and the nerve to take decisions; a strained one shows as anger,
+    haste, accidents or quarrels. Its house shows where you spend your fighting energy, and it is
+    the planet behind the Manglik check.
+  Mercury: >-
+    Mercury is the intellect: speech, reasoning, learning, writing, numbers and trade. It signifies
+    friends of your own age, maternal relatives, the skin and the nervous system, and everything
+    that depends on clear communication. A well-placed Mercury gives wit, adaptability and a talent
+    for analysis or business; a strained one shows as nervousness, scattered effort or careless
+    words. It takes on the nature of the planets it joins, so its company matters as much as its
+    sign.
+  Jupiter: >-
+    Jupiter is wisdom and grace: teachers, knowledge, faith, ethics and good counsel. It signifies
+    children, wealth that grows steadily, the husband in a woman's chart, and the liver. Its aspect
+    protects whatever it falls on, and a well-placed Jupiter gives optimism, generosity, sound
+    judgement and the support of mentors. A strained Jupiter can show as over-confidence, excess or
+    dogma. Its house shows where life tends to be most generous with you.
+  Venus: >-
+    Venus is love and refinement: relationships, beauty, art, music, comfort, vehicles and the good
+    things of life. It signifies the wife in a man's chart, partnership in general, and the
+    reproductive system. A well-placed Venus gives charm, taste, harmony in relationships and an
+    ability to enjoy life; a strained one shows as indulgence or disappointments in love. Its sign
+    and house describe what you find beautiful and how you give and receive affection.
+  Saturn: >-
+    Saturn is time and discipline: patience, hard work, duty, structure and endurance. It
+    signifies servants and labour, old age, longevity, the joints and the bones, and the lessons
+    that come slowly. Saturn delays but rarely denies: a well-placed Saturn gives perseverance,
+    integrity and results that last, while a strained one shows as delays, burdens or pessimism.
+    Its house shows the area of life where you are asked to build carefully and where maturity
+    pays most.
+  Rahu: >-
+    Rahu, the Moon's north node, has no body of its own: it is a point where eclipses happen, and
+    tradition treats it as a shadow planet of desire, ambition and the unfamiliar. It magnifies the
+    matters of its house and sign, pulls towards foreign places, technology and unconventional
+    paths, and can bring sudden rises as well as confusion. Rahu acts like the lord of the sign it
+    occupies, so that planet's condition shapes its results.
+  Ketu: >-
+    Ketu, the Moon's south node, is Rahu's opposite point: where Rahu hungers, Ketu has already
+    had enough. It signifies detachment, insight, spiritual practice, research and past skills,
+    and tradition links it with sudden events and with liberation. Ketu tends to withdraw interest
+    from the matters of its house while giving an intuitive grasp of them. Like Rahu, it acts
+    through the lord of its sign.
+houses:
+  1: >-
+    The 1st house (Lagna, tanu bhava) is you: your body, health, temperament, appearance and the
+    way you meet the world. It is the strongest point of the chart, because everything else is
+    counted from it. Its sign, its lord and the planets in or aspecting it describe your
+    constitution and character.
+  2: >-
+    The 2nd house (dhana bhava) is what you hold: wealth and savings, family and the household you
+    grow up in, speech, food, the face and early education. It also shows values, and how easily
+    resources stay with you.
+  3: >-
+    The 3rd house (sahaja bhava) is your own effort: courage, initiative, younger siblings, short
+    journeys, communication, writing, the hands and skills. It is one of the growing houses, so
+    planets here often improve with time and practice.
+  4: >-
+    The 4th house (sukha bhava) is happiness at the root: the mother, home, land and property,
+    vehicles, the comforts of life, early schooling and peace of mind. It is a kendra, a pillar of
+    the chart.
+  5: >-
+    The 5th house (putra bhava) is creativity and merit: children, intelligence, learning,
+    judgement, romance, mantra and devotion, and speculation. It is a trikona, among the most
+    fortunate houses, and shows the good carried over from the past.
+  6: >-
+    The 6th house (ripu bhava) is obstacles and how you overcome them: competitors, debts, illness,
+    disputes, daily work and service. It is a dusthana, a difficult house, but it is also a growing
+    house: malefics here often help you win.
+  7: >-
+    The 7th house (kalatra bhava) is the other person: marriage and the spouse, business partners,
+    contracts, the public and travel abroad. It is a kendra, and the planets here describe what you
+    seek and meet in partnership.
+  8: >-
+    The 8th house (randhra bhava) is the hidden: longevity, sudden events, inheritance, the
+    partner's money, research, the occult and transformation. It is a dusthana; its matters are
+    rarely simple but can bring depth and unexpected gains.
+  9: >-
+    The 9th house (dharma bhava) is fortune and meaning: the father and teachers, higher learning,
+    faith, long journeys, ethics and luck. It is the strongest trikona, and a good 9th house is a
+    great protection in any chart.
+  10: >-
+    The 10th house (karma bhava) is your work in the world: career, status, authority, reputation
+    and the actions you are known for. It is the most visible kendra; planets here colour your
+    profession and public life.
+  11: >-
+    The 11th house (labha bhava) is gains: income, fulfilment of wishes, elder siblings, friends,
+    networks and the rewards of effort. It is a growing house; almost any planet here helps
+    earnings.
+  12: >-
+    The 12th house (vyaya bhava) is letting go: expenses, losses, sleep, solitude, foreign lands,
+    hospitals and retreats, charity and liberation. It is a dusthana, yet it also shows spiritual
+    release and life far from home.

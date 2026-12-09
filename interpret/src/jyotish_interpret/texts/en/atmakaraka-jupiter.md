@@ -1,0 +1,1 @@
+Jupiter is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With Jupiter in this role, the life lesson turns on wisdom, guidance and right conduct. You are drawn to teach, advise and uphold what is right. The growth asked of you is to share wisdom with humility and to keep learning yourself.

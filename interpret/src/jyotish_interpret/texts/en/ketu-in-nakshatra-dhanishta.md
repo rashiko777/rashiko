@@ -1,0 +1,1 @@
+Ketu is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. You may have a natural sense of rhythm or music and little attachment to wealth.

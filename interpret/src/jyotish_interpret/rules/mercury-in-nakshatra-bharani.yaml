@@ -1,0 +1,20 @@
+id: mercury-in-nakshatra-bharani
+version: 1
+name: Mercury in Bharani nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Mercury
+  nakshatras: [Bharani]
+effect:
+  domains: [education]
+  polarity: mixed
+  strength: weak
+text: mercury-in-nakshatra-bharani
+examples:
+  fires_on: []
+  not_on: []

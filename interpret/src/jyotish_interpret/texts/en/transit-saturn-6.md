@@ -1,0 +1,1 @@
+Saturn in the sixth sign from your Moon is a strong, helpful transit. Competitors and difficulties are overcome through steady work, health routines take hold, and debts can be cleared. Service and disciplined effort bring recognition.

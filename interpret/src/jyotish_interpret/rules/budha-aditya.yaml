@@ -1,0 +1,20 @@
+id: budha-aditya
+version: 1
+name: Budha-Aditya Yoga
+kind: yoga
+source:
+  text: Traditional
+  chapter: "Described in later classical works; not named in Brihat Parashara Hora Shastra (text to be confirmed by the verifier)"
+  verse: "to be verified"
+variant: "The Sun and Mercury in the same sign"
+when:
+  block: planets_conjunct
+  planets: [Sun, Mercury]
+effect:
+  domains: [education, career]
+  polarity: positive
+  strength: weak
+text: budha-aditya
+examples:
+  fires_on: [ex-benefics-opposite-moon, ex-dusthana-lords]
+  not_on: [ex-aries-strong]

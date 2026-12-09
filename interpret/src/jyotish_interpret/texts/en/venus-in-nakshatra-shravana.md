@@ -1,0 +1,1 @@
+Venus is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. You love through listening and attention, and harmony and shared values matter in relationships.

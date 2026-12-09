@@ -1,0 +1,57 @@
+{% from "_macros.html.j2" import table %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ m.title }} — {{ m.people[0].name }} and {{ m.people[1].name }}</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<div class="footer">{{ m.footer }}</div>
+
+<h1>{{ m.title }}</h1>
+<p class="subtitle">{{ m.people[0].name }} and {{ m.people[1].name }}</p>
+{% if m.time_unsure_note %}<p class="note">{{ m.time_unsure_note }}</p>{% endif %}
+
+<div class="score">
+  <p class="total">{{ m.total }}</p>
+  <p><strong>{{ m.band_label }}.</strong> {{ m.band_text }}</p>
+</div>
+<p class="lead">{{ m.introduction }}</p>
+
+{{ table(m.kootas, "kootas") }}
+
+<div class="section">
+<h2>Doshas</h2>
+{% for d in m.doshas %}<p>{{ d }}</p>{% endfor %}
+{% if not m.doshas %}<p>Neither Nadi nor Bhakoot dosha is present.</p>{% endif %}
+{% if m.exceptions %}
+<p>{{ m.exceptions_intro }}</p>
+<ul>{% for e in m.exceptions %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+<h3>Mangal dosha</h3>
+<p>{{ m.mangal }}</p>
+</div>
+
+{% for p in m.people %}
+<div class="section person">
+<h2>{{ p.role }}: {{ p.name }}</h2>
+<table class="facts">{% for k, v in p.details %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+<tr><th>Mangal dosha</th><td>{{ "Present (by the definition used)" if p.mangal_dosha else "Not present" }}</td></tr></table>
+{% for chart in p.charts %}
+<div class="vchart">
+  <h3>{{ chart.title }}</h3>
+  <div class="drawings">{% for svg in chart.svgs %}{{ svg | safe }}{% endfor %}</div>
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+
+<div class="section methodology">
+<h2>How this report is calculated</h2>
+<table class="facts">{% for k, v in m.methodology %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<p>{{ m.methodology_note }}</p>
+<p class="disclaimer">{{ m.disclaimer }}</p>
+</div>
+</body>
+</html>

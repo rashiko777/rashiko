@@ -1,0 +1,1 @@
+The Moon is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With the Moon in this role, the life lesson turns on feeling, care and emotional steadiness. You are sensitive to others and to your surroundings, and many look to you for comfort. The growth asked of you is to care for others without losing your own balance.

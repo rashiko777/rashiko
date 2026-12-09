@@ -1,0 +1,1 @@
+Venus is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. You value freedom in relationships; a partner who gives you space earns your loyalty.

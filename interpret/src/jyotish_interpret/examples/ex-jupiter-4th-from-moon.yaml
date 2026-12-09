@@ -1,0 +1,12 @@
+id: ex-jupiter-4th-from-moon
+note: Moon in Cancer, Jupiter in Libra (4th from the Moon).
+lagna: Aries 10
+planets:
+  Sun: Leo 5
+  Moon: Cancer 12
+  Mars: Virgo 3
+  Mercury: Leo 20
+  Jupiter: Libra 8
+  Venus: Virgo 25
+  Saturn: Capricorn 3
+  Rahu: Taurus 17

@@ -1,0 +1,1 @@
+Mars is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. Your energy is gentle and supportive, suited to caring work and creative pursuits.

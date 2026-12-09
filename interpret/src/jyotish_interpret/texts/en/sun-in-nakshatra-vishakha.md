@@ -1,0 +1,1 @@
+The Sun is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. You are goal-driven and ambitious; once you have chosen a target, you pursue it until it is won.

@@ -1,0 +1,1 @@
+Saturn in the fifth sign from your Moon slows matters of children, study, creativity and speculation. Thinking becomes more serious and practical. Avoid risky investments; patient study and steady guidance of children go well.

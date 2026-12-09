@@ -1,0 +1,1 @@
+Saturn is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. Your convictions endure over time and setbacks do not easily move you; persistence makes you an effective reformer of what has gone stale.

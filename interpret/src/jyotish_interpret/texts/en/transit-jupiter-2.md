@@ -1,0 +1,1 @@
+Jupiter in the second sign from your Moon is a favourable transit for money, family and speech. Income and savings tend to grow, family life is warm, and words are well received. A good time for financial planning and family events.

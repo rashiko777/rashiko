@@ -1,0 +1,1 @@
+Jupiter in the sixth sign from your Moon is a mixed transit. Work and service increase, and small disputes or health matters may need attention. Careful routines and avoiding new debts keep things smooth.

@@ -1,0 +1,1 @@
+Venus is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. In love you are gentle and searching, drawn to romance and charm; knowing what you truly want brings contentment.

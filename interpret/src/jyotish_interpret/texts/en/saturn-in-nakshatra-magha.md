@@ -1,0 +1,1 @@
+Saturn is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. Responsibilities toward family and lineage may weigh on you; carrying them honourably earns lasting respect.

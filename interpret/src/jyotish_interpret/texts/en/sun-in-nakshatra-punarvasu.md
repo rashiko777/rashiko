@@ -1,0 +1,1 @@
+The Sun is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. You bounce back from setbacks and keep returning to what you value; your confidence is optimistic and generous.

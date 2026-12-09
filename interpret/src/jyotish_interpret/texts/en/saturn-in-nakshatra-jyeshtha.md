@@ -1,0 +1,1 @@
+Saturn is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. You carry heavy responsibilities, often early, and earn seniority through endurance; others come to rely on your steadiness in hard times.

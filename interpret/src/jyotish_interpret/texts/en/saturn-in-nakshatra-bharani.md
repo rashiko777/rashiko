@@ -1,0 +1,1 @@
+Saturn is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. You meet hardship with endurance, and long-term duties shape your character; work that carries real weight, such as law, care or management, suits you.

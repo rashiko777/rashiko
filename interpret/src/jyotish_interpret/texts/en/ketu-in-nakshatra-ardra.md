@@ -1,0 +1,1 @@
+Ketu is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. You meet turmoil with detachment and may find spiritual insight through difficulty.

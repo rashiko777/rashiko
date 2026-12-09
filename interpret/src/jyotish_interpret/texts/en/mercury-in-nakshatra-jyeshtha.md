@@ -1,0 +1,1 @@
+Mercury is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. Mercury is at home here: your mind is sharp, resourceful and strategic, and you handle complex affairs well.

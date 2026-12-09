@@ -1,0 +1,1 @@
+Venus is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. Your feelings are intense and sometimes turbulent; honesty and patience in relationships let the storm pass and the ground renew.

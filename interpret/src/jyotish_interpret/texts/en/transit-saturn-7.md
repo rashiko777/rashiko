@@ -1,0 +1,1 @@
+Saturn in the seventh sign from your Moon puts partnerships under a slower, more serious light. Marriage and business partners may need more patience, and travel can be tiring. Commitments made carefully now tend to be lasting.

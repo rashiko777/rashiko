@@ -1,0 +1,1 @@
+Rahu is in Mula nakshatra, ruled by Ketu and associated with Nirriti, the goddess of dissolution, and stands for roots, investigation and uprooting. You may be drawn to radical ideas and transformations; patience lets changes take root.

@@ -1,0 +1,18 @@
+id: mercury-in-virgo
+version: 1
+name: Mercury in Virgo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: exalted"
+when:
+  block: planet_in_sign
+  planet: Mercury
+  signs: [Virgo]
+effect:
+  domains: [education, career]
+  polarity: positive
+  strength: strong
+text: mercury-in-virgo

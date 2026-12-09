@@ -1,0 +1,42 @@
+# Jaimini readings (Brihat Kundli), after the Jaimini Sutras and BPHS (chara karakas, Karakamsha,
+# Arudha padas), in our own words, as tendencies; to be reviewed by the jyotishi. Content, not code.
+intro: >-
+  Jaimini's system reads the chart through moving significators (chara karakas), chosen by how
+  far each planet has advanced in its sign, and through Arudha padas, the "images" of the houses:
+  how each area of life appears to the world. It complements the Parashari reading in the rest of
+  this report.
+karakas:
+  Atmakaraka: the soul's significator, the planet furthest advanced in its sign, which shows your deepest aims and the lessons of this life
+  Amatyakaraka: the minister, which shows career, the means of livelihood and the advisers you rely on
+  Bhratrikaraka: the significator of brothers and sisters, and of courage and teachers
+  Matrikaraka: the significator of the mother, home and emotional support
+  Pitrikaraka: the significator of the father and of those who guide you
+  Putrakaraka: the significator of children, creativity and followers
+  Gnatikaraka: the significator of rivals, obstacles, illness and relatives who compete with you
+  Darakaraka: the significator of the spouse and of partnership
+karakamsha:
+  Aries: The Karakamsha in Aries gives an independent, energetic soul that learns through initiative, competition and courage.
+  Taurus: The Karakamsha in Taurus gives a soul that seeks security, beauty and steady growth, and learns through patience and enjoyment rightly held.
+  Gemini: The Karakamsha in Gemini gives a soul drawn to learning, writing, trade and communication, learning through ideas and connections.
+  Cancer: The Karakamsha in Cancer gives a caring soul, devoted to family and home, learning through feeling and nurture.
+  Leo: The Karakamsha in Leo gives a soul of dignity and leadership, learning through responsibility and service to others.
+  Virgo: The Karakamsha in Virgo gives a soul of skill and discrimination, learning through careful work, service and healing.
+  Libra: The Karakamsha in Libra gives a soul that seeks balance and fairness, learning through partnership, trade and the arts.
+  Scorpio: The Karakamsha in Scorpio gives a soul of depth and intensity, learning through research, crisis and transformation.
+  Sagittarius: The Karakamsha in Sagittarius gives a soul of faith and learning, drawn to teaching, law and dharma.
+  Capricorn: The Karakamsha in Capricorn gives a soul of duty and endurance, learning through work, responsibility and time.
+  Aquarius: The Karakamsha in Aquarius gives an independent, humane soul, learning through service to groups and new ideas.
+  Pisces: The Karakamsha in Pisces gives a compassionate, spiritual soul, learning through devotion, imagination and letting go.
+arudha_lagna:
+  1: The Arudha Lagna in the 1st house means the world sees you much as you are; your image and your nature agree.
+  2: The Arudha Lagna in the 2nd house links your image with wealth, family and speech; people know you by your resources and your words.
+  3: The Arudha Lagna in the 3rd house shows an image of courage and enterprise; you are seen as active, bold and communicative.
+  4: The Arudha Lagna in the 4th house shows an image built on home, property and comfort; you are seen as settled and dependable.
+  5: The Arudha Lagna in the 5th house shows an image of intelligence and creativity; you are known for your ideas, learning or children.
+  6: The Arudha Lagna in the 6th house shows an image of hard work and service, sometimes of struggle; you are seen as someone who overcomes obstacles.
+  7: The Arudha Lagna in the 7th house shows an image tied to partnership and dealings with others; you are seen through your associations.
+  8: The Arudha Lagna in the 8th house shows a private, sometimes mysterious image; others may not see your real worth at once.
+  9: The Arudha Lagna in the 9th house shows an image of fortune, principle and learning; you are seen as fortunate or wise.
+  10: The Arudha Lagna in the 10th house shows an image built on work and status; you are known by your career and achievements.
+  11: The Arudha Lagna in the 11th house shows an image of success and gains; you are seen as well connected and prosperous.
+  12: The Arudha Lagna in the 12th house shows a modest or withdrawn image, linked to travel, expense or spirituality.

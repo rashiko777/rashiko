@@ -1,0 +1,1 @@
+Jupiter is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. Your sense of right and wrong is strong, and you may be drawn to law, ethics or counselling people through life's turning points.

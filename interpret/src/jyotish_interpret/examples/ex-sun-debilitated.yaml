@@ -1,0 +1,14 @@
+id: ex-sun-debilitated
+note: >-
+  Aries Lagna, Sun debilitated in Libra. Neither Venus (lord of Libra) nor Mars (lord of Aries,
+  the Sun's exaltation sign) is in a kendra from the Lagna or the Moon: no cancellation.
+lagna: Aries 10
+planets:
+  Sun: Libra 10
+  Moon: Gemini 20
+  Mars: Taurus 10
+  Mercury: Scorpio 2
+  Jupiter: Pisces 10
+  Venus: Scorpio 25
+  Saturn: Sagittarius 10
+  Rahu: Gemini 25

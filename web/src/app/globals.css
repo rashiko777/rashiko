@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Rashiko: the warm palette of Indian astrology (cream, maroon, saffron and gold), kept calm.
+   Token names are kept: ink = maroon, turmeric = saffron; kumkum red marks errors and the Lagna. */
+@theme {
+  --color-paper: #fff8ec;
+  --color-paper-deep: #fbebd2;
+  --color-ink: #5c1a1b;
+  --color-slate: #6b5646;
+  --color-rule: #e8d3b0;
+  --color-turmeric: #e8740c;
+  --color-turmeric-deep: #b85600;
+  --color-kumkum: #b3261e;
+  --color-gold: #d4a017;
+  --color-body: #2e1d16;
+
+  --font-display: var(--font-martel), Georgia, serif;
+  --font-sans: var(--font-hind), "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-turmeric-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The live chart draws its lines once on load; the one orchestrated motion on the site. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.chart-draw svg line {
+  stroke-dasharray: 600;
+  animation: draw 1.6s ease-out both;
+}
+.chart-draw svg text {
+  animation: fade 0.6s 1.2s ease-out both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Form controls */
+@layer components {
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-rule);
+    border-radius: 2px;
+    background: white;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    border-color: var(--color-ink);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-turmeric);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-kumkum);
+  }
+}
+
+/* Long-form text */
+.prose-rashiko h2 {
+  margin-top: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.prose-rashiko ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-rashiko li + li {
+  margin-top: 0.35rem;
+}
+.prose-rashiko a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Headings in maroon; body text in a softer dark brown. */
+h1,
+h2,
+h3 {
+  color: var(--color-ink);
+}
+
+/* A soft saffron glow behind the live chart. */
+.sky-glow {
+  background: radial-gradient(closest-side, rgb(232 116 12 / 0.16), rgb(212 160 23 / 0.06) 60%, transparent);
+}

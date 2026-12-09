@@ -1,0 +1,1 @@
+Ketu is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. You may feel unattached to place and possessions, drifting easily between interests; a quiet spiritual practice gives this freedom a centre.

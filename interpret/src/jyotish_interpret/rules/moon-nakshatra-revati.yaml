@@ -1,0 +1,16 @@
+id: moon-nakshatra-revati
+version: 1
+name: Moon in Revati nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra descriptions
+  chapter: "Deities from the Vedic nakshatra lists; qualities from later Jyotisha works, text to be confirmed by the verifier"
+when:
+  block: point_in_nakshatra
+  point: Moon
+  nakshatras: [Revati]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: moon-nakshatra-revati

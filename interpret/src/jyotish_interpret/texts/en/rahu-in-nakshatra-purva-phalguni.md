@@ -1,0 +1,1 @@
+Rahu is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. You desire pleasure, luxury and recognition; enjoying them with moderation keeps them blessings.

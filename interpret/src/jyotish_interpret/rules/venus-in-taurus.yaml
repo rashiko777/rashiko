@@ -1,0 +1,18 @@
+id: venus-in-taurus
+version: 1
+name: Venus in Taurus
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Venus
+  signs: [Taurus]
+effect:
+  domains: [relationships, personality]
+  polarity: positive
+  strength: medium
+text: venus-in-taurus

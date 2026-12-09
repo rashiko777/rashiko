@@ -1,0 +1,18 @@
+id: sun-in-aries
+version: 1
+name: Sun in Aries
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: exalted"
+when:
+  block: planet_in_sign
+  planet: Sun
+  signs: [Aries]
+effect:
+  domains: [personality, career]
+  polarity: positive
+  strength: strong
+text: sun-in-aries

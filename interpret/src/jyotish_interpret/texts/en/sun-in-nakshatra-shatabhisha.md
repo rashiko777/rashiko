@@ -1,0 +1,1 @@
+The Sun is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. You are independent and private; you follow your own principles and may stand apart from the crowd.

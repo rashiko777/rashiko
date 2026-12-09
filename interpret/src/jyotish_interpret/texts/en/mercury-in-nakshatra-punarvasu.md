@@ -1,0 +1,1 @@
+Mercury is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. You communicate clearly and kindly and enjoy learning and teaching; you see the hopeful side of things.

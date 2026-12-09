@@ -1,0 +1,16 @@
+# Combustion (asta): a planet within this many degrees of longitude of the Sun is combust.
+# The Sun, Rahu and Ketu are never combust. Mercury and Venus have smaller orbs when retrograde.
+source:
+  text: Surya Siddhanta
+  chapter: "Heliacal risings and settings (chapter 9)"
+  verse: "to be verified against a printed edition"
+  note: >-
+    The usual orbs quoted by Parashari astrologers. The distance is the shorter arc between the
+    planet's and the Sun's sidereal longitudes; a planet exactly at the orb counts as combust.
+orbs:
+  Moon:    {direct: 12}
+  Mars:    {direct: 17}
+  Mercury: {direct: 14, retrograde: 12}
+  Jupiter: {direct: 11}
+  Venus:   {direct: 10, retrograde: 8}
+  Saturn:  {direct: 15}

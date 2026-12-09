@@ -1,0 +1,1 @@
+The Sun is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. You grow through challenges that shake the old order; your strength shows in crisis, and you can rebuild what others leave broken.

@@ -1,0 +1,18 @@
+id: lord-4-in-house-4
+version: 1
+name: Lord of the 4th in the 4th house
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Effects of the house lords (chapter number to be verified)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: house_lord_in_house
+  house: 4
+  houses: [4]
+effect:
+  domains: [family]
+  polarity: positive
+  strength: medium
+text: lord-4-in-house-4

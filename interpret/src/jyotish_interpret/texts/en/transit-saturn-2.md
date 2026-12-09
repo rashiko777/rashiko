@@ -1,0 +1,1 @@
+Saturn in the second sign from your Moon is the last part of Sade Sati. Attention turns to money, family and speech: spending and savings want careful handling, and words carry weight. The pressure of the earlier years usually eases as this phase goes on.

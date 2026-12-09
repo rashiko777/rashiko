@@ -1,0 +1,1 @@
+Saturn is in Purva Bhadrapada nakshatra, ruled by Jupiter and associated with Aja Ekapada, the one-footed goat, and stands for intensity, idealism and transformation. Saturn tempers your idealism with discipline; reforms you work on can endure.

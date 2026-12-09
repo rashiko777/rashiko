@@ -1,0 +1,1 @@
+Jupiter is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. Your wisdom is that of the patron and counsellor; you help others through stable, fair support.

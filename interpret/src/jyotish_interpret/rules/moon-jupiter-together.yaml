@@ -1,0 +1,16 @@
+id: moon-jupiter-together
+version: 1
+name: Moon and Jupiter together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Moon, Jupiter]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: moon-jupiter-together

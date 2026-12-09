@@ -1,0 +1,1 @@
+The Sun is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. You lead through reliability and generosity; you keep your word and support those under your care.

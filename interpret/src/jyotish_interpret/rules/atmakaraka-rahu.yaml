@@ -1,0 +1,20 @@
+id: atmakaraka-rahu
+version: 1
+name: Rahu as Atmakaraka
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Chara karakas (chapter number to be verified); Jaimini Upadesa Sutras"
+  note: Eight chara karakas (Rahu included, counted backwards), as in Jagannatha Hora's default.
+when:
+  block: chara_karaka
+  planet: Rahu
+  karaka: Atmakaraka
+effect:
+  domains: [spirituality]
+  polarity: positive
+  strength: medium
+text: atmakaraka-rahu
+examples:
+  fires_on: []
+  not_on: []

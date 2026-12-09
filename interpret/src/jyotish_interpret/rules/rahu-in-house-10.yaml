@@ -1,0 +1,18 @@
+id: rahu-in-house-10
+version: 1
+name: Rahu in the 10th house
+kind: placement
+source:
+  text: Phaladeepika
+  chapter: "Effects of the planets in the houses (chapter 8)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: planet_in_house
+  planet: Rahu
+  houses: [10]
+effect:
+  domains: [career]
+  polarity: mixed
+  strength: medium
+text: rahu-in-house-10

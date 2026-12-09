@@ -1,0 +1,498 @@
+"""HTTP API (FastAPI). Thin: validation and services live in the domain modules.
+
+Run locally with ``make api`` (http://127.0.0.1:8000/docs for the interactive documentation).
+"""
+
+import uuid
+from typing import Annotated, Any
+
+import structlog
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from sqlalchemy import text
+
+from jyotish_server.admin_auth import COOKIE, SESSION_VALID, Admin
+from jyotish_server.api.deps import (
+    Db,
+    Services,
+    Svc,
+    admin_write,
+    current_admin,
+)
+from jyotish_server.api.ratelimit import RateLimitedError, rate_limited
+from jyotish_server.db import make_engine
+from jyotish_server.fulfilment import read_report
+from jyotish_server.geo import PlaceResult, search_places
+from jyotish_server.logging import configure_logging
+from jyotish_server.orders import (
+    CreatedOrder,
+    OrderError,
+    OrderRequest,
+    OrderView,
+    create_order,
+    find_order,
+    load_catalog,
+    order_status,
+)
+from jyotish_server.orders.status import OrderStatus
+from jyotish_server.payments import (
+    CheckoutInfo,
+    FakeGateway,
+    GatewayError,
+    SignatureError,
+    WebhookResult,
+    confirm_checkout,
+    handle_webhook,
+    release_free_order,
+    start_payment,
+)
+from jyotish_server.preview import (
+    ChartPreview,
+    PreviewRequest,
+    build_preview,
+    preview_document,
+)
+from jyotish_server.reports import kundli_config
+from jyotish_server.reports.render import render_preview_html
+from jyotish_server.settings import Settings, get_settings
+from jyotish_server.sky import SkyNow, sky_now
+from jyotish_server.studio.changes import StudioError
+from jyotish_server.studio.routes import blocks_router, releases_router
+from jyotish_server.studio.routes import router as studio_router
+from jyotish_server.support.routes import router as support_router
+
+log = structlog.get_logger()
+
+
+class ProductOut(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    name: str
+    description: str
+    amount: int
+    currency: str
+    available: bool
+    """On sale."""
+    orderable: bool
+    """Can be ordered here: on sale, or built and unreleased in development."""
+    highlights: list[str]
+    coming_note: str | None
+    beta_note: str | None = None
+    """On the free site: what in this report is still being checked."""
+    people: int
+    """How many people's birth details the order form asks for (2 for Kundli Milan)."""
+
+
+class CheckoutConfirmation(BaseModel):
+    """What the gateway's checkout widget hands the browser after a successful payment."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    gateway_order_id: str
+    payment_id: str
+    signature: str
+
+
+class DeletionRequestIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    email: EmailStr
+
+
+DELETION_ACCEPTED = (
+    "If we hold any data for this address, we have emailed a link to confirm its deletion."
+)
+
+
+class AdminSignInLinkIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    email: EmailStr
+
+
+class AdminSessionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    link_id: uuid.UUID
+    token: str = Field(min_length=20, max_length=128)
+
+
+ADMIN_LINK_SENT = "If this address may sign in, we have emailed a sign-in link."
+
+
+def _error(code: str, message: str, http_status: int, **details: Any) -> JSONResponse:
+    return JSONResponse(
+        status_code=http_status,
+        content={"error": {"code": code, "message": message, "details": details}},
+    )
+
+
+async def _validation_error(_request: Request, exc: Exception) -> JSONResponse:
+    """Which fields are wrong and why, without echoing the submitted values (personal data)."""
+    assert isinstance(exc, RequestValidationError)
+    fields = [
+        {"field": ".".join(str(p) for p in err["loc"][1:]), "message": err["msg"]}
+        for err in exc.errors()
+    ]
+    return _error("invalid_request", "Some fields are missing or invalid.", 422, fields=fields)
+
+
+async def _order_error(_request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, OrderError)
+    http_status = 404 if exc.code == "order_not_found" else 422
+    return _error(exc.code, str(exc), http_status, **exc.details)
+
+
+async def _studio_error(_request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, StudioError)
+    return _error(exc.code, str(exc), exc.http_status)
+
+
+async def _rate_limited(_request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, RateLimitedError)
+    response = _error(
+        "rate_limited",
+        f"Too many requests. Please wait {exc.retry_after} seconds and try again.",
+        429,
+        retry_after=exc.retry_after,
+    )
+    response.headers["Retry-After"] = str(exc.retry_after)
+    return response
+
+
+async def _signature_error(_request: Request, _exc: Exception) -> JSONResponse:
+    return _error("invalid_signature", "The payment response could not be verified.", 400)
+
+
+async def _gateway_error(_request: Request, exc: Exception) -> JSONResponse:
+    # The reason goes to the log (e.g. "HTTP 401: Authentication failed" means wrong keys);
+    # the customer sees a plain retry message.
+    log.warning("payment_gateway_error", reason=str(exc))
+    return _error(
+        "payment_gateway_unavailable", "The payment service is unavailable; please retry.", 502
+    )
+
+
+def create_app(settings: Settings | None = None, *, svc: Services | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    configure_logging(settings.log_level, settings.log_format)
+    app = FastAPI(title="Jyotish API", version="0.1.0", docs_url="/docs", redoc_url=None)
+    app.state.services = svc or Services(
+        settings, make_engine(settings.database_url.get_secret_value()), load_catalog()
+    )
+    app.add_exception_handler(RequestValidationError, _validation_error)
+    app.add_exception_handler(OrderError, _order_error)
+    app.add_exception_handler(SignatureError, _signature_error)
+    app.add_exception_handler(StudioError, _studio_error)
+    app.add_exception_handler(RateLimitedError, _rate_limited)
+    app.add_exception_handler(GatewayError, _gateway_error)
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_methods=["GET", "POST", "PUT", "DELETE"],
+            allow_headers=["Content-Type", "X-Order-Token"],
+        )
+
+    @app.get("/api/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/api/health/ready")
+    def ready(db: Db) -> dict[str, str]:
+        db.execute(text("SELECT 1"))
+        return {"status": "ready"}
+
+    @app.get("/api/products")
+    def products(svc: Svc) -> list[ProductOut]:
+        """Every tier, including those not on sale yet (shown as coming)."""
+        catalog, allow = svc.catalog, svc.settings.unreleased_products_orderable
+        return [
+            ProductOut(
+                id=p.id,
+                name=p.name,
+                description=p.description,
+                amount=p.amount,
+                currency=catalog.currency,
+                available=p.available,
+                orderable=catalog.orderable(p.id, allow_unreleased=allow) is not None,
+                highlights=list(p.highlights),
+                coming_note=p.coming_note,
+                beta_note=p.beta_note if svc.settings.free_orders else None,
+                people=p.people,
+            )
+            for p in catalog.products
+        ]
+
+    @app.post("/api/preview", dependencies=[Depends(rate_limited("preview"))])
+    def preview(svc: Svc, db: Db, body: PreviewRequest) -> ChartPreview:
+        """The free preview: computed and returned, nothing stored."""
+        return build_preview(
+            db,
+            body,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+            rule_set=svc.rule_sets(db),
+            now=svc.clock(),
+        )
+
+    @app.post(
+        "/api/preview/pdf",
+        dependencies=[Depends(rate_limited("preview_pdf"))],
+        response_class=Response,
+        responses={200: {"content": {"application/pdf": {}}}},
+    )
+    def preview_pdf(svc: Svc, db: Db, body: PreviewRequest) -> Response:
+        """The free preview as a PDF, made on request and not stored."""
+        now = svc.clock()
+        chart = build_preview(
+            db,
+            body,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+            rule_set=svc.rule_sets(db),
+            now=now,
+        )
+        document = preview_document(chart, svc.profile, kundli_config(), now)
+        pdf = svc.renderer.render(render_preview_html(document))
+        return Response(
+            pdf,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": 'attachment; filename="rashiko-free-chart.pdf"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    @app.get("/api/sky")
+    def sky(svc: Svc) -> SkyNow:
+        """The chart of this moment over the catalogue's sky place (home page)."""
+        return sky_now(svc.catalog.sky_place, svc.clock(), svc.ephemeris, svc.profile)
+
+    @app.get("/api/places", dependencies=[Depends(rate_limited("places"))])
+    def places(
+        svc: Svc,
+        db: Db,
+        q: Annotated[str, Query(min_length=2, max_length=100)],
+        country: Annotated[str | None, Query(pattern=r"^[A-Za-z]{2}$")] = None,
+        limit: Annotated[int, Query(ge=1, le=25)] = 10,
+    ) -> list[PlaceResult]:
+        return search_places(
+            db.connection(),
+            q,
+            country=country,
+            prefer_country=svc.catalog.prefer_country,
+            limit=limit,
+        )
+
+    @app.post(
+        "/api/orders",
+        status_code=status.HTTP_201_CREATED,
+        dependencies=[Depends(rate_limited("order"))],
+    )
+    def place_order(svc: Svc, db: Db, body: OrderRequest) -> CreatedOrder:
+        created = create_order(
+            db,
+            body,
+            catalog=svc.catalog,
+            envelope=svc.envelope,
+            indexer=svc.indexer,
+            profile_id=svc.settings.calculation_profile,
+            now=svc.clock(),
+            allow_unreleased=svc.settings.unreleased_products_orderable,
+        )
+        if created.amount == 0:  # the free site: no payment, the report is made right away
+            release_free_order(db, created.order_id, svc.clock())
+            created = created.model_copy(update={"status": OrderStatus.PAID})
+        return created
+
+    @app.get("/api/orders/{order_id}")
+    def get_order(
+        svc: Svc, db: Db, order_id: uuid.UUID, x_order_token: Annotated[str, Header(max_length=128)]
+    ) -> OrderView:
+        view = order_status(db, order_id, x_order_token, svc.catalog)
+        if view is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "order not found")
+        return view
+
+    @app.get(
+        "/api/orders/{order_id}/report",
+        response_class=Response,
+        responses={200: {"content": {"application/pdf": {}}}},
+    )
+    def download_report(
+        svc: Svc, db: Db, order_id: uuid.UUID, x_order_token: Annotated[str, Header(max_length=128)]
+    ) -> Response:
+        """The report PDF, for whoever holds the order's status link (same secret as the page)."""
+        order = find_order(db, order_id, x_order_token)
+        if order is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "order not found")
+        try:
+            pdf = read_report(db, svc.envelope, svc.blobs, order.id)
+        except LookupError:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "report not ready") from None
+        product = svc.catalog.get(order.product_id)
+        name = (product.name if product else "report").lower().replace(" ", "-")
+        return Response(
+            pdf,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="rashiko-{name}.pdf"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    @app.delete("/api/orders/{order_id}", status_code=status.HTTP_204_NO_CONTENT)
+    def delete_order(
+        svc: Svc, db: Db, order_id: uuid.UUID, x_order_token: Annotated[str, Header(max_length=128)]
+    ) -> None:
+        """Delete the order's birth details and report now, for whoever holds its status link
+        (on the free site there is no email address to ask for deletion with)."""
+        order = find_order(db, order_id, x_order_token)
+        if order is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "order not found")
+        if OrderStatus(order.status) in (OrderStatus.PAID, OrderStatus.GENERATING):
+            raise HTTPException(status.HTTP_409_CONFLICT, "the report is still being made")
+        svc.erasure.erase_orders(db, [order.id], reason="customer_deleted")
+
+    @app.post("/api/orders/{order_id}/payment", dependencies=[Depends(rate_limited("payment"))])
+    def begin_payment(
+        svc: Svc, db: Db, order_id: uuid.UUID, x_order_token: Annotated[str, Header(max_length=128)]
+    ) -> CheckoutInfo:
+        return start_payment(db, svc.gateway, order_id, x_order_token, svc.clock())
+
+    @app.post("/api/orders/{order_id}/payment/confirm")
+    def confirm_payment(
+        svc: Svc,
+        db: Db,
+        order_id: uuid.UUID,
+        body: CheckoutConfirmation,
+        x_order_token: Annotated[str, Header(max_length=128)],
+    ) -> dict[str, str]:
+        new_status = confirm_checkout(
+            db,
+            svc.gateway,
+            order_id,
+            x_order_token,
+            gateway_order_id=body.gateway_order_id,
+            payment_id=body.payment_id,
+            signature=body.signature,
+            now=svc.clock(),
+        )
+        return {"status": new_status.value}
+
+    if isinstance(app.state.services.gateway, FakeGateway) and settings.app_env != "prod":
+
+        @app.post("/api/dev/fake-checkout/{order_id}", include_in_schema=False)
+        def fake_checkout(
+            svc: Svc,
+            db: Db,
+            order_id: uuid.UUID,
+            x_order_token: Annotated[str, Header(max_length=128)],
+        ) -> dict[str, str]:
+            """Development only (fake gateway): pay as Razorpay Checkout would, signed."""
+            gateway = svc.gateway
+            assert isinstance(gateway, FakeGateway)
+            info = start_payment(db, gateway, order_id, x_order_token, svc.clock())
+            response = gateway.checkout_response(info.gateway_order_id)
+            new_status = confirm_checkout(
+                db,
+                gateway,
+                order_id,
+                x_order_token,
+                gateway_order_id=info.gateway_order_id,
+                now=svc.clock(),
+                **response,
+            )
+            return {"status": new_status.value}
+
+    @app.post("/api/webhooks/{gateway_name}")
+    async def webhook(
+        request: Request,
+        svc: Svc,
+        db: Db,
+        gateway_name: str,
+        x_razorpay_signature: Annotated[str, Header(max_length=256)],
+        x_razorpay_event_id: Annotated[str, Header(max_length=128)],
+    ) -> WebhookResult:
+        if gateway_name != svc.gateway.name:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown gateway")
+        body = await request.body()  # the exact bytes: the signature covers them
+        event = svc.gateway.parse_webhook(body, x_razorpay_signature, x_razorpay_event_id)
+        return handle_webhook(db, svc.gateway, event, svc.clock())
+
+    @app.post(
+        "/api/deletion-requests",
+        status_code=status.HTTP_202_ACCEPTED,
+        dependencies=[Depends(rate_limited("deletion"))],
+    )
+    def request_deletion(svc: Svc, db: Db, body: DeletionRequestIn) -> dict[str, str]:
+        svc.erasure.request_deletion(db, body.email)
+        return {"message": DELETION_ACCEPTED}  # identical whether or not data exists
+
+    @app.post("/api/deletion-requests/{request_id}/confirm")
+    def confirm_deletion(
+        svc: Svc,
+        db: Db,
+        request_id: uuid.UUID,
+        x_deletion_token: Annotated[str, Header(max_length=128)],
+    ) -> dict[str, int]:
+        count = svc.erasure.confirm_deletion(db, request_id, x_deletion_token)
+        if count is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "link invalid or expired")
+        return {"deleted_orders": count}
+
+    @app.post(
+        "/api/admin/sign-in-link",
+        status_code=status.HTTP_202_ACCEPTED,
+        dependencies=[Depends(rate_limited("admin_link"))],
+    )
+    def admin_sign_in_link(svc: Svc, db: Db, body: AdminSignInLinkIn) -> dict[str, str]:
+        svc.admin_auth.request_link(db, body.email)
+        return {"message": ADMIN_LINK_SENT}  # identical for admins and everyone else
+
+    @app.post("/api/admin/session")
+    def admin_session(svc: Svc, db: Db, body: AdminSessionIn) -> JSONResponse:
+        signed = svc.admin_auth.sign_in(db, body.link_id, body.token)
+        if signed is None:
+            return _error("invalid_link", "This sign-in link is invalid, used or expired.", 401)
+        response = JSONResponse({"signed_in": True})
+        response.set_cookie(
+            COOKIE,
+            signed.token,
+            max_age=int(SESSION_VALID.total_seconds()),
+            path="/api",
+            httponly=True,
+            secure=svc.settings.secure_cookies,
+            samesite="strict",
+        )
+        return response
+
+    @app.get("/api/admin/me")
+    def admin_me(admin: Annotated[Admin, Depends(current_admin)]) -> dict[str, str]:
+        return {"email": admin.email}
+
+    @app.post("/api/admin/sign-out")
+    def admin_sign_out(
+        request: Request, svc: Svc, db: Db, _admin: Annotated[Admin, Depends(admin_write)]
+    ) -> JSONResponse:
+        svc.admin_auth.sign_out(db, request.cookies.get(COOKIE))
+        response = JSONResponse({"signed_out": True})
+        response.delete_cookie(
+            COOKIE,
+            path="/api",
+            httponly=True,
+            secure=svc.settings.secure_cookies,
+            samesite="strict",
+        )
+        return response
+
+    app.include_router(studio_router)
+    app.include_router(blocks_router)
+    app.include_router(releases_router)
+    app.include_router(support_router)
+    return app

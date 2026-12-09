@@ -1,0 +1,1 @@
+The Sun is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. You define yourself through exploring; you are curious about everything, and your leadership is that of the scout who finds the way.

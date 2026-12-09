@@ -1,0 +1,27 @@
+id: ruchaka
+version: 1
+name: Ruchaka Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Pancha Mahapurusha yogas (chapter number to be verified in the cited edition)"
+  verse: "to be verified"
+  note: >-
+    Some authors also count kendras from the Moon; this rule counts from the Lagna only.
+variant: "Mars in its own sign (including moolatrikona) or exaltation, in a kendra from the Lagna"
+when:
+  all:
+    - block: planet_dignity
+      planet: Mars
+      dignities: [own, moolatrikona, exalted]
+    - block: planet_in_house
+      planet: Mars
+      houses: [1, 4, 7, 10]
+effect:
+  domains: [personality, career]
+  polarity: positive
+  strength: strong
+text: ruchaka
+examples:
+  fires_on: [ex-aries-strong]
+  not_on: [ex-gemini-strong]

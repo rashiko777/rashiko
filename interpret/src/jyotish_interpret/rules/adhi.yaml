@@ -1,0 +1,22 @@
+id: adhi
+version: 1
+name: Adhi Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combinations (yogas): Adhi Yoga (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Mercury, Jupiter and Venus all in the 6th, 7th or 8th from the Moon"
+when:
+  all:
+    - {block: planet_in_house, planet: Mercury, from: Moon, houses: [6, 7, 8]}
+    - {block: planet_in_house, planet: Jupiter, from: Moon, houses: [6, 7, 8]}
+    - {block: planet_in_house, planet: Venus, from: Moon, houses: [6, 7, 8]}
+effect:
+  domains: [career, wealth]
+  polarity: positive
+  strength: strong
+text: adhi
+examples:
+  fires_on: [ex-benefics-opposite-moon]
+  not_on: [ex-aries-strong]

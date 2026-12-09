@@ -1,0 +1,1 @@
+Mercury is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. Your mind is inventive and aesthetic, good at design, architecture, planning and presentation.

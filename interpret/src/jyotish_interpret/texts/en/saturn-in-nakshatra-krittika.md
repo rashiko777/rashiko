@@ -1,0 +1,1 @@
+Saturn is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. Your work ethic burns steadily; you earn respect through dependable, exacting effort, especially in roles that keep standards.

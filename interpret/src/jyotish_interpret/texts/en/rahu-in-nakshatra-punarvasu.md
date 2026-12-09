@@ -1,0 +1,1 @@
+Rahu is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. You seek fresh starts and may move house or change direction often; a home base keeps you grounded.

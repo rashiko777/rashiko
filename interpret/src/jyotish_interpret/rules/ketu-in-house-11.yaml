@@ -1,0 +1,18 @@
+id: ketu-in-house-11
+version: 1
+name: Ketu in the 11th house
+kind: placement
+source:
+  text: Phaladeepika
+  chapter: "Effects of the planets in the houses (chapter 8)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: planet_in_house
+  planet: Ketu
+  houses: [11]
+effect:
+  domains: [wealth]
+  polarity: mixed
+  strength: medium
+text: ketu-in-house-11

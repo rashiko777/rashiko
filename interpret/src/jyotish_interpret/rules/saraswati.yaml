@@ -1,0 +1,22 @@
+id: saraswati
+version: 1
+name: Saraswati Yoga
+kind: yoga
+source:
+  text: Phaladeepika
+  chapter: "Combinations (yogas) (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Jupiter, Venus and Mercury all in kendras, trikonas or the 2nd house from the Lagna (the further condition of Jupiter's strength is not applied)"
+when:
+  all:
+    - {block: planet_in_house, planet: Jupiter, from: Lagna, houses: [1, 2, 4, 5, 7, 9, 10]}
+    - {block: planet_in_house, planet: Venus, from: Lagna, houses: [1, 2, 4, 5, 7, 9, 10]}
+    - {block: planet_in_house, planet: Mercury, from: Lagna, houses: [1, 2, 4, 5, 7, 9, 10]}
+effect:
+  domains: [education]
+  polarity: positive
+  strength: medium
+text: saraswati
+examples:
+  fires_on: [ex-gemini-strong, ex-kala-sarpa]
+  not_on: [ex-aries-strong]

@@ -1,0 +1,1 @@
+Mars is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With Mars in this role, the life lesson turns on courage, action and the right use of strength. You are driven to act, protect and compete. The growth asked of you is to direct that energy with patience and to fight only the battles worth fighting.

@@ -1,0 +1,20 @@
+id: mercury-in-nakshatra-purva-phalguni
+version: 1
+name: Mercury in Purva Phalguni nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Mercury
+  nakshatras: [Purva Phalguni]
+effect:
+  domains: [education]
+  polarity: mixed
+  strength: weak
+text: mercury-in-nakshatra-purva-phalguni
+examples:
+  fires_on: []
+  not_on: []

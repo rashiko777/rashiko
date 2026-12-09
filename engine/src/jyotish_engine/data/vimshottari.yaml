@@ -1,0 +1,19 @@
+# Vimshottari dasha: the 9 lords in order with their period lengths (years), totalling 120.
+# The same cyclic order assigns lords to the 27 nakshatras: Ashwini -> Ketu, Bharani -> Venus, …,
+# Ashlesha -> Mercury, then repeating from Magha and from Mula.
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Vimshottari dasha chapter (numbered 46 in the R. Santhanam translation)"
+  verse: "to be verified against a printed edition"
+  note: >-
+    Universally agreed table; identical in Jagannatha Hora and all mainstream software.
+periods:
+  - {lord: Ketu, years: 7}
+  - {lord: Venus, years: 20}
+  - {lord: Sun, years: 6}
+  - {lord: Moon, years: 10}
+  - {lord: Mars, years: 7}
+  - {lord: Rahu, years: 18}
+  - {lord: Jupiter, years: 16}
+  - {lord: Saturn, years: 19}
+  - {lord: Mercury, years: 17}

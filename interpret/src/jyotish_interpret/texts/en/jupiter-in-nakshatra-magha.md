@@ -1,0 +1,1 @@
+Jupiter is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. Your wisdom honours tradition and ancestors; you may become a respected guide or keeper of family values.

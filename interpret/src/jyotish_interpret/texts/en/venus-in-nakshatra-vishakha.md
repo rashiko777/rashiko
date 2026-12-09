@@ -1,0 +1,1 @@
+Venus is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. Your feelings are intense and you want a partner who shares your goals; patience keeps ambition from straining love.

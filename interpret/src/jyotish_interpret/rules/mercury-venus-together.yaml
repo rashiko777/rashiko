@@ -1,0 +1,16 @@
+id: mercury-venus-together
+version: 1
+name: Mercury and Venus together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Mercury, Venus]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: mercury-venus-together

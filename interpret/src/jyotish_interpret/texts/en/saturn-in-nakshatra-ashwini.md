@@ -1,0 +1,1 @@
+Saturn is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. Saturn slows Ashwini's speed, so your achievements come from patient effort in fields where others rush; healing and service work can become your lasting responsibility.

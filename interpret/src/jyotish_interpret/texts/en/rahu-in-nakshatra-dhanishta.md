@@ -1,0 +1,1 @@
+Rahu is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. You may pursue wealth and fame energetically; generosity keeps success shared.

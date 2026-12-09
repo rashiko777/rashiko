@@ -1,0 +1,1 @@
+Mercury, Jupiter and Venus all stand in the sixth, seventh or eighth sign from your Moon, forming Adhi Yoga. Classical texts rank it highly, linking it with leadership, trust, comfort and victory over difficulties: the three benefics surround the field opposite the mind. Its results grow with the strength of these planets and unfold in their periods.

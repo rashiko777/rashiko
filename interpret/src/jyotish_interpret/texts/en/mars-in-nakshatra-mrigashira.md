@@ -1,0 +1,1 @@
+Mars is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. Your energy goes into the search: research, travel, investigation and any work that needs alert, restless attention.

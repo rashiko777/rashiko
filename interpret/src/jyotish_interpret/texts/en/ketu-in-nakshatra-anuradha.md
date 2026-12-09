@@ -1,0 +1,1 @@
+Ketu is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. You have a devotional nature and may find meaning in service, meditation or quiet loyalty.

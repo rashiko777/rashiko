@@ -1,0 +1,70 @@
+# Month by month (Brihat Kundli): the fast planets' transits counted from the Moon sign (gochara),
+# after Phaladeepika ch. 26 and BPHS, in our own words, as tendencies; to be reviewed by the
+# jyotishi. Content, not code. ``good`` lists the houses from the Moon where each is favourable.
+intro: >-
+  Month by month, the faster planets colour the year. The Sun changes sign every month, Mercury
+  and Venus about as often, and Mars every six weeks or so. Tradition reads each from your Moon
+  sign: in some houses a planet helps, in others it asks for care. These are the lighter rhythms
+  of the year; the dashas and the slow planets (Jupiter, Saturn, Rahu and Ketu) set its main
+  direction, and a month's tone is read on top of them.
+good:
+  Sun: [3, 6, 10, 11]
+  Mars: [3, 6, 11]
+  Mercury: [2, 4, 6, 8, 10, 11]
+  Venus: [1, 2, 3, 4, 5, 8, 9, 11, 12]
+Sun:
+  1: The Sun over your Moon sign can bring fatigue, heat and a short temper; pace yourself and avoid needless clashes with those in charge.
+  2: The Sun in the 2nd from your Moon asks for care with money and words; expenses and family friction are possible, and the eyes need care.
+  3: The Sun in the 3rd from your Moon is favourable, bringing confidence, success in efforts and recognition, and good health.
+  4: The Sun in the 4th from your Moon can unsettle home and peace of mind; avoid property disputes and look after your rest.
+  5: The Sun in the 5th from your Moon can bring worry about children or plans and some mental restlessness; keep decisions simple.
+  6: The Sun in the 6th from your Moon is favourable, helping you beat rivals, clear debts and recover health.
+  7: The Sun in the 7th from your Moon can strain partnerships and bring tiring travel; patience with your spouse and colleagues helps.
+  8: The Sun in the 8th from your Moon asks for care with health and finances; avoid risks and quarrels with authority.
+  9: The Sun in the 9th from your Moon can bring obstacles and differences with elders or teachers; steady effort keeps things on course.
+  10: The Sun in the 10th from your Moon is favourable for work, bringing success, recognition and the support of those in authority.
+  11: The Sun in the 11th from your Moon is favourable, bringing gains, new status and good health.
+  12: The Sun in the 12th from your Moon can raise expenses and bring travel or tiredness; keep commitments light.
+Mars:
+  1: Mars over your Moon sign can bring impatience, heat and minor injuries; channel the energy into exercise and avoid haste.
+  2: Mars in the 2nd from your Moon asks for care with money and speech; arguments in the family are best avoided.
+  3: Mars in the 3rd from your Moon is favourable, bringing courage, success in efforts and gains through initiative.
+  4: Mars in the 4th from your Moon can disturb domestic peace or bring property and vehicle matters; keep calm at home.
+  5: Mars in the 5th from your Moon can bring restlessness and worry about children or investments; avoid speculation.
+  6: Mars in the 6th from your Moon is favourable, helping you overcome opponents and finish hard work.
+  7: Mars in the 7th from your Moon can bring friction with a partner or in dealings; choose words with care.
+  8: Mars in the 8th from your Moon asks for care with health, travel and machinery; avoid risky ventures.
+  9: Mars in the 9th from your Moon can bring setbacks and fatigue; keep plans modest and respect elders' advice.
+  10: Mars in the 10th from your Moon brings energy at work with some pressure; results come, but so does strain.
+  11: Mars in the 11th from your Moon is favourable, bringing gains, property matters resolved and success.
+  12: Mars in the 12th from your Moon can raise expenses and disturb sleep; avoid disputes and needless spending.
+Mercury:
+  1: Mercury over your Moon sign can scatter the mind and bring careless words; double-check paperwork.
+  2: Mercury in the 2nd from your Moon is favourable, bringing gains through speech, trade and learning.
+  3: Mercury in the 3rd from your Moon can bring trouble with communication or siblings; avoid hasty agreements.
+  4: Mercury in the 4th from your Moon is favourable, bringing harmony at home, gains and good studies.
+  5: Mercury in the 5th from your Moon can bring indecision or friction in studies and with children; keep plans clear.
+  6: Mercury in the 6th from your Moon is favourable, bringing success over rivals and progress at work.
+  7: Mercury in the 7th from your Moon can bring misunderstandings with partners; say things plainly.
+  8: Mercury in the 8th from your Moon is favourable, bringing gains, good news and success in research.
+  9: Mercury in the 9th from your Moon can bring obstacles in plans and studies; patience helps.
+  10: Mercury in the 10th from your Moon is favourable, bringing success at work, happiness and good contacts.
+  11: Mercury in the 11th from your Moon is favourable, bringing gains, good friends and fulfilled plans.
+  12: Mercury in the 12th from your Moon can bring losses through carelessness; check accounts and contracts.
+Venus:
+  1: Venus over your Moon sign is favourable, bringing comfort, pleasures and good relationships.
+  2: Venus in the 2nd from your Moon is favourable, bringing money, good food and family happiness.
+  3: Venus in the 3rd from your Moon is favourable, bringing gains, good company and success.
+  4: Venus in the 4th from your Moon is favourable, bringing comforts at home, friends and perhaps a vehicle.
+  5: Venus in the 5th from your Moon is favourable, bringing romance, creativity and joy through children.
+  6: Venus in the 6th from your Moon can bring friction in relationships or minor health troubles; keep balance.
+  7: Venus in the 7th from your Moon can bring strain with a partner or indulgence; moderation helps.
+  8: Venus in the 8th from your Moon is favourable, bringing unexpected gains and comforts.
+  9: Venus in the 9th from your Moon is favourable, bringing good fortune, pleasant travel and blessings.
+  10: Venus in the 10th from your Moon can bring disagreements at work; keep things professional.
+  11: Venus in the 11th from your Moon is favourable, bringing gains, friends and the fulfilment of wishes.
+  12: Venus in the 12th from your Moon is favourable, bringing comforts and pleasures, with some extra spending.
+tone:
+  good: On the whole a supportive month, with more of the faster planets helping than hindering.
+  mixed: A mixed month, as some planets help and some ask for care, so choose your moments.
+  care: A month that asks for some care, with more of the faster planets in testing positions; keep plans steady.

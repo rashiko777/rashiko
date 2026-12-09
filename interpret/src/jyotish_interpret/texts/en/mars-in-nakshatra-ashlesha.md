@@ -1,0 +1,1 @@
+Mars is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. Your energy is concentrated and persistent; you hold your ground and pursue goals with quiet determination.

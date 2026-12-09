@@ -1,0 +1,1 @@
+Ketu is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. You search inwardly more than outwardly, and may sense that what you seek is already within reach.

@@ -1,0 +1,1 @@
+A natural benefic stands in your tenth house, forming Amala (spotless) Yoga. Classical texts link it with a clean reputation, ethical conduct in work and lasting goodwill: the house of action is graced by a gentle planet. It grows with that planet's strength and shows most in its periods.

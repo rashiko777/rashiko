@@ -1,0 +1,1 @@
+The Sun is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. Your sense of self comes alive when you are first to act; you lead by doing, and you are at your best starting things and rescuing situations others have given up on.

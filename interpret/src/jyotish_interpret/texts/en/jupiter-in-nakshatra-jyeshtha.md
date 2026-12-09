@@ -1,0 +1,1 @@
+Jupiter is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. Your wisdom is that of the elder; others turn to you for guidance and protection.

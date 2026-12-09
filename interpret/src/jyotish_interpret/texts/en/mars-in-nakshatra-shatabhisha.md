@@ -1,0 +1,1 @@
+Mars is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. Your energy is solitary and focused, good at research, technology and healing work.

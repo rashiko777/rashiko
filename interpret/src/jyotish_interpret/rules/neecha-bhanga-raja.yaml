@@ -1,0 +1,70 @@
+id: neecha-bhanga-raja
+version: 1
+name: Neecha Bhanga Raja Yoga
+kind: yoga
+source:
+  text: Phaladeepika
+  chapter: "Neecha Bhanga Raja Yoga (chapter number to be verified)"
+  verse: "to be verified"
+  note: >-
+    The texts give several cancellation conditions; this rule uses the two most widely cited ones.
+variant: "A debilitated planet whose sign lord, or the lord of its exaltation sign, is in a kendra from the Lagna or the Moon"
+when:
+  any:
+    - all:
+        - {block: planet_dignity, planet: Sun, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Sun, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Sun, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Sun, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Sun, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Moon, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Moon, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Moon, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Moon, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Moon, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Mars, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Mars, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mars, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mars, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mars, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Mercury, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Mercury, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mercury, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mercury, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Mercury, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Jupiter, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Jupiter, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Jupiter, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Jupiter, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Jupiter, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Venus, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Venus, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Venus, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Venus, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Venus, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+    - all:
+        - {block: planet_dignity, planet: Saturn, dignities: [debilitated]}
+        - any:
+          - {block: planet_lord_in_house, planet: Saturn, sign_of: occupied, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Saturn, sign_of: occupied, from: Moon, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Saturn, sign_of: exaltation, from: Lagna, houses: [1, 4, 7, 10]}
+          - {block: planet_lord_in_house, planet: Saturn, sign_of: exaltation, from: Moon, houses: [1, 4, 7, 10]}
+effect:
+  domains: [career, personality]
+  polarity: positive
+  strength: medium
+text: neecha-bhanga-raja
+examples:
+  fires_on: [ex-aries-strong, ex-sun-debilitation-cancelled]
+  not_on: [ex-sun-debilitated, ex-gemini-strong]

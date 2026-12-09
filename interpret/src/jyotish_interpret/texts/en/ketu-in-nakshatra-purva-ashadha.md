@@ -1,0 +1,1 @@
+Ketu is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. You may hold convictions that are spiritual rather than worldly, and quietly refuse to give them up.

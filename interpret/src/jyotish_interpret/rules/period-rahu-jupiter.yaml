@@ -1,0 +1,15 @@
+id: period-rahu-jupiter
+version: 1
+name: Rahu-Jupiter period
+kind: period
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Effects of the Vimshottari dashas and antardashas (chapter number to be verified)"
+  note: Read in the report with where the period's lords stand and which houses they rule.
+when:
+  block: always
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: period-rahu-jupiter

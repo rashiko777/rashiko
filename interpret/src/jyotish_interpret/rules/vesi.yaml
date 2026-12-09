@@ -1,0 +1,21 @@
+id: vesi
+version: 1
+name: Vesi Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Solar yogas: Vesi, Vasi and Ubhayachari (chapter number to be verified)"
+  verse: "to be verified"
+variant: "A planet other than the Moon, Rahu and Ketu in the 2nd from the Sun, and none in the 12th"
+when:
+  all:
+    - {block: house_occupants, house: 2, from: Sun, ignore: [Moon, Rahu, Ketu], at_least: 1}
+    - {block: house_occupants, house: 12, from: Sun, ignore: [Moon, Rahu, Ketu], at_most: 0}
+effect:
+  domains: [personality]
+  polarity: positive
+  strength: weak
+text: vesi
+examples:
+  fires_on: [ex-benefics-opposite-moon, ex-jupiter-3rd-from-moon]
+  not_on: [ex-aries-strong]

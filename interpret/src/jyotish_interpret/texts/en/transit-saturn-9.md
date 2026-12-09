@@ -1,0 +1,1 @@
+Saturn in the ninth sign from your Moon tests faith, fortune and relations with teachers and father. Luck may seem slower and long journeys more effortful. Steady duty, and respect for elders and tradition, carry you through.

@@ -1,0 +1,1 @@
+Rahu is in Uttara Bhadrapada nakshatra, ruled by Saturn and associated with Ahir Budhnya, the serpent of the deep, and stands for depth, stability and wisdom. You may seek depth and hidden knowledge; patience makes the search fruitful.

@@ -1,0 +1,1 @@
+Jupiter is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. Your wisdom sees beneath the surface; you may be drawn to hidden knowledge, healing or counselling.

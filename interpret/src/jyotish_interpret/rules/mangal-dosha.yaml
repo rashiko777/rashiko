@@ -1,0 +1,28 @@
+id: mangal-dosha
+version: 1
+name: Mangal Dosha (Manglik)
+kind: dosha
+source:
+  text: Traditional marriage-matching practice
+  chapter: "Not described in Brihat Parashara Hora Shastra; specific text to be confirmed by the verifier"
+  note: >-
+    Definitions vary by region: which houses count (some omit the 2nd), which reference points
+    (Lagna, Moon, Venus) and which conditions cancel it. This rule names its choices.
+variant: "Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house from the Lagna or from the Moon; cancelled when Mars is in its own sign or exalted"
+when:
+  all:
+    - any:
+        - {block: planet_in_house, planet: Mars, from: Lagna, houses: [1, 2, 4, 7, 8, 12]}
+        - {block: planet_in_house, planet: Mars, from: Moon, houses: [1, 2, 4, 7, 8, 12]}
+    - not:
+        block: planet_dignity
+        planet: Mars
+        dignities: [own, moolatrikona, exalted]
+effect:
+  domains: [relationships]
+  polarity: mixed
+  strength: weak
+text: mangal-dosha
+examples:
+  fires_on: [ex-no-lord-links]
+  not_on: [ex-aries-strong]

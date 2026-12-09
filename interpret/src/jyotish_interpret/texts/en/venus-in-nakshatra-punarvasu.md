@@ -1,0 +1,1 @@
+Venus is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. You love simply and loyally and value a warm home; your relationships tend to recover from difficulties.

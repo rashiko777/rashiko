@@ -1,0 +1,1 @@
+The Sun is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. Your will is strong and your standards high; you shine where clear judgement and courage are needed, and you dislike half-measures.

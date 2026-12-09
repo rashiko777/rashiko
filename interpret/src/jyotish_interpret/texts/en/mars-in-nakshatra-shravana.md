@@ -1,0 +1,1 @@
+Mars is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. Your energy goes into learning and organising; you work well where knowledge matters.

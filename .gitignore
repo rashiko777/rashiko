@@ -1,0 +1,54 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.import_linter_cache/
+
+# Node
+node_modules/
+.next/
+
+# Secrets — never commit real env files
+.env
+.env.*
+!.env.example
+
+# Swiss Ephemeris data files (downloaded, licence-bound)
+ephe/
+.ephe/
+*.se1
+
+# Local private data (e.g. real birth charts) — never commit
+private/
+
+# Generated previews and reports (may contain personal data)
+out/
+
+# GeoNames downloads (make places)
+.geonames/
+
+# Local runtime data (encrypted report files)
+var/
+
+# Production backups (deploy/backups on the server)
+deploy/backups/
+
+# SSH keys never belong in the repository
+.ssh_key*
+*.pem
+id_*

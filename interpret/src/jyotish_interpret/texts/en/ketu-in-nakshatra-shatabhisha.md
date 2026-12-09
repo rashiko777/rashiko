@@ -1,0 +1,1 @@
+Ketu is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. You may be drawn to solitude, healing and mystical study.

@@ -1,0 +1,1 @@
+Saturn is in Uttara Bhadrapada nakshatra, ruled by Saturn and associated with Ahir Budhnya, the serpent of the deep, and stands for depth, stability and wisdom. Saturn is at home here: patience, wisdom and endurance bring lasting stability.

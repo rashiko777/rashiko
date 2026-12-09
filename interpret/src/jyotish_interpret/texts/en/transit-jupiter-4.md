@@ -1,0 +1,1 @@
+Jupiter in the fourth sign from your Moon can bring concerns around home, relatives or comfort, even as it supports property and education in some ways. Steadiness at home and avoiding hasty commitments help.

@@ -1,0 +1,18 @@
+id: saturn-in-aries
+version: 1
+name: Saturn in Aries
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Aries]
+effect:
+  domains: [career, wellbeing]
+  polarity: mixed
+  strength: weak
+text: saturn-in-aries

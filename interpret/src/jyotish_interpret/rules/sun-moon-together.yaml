@@ -1,0 +1,16 @@
+id: sun-moon-together
+version: 1
+name: Sun and Moon together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Sun, Moon]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: sun-moon-together

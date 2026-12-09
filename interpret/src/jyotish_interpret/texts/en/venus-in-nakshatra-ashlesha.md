@@ -1,0 +1,1 @@
+Venus is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. Your attachments are strong and loyal; trust and openness keep closeness from becoming possessiveness.

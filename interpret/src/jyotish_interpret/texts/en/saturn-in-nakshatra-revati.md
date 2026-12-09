@@ -1,0 +1,1 @@
+Saturn is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. You complete long tasks patiently and care for those in need; work in welfare, travel or caring professions can become a lasting duty.

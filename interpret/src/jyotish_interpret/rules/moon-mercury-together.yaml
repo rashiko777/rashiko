@@ -1,0 +1,16 @@
+id: moon-mercury-together
+version: 1
+name: Moon and Mercury together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Moon, Mercury]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: moon-mercury-together

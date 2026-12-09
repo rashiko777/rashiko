@@ -1,0 +1,14 @@
+id: ex-isolated-moon
+note: >-
+  Leo Lagna. Moon in Aries with nothing in the 2nd or 12th from it and no planet in a kendra
+  from it (Kemadruma). Mars rules the 4th and 9th (yogakaraka for Leo).
+lagna: Leo 10
+planets:
+  Sun: Gemini 20
+  Moon: Aries 15
+  Mars: Virgo 10
+  Mercury: Gemini 5
+  Jupiter: Scorpio 10
+  Venus: Gemini 25
+  Saturn: Leo 20
+  Rahu: Sagittarius 10

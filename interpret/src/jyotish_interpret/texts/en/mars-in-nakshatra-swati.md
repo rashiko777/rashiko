@@ -1,0 +1,1 @@
+Mars is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. Your energy is restless and adaptable; trade, travel and independent work suit you.

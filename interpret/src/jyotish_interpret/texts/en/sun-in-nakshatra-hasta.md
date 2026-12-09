@@ -1,0 +1,1 @@
+The Sun is in Hasta nakshatra, ruled by the Moon and associated with Savitar, the sun as giver of skill, and stands for craft, dexterity and cleverness. You express yourself through skill; you are capable, resourceful and good at turning ideas into results.

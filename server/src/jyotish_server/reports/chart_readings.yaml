@@ -1,0 +1,452 @@
+# Readings composed from the chart for the house, planet, nakshatra and Saturn chapters. Our own
+# words from BPHS (sign natures, graha drishti), Muhurta texts (nakshatra natures) and the common
+# deity and symbol lists; to be reviewed by the jyotishi. Content, not code.
+
+# What each house covers, as a phrase ("... to {topics}").
+house_topics:
+  1: your body, health, appearance and the way you meet the world
+  2: money, savings, family, speech and food
+  3: courage, effort, younger siblings, skills and short journeys
+  4: home, mother, property, vehicles, schooling and peace of mind
+  5: children, intelligence, studies, creativity and romance
+  6: work routines, health, debts, rivals and service
+  7: marriage, partnership, contracts and dealings with the public
+  8: longevity, sudden events, inheritance, joint money and research
+  9: fortune, father, teachers, faith, higher learning and long journeys
+  10: career, status, reputation and authority
+  11: income, gains, elder siblings, friends and wishes fulfilled
+  12: expenses, sleep, foreign lands, retreat and liberation
+
+# The sign on a house: how its matters are handled. Read as "With {Sign} on your Nth house,
+# {topics} are handled ..." followed by the text.
+sign_on_house:
+  Aries: >-
+    with energy and directness. You act quickly in this area, like to take the lead and prefer to
+    start things yourself; results come through initiative. Aries is a movable fire sign ruled by
+    Mars, so this part of life can change fast, and patience is what makes its gains last.
+  Taurus: >-
+    steadily and practically. You build slowly in this area and keep what you build, valuing
+    comfort, quality and security. Taurus is a fixed earth sign ruled by Venus, so this part of life
+    tends to be stable and pleasant; the only risk is holding on when change would help.
+  Gemini: >-
+    with curiosity and versatility. This area of life involves talk, learning, travel and more than
+    one thing at a time. Gemini is a dual air sign ruled by Mercury, so ideas and contacts open
+    doors here; focus is what turns the many beginnings into results.
+  Cancer: >-
+    with care and feeling. You are protective and emotionally invested in this area, and it is tied
+    to home, family and memory. Cancer is a movable water sign ruled by the Moon, so this part of
+    life rises and falls with your moods; security and kindness make it flourish.
+  Leo: >-
+    with pride and generosity. You want to shine in this area and take responsibility for it, and
+    others often look to you here. Leo is a fixed fire sign ruled by the Sun, so this part of life
+    carries dignity and authority; humility keeps its success warm.
+  Virgo: >-
+    carefully and with attention to detail. You analyse, improve and serve in this area, and you
+    notice what others miss. Virgo is a dual earth sign ruled by Mercury, so skill and method
+    bring results here; not every flaw needs fixing.
+  Libra: >-
+    through balance, fairness and partnership. You prefer cooperation in this area and weigh both
+    sides before you act. Libra is a movable air sign ruled by Venus, so beauty, diplomacy and good
+    relations bring the best results; decisiveness completes them.
+  Scorpio: >-
+    with depth and intensity. You feel strongly in this area, keep its matters private and have
+    the persistence to transform them. Scorpio is a fixed water sign ruled by Mars, so this part of
+    life holds hidden strength; trust and openness keep it from turning into struggle.
+  Sagittarius: >-
+    with optimism and principle. You look for meaning and growth in this area and are generous
+    with it. Sagittarius is a dual fire sign ruled by Jupiter, so faith, teachers and wide horizons
+    help here; realistic plans keep the optimism grounded.
+  Capricorn: >-
+    with discipline and patience. You treat this area as a duty and build it step by step, often
+    with results that come later in life. Capricorn is a movable earth sign ruled by Saturn, so
+    steady effort pays here; warmth keeps duty from becoming heavy.
+  Aquarius: >-
+    with independence and an eye to the wider good. You approach this area in your own way, often
+    through groups, networks or new ideas. Aquarius is a fixed air sign ruled by Saturn, so
+    persistence and fairness bring results here; staying connected to people helps.
+  Pisces: >-
+    with compassion and imagination. You are intuitive and generous in this area, sometimes
+    idealistic. Pisces is a dual water sign ruled by Jupiter, so kindness, faith and creativity
+    bring results here; clear boundaries keep it from drifting.
+
+# A planet's aspect (graha drishti): what its gaze brings to the house it falls on. Read as
+# "{Planet}'s aspect on your Nth house brings {text} to {topics}."
+aspect:
+  Sun: warmth, authority and the wish for recognition, sometimes with a touch of pride
+  Moon: care, sensitivity and changeability
+  Mars: energy, drive and courage, with a risk of haste or friction
+  Mercury: intelligence, communication and adaptability
+  Jupiter: protection, growth and good judgement, the most valued aspect in the chart
+  Venus: harmony, comfort and attraction
+  Saturn: discipline, delay and lasting structure, asking for patience
+  Rahu: ambition and unusual opportunities, with some restlessness
+  Ketu: detachment and sudden turns, with insight
+
+aspect_intro: >-
+  Every planet looks at the 7th house from itself, and Mars, Jupiter and Saturn have special
+  aspects as well (Mars the 4th and 8th, Jupiter the 5th and 9th, Saturn the 3rd and 10th). A
+  house a planet aspects takes on some of its nature, whether or not a planet stands in it. Rahu
+  and Ketu are read here through their sign and house, not through aspects.
+
+# The nakshatras: deity, symbol and nature (Muhurta classification), with a short reading.
+nakshatras:
+  Ashwini:
+    deity: the Ashwini Kumaras, the divine physicians
+    symbol: a horse's head
+    nature: swift (kshipra)
+    text: >-
+      The twin healers give Ashwini speed, a wish to help and a gift for fresh starts. People of
+      this nakshatra act quickly, recover quickly and often have a healing touch.
+  Bharani:
+    deity: Yama, the lord of dharma and of endings
+    symbol: the womb
+    nature: fierce (ugra)
+    text: >-
+      Yama gives Bharani a strong sense of duty and the capacity to carry heavy things, from new life
+      to hard truths. People of this nakshatra feel deeply and keep their promises.
+  Krittika:
+    deity: Agni, the god of fire
+    symbol: a razor or a flame
+    nature: mixed (mishra)
+    text: >-
+      Agni gives Krittika sharpness, purity of purpose and the power to cut through what is false.
+      People of this nakshatra are direct, protective and able to refine whatever they work with.
+  Rohini:
+    deity: Prajapati (Brahma), the creator
+    symbol: an ox cart or chariot
+    nature: fixed (dhruva)
+    text: >-
+      The creator gives Rohini fertility, beauty and growth. People of this nakshatra attract
+      people and resources, and they make things flourish.
+  Mrigashira:
+    deity: Soma, the Moon god
+    symbol: a deer's head
+    nature: soft (mridu)
+    text: >-
+      Soma gives Mrigashira gentleness and a searching mind, like a deer always moving on to the next
+      field. People of this nakshatra are curious, sensitive and fond of travel and learning.
+  Ardra:
+    deity: Rudra, the storm form of Shiva
+    symbol: a teardrop
+    nature: sharp (tikshna)
+    text: >-
+      Rudra gives Ardra the power of the storm that clears the air. People of this nakshatra think
+      sharply, feel intensely and grow through upheavals that leave them stronger.
+  Punarvasu:
+    deity: Aditi, the mother of the gods
+    symbol: a quiver of arrows
+    nature: movable (chara)
+    text: >-
+      Aditi gives Punarvasu boundlessness and the gift of return: whatever is lost comes back.
+      People of this nakshatra are optimistic, generous and resilient.
+  Pushya:
+    deity: Brihaspati, the teacher of the gods
+    symbol: a cow's udder
+    nature: swift (kshipra)
+    text: >-
+      Brihaspati makes Pushya the most nourishing of nakshatras, a giver of wisdom and support.
+      People of this nakshatra are caring, dutiful and protective of those in their charge.
+  Ashlesha:
+    deity: the Nagas, the serpent deities
+    symbol: a coiled serpent
+    nature: sharp (tikshna)
+    text: >-
+      The serpents give Ashlesha penetrating insight, persuasion and a hold that does not let go.
+      People of this nakshatra are perceptive and shrewd; trust lets their depth become wisdom.
+  Magha:
+    deity: the Pitris, the ancestors
+    symbol: a royal throne
+    nature: fierce (ugra)
+    text: >-
+      The ancestors give Magha dignity, tradition and a sense of lineage. People of this nakshatra
+      carry natural authority and respect their roots.
+  Purva Phalguni:
+    deity: Bhaga, the god of delight and good fortune
+    symbol: the front legs of a bed
+    nature: fierce (ugra)
+    text: >-
+      Bhaga gives Purva Phalguni charm, pleasure and the enjoyment of life. People of this nakshatra
+      are warm, creative and sociable, and they bring ease to those around them.
+  Uttara Phalguni:
+    deity: Aryaman, the god of friendship and contracts
+    symbol: the back legs of a bed
+    nature: fixed (dhruva)
+    text: >-
+      Aryaman gives Uttara Phalguni loyalty, reliability and the gift of keeping agreements. People
+      of this nakshatra make faithful friends and dependable partners.
+  Hasta:
+    deity: Savitr, the creative power of the Sun
+    symbol: an open hand
+    nature: swift (kshipra)
+    text: >-
+      Savitr gives Hasta skill of hand and a practical intelligence. People of this nakshatra are
+      clever, resourceful and good at turning ideas into things.
+  Chitra:
+    deity: Tvashtr (Vishvakarma), the celestial architect
+    symbol: a bright jewel
+    nature: soft (mridu)
+    text: >-
+      The divine craftsman gives Chitra an eye for design and beauty. People of this nakshatra are
+      creative, stylish and happiest when making something well.
+  Swati:
+    deity: Vayu, the god of wind
+    symbol: a young shoot swaying in the wind
+    nature: movable (chara)
+    text: >-
+      Vayu gives Swati independence, flexibility and a talent for trade. People of this nakshatra
+      bend without breaking and need freedom to find their own way.
+  Vishakha:
+    deity: Indra and Agni together
+    symbol: a triumphal arch
+    nature: mixed (mishra)
+    text: >-
+      Indra and Agni give Vishakha a single-minded drive towards a goal. People of this nakshatra
+      are ambitious, determined and achieve a great deal through persistence.
+  Anuradha:
+    deity: Mitra, the god of friendship
+    symbol: a lotus
+    nature: soft (mridu)
+    text: >-
+      Mitra gives Anuradha devotion, cooperation and the gift of friendship. People of this
+      nakshatra succeed through others and keep their loyalty in hard times.
+  Jyeshtha:
+    deity: Indra, the king of the gods
+    symbol: an earring or umbrella
+    nature: sharp (tikshna)
+    text: >-
+      Indra gives Jyeshtha seniority, courage and protectiveness. People of this nakshatra take
+      charge, shield others and earn respect through responsibility.
+  Mula:
+    deity: Nirriti, the goddess of dissolution
+    symbol: a bunch of roots
+    nature: sharp (tikshna)
+    text: >-
+      Nirriti gives Mula the urge to get to the root of things. People of this nakshatra investigate,
+      question and rebuild from the foundations; endings in their life clear the way for depth.
+  Purva Ashadha:
+    deity: Apas, the waters
+    symbol: a fan or winnowing basket
+    nature: fierce (ugra)
+    text: >-
+      The waters give Purva Ashadha a purifying, invincible spirit. People of this nakshatra are
+      confident, persuasive and refreshing company.
+  Uttara Ashadha:
+    deity: the Vishvedevas, the universal gods
+    symbol: an elephant's tusk
+    nature: fixed (dhruva)
+    text: >-
+      The universal gods give Uttara Ashadha final victory: success that is lasting because it is
+      earned. People of this nakshatra are principled, responsible and patient.
+  Shravana:
+    deity: Vishnu, the preserver
+    symbol: an ear, or three footprints
+    nature: movable (chara)
+    text: >-
+      Vishnu gives Shravana the gift of listening and learning. People of this nakshatra gather
+      knowledge, connect people and preserve what is valuable.
+  Dhanishta:
+    deity: the eight Vasus, gods of abundance
+    symbol: a drum
+    nature: movable (chara)
+    text: >-
+      The Vasus give Dhanishta wealth, rhythm and a feel for music and timing. People of this
+      nakshatra are generous, adaptable and do well in groups.
+  Shatabhisha:
+    deity: Varuna, the god of the cosmic waters
+    symbol: an empty circle
+    nature: movable (chara)
+    text: >-
+      Varuna gives Shatabhisha, "a hundred healers", a scientific and healing mind. People of this
+      nakshatra are independent, secretive and drawn to research and remedies.
+  Purva Bhadrapada:
+    deity: Aja Ekapada, the one-footed goat, a form of Rudra
+    symbol: the front of a funeral cot, or a sword
+    nature: fierce (ugra)
+    text: >-
+      Aja Ekapada gives Purva Bhadrapada intensity, idealism and the fire of transformation. People
+      of this nakshatra are passionate about their causes and capable of great sacrifice.
+  Uttara Bhadrapada:
+    deity: Ahir Budhnya, the serpent of the deep
+    symbol: the back of a funeral cot, or twins
+    nature: fixed (dhruva)
+    text: >-
+      Ahir Budhnya gives Uttara Bhadrapada depth, wisdom and self-control. People of this nakshatra
+      are calm, patient and quietly strong.
+  Revati:
+    deity: Pushan, the protector of travellers
+    symbol: a fish, or a drum
+    nature: soft (mridu)
+    text: >-
+      Pushan gives Revati kindness, guidance and safe passage. People of this nakshatra are gentle,
+      generous and look after others on their way.
+
+# Each pada (quarter) of a nakshatra falls in a navamsa sign, which colours it.
+pada:
+  Aries: This pada falls in the Aries navamsa, adding energy, courage and a pioneering spirit.
+  Taurus: This pada falls in the Taurus navamsa, adding steadiness, sensuality and a love of comfort and beauty.
+  Gemini: This pada falls in the Gemini navamsa, adding curiosity, wit and a talent for communication.
+  Cancer: This pada falls in the Cancer navamsa, adding feeling, care and attachment to home and family.
+  Leo: This pada falls in the Leo navamsa, adding confidence, dignity and a wish to lead.
+  Virgo: This pada falls in the Virgo navamsa, adding precision, analysis and a wish to serve.
+  Libra: This pada falls in the Libra navamsa, adding grace, balance and skill with people.
+  Scorpio: This pada falls in the Scorpio navamsa, adding depth, intensity and determination.
+  Sagittarius: This pada falls in the Sagittarius navamsa, adding faith, optimism and a love of learning.
+  Capricorn: This pada falls in the Capricorn navamsa, adding discipline, ambition and patience.
+  Aquarius: This pada falls in the Aquarius navamsa, adding independence, originality and concern for others.
+  Pisces: This pada falls in the Pisces navamsa, adding compassion, imagination and spiritual depth.
+
+# Saturn's periods from the Moon sign: what each phase is like.
+saturn_phases:
+  rising: >-
+    The rising phase (Saturn in the 12th sign from your Moon) tends to bring rising expenses, more
+    travel or time away, disturbed sleep and a sense that old arrangements are ending. It is a time
+    to simplify, settle debts and let go of what no longer works.
+  peak: >-
+    The peak (Saturn over your Moon sign) is the heart of Sade Sati, when its weight is felt on the
+    mind itself: more responsibility, fatigue and a need to prove yourself. Steady routines, honest
+    work and patience with yourself carry you through; much of what is built now lasts.
+  setting: >-
+    The setting phase (Saturn in the 2nd sign from your Moon) turns the pressure to money, family and
+    speech: budgets need care and words need measuring. The weight lifts gradually, and the lessons
+    of the previous years start to pay off.
+  kantaka: >-
+    Kantaka Shani (Saturn in the 4th sign from your Moon) touches home, property, mother and peace
+    of mind: moves, repairs or family duties can ask for more than usual. Keep a calm base and avoid
+    hasty property decisions.
+  ashtama: >-
+    Ashtama Shani (Saturn in the 8th sign from your Moon) is the most testing of the dhaiyas: it asks
+    for care with health, joint finances and sudden changes. Caution, regular check-ups and steady
+    habits are the best support.
+  in_house: >-
+    In your own chart, this sign is your {house} house from the Lagna, so the period also touches
+    {topics}.
+
+# The divisional charts (vargas): what each is read for (BPHS, "Shodashavarga"). ``focus`` is a
+# phrase ("... for {focus}").
+vargas:
+  2:
+    name: Hora (D2)
+    focus: wealth and the means to sustain yourself
+    intro: >-
+      The Hora divides each sign in two and is read for wealth: how money comes, how it is kept and
+      the resources you can draw on. Planets that are well placed here support your earning and
+      saving; strained ones show where money asks for more care.
+  3:
+    name: Drekkana (D3)
+    focus: courage, initiative and your brothers and sisters
+    intro: >-
+      The Drekkana divides each sign in three and is read for siblings, courage and the effort you
+      put into life. It shows how you take initiative, how you get on with brothers and sisters, and
+      where your energy is most effective.
+  4:
+    name: Chaturthamsa (D4)
+    focus: home, property, vehicles and settled fortune
+    intro: >-
+      The Chaturthamsa divides each sign in four and is read for fixed assets and settled fortune:
+      house, land, vehicles and the comfort of a stable base.
+  7:
+    name: Saptamsa (D7)
+    focus: children and creative continuity
+    intro: >-
+      The Saptamsa divides each sign in seven and is read for children and progeny, and more widely
+      for what you create and pass on.
+  9:
+    name: Navamsa (D9)
+    focus: marriage, inner strength and dharma
+    intro: >-
+      The Navamsa divides each sign in nine and is the most important divisional chart. It is read
+      for marriage and the spouse, for the inner strength of every planet, and for the dharma that
+      unfolds in the second half of life. A planet strong in the Navamsa keeps its promise even if
+      it looks weak in the birth chart.
+  10:
+    name: Dasamsa (D10)
+    focus: career, status and achievement
+    intro: >-
+      The Dasamsa divides each sign in ten and is read for career: the kind of work that suits you,
+      rise in status and recognition for what you achieve.
+  12:
+    name: Dwadasamsa (D12)
+    focus: parents and inherited traits
+    intro: >-
+      The Dwadasamsa divides each sign in twelve and is read for the parents: your relationship
+      with them, their wellbeing and what you inherit from them.
+  16:
+    name: Shodasamsa (D16)
+    focus: comforts, vehicles and happiness
+    intro: >-
+      The Shodasamsa divides each sign in sixteen and is read for comforts and conveyances, and for
+      the everyday happiness that comes from them.
+  20:
+    name: Vimsamsa (D20)
+    focus: spiritual practice and devotion
+    intro: >-
+      The Vimsamsa divides each sign in twenty and is read for spiritual life: worship, practice,
+      devotion and the progress they bring.
+  24:
+    name: Chaturvimsamsa (D24)
+    focus: learning, education and knowledge
+    intro: >-
+      The Chaturvimsamsa (also Siddhamsa) divides each sign in twenty-four and is read for learning:
+      formal education, scholarship and mastery of a subject.
+  27:
+    name: Bhamsa (D27)
+    focus: physical and mental strength
+    intro: >-
+      The Bhamsa (also Nakshatramsa) divides each sign in twenty-seven and is read for general
+      strength and weakness: stamina, resilience and the qualities you can rely on.
+  30:
+    name: Trimsamsa (D30)
+    focus: the challenges you meet and how you overcome them
+    intro: >-
+      The Trimsamsa divides each sign into five unequal parts ruled by Mars, Saturn, Jupiter,
+      Mercury and Venus, and is read for misfortunes, illness and the challenges of life, and for
+      the strength with which you meet them.
+  40:
+    name: Khavedamsa (D40)
+    focus: auspicious and inauspicious effects from the mother's side
+    intro: >-
+      The Khavedamsa divides each sign in forty and is read for the general auspiciousness of the
+      chart, especially what comes from the maternal line.
+  45:
+    name: Akshavedamsa (D45)
+    focus: character and conduct
+    intro: >-
+      The Akshavedamsa divides each sign in forty-five and is read for character: conduct, values
+      and the general good of the chart, especially what comes from the paternal line.
+  60:
+    name: Shashtiamsa (D60)
+    focus: the overall results of the chart and past karma
+    intro: >-
+      The Shashtiamsa divides each sign in sixty and is, in Parashara's words, of great weight: it
+      is read for the overall results of every planet and for karma carried from the past. Because
+      it changes every two minutes of birth time, it is most reliable when the time is exact.
+
+# How a planet works from each kind of house (of any chart).
+house_kind:
+  angle: "an angle (kendra), where a planet acts strongly and openly"
+  trine: "a trine (trikona), the most supportive kind of house"
+  lagna: "the Lagna itself, both an angle and a trine, where a planet is at the centre of things"
+  gain: "a house of gains, where a planet helps things grow"
+  effort: "a house of effort, where results come through initiative"
+  difficult: "a difficult house (dusthana), where a planet's support comes with some effort"
+
+dignity:
+  exalted: Exalted here, it is at its strongest.
+  own: In its own sign, it is comfortable and reliable.
+  friend: In a friend's sign, it works with ease.
+  neutral: In a neutral sign, its results depend on the rest of the chart.
+  enemy: In an enemy's sign, it works under some strain.
+  debilitated: Debilitated here, it needs support from the rest of the chart.
+  vargottama: It is in the same sign as in your birth chart (vargottama), which steadies it.
+
+# What a planet lends to the matters of a divisional chart ("Here it lends its {nature} to ...").
+planet_nature:
+  Sun: authority and confidence
+  Moon: feeling and popularity
+  Mars: drive and courage
+  Mercury: intelligence and skill
+  Jupiter: wisdom and growth
+  Venus: harmony and comfort
+  Saturn: discipline and endurance
+  Rahu: ambition and taste for the unconventional
+  Ketu: detachment and insight

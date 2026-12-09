@@ -1,0 +1,1 @@
+Jupiter is in Uttara Bhadrapada nakshatra, ruled by Saturn and associated with Ahir Budhnya, the serpent of the deep, and stands for depth, stability and wisdom. Your wisdom is deep and compassionate; you may become a trusted counsellor or teacher.

@@ -1,0 +1,21 @@
+id: durudhara
+version: 1
+name: Durudhara Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Lunar yogas: Sunapha, Anapha, Durudhara and Kemadruma (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Planets other than the Sun, Rahu and Ketu in both the 2nd and the 12th from the Moon"
+when:
+  all:
+    - {block: house_occupants, house: 2, from: Moon, ignore: [Sun, Rahu, Ketu], at_least: 1}
+    - {block: house_occupants, house: 12, from: Moon, ignore: [Sun, Rahu, Ketu], at_least: 1}
+effect:
+  domains: [wealth, personality]
+  polarity: positive
+  strength: medium
+text: durudhara
+examples:
+  fires_on: [ex-no-lord-links]
+  not_on: [ex-aries-strong]

@@ -1,0 +1,1 @@
+Saturn in the eleventh sign from your Moon is among its most rewarding transits. Income and gains improve through persistent work, long-held ambitions move forward, and friends and seniors are helpful. A good time to consolidate.

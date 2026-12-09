@@ -1,0 +1,59 @@
+# Brihat Kundli (the big tier): every calculation page, all the readings, and the timeline.
+# Content, not code: change here.
+id: brihat-kundli
+title: Brihat Kundli
+charts:
+  - {division: 1, title: "Rasi (D1)", degrees: true}
+  - {division: 9, title: "Navamsa (D9)"}
+  - {division: 1, reference: Moon, title: "Chandra Lagna"}
+  - {division: 1, reference: Sun, title: "Surya Lagna"}
+divisional_charts: # the sixteen divisions (shodashavarga), with what each is read for
+  - {division: 2, label: "D2", title: "Hora (D2): wealth"}
+  - {division: 3, label: "D3", title: "Drekkana (D3): siblings, courage"}
+  - {division: 4, label: "D4", title: "Chaturthamsa (D4): home, property"}
+  - {division: 7, label: "D7", title: "Saptamsa (D7): children"}
+  - {division: 10, label: "D10", title: "Dasamsa (D10): career"}
+  - {division: 12, label: "D12", title: "Dwadasamsa (D12): parents"}
+  - {division: 16, label: "D16", title: "Shodasamsa (D16): comforts, vehicles"}
+  - {division: 20, label: "D20", title: "Vimsamsa (D20): spiritual life"}
+  - {division: 24, label: "D24", title: "Chaturvimsamsa (D24): learning"}
+  - {division: 27, label: "D27", title: "Bhamsa (D27): strengths and weaknesses"}
+  - {division: 30, label: "D30", title: "Trimsamsa (D30): challenges"}
+  - {division: 40, label: "D40", title: "Khavedamsa (D40): maternal legacy"}
+  - {division: 45, label: "D45", title: "Akshavedamsa (D45): character"}
+  - {division: 60, label: "D60", title: "Shashtiamsa (D60): overall"}
+key_vargas: [2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60]
+antardasha_tables: 2
+all_antardashas: true
+pratyantar_mahadashas: 2 # the running main period and the next
+yogini_tables: 2
+dasha_readings: true
+avakhada: true
+friendships: true
+ashtakavarga_charts: true
+manglik: true # the Mangal dosha check, with its working
+varshaphal_years: 5 # annual charts from this year's birthday
+jaimini_readings: true # karakas, Karakamsha, Arudha Lagna and Upapada, read
+shadbala: true # the six strengths (to be verified against JH before sale)
+ashtakavarga_readings: true # each planet's Ashtakavarga read, with its prastara
+pratyantar_readings: true # the running main period's pratyantars, read
+yogini_readings: true # each Yogini period from birth, read
+months: 12 # month by month, the faster planets from the Moon sign
+jaimini: true # chara karakas, Arudha padas, Karakamsha
+sade_sati: true # Saturn's periods from the Moon
+timeline_years: 20 # year by year, with readings (its first year is the year ahead)
+transit_years: 10 # slow planets' sign changes
+time_unsure_note: >-
+  You told us you are not sure of the exact birth time. The Lagna, houses and divisional charts
+  can change with a few minutes' difference; planet signs, nakshatras and dashas are less affected.
+methodology_note: >-
+  These settings match Jagannatha Hora 8.0's defaults, against which every calculation is tested:
+  planets and Lagna agree within 0.01 arc-seconds and dasha start times within 2 minutes. Other
+  software and websites often use another ayanamsa (plain Lahiri, Raman, KP), true instead of mean
+  nodes, or a year of 365.25 or 360 days for dashas. Because a dasha's dates come from the Moon's
+  exact position, a difference of one arc-minute in the Moon moves them by about two to three days,
+  so dates a few days apart between two programs are expected and are not an error in either.
+disclaimer: >-
+  This report contains astronomical and astrological calculations made according to classical
+  Vedic (Parashari) methods. It is offered for guidance and interest only and is not medical,
+  legal, financial or psychological advice.

@@ -1,0 +1,1 @@
+Ketu is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. You may hold responsibility without wanting the title, and inwardly seek freedom from it.

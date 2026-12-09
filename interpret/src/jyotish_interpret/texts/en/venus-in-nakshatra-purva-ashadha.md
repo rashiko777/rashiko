@@ -1,0 +1,1 @@
+Venus is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. You love with enthusiasm and pride, enjoy beauty and good company, and stand firmly by the people you have chosen.

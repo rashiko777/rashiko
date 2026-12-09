@@ -1,0 +1,1 @@
+Ketu is in Mula nakshatra, ruled by Ketu and associated with Nirriti, the goddess of dissolution, and stands for roots, investigation and uprooting. Ketu is at home here: you are drawn to spiritual roots and may let go of material ties easily.

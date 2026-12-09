@@ -1,0 +1,1 @@
+Venus is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. You are drawn to beauty and charisma; in love you value attraction, and appreciation sustains your relationships.

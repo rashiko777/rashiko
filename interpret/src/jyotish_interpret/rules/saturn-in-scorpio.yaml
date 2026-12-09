@@ -1,0 +1,17 @@
+id: saturn-in-scorpio
+version: 1
+name: Saturn in Scorpio
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Scorpio]
+effect:
+  domains: [career, wellbeing]
+  polarity: mixed
+  strength: medium
+text: saturn-in-scorpio

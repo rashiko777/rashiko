@@ -1,0 +1,1 @@
+Jupiter is in Mula nakshatra, ruled by Ketu and associated with Nirriti, the goddess of dissolution, and stands for roots, investigation and uprooting. Your wisdom seeks first principles; you may study philosophy, medicine or spiritual traditions deeply.

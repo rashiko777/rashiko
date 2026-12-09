@@ -1,0 +1,1 @@
+Ketu is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. You may care little for worldly gain and much for inner nourishment and quiet service.

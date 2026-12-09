@@ -1,0 +1,1 @@
+Saturn in the eighth sign from your Moon (Ashtama Shani) is traditionally the most demanding of its dhaiya periods. Delays and unexpected changes are possible, so caution with health, money and risky ventures is wise. It is also a time of deep learning and inner strengthening.

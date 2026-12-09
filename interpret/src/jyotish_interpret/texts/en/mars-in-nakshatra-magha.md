@@ -1,0 +1,1 @@
+Mars is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. Your energy is commanding; you defend your family and your position and work best with a clear role.

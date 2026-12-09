@@ -1,0 +1,1 @@
+Mercury is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. Your mind is scientific and analytical, good at research, astronomy and technology.

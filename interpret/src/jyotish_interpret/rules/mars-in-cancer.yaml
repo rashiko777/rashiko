@@ -1,0 +1,18 @@
+id: mars-in-cancer
+version: 1
+name: Mars in Cancer
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Mars
+  signs: [Cancer]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: weak
+text: mars-in-cancer

@@ -1,0 +1,17 @@
+id: moon-sign-sagittarius
+version: 1
+name: Moon in Sagittarius
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "The Moon in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: point_in_sign
+  point: Moon
+  signs: [Sagittarius]
+effect:
+  domains: [personality, wellbeing]
+  polarity: mixed
+  strength: medium
+text: moon-sign-sagittarius

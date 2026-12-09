@@ -1,0 +1,26 @@
+id: yogakaraka
+version: 1
+name: Yogakaraka
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Raja yogas: yogakaraka planets (chapter number to be verified)"
+  verse: "to be verified"
+variant: "One planet rules both a kendra (4, 7, 10) and a trikona (5, 9) from the Lagna"
+when:
+  any:
+    - {block: planet_rules_houses, planet: Sun, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Moon, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Mars, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Mercury, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Jupiter, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Venus, groups: [[4, 7, 10], [5, 9]]}
+    - {block: planet_rules_houses, planet: Saturn, groups: [[4, 7, 10], [5, 9]]}
+effect:
+  domains: [career]
+  polarity: positive
+  strength: medium
+text: yogakaraka
+examples:
+  fires_on: [ex-isolated-moon]
+  not_on: [ex-aries-strong]

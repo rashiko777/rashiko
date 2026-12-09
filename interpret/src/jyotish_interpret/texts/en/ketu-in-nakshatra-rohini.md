@@ -1,0 +1,1 @@
+Ketu is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. Comfort matters less to you than it seems to others; you may carry a gift for growing things and a quiet, contented nature.

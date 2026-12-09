@@ -1,0 +1,1 @@
+Saturn is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. You build steadily through duties honoured; service and administration suit you.

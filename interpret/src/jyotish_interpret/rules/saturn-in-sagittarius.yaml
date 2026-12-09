@@ -1,0 +1,17 @@
+id: saturn-in-sagittarius
+version: 1
+name: Saturn in Sagittarius
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Sagittarius]
+effect:
+  domains: [career, wellbeing]
+  polarity: mixed
+  strength: medium
+text: saturn-in-sagittarius

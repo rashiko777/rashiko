@@ -1,0 +1,1 @@
+Mercury is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. You communicate diplomatically and build networks across distances; organising groups, societies and shared projects suits your mind.

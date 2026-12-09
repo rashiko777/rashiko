@@ -1,0 +1,1 @@
+Mars is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. Your drive is intense and persistent; channelled into a demanding goal it becomes formidable stamina, and the lesson is to rest as firmly as you work.

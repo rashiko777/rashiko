@@ -1,0 +1,1 @@
+Venus is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. Venus is at home here: you are affectionate, romantic and devoted to pleasure and beauty, and you bring delight to relationships.

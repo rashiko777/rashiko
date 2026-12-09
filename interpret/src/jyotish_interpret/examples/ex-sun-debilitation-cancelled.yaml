@@ -1,0 +1,14 @@
+id: ex-sun-debilitation-cancelled
+note: >-
+  As ex-sun-debilitated, but Mars (lord of the Sun's exaltation sign) is in Cancer, a kendra from
+  the Lagna: the Sun's debilitation is cancelled.
+lagna: Aries 10
+planets:
+  Sun: Libra 10
+  Moon: Gemini 20
+  Mars: Cancer 10
+  Mercury: Scorpio 2
+  Jupiter: Pisces 10
+  Venus: Scorpio 25
+  Saturn: Sagittarius 10
+  Rahu: Gemini 25

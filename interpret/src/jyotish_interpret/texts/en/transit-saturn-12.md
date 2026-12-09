@@ -1,0 +1,1 @@
+Saturn in the twelfth sign from your Moon begins Sade Sati. Expenses, travel and sleep need care, and plans may take longer than hoped. Simplifying, saving and turning inward prepare you well for the years ahead.

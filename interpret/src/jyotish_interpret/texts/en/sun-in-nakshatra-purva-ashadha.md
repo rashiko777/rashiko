@@ -1,0 +1,1 @@
+The Sun is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. You hold firm convictions and are hard to defeat; confidence and persuasion are your strengths.

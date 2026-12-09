@@ -1,0 +1,1 @@
+Saturn is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. Saturn favours disciplined research and healing; solitary, careful work brings respect.

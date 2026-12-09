@@ -1,0 +1,1 @@
+Jupiter is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. Your wisdom inspires; you may be drawn to teaching, law or spiritual leadership.

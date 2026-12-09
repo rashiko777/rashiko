@@ -1,0 +1,1 @@
+Rahu is in Hasta nakshatra, ruled by the Moon and associated with Savitar, the sun as giver of skill, and stands for craft, dexterity and cleverness. You may be ingenious and quick in pursuing gain; honest dealing keeps your cleverness respected.

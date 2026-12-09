@@ -1,0 +1,1 @@
+The Sun is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. You want to create something remarkable and visible; your confidence grows through craftsmanship and style.

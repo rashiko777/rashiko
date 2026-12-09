@@ -1,0 +1,1 @@
+Saturn is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. You build slowly but solidly; property, agriculture or long-term investments reward your patience.

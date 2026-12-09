@@ -1,0 +1,20 @@
+id: guru-chandala
+version: 1
+name: Guru-Chandala Dosha
+kind: dosha
+source:
+  text: Traditional
+  chapter: "Not described in Brihat Parashara Hora Shastra; specific text to be confirmed by the verifier"
+  verse: "to be verified"
+variant: "Jupiter and Rahu in the same sign"
+when:
+  block: planets_conjunct
+  planets: [Jupiter, Rahu]
+effect:
+  domains: [spirituality, education]
+  polarity: mixed
+  strength: weak
+text: guru-chandala
+examples:
+  fires_on: [ex-benefics-opposite-moon]
+  not_on: [ex-aries-strong]

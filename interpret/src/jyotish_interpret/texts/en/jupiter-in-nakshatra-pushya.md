@@ -1,0 +1,1 @@
+Jupiter is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. Your wisdom is nourishing and traditional; you guide others patiently and value what has stood the test of time.

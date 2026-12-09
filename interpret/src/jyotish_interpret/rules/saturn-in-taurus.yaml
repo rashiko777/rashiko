@@ -1,0 +1,17 @@
+id: saturn-in-taurus
+version: 1
+name: Saturn in Taurus
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Taurus]
+effect:
+  domains: [career, wellbeing]
+  polarity: mixed
+  strength: medium
+text: saturn-in-taurus

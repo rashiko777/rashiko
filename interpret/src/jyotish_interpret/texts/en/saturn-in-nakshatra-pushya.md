@@ -1,0 +1,1 @@
+Saturn is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. Saturn is comfortable here: you are responsible, hardworking and principled, and your efforts are of lasting value.

@@ -1,0 +1,20 @@
+# Rehearsal: the production stack on your own computer, with Mailpit instead of real email and
+# the fake payment gateway (no money). Started by `make prod-rehearsal` (scripts/rehearse.sh).
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8026:8025"
+
+  migrate:
+    environment: &rehearsal-env
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      APP_ENV: dev
+      MAIL_BACKEND: mailpit
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      PAYMENT_GATEWAY: fake
+  api:
+    environment: *rehearsal-env
+  worker:
+    environment: *rehearsal-env

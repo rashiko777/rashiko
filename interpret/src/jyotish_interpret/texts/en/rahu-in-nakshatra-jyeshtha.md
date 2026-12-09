@@ -1,0 +1,1 @@
+Rahu is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. You seek power and status and can win them; using them protectively keeps them secure.

@@ -1,0 +1,1 @@
+Saturn is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. You build wealth through disciplined effort and good timing, often in groups or organisations, and your prosperity tends to grow later in life.

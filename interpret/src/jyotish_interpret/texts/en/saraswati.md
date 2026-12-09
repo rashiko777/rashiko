@@ -1,0 +1,1 @@
+Jupiter, Venus and Mercury all stand in strong houses of your chart, forming Saraswati Yoga, named after the goddess of learning. Classical texts link it with learning, eloquence, artistic gifts and respect for knowledge. It is strongest when Jupiter is itself well placed, and it shows in study, writing and the arts.

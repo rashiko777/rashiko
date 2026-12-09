@@ -1,0 +1,20 @@
+id: sun-in-nakshatra-shravana
+version: 1
+name: Sun in Shravana nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Sun
+  nakshatras: [Shravana]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: weak
+text: sun-in-nakshatra-shravana
+examples:
+  fires_on: []
+  not_on: []

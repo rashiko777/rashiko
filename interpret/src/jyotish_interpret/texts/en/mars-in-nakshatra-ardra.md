@@ -1,0 +1,1 @@
+Mars is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. Your energy is stormy and powerful, best used to clear problems and drive change; managing frustration is the key lesson.

@@ -1,0 +1,1 @@
+The Sun is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. Your sense of self is rooted in duty and care; you lead by supporting others and are respected for reliability.

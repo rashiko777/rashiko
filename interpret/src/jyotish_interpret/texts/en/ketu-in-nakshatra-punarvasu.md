@@ -1,0 +1,1 @@
+Ketu is in Punarvasu nakshatra, ruled by Jupiter and associated with Aditi, the boundless mother, and stands for return, renewal, generosity and home. You may feel content with little and drawn to the inner life, returning again and again to spiritual roots.

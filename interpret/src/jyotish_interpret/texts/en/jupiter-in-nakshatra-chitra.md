@@ -1,0 +1,1 @@
+Jupiter is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. Your wisdom has a creative shape; you may teach the arts or build institutions.

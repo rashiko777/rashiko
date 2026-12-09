@@ -1,0 +1,1 @@
+Rahu is in Uttara Ashadha nakshatra, ruled by the Sun and associated with the Vishvadevas, the universal gods, and stands for lasting victory and principles. You aim for lasting success; patience and fair dealing make it secure.

@@ -1,0 +1,46 @@
+# Kundli Milan report: wording (content, not code). Drafted in our own words; reviewed by the
+# verifier before sale. Calm, specific, never alarming; matching is one input among several.
+title: Kundli Milan
+introduction: >-
+  This report compares two birth charts with the classical Ashtakoota method, which looks at the
+  Moon in each chart: its sign and its nakshatra. Eight qualities (kootas) are scored, together
+  worth 36 points (gunas). Each line below shows what that koota looks at, what each chart
+  brings to it and the points it gives. It is a traditional starting point for a conversation,
+  not a verdict: family, character and choice matter more than any score.
+kootas:
+  Varna: Temperament and outlook, from the nature (varna) of each Moon sign.
+  Vashya: Mutual attraction and the ease of influencing each other.
+  Tara: Wellbeing and good fortune, from counting one birth star to the other.
+  Yoni: Instinctive nature and physical compatibility, from each nakshatra's animal.
+  Graha Maitri: Mental affinity and friendship, from the lords of the two Moon signs.
+  Gana: Disposition (divine, human or fierce), from each nakshatra's gana.
+  Bhakoot: Emotional harmony, family welfare and prosperity, from the distance between the signs.
+  Nadi: Health and progeny, from each nakshatra's nadi; the koota with the most weight.
+bands:
+  - {from: 0, label: "Below the traditional minimum", text: "Tradition looks for at least 18 of 36. A lower score is a reason to look at the whole charts with an astrologer, not a conclusion on its own."}
+  - {from: 18, label: "Acceptable", text: "Within the range tradition accepts for marriage (18 to 24 of 36)."}
+  - {from: 25, label: "Good", text: "A good match by the traditional count (25 to 32 of 36)."}
+  - {from: 33, label: "Excellent", text: "An excellent match by the traditional count (33 to 36 of 36)."}
+nadi_dosha: >-
+  Both Moons are in the same nadi, so Nadi gives 0 of 8. Tradition treats this as the most
+  important single point to look at; it is also one of the most common results, and classical
+  texts name several situations in which it does not apply.
+bhakoot_dosha: >-
+  The two Moon signs are 2 and 12, 5 and 9, or 6 and 8 signs apart, so Bhakoot gives 0 of 7.
+  Classical texts name situations in which this is set aside, chiefly when the two signs share a
+  lord or their lords are friends.
+exceptions_intro: >-
+  Classical exceptions that apply here (listed for your astrologer; the score above is the plain
+  count, as most traditions report it):
+mangal:
+  both: >-
+    Both charts have Mangal dosha by the definition used. Classical practice regards Mangal dosha
+    in both charts as balancing each other.
+  one: >-
+    {name}'s chart has Mangal dosha by the definition used and the other chart does not. This is
+    common; its classical exceptions are worth reviewing with an astrologer.
+  none: Neither chart has Mangal dosha by the definition used.
+methodology_note: >-
+  Matching tables: {variant}. Sources differ on a few koota tables (notably Vashya, Gana and
+  Yoni); the tables used are those most matching software uses, and exceptions (parihara) are
+  reported rather than added to the score.

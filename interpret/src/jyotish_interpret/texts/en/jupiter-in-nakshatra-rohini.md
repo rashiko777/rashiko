@@ -1,0 +1,1 @@
+Jupiter is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. Your wisdom is generous and nurturing; you help others grow and may find fulfilment in family, teaching or abundance shared.

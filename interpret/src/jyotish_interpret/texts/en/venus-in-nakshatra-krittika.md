@@ -1,0 +1,1 @@
+Venus is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. You love with loyalty and protectiveness, and you hold your partner to high standards; warmth and patience balance your directness.

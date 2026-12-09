@@ -1,0 +1,33 @@
+# Local development services. Start with `make db-up`. Values come from `.env` (see .env.example).
+# Production deployment lives in deploy/ (docs/runbooks/deploy.md).
+name: jyotish
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jyotish}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jyotish-dev-only}
+      POSTGRES_DB: ${POSTGRES_DB:-jyotish}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432" # localhost only; 5433 avoids clashing with a local Postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    # Catches every email locally; nothing is delivered to real inboxes (ADR-0012).
+    # Inbox in the browser: http://localhost:8025
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # web inbox + API
+    environment:
+      MP_MAX_MESSAGES: 500
+
+volumes:
+  db-data:

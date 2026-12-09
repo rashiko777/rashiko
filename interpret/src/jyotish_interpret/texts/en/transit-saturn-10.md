@@ -1,0 +1,1 @@
+Saturn in the tenth sign from your Moon brings career responsibilities to the front. Work may be heavy and recognition slow, but authority earned now is real. Changes in role or workplace are common; diligence is the answer.

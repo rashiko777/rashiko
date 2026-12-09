@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: Arial, sans-serif; color: #111; line-height: 1.5;">
+  <p>Namaste {{ name }},</p>
+  <p>Your <strong>{{ product }}</strong> is ready. You will find it attached to this email as a PDF.</p>
+  <p>Order reference: <code>{{ reference }}</code></p>
+  <p style="color:#555; font-size: 13px;">We keep your birth details and your report for
+    {{ retention_days }} days so that we can resend it if needed. You can ask us to delete them at
+    any time: <a href="{{ delete_url }}">{{ delete_url }}</a></p>
+  <p style="color:#555; font-size: 13px;">If you did not place this order, please reply to this email.</p>
+  <p>— {{ brand }}</p>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Venus is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. Venus is comfortable here: you love beauty, comfort and affection, and you bring warmth and grace to relationships.

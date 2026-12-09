@@ -1,0 +1,1 @@
+Jupiter is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. Your wisdom is generous and warm; you teach through enjoyment and bring people together.

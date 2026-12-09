@@ -1,0 +1,1 @@
+Planets stand on both sides of your Moon, in the second and twelfth signs from it, forming Durudhara Yoga. Classical texts link it with comfort, generosity, resources and the support of others: the mind is held from both sides. The planets that form it colour how it shows, and it comes forward most in their periods.

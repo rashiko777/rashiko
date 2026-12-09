@@ -1,0 +1,1 @@
+Mercury is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. Your mind is inquisitive and quick, collecting ideas and conversations; focus turns your many interests into expertise.

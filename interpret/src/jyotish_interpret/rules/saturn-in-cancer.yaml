@@ -1,0 +1,17 @@
+id: saturn-in-cancer
+version: 1
+name: Saturn in Cancer
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Cancer]
+effect:
+  domains: [career, wellbeing]
+  polarity: mixed
+  strength: medium
+text: saturn-in-cancer

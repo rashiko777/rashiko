@@ -1,0 +1,1 @@
+The Sun is your Atmakaraka, the planet Jaimini astrology takes as the signifier of the soul and its central purpose. With the Sun in this role, the life lesson turns on self-respect, leadership and right use of authority. You are drawn to stand on your own principles and to be seen for what you do. The growth asked of you is to lead without pride and to let others shine as well.

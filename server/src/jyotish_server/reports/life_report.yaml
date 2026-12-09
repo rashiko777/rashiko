@@ -1,0 +1,47 @@
+# Life Report: the Janma Kundli followed by interpretations grouped by life area.
+# Content, not code: titles, order and introductions can be edited here.
+title: Life Report
+introduction: >-
+  What classical Vedic astrology reads in your chart, by area of life. Read these as tendencies,
+  not fixed outcomes: effort, choices and circumstances shape how they unfold.
+sections:
+  - domain: personality
+    title: Your nature
+    intro: ""
+  - domain: education
+    title: Learning and intelligence
+    intro: ""
+  - domain: career
+    title: Work and career
+    intro: ""
+  - domain: wealth
+    title: Money and resources
+    intro: ""
+  - domain: relationships
+    title: Relationships and partnership
+    intro: ""
+  - domain: family
+    title: Home and family
+    intro: ""
+  - domain: wellbeing
+    title: Well-being
+    intro: >-
+      These are traditional indications about energy and balance. They are not medical
+      advice; for any health concern, consult a doctor.
+  - domain: spirituality
+    title: Inner life
+    intro: ""
+# For a chart of someone still young (age when the report is made): a note at the start, the
+# sections that speak to them now first, and a line on the adult areas.
+young:
+  below_age: 18
+  note: >-
+    This chart belongs to someone who is {age} now. The readings describe the whole of life, so
+    those about work, money and partnership speak of adult years still ahead; for now the readings
+    on nature, learning and home speak most directly. A chart shows tendencies, and a young
+    person's upbringing, education and choices shape how they unfold.
+  first: [personality, education, family]
+  section_notes:
+    career: These describe working life in the years ahead; for now they point to interests and abilities worth encouraging.
+    wealth: These describe adult resources in the years ahead.
+    relationships: These describe adult partnership, many years ahead; for now they say something about how this person relates to others.

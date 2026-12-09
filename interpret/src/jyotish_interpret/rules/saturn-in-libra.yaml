@@ -1,0 +1,18 @@
+id: saturn-in-libra
+version: 1
+name: Saturn in Libra
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: exalted"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Libra]
+effect:
+  domains: [career, wellbeing]
+  polarity: positive
+  strength: strong
+text: saturn-in-libra

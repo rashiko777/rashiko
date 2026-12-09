@@ -1,0 +1,1 @@
+Ketu is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. You may enjoy simple pleasures and feel little need for luxury or display.

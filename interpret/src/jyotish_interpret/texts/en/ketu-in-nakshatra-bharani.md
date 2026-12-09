@@ -1,0 +1,1 @@
+Ketu is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. You have an old familiarity with life's extremes and can stay calm in crises that unsettle others.

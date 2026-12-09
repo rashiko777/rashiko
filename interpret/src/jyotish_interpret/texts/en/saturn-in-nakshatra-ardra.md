@@ -1,0 +1,1 @@
+Saturn is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. Hard lessons can come early, but they build endurance; work that repairs, researches or reforms suits you.

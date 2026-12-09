@@ -1,0 +1,1 @@
+Ketu is in Hasta nakshatra, ruled by the Moon and associated with Savitar, the sun as giver of skill, and stands for craft, dexterity and cleverness. You may have natural skill or healing hands that seem to come without effort.

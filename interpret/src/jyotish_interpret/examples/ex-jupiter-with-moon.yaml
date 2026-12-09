@@ -1,0 +1,12 @@
+id: ex-jupiter-with-moon
+note: Jupiter and the Moon together in Sagittarius (1st from the Moon).
+lagna: Pisces 2
+planets:
+  Sun: Scorpio 14
+  Moon: Sagittarius 5
+  Mars: Aquarius 22
+  Mercury: Libra 28
+  Jupiter: Sagittarius 19
+  Venus: Scorpio 2
+  Saturn: Gemini 5 R
+  Rahu: Leo 9

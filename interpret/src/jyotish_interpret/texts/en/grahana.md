@@ -1,0 +1,1 @@
+The Sun or the Moon shares a sign with Rahu or Ketu in your chart, a combination tradition calls Grahana (eclipse) Dosha. It is read as a light that is sometimes shadowed: periods of doubt about yourself or your feelings, followed by clearer insight. Many accomplished people have it; steady routines and trusted advice help in the cloudier phases.

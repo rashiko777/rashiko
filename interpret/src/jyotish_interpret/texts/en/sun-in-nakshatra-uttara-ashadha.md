@@ -1,0 +1,1 @@
+The Sun is in Uttara Ashadha nakshatra, ruled by the Sun and associated with the Vishvadevas, the universal gods, and stands for lasting victory and principles. You lead through principle and earn lasting respect; your achievements come late but endure.

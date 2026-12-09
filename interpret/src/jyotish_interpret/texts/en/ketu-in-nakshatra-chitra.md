@@ -1,0 +1,1 @@
+Ketu is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. You may have inborn skill in design or craft and little need to show it off.

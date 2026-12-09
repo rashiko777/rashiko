@@ -1,0 +1,1 @@
+Mars is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. Your energy is quick and restless, made for emergencies, sport and pioneering work; the lesson is to see a task through after the first rush has passed.

@@ -1,0 +1,1 @@
+Jupiter in the ninth sign from your Moon is among its finest transits. Fortune, teachers, faith and long journeys are favoured, and help arrives from elders. Good for higher learning, pilgrimage and generous acts.

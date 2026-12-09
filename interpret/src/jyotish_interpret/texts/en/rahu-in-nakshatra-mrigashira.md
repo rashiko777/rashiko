@@ -1,0 +1,1 @@
+Rahu is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. Your curiosity has no limits and may lead you to unusual places and subjects; it rewards a clear purpose.

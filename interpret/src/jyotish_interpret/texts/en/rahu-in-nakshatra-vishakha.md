@@ -1,0 +1,1 @@
+Rahu is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. Your ambitions may be very large; choosing worthy goals turns your drive into lasting achievement.

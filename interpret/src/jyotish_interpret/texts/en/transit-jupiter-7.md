@@ -1,0 +1,1 @@
+Jupiter in the seventh sign from your Moon favours partnership and marriage. Relationships deepen, agreements and collaborations go well, and travel can be pleasant. A traditional time for weddings and new partnerships.

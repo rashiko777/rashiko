@@ -1,0 +1,1 @@
+Saturn is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. You work patiently behind the scenes and endure; careful handling of others' trust builds lasting standing.

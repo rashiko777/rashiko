@@ -1,0 +1,27 @@
+id: shasha
+version: 1
+name: Shasha Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Pancha Mahapurusha yogas (chapter number to be verified in the cited edition)"
+  verse: "to be verified"
+  note: >-
+    Some authors also count kendras from the Moon; this rule counts from the Lagna only.
+variant: "Saturn in its own sign (including moolatrikona) or exaltation, in a kendra from the Lagna"
+when:
+  all:
+    - block: planet_dignity
+      planet: Saturn
+      dignities: [own, moolatrikona, exalted]
+    - block: planet_in_house
+      planet: Saturn
+      houses: [1, 4, 7, 10]
+effect:
+  domains: [career, personality]
+  polarity: positive
+  strength: strong
+text: shasha
+examples:
+  fires_on: [ex-aries-strong]
+  not_on: [ex-gemini-strong]

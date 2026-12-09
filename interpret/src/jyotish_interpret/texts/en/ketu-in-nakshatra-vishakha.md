@@ -1,0 +1,1 @@
+Ketu is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. You may pursue a goal for its own sake rather than for reward, with surprising dedication.

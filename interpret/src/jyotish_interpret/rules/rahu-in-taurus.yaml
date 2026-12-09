@@ -1,0 +1,16 @@
+id: rahu-in-taurus
+version: 1
+name: Rahu in Taurus
+kind: placement
+source:
+  text: Traditional descriptions of the lunar nodes
+  chapter: "Rahu and Ketu in the signs; later Jyotisha works, text to be confirmed by the verifier"
+when:
+  block: planet_in_sign
+  planet: Rahu
+  signs: [Taurus]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: medium
+text: rahu-in-taurus

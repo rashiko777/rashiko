@@ -1,0 +1,1 @@
+A planet stands in the twelfth sign from your Moon, with the second empty, forming Anapha Yoga. Classical texts describe it as giving good health, a pleasing manner and self-respect, with comfort in later life: the Moon has support behind it. Its effects depend on which planet forms it and come forward most in that planet's periods.

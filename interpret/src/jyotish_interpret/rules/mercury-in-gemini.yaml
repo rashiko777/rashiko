@@ -1,0 +1,18 @@
+id: mercury-in-gemini
+version: 1
+name: Mercury in Gemini
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Mercury
+  signs: [Gemini]
+effect:
+  domains: [education, career]
+  polarity: positive
+  strength: medium
+text: mercury-in-gemini

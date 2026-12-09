@@ -1,0 +1,1 @@
+Rahu is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. You are ambitious for recognition and can be forceful in pursuing it; a cause larger than yourself gives that fire its best use.

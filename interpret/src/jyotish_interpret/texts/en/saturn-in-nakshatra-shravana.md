@@ -1,0 +1,1 @@
+Saturn is in Shravana nakshatra, ruled by the Moon and associated with Vishnu, the preserver, and stands for listening, learning and connection. Saturn rewards patient study and careful listening; knowledge built slowly over years becomes your authority and your livelihood.

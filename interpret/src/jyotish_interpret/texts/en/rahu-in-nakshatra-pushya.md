@@ -1,0 +1,1 @@
+Rahu is in Pushya nakshatra, ruled by Saturn and associated with Brihaspati, the teacher of the gods, and stands for nourishment, care and tradition. You may seek status through institutions and tradition; serving them sincerely brings respect.

@@ -1,0 +1,1 @@
+Rahu is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. You seek influential connections and partnerships; fairness in them secures your gains.

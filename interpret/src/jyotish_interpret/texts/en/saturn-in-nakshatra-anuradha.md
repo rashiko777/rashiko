@@ -1,0 +1,1 @@
+Saturn is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. Saturn is at home here: disciplined cooperation, organisation and loyalty bring steady success.

@@ -1,0 +1,57 @@
+# Planetary dignities and natural relationships of the seven planets (Sun..Saturn).
+# The lunar nodes are left out on purpose: texts disagree on their exaltation, moolatrikona and
+# own signs (see docs/verification.md, "Open discrepancies").
+#
+# Degrees are within the sign, 0 <= deg < 30; a zone [from, to) includes `from`, excludes `to`.
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Nature of the planets (numbered 3 in the R. Santhanam translation)"
+  verse: "to be verified against a printed edition"
+  note: >-
+    Debilitation is the sign opposite exaltation, at the same degree. Where a planet's exaltation
+    and moolatrikona fall in the same sign (Moon in Taurus, Mercury in Virgo) the text splits the
+    sign: Moon 0-3 exalted, 3-30 moolatrikona; Mercury 0-15 exalted, 15-20 moolatrikona, 20-30 own.
+
+exaltation:
+  # deep: degree of deepest exaltation. until: end of the exalted zone (default 30 = whole sign).
+  Sun:     {sign: Aries,     deep: 10}
+  Moon:    {sign: Taurus,    deep: 3, until: 3}
+  Mars:    {sign: Capricorn, deep: 28}
+  Mercury: {sign: Virgo,     deep: 15, until: 15}
+  Jupiter: {sign: Cancer,    deep: 5}
+  Venus:   {sign: Pisces,    deep: 27}
+  Saturn:  {sign: Libra,     deep: 20}
+
+moolatrikona:
+  Sun:     {sign: Leo,         from: 0,  to: 20}
+  Moon:    {sign: Taurus,      from: 3,  to: 30}
+  Mars:    {sign: Aries,       from: 0,  to: 12}
+  Mercury: {sign: Virgo,       from: 15, to: 20}
+  Jupiter: {sign: Sagittarius, from: 0,  to: 10}
+  Venus:   {sign: Libra,       from: 0,  to: 15}
+  Saturn:  {sign: Aquarius,    from: 0,  to: 20}
+
+own_signs:
+  # Also defines the sign lords: every sign must have exactly one owner.
+  Sun:     [Leo]
+  Moon:    [Cancer]
+  Mars:    [Aries, Scorpio]
+  Mercury: [Gemini, Virgo]
+  Jupiter: [Sagittarius, Pisces]
+  Venus:   [Taurus, Libra]
+  Saturn:  [Capricorn, Aquarius]
+
+natural_relationships:
+  # How each planet regards the others (not always mutual: Moon is neutral to Mercury,
+  # Mercury is an enemy of the Moon).
+  Sun:     {friends: [Moon, Mars, Jupiter],  neutral: [Mercury],                        enemies: [Venus, Saturn]}
+  Moon:    {friends: [Sun, Mercury],         neutral: [Mars, Jupiter, Venus, Saturn],   enemies: []}
+  Mars:    {friends: [Sun, Moon, Jupiter],   neutral: [Venus, Saturn],                  enemies: [Mercury]}
+  Mercury: {friends: [Sun, Venus],           neutral: [Mars, Jupiter, Saturn],          enemies: [Moon]}
+  Jupiter: {friends: [Sun, Moon, Mars],      neutral: [Saturn],                         enemies: [Mercury, Venus]}
+  Venus:   {friends: [Mercury, Saturn],      neutral: [Mars, Jupiter],                  enemies: [Sun, Moon]}
+  Saturn:  {friends: [Mercury, Venus],       neutral: [Jupiter],                        enemies: [Sun, Moon, Mars]}
+
+temporal_friend_houses: [2, 3, 4, 10, 11, 12]
+# A planet in one of these houses counted from another is its temporary friend; elsewhere
+# (1, 5, 6, 7, 8, 9) a temporary enemy.

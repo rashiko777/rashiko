@@ -1,0 +1,18 @@
+id: mercury-in-pisces
+version: 1
+name: Mercury in Pisces
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Mercury
+  signs: [Pisces]
+effect:
+  domains: [education, career]
+  polarity: mixed
+  strength: weak
+text: mercury-in-pisces

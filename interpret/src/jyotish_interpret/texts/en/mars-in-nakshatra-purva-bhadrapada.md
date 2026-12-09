@@ -1,0 +1,1 @@
+Mars is in Purva Bhadrapada nakshatra, ruled by Jupiter and associated with Aja Ekapada, the one-footed goat, and stands for intensity, idealism and transformation. Your energy is fiery and transformative; you push for change where others accept things as they are, and need causes worthy of that intensity.

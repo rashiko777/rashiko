@@ -1,0 +1,1 @@
+Mercury is in Rohini nakshatra, ruled by the Moon and associated with Prajapati, the creator, and stands for growth, beauty, fertility and comfort. You speak pleasantly and persuasively and have a feel for beauty and value; commerce, art and teaching come easily.

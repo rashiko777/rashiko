@@ -1,0 +1,1 @@
+Jupiter is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. Your wisdom is devoted and sincere; you may be drawn to spiritual communities or teaching.

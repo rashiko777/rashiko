@@ -1,0 +1,1 @@
+Saturn is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. Saturn asks you to balance enjoyment with duty; creative work that takes discipline rewards you well.

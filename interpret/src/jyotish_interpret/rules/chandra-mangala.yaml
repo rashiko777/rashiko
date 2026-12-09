@@ -1,0 +1,20 @@
+id: chandra-mangala
+version: 1
+name: Chandra-Mangala Yoga
+kind: yoga
+source:
+  text: Phaladeepika
+  chapter: "Combinations (yogas) (chapter number to be verified)"
+  verse: "to be verified"
+variant: "The Moon and Mars in the same sign"
+when:
+  block: planets_conjunct
+  planets: [Moon, Mars]
+effect:
+  domains: [wealth, career]
+  polarity: positive
+  strength: weak
+text: chandra-mangala
+examples:
+  fires_on: [ex-benefics-opposite-moon]
+  not_on: [ex-aries-strong]

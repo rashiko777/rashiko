@@ -1,0 +1,18 @@
+id: jupiter-in-capricorn
+version: 1
+name: Jupiter in Capricorn
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Jupiter
+  signs: [Capricorn]
+effect:
+  domains: [education, wealth]
+  polarity: mixed
+  strength: weak
+text: jupiter-in-capricorn

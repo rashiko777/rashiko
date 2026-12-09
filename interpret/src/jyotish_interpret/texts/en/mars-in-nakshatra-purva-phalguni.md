@@ -1,0 +1,1 @@
+Mars is in Purva Phalguni nakshatra, ruled by Venus and associated with Bhaga, the giver of good fortune and enjoyment, and stands for pleasure, rest and creativity. Your energy is passionate and expressive, well used in performance, sport, design and social work.

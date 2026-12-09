@@ -1,0 +1,1 @@
+Venus is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. Your feelings run deep and your tastes are rich; you love wholeheartedly and do best with a partner who matches your intensity with steadiness.

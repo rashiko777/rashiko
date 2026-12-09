@@ -1,0 +1,1 @@
+The Sun is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. The Sun is dignified here: you carry natural authority and pride in your roots, and you are drawn to lead and to honour tradition.

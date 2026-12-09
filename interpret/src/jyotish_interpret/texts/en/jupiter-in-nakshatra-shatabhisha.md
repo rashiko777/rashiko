@@ -1,0 +1,1 @@
+Jupiter is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. Your wisdom is that of the healer and philosopher; you may study medicine or mysticism.

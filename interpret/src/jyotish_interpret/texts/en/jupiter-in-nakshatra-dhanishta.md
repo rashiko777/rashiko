@@ -1,0 +1,1 @@
+Jupiter is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. Your wisdom is generous; you may use wealth or skill to benefit a community.

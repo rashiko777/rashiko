@@ -1,0 +1,1 @@
+Ketu is in Uttara Ashadha nakshatra, ruled by the Sun and associated with the Vishvadevas, the universal gods, and stands for lasting victory and principles. You may serve principles without seeking reward, and find meaning in duty.

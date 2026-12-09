@@ -1,0 +1,18 @@
+id: venus-in-house-8
+version: 1
+name: Venus in the 8th house
+kind: placement
+source:
+  text: Phaladeepika
+  chapter: "Effects of the planets in the houses (chapter 8)"
+  verse: "to be verified"
+  note: Houses are whole-sign houses counted from the Lagna.
+when:
+  block: planet_in_house
+  planet: Venus
+  houses: [8]
+effect:
+  domains: [wellbeing, spirituality]
+  polarity: mixed
+  strength: medium
+text: venus-in-house-8

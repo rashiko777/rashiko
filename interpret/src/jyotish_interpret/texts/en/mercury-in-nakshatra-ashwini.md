@@ -1,0 +1,1 @@
+Mercury is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. You think fast and decide fast, and you explain things simply; checking details before you commit keeps quick conclusions from becoming hasty ones.

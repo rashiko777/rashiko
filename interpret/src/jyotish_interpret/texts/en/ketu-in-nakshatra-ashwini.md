@@ -1,0 +1,1 @@
+Ketu is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. You carry an instinct for healing and quick help that seems to need no training; you act without fuss and may care little for credit.

@@ -1,0 +1,1 @@
+Venus is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. You enjoy social life and music; give a partner enough of your time amid your many commitments.

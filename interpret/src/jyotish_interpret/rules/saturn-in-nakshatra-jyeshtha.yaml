@@ -1,0 +1,20 @@
+id: saturn-in-nakshatra-jyeshtha
+version: 1
+name: Saturn in Jyeshtha nakshatra
+kind: placement
+source:
+  text: Traditional nakshatra lore
+  chapter: "Nakshatra lords as in Brihat Parashara Hora Shastra; deities as in the Taittiriya Brahmana (to be verified)"
+  note: The reading combines the planet's nature with the nakshatra's deity and qualities.
+when:
+  block: point_in_nakshatra
+  point: Saturn
+  nakshatras: [Jyeshtha]
+effect:
+  domains: [career]
+  polarity: mixed
+  strength: weak
+text: saturn-in-nakshatra-jyeshtha
+examples:
+  fires_on: []
+  not_on: []

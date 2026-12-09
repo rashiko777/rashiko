@@ -1,0 +1,1 @@
+Saturn is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. Saturn is exalted in Libra, where this nakshatra falls: you can be balanced, fair and enduring in work and in judgement.

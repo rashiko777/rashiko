@@ -1,0 +1,1 @@
+Rahu is in Shatabhisha nakshatra, ruled by Rahu and associated with Varuna, lord of the cosmic waters, and stands for healing, secrecy, research and independence. Rahu is at home here: you may excel in unconventional, technical or scientific fields.

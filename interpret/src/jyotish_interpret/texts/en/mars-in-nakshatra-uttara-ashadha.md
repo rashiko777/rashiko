@@ -1,0 +1,1 @@
+Mars is in Uttara Ashadha nakshatra, ruled by the Sun and associated with the Vishvadevas, the universal gods, and stands for lasting victory and principles. Your energy is principled and persistent; you fight fair and win lasting victories.

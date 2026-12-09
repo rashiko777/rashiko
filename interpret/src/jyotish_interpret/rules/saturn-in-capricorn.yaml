@@ -1,0 +1,18 @@
+id: saturn-in-capricorn
+version: 1
+name: Saturn in Capricorn
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Saturn
+  signs: [Capricorn]
+effect:
+  domains: [career, wellbeing]
+  polarity: positive
+  strength: medium
+text: saturn-in-capricorn

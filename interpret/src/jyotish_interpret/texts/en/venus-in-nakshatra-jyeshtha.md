@@ -1,0 +1,1 @@
+Venus is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. You love protectively and sometimes possessively; trust and generosity sustain your relationships.

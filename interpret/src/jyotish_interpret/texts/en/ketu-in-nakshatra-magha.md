@@ -1,0 +1,1 @@
+Ketu is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. You feel a strong link with your ancestors and may care more for inner dignity than for outward position.

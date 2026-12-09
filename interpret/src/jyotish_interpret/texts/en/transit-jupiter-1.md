@@ -1,0 +1,1 @@
+Jupiter passes over your Moon sign. Traditionally this is not one of its best transits: restlessness, changes of place or extra expense are possible, and it is easy to take on too much. Wisdom, good counsel and generosity remain within reach.

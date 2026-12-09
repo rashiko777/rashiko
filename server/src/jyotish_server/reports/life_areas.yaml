@@ -1,0 +1,72 @@
+# The life-area chapters: each area's houses, significators (karakas) and divisional chart, after
+# BPHS (bhava and karaka significations), with a short introduction. Our own words; to be reviewed
+# by the jyotishi. Content, not code.
+intro: >-
+  Each area of life is read from several factors together: its house in the birth chart and that
+  house's lord, the planets that signify it (its karakas), its divisional chart and its
+  Ashtakavarga points. This chapter gathers them in one place, weighs what helps against what asks
+  for effort, and lists the dasha periods of the coming years that bring the area into focus.
+areas:
+  - title: Career and status
+    houses: [10]
+    karakas: [Sun, Saturn, Mercury]
+    varga: 10
+    intro: >-
+      Career is read mainly from the 10th house, the highest point of the chart, with the Sun for
+      authority, Saturn for work and service, and Mercury for skill and trade; the Dasamsa (D10)
+      refines it.
+  - title: Money and wealth
+    houses: [2, 11]
+    karakas: [Jupiter, Venus]
+    varga: 2
+    intro: >-
+      Wealth is read from the 2nd house (savings and family resources) and the 11th (income and
+      gains), with Jupiter and Venus as the planets of prosperity; the Hora (D2) refines it.
+  - title: Marriage and partnership
+    houses: [7]
+    karakas: [Venus, Jupiter]
+    varga: 9
+    intro: >-
+      Marriage is read from the 7th house, with Venus as the significator of the spouse and of love
+      (Jupiter too, traditionally, for a husband); the Navamsa (D9) is the chart of marriage.
+  - title: Children
+    houses: [5]
+    karakas: [Jupiter]
+    varga: 7
+    intro: >-
+      Children are read from the 5th house, with Jupiter as their significator; the Saptamsa (D7)
+      refines it.
+  - title: Education and learning
+    houses: [4, 5]
+    karakas: [Mercury, Jupiter]
+    varga: 24
+    intro: >-
+      Education is read from the 4th house (schooling) and the 5th (intelligence and higher study),
+      with Mercury for the intellect and Jupiter for wisdom; the Chaturvimsamsa (D24) refines it.
+  - title: Health and vitality
+    houses: [1, 6]
+    karakas: [Sun, Moon]
+    varga: 30
+    intro: >-
+      Health is read from the 1st house (the body and its vitality) and the 6th (illness and
+      recovery), with the Sun for vitality and the Moon for the mind; the Trimsamsa (D30) shows the
+      challenges and how they are met.
+  - title: Home, property and comforts
+    houses: [4]
+    karakas: [Moon, Mars, Venus]
+    varga: 4
+    intro: >-
+      Home and property are read from the 4th house, with the Moon for the home and mother, Mars
+      for land and Venus for vehicles and comforts; the Chaturthamsa (D4) refines it.
+  - title: Fortune and spiritual life
+    houses: [9, 12]
+    karakas: [Jupiter, Ketu]
+    varga: 20
+    intro: >-
+      Fortune and faith are read from the 9th house (dharma, teachers and luck) and the 12th
+      (retreat and liberation), with Jupiter for wisdom and Ketu for detachment; the Vimsamsa (D20)
+      refines it.
+verdict:
+  strong: On balance this area is well supported in your chart; it tends to flourish, especially in the periods listed below.
+  steady: On balance this area is steady, with real support and some points that ask for effort; the periods listed below are when it comes forward.
+  effort: On balance this area asks for more effort than most; results come with persistence, and the periods listed below are when it is most active.

@@ -1,0 +1,18 @@
+id: jupiter-in-pisces
+version: 1
+name: Jupiter in Pisces
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Jupiter
+  signs: [Pisces]
+effect:
+  domains: [education, wealth]
+  polarity: positive
+  strength: medium
+text: jupiter-in-pisces

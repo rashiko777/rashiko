@@ -1,0 +1,1 @@
+Mercury is in Bharani nakshatra, ruled by Venus and associated with Yama, who holds the balance of duty, and stands for restraint, endurance and creative power. You think in terms of consequences and are frank about hard subjects; tact keeps your honesty from being heard as severity.

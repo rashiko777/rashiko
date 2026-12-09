@@ -1,0 +1,1 @@
+Jupiter is in Mrigashira nakshatra, ruled by Mars and associated with Soma, the moon's nectar, and stands for searching, curiosity and gentle exploration. You seek meaning by asking questions and learning from many teachers; you may become a guide for other seekers.

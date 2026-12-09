@@ -1,0 +1,16 @@
+id: jupiter-saturn-together
+version: 1
+name: Jupiter and Saturn together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Jupiter, Saturn]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: jupiter-saturn-together

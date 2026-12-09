@@ -1,0 +1,15 @@
+id: ex-benefics-opposite-moon
+note: >-
+  Cancer Lagna. Moon and Mars together in Aries (Chandra-Mangala). Mercury in Virgo, Venus and
+  Jupiter in Libra, all in the 6th-8th from the Moon (Adhi Yoga); Jupiter with Rahu in Libra
+  (Guru-Chandala).
+lagna: Cancer 12
+planets:
+  Sun: Virgo 20
+  Moon: Aries 8
+  Mars: Aries 18
+  Mercury: Virgo 4
+  Jupiter: Libra 14
+  Venus: Libra 25
+  Saturn: Capricorn 2
+  Rahu: Libra 6

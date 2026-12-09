@@ -1,0 +1,1 @@
+The Sun is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. You grow through friendships and alliances; you succeed by working with others.

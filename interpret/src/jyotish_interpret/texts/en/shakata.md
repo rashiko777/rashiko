@@ -1,0 +1,1 @@
+Your Moon stands in the sixth, eighth or twelfth sign from Jupiter, which tradition calls Shakata (cart-wheel) Yoga. It is read as fortunes that rise and fall like a turning wheel: periods of plenty and of effort follow one another. Saving in good times and patience in lean ones smooth the ride.

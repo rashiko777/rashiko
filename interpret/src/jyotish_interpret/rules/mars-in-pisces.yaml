@@ -1,0 +1,17 @@
+id: mars-in-pisces
+version: 1
+name: Mars in Pisces
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Mars
+  signs: [Pisces]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: medium
+text: mars-in-pisces

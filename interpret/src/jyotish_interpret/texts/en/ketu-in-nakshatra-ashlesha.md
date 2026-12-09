@@ -1,0 +1,1 @@
+Ketu is in Ashlesha nakshatra, ruled by Mercury and associated with the Nagas, the serpent deities, and stands for insight, holding on and intensity. You have intuitive insight into others and may be drawn to mysticism, healing or deep study.

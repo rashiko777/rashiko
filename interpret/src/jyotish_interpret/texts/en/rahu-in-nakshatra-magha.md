@@ -1,0 +1,1 @@
+Rahu is in Magha nakshatra, ruled by Ketu and associated with the Pitris, the ancestors, and stands for lineage, dignity and authority. You aspire to status and recognition, sometimes far beyond your origins; integrity makes the rise secure.

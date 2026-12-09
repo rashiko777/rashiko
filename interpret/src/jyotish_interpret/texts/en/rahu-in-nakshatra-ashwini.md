@@ -1,0 +1,1 @@
+Rahu is in Ashwini nakshatra, ruled by Ketu and associated with the Ashwini Kumaras, the divine healers, and stands for speed, healing and fresh starts. You want to be first and new, and may pursue unusual or fast-moving fields; the restlessness settles when you choose one direction and keep it.

@@ -1,0 +1,18 @@
+id: sun-in-leo
+version: 1
+name: Sun in Leo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: own"
+when:
+  block: planet_in_sign
+  planet: Sun
+  signs: [Leo]
+effect:
+  domains: [personality, career]
+  polarity: positive
+  strength: medium
+text: sun-in-leo

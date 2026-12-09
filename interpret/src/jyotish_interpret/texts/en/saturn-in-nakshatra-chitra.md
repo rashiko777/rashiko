@@ -1,0 +1,1 @@
+Saturn is in Chitra nakshatra, ruled by Mars and associated with Tvashtar, the divine architect, and stands for design, beauty and building. You build lasting structures through careful work; architecture, engineering or design suit your patience.

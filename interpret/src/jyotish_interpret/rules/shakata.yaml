@@ -1,0 +1,21 @@
+id: shakata
+version: 1
+name: Shakata Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combinations (yogas) (chapter number to be verified)"
+  verse: "to be verified"
+variant: "The Moon in the 6th, 8th or 12th from Jupiter; cancelled when the Moon is in a kendra from the Lagna"
+when:
+  all:
+    - {block: planet_in_house, planet: Moon, from: Jupiter, houses: [6, 8, 12]}
+    - not: {block: planet_in_house, planet: Moon, from: Lagna, houses: [1, 4, 7, 10]}
+effect:
+  domains: [wealth]
+  polarity: mixed
+  strength: weak
+text: shakata
+examples:
+  fires_on: [ex-dusthana-lords, ex-isolated-moon]
+  not_on: [ex-aries-strong]

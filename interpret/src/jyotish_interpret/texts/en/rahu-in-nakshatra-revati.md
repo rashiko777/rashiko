@@ -1,0 +1,1 @@
+Rahu is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. You may be drawn to distant travel and imagination; practical grounding keeps dreams useful.

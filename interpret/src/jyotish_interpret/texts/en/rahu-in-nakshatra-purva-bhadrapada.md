@@ -1,0 +1,1 @@
+Rahu is in Purva Bhadrapada nakshatra, ruled by Jupiter and associated with Aja Ekapada, the one-footed goat, and stands for intensity, idealism and transformation. You may pursue extreme ideals or unusual paths with great intensity; grounding routines and trusted friends keep you balanced.

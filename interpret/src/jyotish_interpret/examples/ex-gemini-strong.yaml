@@ -1,0 +1,14 @@
+id: ex-gemini-strong
+note: >-
+  Gemini Lagna. Mercury exalted in Virgo (4th), Venus exalted in Pisces (10th), Jupiter in its
+  own Sagittarius (7th). Mercury and Venus (lords of the 4th and 5th) aspect each other.
+lagna: Gemini 5
+planets:
+  Sun: Virgo 25
+  Moon: Libra 10
+  Mars: Leo 5
+  Mercury: Virgo 10
+  Jupiter: Sagittarius 15
+  Venus: Pisces 20
+  Saturn: Aquarius 10
+  Rahu: Cancer 10

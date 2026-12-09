@@ -1,0 +1,263 @@
+# Birth panchanga readings: the weekday, tithi, yoga and karana of birth, as the classical works on
+# birth (Hora Sara, Jataka Parijata, Phaladeepika) describe them. Written in our own words, as
+# tendencies; to be reviewed by the jyotishi with the other texts. Content, not code.
+intro: >-
+  The panchanga ("five limbs") is the Hindu almanac of the day: the weekday (vara), the lunar day
+  (tithi), the Moon's nakshatra, the yoga (the joined motion of the Sun and the Moon) and the karana
+  (half a tithi). Tradition reads the panchanga of the moment of birth as a portrait of temperament,
+  the way a day's quality colours whatever begins on it. Your nakshatra has its own chapter; the
+  other four are read here.
+vara:
+  Sunday: >-
+    Born on a Sunday, the Sun's day, you are traditionally described as dignified, self-reliant and
+    keen to lead. You prefer to stand on your own feet, carry yourself with some pride and can be
+    sharp when crossed. Work connected with authority, administration or medicine suits the
+    day's nature, and you do best when your efforts are seen and acknowledged. The texts ask the
+    Sunday-born to temper impatience and to keep good relations with those in authority.
+  Monday: >-
+    Born on a Monday, the Moon's day, you are traditionally described as gentle, sociable and
+    sweet-spoken, with a quick mind and changeable moods. You are drawn to comfort, family and
+    good food, and you tend to win people over with kindness rather than force. Work with the
+    public, care, food, water or trade suits the day's nature. The texts ask the Monday-born to
+    guard against worry and to keep their resolve steady.
+  Tuesday: >-
+    Born on a Tuesday, Mars's day, you are traditionally described as bold, energetic and direct,
+    quick to act and to defend what you think is right. You enjoy challenges, competition and
+    practical problems, and you have courage when others hesitate. Work with machines, land,
+    sport, the services or anything needing nerve suits the day's nature. The texts ask the
+    Tuesday-born to watch a quick temper and to channel their fire into steady effort.
+  Wednesday: >-
+    Born on a Wednesday, Mercury's day, you are traditionally described as intelligent, witty and
+    articulate, quick to learn and good with words and numbers. You are adaptable, enjoy
+    conversation and can turn your hand to many things. Work in trade, writing, teaching,
+    accounts or communication suits the day's nature. The texts ask the Wednesday-born to finish
+    what they begin and not to scatter their gifts.
+  Thursday: >-
+    Born on a Thursday, Jupiter's day, you are traditionally described as learned, principled and
+    generous, respected for your advice and your sense of right. You value knowledge, family and
+    faith, and people tend to trust you. Teaching, law, finance, counselling and religious or
+    charitable work suit the day's nature. The texts ask the Thursday-born to keep their
+    generosity wise and their convictions open to others' views.
+  Friday: >-
+    Born on a Friday, Venus's day, you are traditionally described as charming, artistic and fond
+    of beauty, comfort and good company. You have taste, enjoy the pleasures of life and get on
+    easily with others, especially in partnership. Art, music, design, hospitality, fashion and
+    anything to do with luxury suit the day's nature. The texts ask the Friday-born to keep
+    enjoyment in proportion and to choose companions with care.
+  Saturday: >-
+    Born on a Saturday, Saturn's day, you are traditionally described as serious, patient and
+    hard-working, someone who matures slowly and builds things to last. You can bear burdens that
+    would discourage others, and you value discipline and fairness. Work in organisation, law,
+    engineering, land, labour or service suits the day's nature. The texts ask the Saturday-born
+    to guard against pessimism and to let themselves enjoy what their effort earns.
+paksha:
+  Shukla: >-
+    You were born in the bright fortnight (Shukla paksha), while the Moon was waxing. Tradition
+    counts this as a growing, outgoing time: it favours optimism, visibility and the energy to
+    start things.
+  Krishna: >-
+    You were born in the dark fortnight (Krishna paksha), while the Moon was waning. Tradition
+    counts this as an inward, consolidating time: it favours reflection, depth and the patience to
+    complete what others begin.
+tithi:
+  Pratipada: >-
+    Pratipada, the first tithi, is the day of beginnings, ruled by Agni. Those born on it are
+    described as energetic, enterprising and eager to start new things, though sometimes impatient
+    to see results. You learn by doing and are at your best at the start of ventures; the lesson of
+    the tithi is to see your beginnings through.
+  Dwitiya: >-
+    Dwitiya, the second tithi, is ruled by Brahma and is counted a gentle, auspicious day. Those
+    born on it are described as truthful, steady and fond of family and good company, with an
+    ability to build and maintain partnerships. You prefer cooperation to conflict and tend to grow
+    slowly but surely.
+  Tritiya: >-
+    Tritiya, the third tithi, is ruled by Gauri (Parvati) and is linked with grace and good
+    fortune. Those born on it are described as intelligent, attractive and fond of learning, with a
+    capacity for devotion and loyalty. You tend to enjoy beauty and to win support from others.
+  Chaturthi: >-
+    Chaturthi, the fourth tithi, is ruled by Ganesha, the remover of obstacles, and is a "rikta"
+    (empty) tithi in muhurta. Those born on it are described as bold, persistent and good at
+    overcoming difficulties, though life can ask for more effort at first. You learn to clear your
+    own path, and obstacles tend to sharpen you.
+  Panchami: >-
+    Panchami, the fifth tithi, is ruled by the Nagas and is linked with healing and knowledge.
+    Those born on it are described as learned, kind and well-liked, with a quick mind and a
+    talent for medicine, teaching or study. You tend to be fortunate through learning and good
+    conduct.
+  Shashthi: >-
+    Shashthi, the sixth tithi, is ruled by Kartikeya, the warrior son of Shiva. Those born on it
+    are described as courageous, independent and good at competition, sometimes restless or quick
+    to anger. You do well in work that needs nerve and initiative, and you prefer to win through
+    your own efforts.
+  Saptami: >-
+    Saptami, the seventh tithi, is ruled by the Sun. Those born on it are described as dignified,
+    talented and fortunate, with good health and a love of travel and of beautiful things. You
+    tend to be respected and to make steady progress through your own merit.
+  Ashtami: >-
+    Ashtami, the eighth tithi, is ruled by Shiva (Rudra) and is a day of power and of tests. Those
+    born on it are described as strong-willed, deep and resilient, with an interest in hidden or
+    spiritual matters, and lives that can include struggle followed by mastery. You do best when
+    you meet challenges directly.
+  Navami: >-
+    Navami, the ninth tithi, is ruled by Durga and is a "rikta" tithi in muhurta. Those born on it
+    are described as determined, energetic and unafraid of conflict, able to defeat opposition,
+    though sometimes hasty. Your strength is persistence; patience and good counsel balance it.
+  Dashami: >-
+    Dashami, the tenth tithi, is ruled by Yama, the lord of dharma. Those born on it are described
+    as principled, capable and successful in public life, with a sense of duty and fairness. You
+    tend to earn respect through right conduct and to achieve what you set out to do.
+  Ekadashi: >-
+    Ekadashi, the eleventh tithi, is sacred to Vishnu and is the traditional day of fasting. Those
+    born on it are described as devout, disciplined and kind, with good judgement and a liking for
+    study and spiritual practice. You tend to be content with little and to be trusted by others.
+  Dwadashi: >-
+    Dwadashi, the twelfth tithi, is ruled by Vishnu and is a day of completion after the Ekadashi
+    fast. Those born on it are described as generous, wise and fortunate, interested in travel and
+    learning and well regarded in their community. You tend to share what you have and to be
+    rewarded for it.
+  Trayodashi: >-
+    Trayodashi, the thirteenth tithi, is ruled by Kamadeva, the god of love. Those born on it are
+    described as charming, artistic and successful, fond of pleasure and of friends, and able to
+    attract support. Your gift is warmth; the tithi asks you to keep it steady and sincere.
+  Chaturdashi: >-
+    Chaturdashi, the fourteenth tithi, is ruled by Shiva and is a "rikta" tithi in muhurta. Those
+    born on it are described as intense, brave and resourceful, sometimes restless or hot-headed,
+    with an inner strength that grows through difficulty. Discipline and a steady practice bring out
+    its best.
+  Purnima: >-
+    Purnima, the full Moon, is ruled by the Moon and is one of the most auspicious tithis. Those
+    born on it are described as bright, generous and well-liked, with a full emotional life, a love
+    of beauty and a capacity to inspire others. The Moon at its fullest gives presence; the tithi
+    asks for balance in feeling.
+  Amavasya: >-
+    Amavasya, the new Moon, is sacred to the ancestors (pitris). Those born on it are described as
+    serious, independent and inward-looking, with strength that is not always shown and a capacity
+    for deep work. Tradition advises honouring one's elders and ancestors; the inner life is this
+    tithi's gift.
+yoga:
+  Vishkambha: >-
+    Vishkambha ("support") yoga: those born in it are described as able to overcome opponents and
+    to hold their position, prosperous and fond of comfort. You tend to win the support you need
+    and to stand firm in difficulty.
+  Priti: >-
+    Priti ("affection") yoga: those born in it are described as loving, cheerful and well-liked,
+    fond of company and of beautiful things. Relationships come easily to you and people tend to
+    help you.
+  Ayushman: >-
+    Ayushman ("long-lived") yoga: those born in it are described as healthy, vigorous and long-
+    lived, with a fondness for poetry and a steady temperament. You have staying power and tend to
+    recover well.
+  Saubhagya: >-
+    Saubhagya ("good fortune") yoga: those born in it are described as fortunate, comfortable and
+    happy in family life, with opportunities that arrive at the right time. You tend to enjoy what
+    life offers.
+  Shobhana: >-
+    Shobhana ("splendour") yoga: those born in it are described as handsome, cultured and fond of
+    pleasure, with good taste and a liking for fine things. You tend to make a good impression.
+  Atiganda: >-
+    Atiganda yoga is traditionally counted a difficult one: those born in it are described as
+    strong-minded and resourceful but prone to obstacles and quarrels early on. You become capable
+    by meeting difficulties, and patience softens the yoga's edges.
+  Sukarma: >-
+    Sukarma ("good deeds") yoga: those born in it are described as virtuous, capable and
+    successful, doing good work and earning a good name. Your efforts tend to bear fruit.
+  Dhriti: >-
+    Dhriti ("steadfastness") yoga: those born in it are described as patient, persistent and
+    content, enjoying the comforts their effort earns. You tend to keep going when others stop.
+  Shula: >-
+    Shula ("spike") yoga is traditionally counted a sharp one: those born in it are described as
+    energetic and determined but quick to anger or to argue. Your strength is drive; calm and
+    tact let it work for you.
+  Ganda: >-
+    Ganda ("knot") yoga is traditionally counted a difficult one: those born in it are described as
+    strong-willed and principled, though they may meet more obstacles than most. You learn to
+    untie knots, and persistence is rewarded.
+  Vriddhi: >-
+    Vriddhi ("growth") yoga: those born in it are described as intelligent, prosperous and growing
+    steadily in wealth and standing. What you build tends to increase.
+  Dhruva: >-
+    Dhruva ("fixed") yoga: those born in it are described as steady, reliable and long-lasting in
+    their attachments and achievements, with a firm mind. You build things meant to endure.
+  Vyaghata: >-
+    Vyaghata ("blow") yoga is traditionally counted a harsh one: those born in it are described as
+    tough, outspoken and capable of hard work, sometimes cutting in speech. Your directness is a
+    strength when you choose your words.
+  Harshana: >-
+    Harshana ("delight") yoga: those born in it are described as cheerful, intelligent and
+    fortunate, fond of learning and of good company. You tend to find joy and to bring it.
+  Vajra: >-
+    Vajra ("thunderbolt") yoga: those born in it are described as strong, determined and well-off,
+    sometimes stubborn or hard to move. Your will is your power; flexibility rounds it out.
+  Siddhi: >-
+    Siddhi ("accomplishment") yoga: those born in it are described as skilled, successful and
+    generous, achieving what they undertake. You tend to complete your work well.
+  Vyatipata: >-
+    Vyatipata yoga is traditionally counted an unsettled one: those born in it are described as
+    intelligent and capable, though life can bring sudden changes. Steadiness and care with
+    commitments help you make the most of your abilities.
+  Variyan: >-
+    Variyan ("excellent") yoga: those born in it are described as comfortable, skilled in the arts
+    and fond of pleasures, generally fortunate. You tend to enjoy life's good things.
+  Parigha: >-
+    Parigha ("barrier") yoga is traditionally counted an obstructive one: those born in it are
+    described as hard-working and able, meeting barriers that call for patience. Your progress is
+    earned, and it tends to last.
+  Shiva: >-
+    Shiva ("auspicious") yoga: those born in it are described as calm, wise and respected, with
+    spiritual leanings and the favour of those in authority. You tend to be at peace with yourself.
+  Siddha: >-
+    Siddha ("perfected") yoga: those born in it are described as accomplished, good-natured and
+    devoted, with success in their chosen work. Your efforts tend to succeed.
+  Sadhya: >-
+    Sadhya ("attainable") yoga: those born in it are described as well-mannered, capable and
+    successful, able to achieve their aims by steady effort. You reach your goals methodically.
+  Shubha: >-
+    Shubha ("auspicious") yoga: those born in it are described as fortunate, healthy and
+    prosperous, with a pleasant manner. You tend to be welcomed wherever you go.
+  Shukla: >-
+    Shukla ("bright") yoga: those born in it are described as honest, clear-minded and principled,
+    respected for their integrity. You tend to be trusted.
+  Brahma: >-
+    Brahma yoga: those born in it are described as learned, truthful and wise, with an interest in
+    knowledge and teaching. You tend to be consulted for your judgement.
+  Indra: >-
+    Indra yoga: those born in it are described as capable, prosperous and fit to lead, with the
+    ability to command respect. You tend to rise to positions of responsibility.
+  Vaidhriti: >-
+    Vaidhriti yoga is traditionally counted an unsettled one: those born in it are described as
+    energetic and strong-minded, though prone to restlessness. Steady routines and patience help
+    your considerable energy find its course.
+karana:
+  Bava: >-
+    Bava karana: those born in it are described as dignified, enterprising and fond of doing things
+    their own way, with an ability to start and complete work.
+  Balava: >-
+    Balava karana: those born in it are described as learned, devout and fond of travel and of
+    family, with an interest in knowledge and spiritual matters.
+  Kaulava: >-
+    Kaulava karana: those born in it are described as friendly, affectionate and sociable, with a
+    wide circle of friends and a liking for company.
+  Taitila: >-
+    Taitila karana: those born in it are described as comfortable, well-spoken and fond of
+    beautiful surroundings, often with property and a pleasant home.
+  Garaja: >-
+    Garaja karana: those born in it are described as hard-working and practical, linked with land
+    and agriculture, steady in effort and in reward.
+  Vanija: >-
+    Vanija karana: those born in it are described as shrewd, sociable and good at trade, able to
+    see opportunities and turn them to profit.
+  Vishti: >-
+    Vishti (Bhadra) karana is avoided in muhurta, and those born in it are described as bold and
+    energetic but liable to impulsive actions. Your strength is daring; good judgement directs it.
+  Shakuni: >-
+    Shakuni karana: those born in it are described as clever, perceptive and good at strategy, with
+    a talent for medicine or counsel.
+  Chatushpada: >-
+    Chatushpada karana: those born in it are described as dutiful and steady, fond of animals,
+    nature and tradition, and devoted to those they serve.
+  Naga: >-
+    Naga karana: those born in it are described as strong-willed, hard-working and resilient,
+    sometimes facing struggle before success.
+  Kimstughna: >-
+    Kimstughna karana: those born in it are described as fortunate and good-natured, fond of doing
+    good for others and generally well looked after.

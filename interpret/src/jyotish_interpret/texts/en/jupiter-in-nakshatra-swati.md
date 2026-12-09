@@ -1,0 +1,1 @@
+Jupiter is in Swati nakshatra, ruled by Rahu and associated with Vayu, the wind, and stands for independence, movement, trade and flexibility. Your wisdom is broad-minded; you respect different views and may teach or trade across cultures.

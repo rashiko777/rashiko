@@ -1,0 +1,17 @@
+id: mercury-in-scorpio
+version: 1
+name: Mercury in Scorpio
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_in_sign
+  planet: Mercury
+  signs: [Scorpio]
+effect:
+  domains: [education, career]
+  polarity: mixed
+  strength: medium
+text: mercury-in-scorpio

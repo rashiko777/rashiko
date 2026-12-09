@@ -1,0 +1,21 @@
+id: ubhayachari
+version: 1
+name: Ubhayachari Yoga
+kind: yoga
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Solar yogas: Vesi, Vasi and Ubhayachari (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Planets other than the Moon, Rahu and Ketu in both the 2nd and the 12th from the Sun"
+when:
+  all:
+    - {block: house_occupants, house: 2, from: Sun, ignore: [Moon, Rahu, Ketu], at_least: 1}
+    - {block: house_occupants, house: 12, from: Sun, ignore: [Moon, Rahu, Ketu], at_least: 1}
+effect:
+  domains: [personality, career]
+  polarity: positive
+  strength: medium
+text: ubhayachari
+examples:
+  fires_on: [ex-dusthana-lords, ex-jupiter-with-moon]
+  not_on: [ex-aries-strong]

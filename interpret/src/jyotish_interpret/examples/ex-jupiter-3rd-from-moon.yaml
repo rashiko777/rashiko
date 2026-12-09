@@ -1,0 +1,12 @@
+id: ex-jupiter-3rd-from-moon
+note: "Moon in Cancer, Jupiter in Virgo (3rd from the Moon), so no Gajakesari."
+lagna: Aries 10
+planets:
+  Sun: Leo 5
+  Moon: Cancer 12
+  Mars: Virgo 3
+  Mercury: Leo 20
+  Jupiter: Virgo 8
+  Venus: Virgo 25
+  Saturn: Capricorn 3
+  Rahu: Taurus 17

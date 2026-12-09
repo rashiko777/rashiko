@@ -1,0 +1,18 @@
+id: venus-in-virgo
+version: 1
+name: Venus in Virgo
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Venus
+  signs: [Virgo]
+effect:
+  domains: [relationships, personality]
+  polarity: mixed
+  strength: weak
+text: venus-in-virgo

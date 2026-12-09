@@ -1,0 +1,1 @@
+The Sun is in Dhanishta nakshatra, ruled by Mars and associated with the Vasus, the gods of abundance, and stands for rhythm, wealth, music and groups. You shine in groups and public life; prosperity and recognition grow through teamwork.

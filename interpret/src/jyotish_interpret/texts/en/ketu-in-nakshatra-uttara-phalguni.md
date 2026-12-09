@@ -1,0 +1,1 @@
+Ketu is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. You help others without seeking return, and partnerships may carry a spiritual or duty-bound quality.

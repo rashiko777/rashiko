@@ -1,0 +1,1 @@
+Jupiter is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. You learn wisdom through life's storms, and your guidance helps others make sense of upheaval.

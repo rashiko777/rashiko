@@ -1,0 +1,1 @@
+Mercury is in Purva Bhadrapada nakshatra, ruled by Jupiter and associated with Aja Ekapada, the one-footed goat, and stands for intensity, idealism and transformation. Your mind is philosophical and occasionally radical, good at bold ideas and debate.

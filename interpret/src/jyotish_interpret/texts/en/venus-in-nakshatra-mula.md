@@ -1,0 +1,1 @@
+Venus is in Mula nakshatra, ruled by Ketu and associated with Nirriti, the goddess of dissolution, and stands for roots, investigation and uprooting. Your relationships may go through deep changes; honesty about what you truly need keeps them grounded.

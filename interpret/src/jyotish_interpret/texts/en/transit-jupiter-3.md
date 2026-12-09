@@ -1,0 +1,1 @@
+Jupiter in the third sign from your Moon is a quieter transit. Effort may feel less rewarded and plans can stall or change. Keep communication clear and pace yourself; the next sign brings more support.

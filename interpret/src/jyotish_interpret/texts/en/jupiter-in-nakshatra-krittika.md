@@ -1,0 +1,1 @@
+Jupiter is in Krittika nakshatra, ruled by the Sun and associated with Agni, the sacred fire, and stands for sharpness, purification and determination. Your guidance is direct and principled; you may teach or advise with a focus on discipline and improvement.

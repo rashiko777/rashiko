@@ -1,0 +1,1 @@
+Mercury is in Ardra nakshatra, ruled by Rahu and associated with Rudra, the storm, and stands for upheaval, intensity and renewal after turmoil. Your mind is sharp, analytical and restless, good at research, technology and asking hard questions.

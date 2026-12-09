@@ -1,0 +1,1 @@
+Jupiter in the eleventh sign from your Moon is a strongly favourable transit. Income, gains and the fulfilment of wishes are supported, and friends and seniors help. Good for growth in almost every area.

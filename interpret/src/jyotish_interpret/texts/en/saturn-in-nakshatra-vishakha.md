@@ -1,0 +1,1 @@
+Saturn is in Vishakha nakshatra, ruled by Jupiter and associated with Indra and Agni, the gods of power and fire, and stands for goals, determination and achievement. You reach goals slowly but surely; perseverance in a long campaign is your strength.

@@ -1,0 +1,16 @@
+id: saturn-ketu-together
+version: 1
+name: Saturn and Ketu together
+kind: placement
+source:
+  text: Saravali
+  chapter: "Combinations of two planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planets_conjunct
+  planets: [Saturn, Ketu]
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: saturn-ketu-together

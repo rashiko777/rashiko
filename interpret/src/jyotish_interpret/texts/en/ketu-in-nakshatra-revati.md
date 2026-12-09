@@ -1,0 +1,1 @@
+Ketu is in Revati nakshatra, ruled by Mercury and associated with Pushan, the guardian of travellers, and stands for nurturing, guidance and completion. You may feel close to the end of a long journey, peaceful and spiritually inclined.

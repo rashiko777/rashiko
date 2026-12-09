@@ -1,0 +1,23 @@
+id: grahana
+version: 1
+name: Grahana Dosha
+kind: dosha
+source:
+  text: Traditional
+  chapter: "Not described in Brihat Parashara Hora Shastra; specific text to be confirmed by the verifier"
+  verse: "to be verified"
+variant: "The Sun or the Moon in the same sign as Rahu or Ketu"
+when:
+  any:
+    - {block: planets_conjunct, planets: [Sun, Rahu]}
+    - {block: planets_conjunct, planets: [Sun, Ketu]}
+    - {block: planets_conjunct, planets: [Moon, Rahu]}
+    - {block: planets_conjunct, planets: [Moon, Ketu]}
+effect:
+  domains: [personality, wellbeing]
+  polarity: mixed
+  strength: weak
+text: grahana
+examples:
+  fires_on: [ex-benefics-opposite-moon, ex-isolated-moon]
+  not_on: [ex-aries-strong]

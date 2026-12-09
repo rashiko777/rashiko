@@ -1,0 +1,1 @@
+Mars is in Uttara Phalguni nakshatra, ruled by the Sun and associated with Aryaman, the god of agreements and friendship, and stands for loyalty, patronage and commitment. Your energy goes into commitments; you are a dependable worker and defender of agreements.

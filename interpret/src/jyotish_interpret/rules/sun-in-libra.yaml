@@ -1,0 +1,18 @@
+id: sun-in-libra
+version: 1
+name: Sun in Libra
+kind: placement
+source:
+  text: Saravali
+  chapter: "The planets in the signs (chapter number to be verified)"
+  verse: "to be verified"
+variant: "Dignity: debilitated"
+when:
+  block: planet_in_sign
+  planet: Sun
+  signs: [Libra]
+effect:
+  domains: [personality, career]
+  polarity: mixed
+  strength: weak
+text: sun-in-libra

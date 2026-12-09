@@ -1,0 +1,16 @@
+id: jupiter-combust
+version: 1
+name: Jupiter combust
+kind: placement
+source:
+  text: Brihat Parashara Hora Shastra
+  chapter: "Combust planets (chapter number to be verified)"
+  verse: "to be verified"
+when:
+  block: planet_combust
+  planet: Jupiter
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: medium
+text: jupiter-combust

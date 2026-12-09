@@ -1,0 +1,1 @@
+The Sun is in Jyeshtha nakshatra, ruled by Mercury and associated with Indra, king of the gods, and stands for seniority, protection and responsibility. You take charge naturally and protect those around you; responsibility arrives early.

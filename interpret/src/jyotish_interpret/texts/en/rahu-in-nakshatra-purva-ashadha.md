@@ -1,0 +1,1 @@
+Rahu is in Purva Ashadha nakshatra, ruled by Venus and associated with Apah, the waters, and stands for invincibility, conviction and purification. You may pursue victory and influence with great energy; humility keeps your success well-founded.

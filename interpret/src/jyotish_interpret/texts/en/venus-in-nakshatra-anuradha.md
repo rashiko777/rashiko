@@ -1,0 +1,1 @@
+Venus is in Anuradha nakshatra, ruled by Saturn and associated with Mitra, the god of friendship, and stands for devotion, cooperation and loyalty. You are devoted and loyal in love, and friendship forms the heart of your relationships.
