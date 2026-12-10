@@ -21,9 +21,14 @@ const KUNDLI = [
 
 const TOOLS = [
   { label: "Your signs and chart", href: "/preview", note: "Moon sign, nakshatra, name letters, Manglik" },
-  { label: "Daily rashiphal", href: "/rashiphal", note: "Today for your Moon sign" },
+  { label: "Daily horoscope", href: "/rashiphal", note: "Vedic Moon sign and Western Sun sign" },
   { label: "Panchang and Rahu Kaal", href: "/panchang", note: "Tithi, nakshatra and timings for any city" },
   { label: "Guna milan", href: "/milan", note: "Kundli matching score out of 36" },
+];
+
+const HOROSCOPE = [
+  { label: "Vedic Moon sign (rashiphal)", href: "/rashiphal", note: "Chandra gochara, sidereal zodiac" },
+  { label: "Western Sun sign", href: "/horoscope", note: "Tropical zodiac, solar houses and aspects" },
 ];
 
 const ITEMS: Item[] = [
@@ -33,7 +38,10 @@ const ITEMS: Item[] = [
     label: "Free tools", href: "/preview", children: TOOLS,
     current: (p) => ["/preview", "/milan"].includes(p),
   },
-  { label: "Rashiphal", href: "/rashiphal", current: (p) => p === "/rashiphal" },
+  {
+    label: "Horoscope", href: "/rashiphal", children: HOROSCOPE,
+    current: (p) => p.startsWith("/rashiphal") || p.startsWith("/horoscope"),
+  },
   { label: "Panchang", href: "/panchang", current: (p) => p === "/panchang" },
 ];
 

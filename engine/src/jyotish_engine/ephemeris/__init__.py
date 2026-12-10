@@ -8,7 +8,7 @@ from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict
 
-from jyotish_engine.domain import Graha
+from jyotish_engine.domain import Graha, WesternBody
 from jyotish_engine.profile import CalculationProfile
 
 
@@ -73,4 +73,11 @@ class Ephemeris(Protocol):
         self, jd_ut: float, latitude: float, longitude: float, profile: CalculationProfile
     ) -> float:
         """Julian Day (UT) of the first sunset after ``jd_ut``, per ``profile.sunrise``."""
+        ...
+
+
+class TropicalEphemeris(Protocol):
+    def tropical_positions(self, jd_ut: float) -> dict[WesternBody, BodyPosition]:
+        """Tropical, apparent geocentric positions (true equinox of date) of the ten Western
+        bodies. ``longitude`` here is tropical, not sidereal."""
         ...

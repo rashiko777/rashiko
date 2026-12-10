@@ -184,7 +184,7 @@ export function PreviewForm() {
           </dl>
           <p className="mt-4 text-[15px] text-slate">
             Your Moon sign is the one to follow in the{" "}
-            <Link href={`/rashiphal#${preview.moon_sign.toLowerCase()}`} className="text-ink underline underline-offset-4">daily rashiphal</Link>.
+            <Link href={`/rashiphal/${preview.moon_sign.toLowerCase()}`} className="text-ink underline underline-offset-4">daily rashiphal</Link>.
           </p>
         </section>
       )}

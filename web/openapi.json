@@ -38,6 +38,59 @@
         "title": "AdminSignInLinkIn",
         "type": "object"
       },
+      "Area": {
+        "properties": {
+          "key": {
+            "enum": [
+              "general",
+              "career",
+              "finance",
+              "relationships",
+              "health"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "tone",
+          "score",
+          "text",
+          "why"
+        ],
+        "title": "Area",
+        "type": "object"
+      },
       "Background": {
         "properties": {
           "house": {
@@ -456,6 +509,55 @@
         "title": "CreatedOrder",
         "type": "object"
       },
+      "DailyHoroscope": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "signs": {
+            "items": {
+              "$ref": "#/components/schemas/SignHoroscope"
+            },
+            "title": "Signs",
+            "type": "array"
+          },
+          "sky": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sky",
+            "type": "array"
+          },
+          "system": {
+            "enum": [
+              "vedic",
+              "western"
+            ],
+            "title": "System",
+            "type": "string"
+          }
+        },
+        "required": [
+          "system",
+          "date",
+          "date_label",
+          "reference",
+          "sky",
+          "signs"
+        ],
+        "title": "DailyHoroscope",
+        "type": "object"
+      },
       "DailyPanchang": {
         "properties": {
           "abhijit": {
@@ -559,53 +661,6 @@
           "abhijit"
         ],
         "title": "DailyPanchang",
-        "type": "object"
-      },
-      "DailyRashiphal": {
-        "properties": {
-          "date": {
-            "format": "date",
-            "title": "Date",
-            "type": "string"
-          },
-          "date_label": {
-            "title": "Date Label",
-            "type": "string"
-          },
-          "moon_sign": {
-            "title": "Moon Sign",
-            "type": "string"
-          },
-          "nakshatra": {
-            "title": "Nakshatra",
-            "type": "string"
-          },
-          "place": {
-            "title": "Place",
-            "type": "string"
-          },
-          "signs": {
-            "items": {
-              "$ref": "#/components/schemas/SignReading"
-            },
-            "title": "Signs",
-            "type": "array"
-          },
-          "tithi": {
-            "title": "Tithi",
-            "type": "string"
-          }
-        },
-        "required": [
-          "date",
-          "date_label",
-          "place",
-          "moon_sign",
-          "nakshatra",
-          "tithi",
-          "signs"
-        ],
-        "title": "DailyRashiphal",
         "type": "object"
       },
       "DeletionRequestIn": {
@@ -1512,6 +1567,39 @@
         "title": "PlaceResult",
         "type": "object"
       },
+      "PlanetRow": {
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "house": {
+            "title": "House",
+            "type": "integer"
+          },
+          "retrograde": {
+            "title": "Retrograde",
+            "type": "boolean"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "sign",
+          "house",
+          "status",
+          "retrograde"
+        ],
+        "title": "PlanetRow",
+        "type": "object"
+      },
       "Preview": {
         "properties": {
           "chart_id": {
@@ -2124,9 +2212,17 @@
         "title": "RuleSummary",
         "type": "object"
       },
-      "SignReading": {
+      "SignHoroscope": {
         "properties": {
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "title": "Areas",
+            "type": "array"
+          },
           "background": {
+            "default": [],
             "items": {
               "$ref": "#/components/schemas/Background"
             },
@@ -2134,8 +2230,20 @@
             "type": "array"
           },
           "chandrashtama": {
+            "default": false,
             "title": "Chandrashtama",
             "type": "boolean"
+          },
+          "dates": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dates"
           },
           "headline": {
             "title": "Headline",
@@ -2156,13 +2264,16 @@
             ],
             "title": "Moon Moves"
           },
-          "reading": {
-            "title": "Reading",
+          "name": {
+            "title": "Name",
             "type": "string"
           },
-          "sanskrit": {
-            "title": "Sanskrit",
-            "type": "string"
+          "planets": {
+            "items": {
+              "$ref": "#/components/schemas/PlanetRow"
+            },
+            "title": "Planets",
+            "type": "array"
           },
           "sign": {
             "title": "Sign",
@@ -2185,16 +2296,15 @@
         "required": [
           "slug",
           "sign",
-          "sanskrit",
-          "moon_house",
-          "tone",
+          "name",
           "headline",
-          "chandrashtama",
-          "reading",
+          "tone",
+          "moon_house",
+          "areas",
           "moon_moves",
-          "background"
+          "planets"
         ],
-        "title": "SignReading",
+        "title": "SignHoroscope",
         "type": "object"
       },
       "SkyNow": {
@@ -3602,6 +3712,67 @@
         "summary": "Ready"
       }
     },
+    "/api/horoscope/{system}": {
+      "get": {
+        "description": "The daily horoscope for all twelve signs: ``vedic`` (Moon sign, sidereal, Chandra\ngochara) or ``western`` (Sun sign, tropical, solar houses and aspects); two separate\nmethods (docs/specs/daily-horoscope.md). ``date`` defaults to today in India; from\nyesterday to a week ahead.",
+        "operationId": "horoscope_api_horoscope__system__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "system",
+            "required": true,
+            "schema": {
+              "enum": [
+                "vedic",
+                "western"
+              ],
+              "title": "System",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyHoroscope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Horoscope"
+      }
+    },
     "/api/orders": {
       "post": {
         "operationId": "place_order_api_orders_post",
@@ -4120,54 +4291,6 @@
           }
         },
         "summary": "Products"
-      }
-    },
-    "/api/rashiphal": {
-      "get": {
-        "description": "The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);\nfrom yesterday to a week ahead.",
-        "operationId": "rashiphal_api_rashiphal_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "date",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "date",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Date"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DailyRashiphal"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Rashiphal"
       }
     },
     "/api/sky": {

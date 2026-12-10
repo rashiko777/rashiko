@@ -41,15 +41,19 @@ export async function getProducts(): Promise<Product[]> {
   return products ?? [];
 }
 
-export type Rashiphal = components["schemas"]["DailyRashiphal"];
+export type Horoscope = components["schemas"]["DailyHoroscope"];
+export type SignHoroscope = components["schemas"]["SignHoroscope"];
+export type HoroscopeSystem = "vedic" | "western";
 export type Panchang = components["schemas"]["DailyPanchang"];
 
 /** New Delhi: the panchang shown before a visitor picks their own city. */
 export const DEFAULT_PANCHANG_PLACE = 1261481;
 
-export async function getRashiphal(): Promise<Rashiphal | null> {
-  "use cache"; // the API works each day out once; a new day shows within minutes
-  const day = await getJson<Rashiphal>("/api/rashiphal");
+/** Today's horoscope for all twelve signs. The API works each day out once; a new day shows
+ * within minutes of midnight in India. */
+export async function getHoroscope(system: HoroscopeSystem): Promise<Horoscope | null> {
+  "use cache";
+  const day = await getJson<Horoscope>(`/api/horoscope/${system}`);
   cacheFor(day);
   return day;
 }

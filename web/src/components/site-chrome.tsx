@@ -46,7 +46,8 @@ export function SiteFooter() {
         <nav aria-label="Free tools and reports" className="flex flex-col gap-2.5">
           <p className="mb-1 font-display text-lg text-gold">Free tools and reports</p>
           <Link href="/preview" className="hover:text-gold">Free chart</Link>
-          <Link href="/rashiphal" className="hover:text-gold">Daily rashiphal</Link>
+          <Link href="/rashiphal" className="hover:text-gold">Daily rashiphal (Vedic)</Link>
+          <Link href="/horoscope" className="hover:text-gold">Daily horoscope (Western)</Link>
           <Link href="/panchang" className="hover:text-gold">Panchang and Rahu Kaal</Link>
           <Link href="/milan" className="hover:text-gold">Guna milan</Link>
           <Link href="/order?product=janma-kundli" className="hover:text-gold">Janma Kundli</Link>

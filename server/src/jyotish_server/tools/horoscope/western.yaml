@@ -1,0 +1,131 @@
+# Western Sun sign horoscope texts (docs/specs/daily-horoscope.md §4.4): tropical zodiac, solar
+# houses (counted from the Sun sign), aspects, retrogrades and lunar phases. Drafts for review.
+houses:
+  1: self and appearance
+  2: money and possessions
+  3: communication and short trips
+  4: home and family
+  5: romance, creativity and fun
+  6: work and wellbeing
+  7: partnerships
+  8: shared money and intimacy
+  9: travel and learning
+  10: career and reputation
+  11: friends and hopes
+  12: rest and reflection
+areas:
+  general:
+    1: The Moon is in your sign, putting you and your needs first. Feelings run stronger and others notice you more; trust your instincts.
+    2: The Moon in your 2nd house turns your mind to money, possessions and what you value. A practical, settling day.
+    3: The Moon in your 3rd house brings messages, conversations and short trips. Your mind is quick and curious.
+    4: The Moon in your 4th house draws you home. Time with family and a quiet evening restore you.
+    5: The Moon in your 5th house brings play, romance and creativity. Do something just for the joy of it.
+    6: The Moon in your 6th house favours routines, health and getting through your to-do list.
+    7: The Moon in your 7th house puts other people at the centre. Partners and close friends need your attention.
+    8: The Moon in your 8th house deepens feelings and brings shared money and private matters to the surface.
+    9: 'The Moon in your 9th house makes you restless for something bigger: travel, study or a new point of view.'
+    10: The Moon in your 10th house puts your work and reputation in the spotlight. Others see what you do.
+    11: The Moon in your 11th house brings friends, groups and hopes for the future into focus.
+    12: The Moon in your 12th house asks for rest and reflection. Slow down, recharge and let things settle.
+  career:
+    1: You make a strong personal impression; put yourself forward and show what you can do.
+    2: Focus on work that pays and on valuing your skills properly. A good day to discuss pay or prices.
+    3: Emails, calls and meetings fill the day. Communicate clearly and follow up loose ends.
+    4: Working from home or behind the scenes suits you. Let public matters wait if you can.
+    5: Creative ideas come easily; bring some fun to your work and pitch something original.
+    6: A productive day for detailed work, organising and helping colleagues. Small improvements count.
+    7: Collaboration works better than going it alone. Good for meetings, contracts and client work.
+    8: Look into budgets, shared resources and research. Discretion serves you well.
+    9: 'Think big: learning, planning, publishing and dealing with people far away are favoured.'
+    10: Your work is visible today. A good day to take the lead, meet those in charge and aim high.
+    11: Teamwork and networking open doors. Share your plans with people who can help.
+    12: Finish what is pending and work quietly in the background; this is not a day for the spotlight.
+  finance:
+    1: Spending on yourself is tempting; enjoy it within your means.
+    2: A good day to review your budget, your savings and what things are really worth to you.
+    3: Compare prices and read the small print before you buy; small deals go well.
+    4: Home and family expenses come up. Spend on comfort, but keep an eye on the total.
+    5: Fun can be costly. Enjoy yourself, but avoid gambles and speculative buys.
+    6: Sort out bills, paperwork and everyday spending; practical money tasks go smoothly.
+    7: Joint money and agreements with others need attention. Be fair and clear about who pays for what.
+    8: Loans, taxes, insurance and shared money come up. A good day to settle accounts; avoid risky borrowing.
+    9: Travel or study may cost more than planned; plan ahead and keep a margin.
+    10: Money linked to your career is in focus. Ask for what you have earned.
+    11: Plans with friends may affect your spending; money set aside for future goals is well spent.
+    12: Money can slip away unnoticed. Check subscriptions and hidden costs, and avoid impulse buys.
+  relationships:
+    1: You are magnetic today; let others see how you feel and take the first step.
+    2: Show love in practical ways. Shared comforts matter more than grand gestures.
+    3: Talk things through; a message or a chat clears the air. Good for flirting and catching up.
+    4: Family and home life are at the centre. Cosy time together restores closeness.
+    5: Romance and fun are highlighted. Plan a date or do something playful together.
+    6: Small acts of care say more than words. Help someone without being asked.
+    7: Partners are the focus; listen as much as you talk and meet them halfway.
+    8: Feelings run deep. Honest, private conversations bring you closer; let go of jealousy.
+    9: Share a new experience or idea with someone special; a change of scene helps.
+    10: Your public and private lives meet; make time for loved ones despite work.
+    11: Friends are good company and good support; a get-together lifts your mood.
+    12: You may need space. Quiet time, together or alone, is better than drama.
+  health:
+    1: Your energy is up; a good day to start a new habit.
+    2: Comfort food tempts you; enjoy it in moderation and get some fresh air.
+    3: Walking, cycling and getting about suit you; a busy mind needs breaks.
+    4: Rest at home recharges you. Eat well and get to bed early.
+    5: Exercise you enjoy, like dancing or sport, does you the most good.
+    6: 'The best day to improve your routine: food, exercise and sleep.'
+    7: Exercising with a friend or partner keeps you motivated; balance giving with resting.
+    8: Emotions can show up in your body; release tension with exercise or deep rest.
+    9: Get outdoors and try something new; your body likes variety today.
+    10: Don't let work crowd out meals and breaks; pace yourself.
+    11: Group activities and team sports lift your energy.
+    12: Low energy is a sign to rest. Sleep, quiet and time alone restore you.
+aspects:
+  Sun:
+    harmonious: confidence is high and things go your way.
+    tense: ego clashes and pressure; pace yourself.
+    conjunction: the spotlight is on you and vitality is strong.
+  Mercury:
+    harmonious: conversations, paperwork and decisions flow easily.
+    tense: misunderstandings and crossed wires; double-check the details.
+    conjunction: your mind is sharp and you are heard.
+  Venus:
+    harmonious: warmth and generosity flow more easily.
+    tense: indulgence or friction in love and money; keep a balance.
+    conjunction: charm, affection and pleasures come your way.
+  Mars:
+    harmonious: drive and courage help you get things done.
+    tense: tempers flare and haste causes mistakes; slow down.
+    conjunction: energy and determination are high; channel them well.
+  Jupiter:
+    harmonious: luck and opportunity are on your side.
+    tense: overdoing it is the risk; don't overpromise or overspend.
+    conjunction: growth and optimism; a lucky period for you.
+  Saturn:
+    harmonious: steady effort brings lasting results.
+    tense: delays and responsibilities weigh on you; be patient.
+    conjunction: a serious, testing period that rewards discipline.
+  Uranus:
+    harmonious: welcome surprises and fresh ideas.
+    tense: sudden changes unsettle plans; stay flexible.
+    conjunction: change and the urge for freedom.
+  Neptune:
+    harmonious: intuition and imagination are strong.
+    tense: confusion or wishful thinking; check the facts.
+    conjunction: you feel dreamy and sensitive; trust, but verify.
+  Pluto:
+    harmonious: deep, lasting change you can steer.
+    tense: power struggles; don't force things.
+    conjunction: a time of deep transformation.
+retrograde:
+  Mercury: 'Mercury is retrograde: recheck messages, plans and contracts, and allow for delays.'
+  Venus: 'Venus is retrograde: rethink spending and relationships rather than rushing into new ones.'
+  Mars: 'Mars is retrograde: energy turns inward; finish old tasks rather than start fights or new ventures.'
+phases:
+  new moon: 'A new moon: a time for fresh intentions.'
+  waxing crescent: 'A waxing crescent Moon: build on new beginnings.'
+  first quarter: 'A first-quarter Moon: act, and push through obstacles.'
+  waxing gibbous: 'A waxing gibbous Moon: refine and adjust.'
+  full moon: 'A full moon: feelings and results come to a head.'
+  waning gibbous: 'A waning gibbous Moon: share what you have learned.'
+  last quarter: 'A last-quarter Moon: let go of what doesn''t work.'
+  waning crescent: 'A waning crescent Moon: rest and close the cycle.'

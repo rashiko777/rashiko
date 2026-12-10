@@ -47,6 +47,21 @@ class Graha(StrEnum):
     KETU = "Ketu"
 
 
+class WesternBody(StrEnum):
+    """The ten bodies of Western astrology (tropical zodiac): no nodes, with the outer planets."""
+
+    SUN = "Sun"
+    MOON = "Moon"
+    MERCURY = "Mercury"
+    VENUS = "Venus"
+    MARS = "Mars"
+    JUPITER = "Jupiter"
+    SATURN = "Saturn"
+    URANUS = "Uranus"
+    NEPTUNE = "Neptune"
+    PLUTO = "Pluto"
+
+
 _RASHI_NAMES: tuple[tuple[str, str, str], ...] = (
     # (English, Sanskrit, Jagannatha Hora abbreviation)
     ("Aries", "Mesha", "Ar"),

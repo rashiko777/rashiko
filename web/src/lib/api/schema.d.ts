@@ -541,6 +541,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/horoscope/{system}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Horoscope
+         * @description The daily horoscope for all twelve signs: ``vedic`` (Moon sign, sidereal, Chandra
+         *     gochara) or ``western`` (Sun sign, tropical, solar houses and aspects); two separate
+         *     methods (docs/specs/daily-horoscope.md). ``date`` defaults to today in India; from
+         *     yesterday to a week ahead.
+         */
+        get: operations["horoscope_api_horoscope__system__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders": {
         parameters: {
             query?: never;
@@ -732,27 +755,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/rashiphal": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Rashiphal
-         * @description The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);
-         *     from yesterday to a week ahead.
-         */
-        get: operations["rashiphal_api_rashiphal_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/sky": {
         parameters: {
             query?: never;
@@ -831,6 +833,27 @@ export interface components {
              * Format: email
              */
             email: string;
+        };
+        /** Area */
+        Area: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "general" | "career" | "finance" | "relationships" | "health";
+            /** Score */
+            score: number;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
+            /** Why */
+            why: string[];
         };
         /** Background */
         Background: {
@@ -996,6 +1019,27 @@ export interface components {
             /** Status Token */
             status_token: string;
         };
+        /** DailyHoroscope */
+        DailyHoroscope: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            /** Reference */
+            reference: string;
+            /** Signs */
+            signs: components["schemas"]["SignHoroscope"][];
+            /** Sky */
+            sky: string[];
+            /**
+             * System
+             * @enum {string}
+             */
+            system: "vedic" | "western";
+        };
         /** DailyPanchang */
         DailyPanchang: {
             abhijit: components["schemas"]["Period"];
@@ -1031,26 +1075,6 @@ export interface components {
             yamaganda: components["schemas"]["Period"];
             /** Yoga */
             yoga: components["schemas"]["Limb"][];
-        };
-        /** DailyRashiphal */
-        DailyRashiphal: {
-            /**
-             * Date
-             * Format: date
-             */
-            date: string;
-            /** Date Label */
-            date_label: string;
-            /** Moon Sign */
-            moon_sign: string;
-            /** Nakshatra */
-            nakshatra: string;
-            /** Place */
-            place: string;
-            /** Signs */
-            signs: components["schemas"]["SignReading"][];
-            /** Tithi */
-            tithi: string;
         };
         /** DeletionRequestIn */
         DeletionRequestIn: {
@@ -1421,6 +1445,19 @@ export interface components {
             /** Timezone */
             timezone: string;
         };
+        /** PlanetRow */
+        PlanetRow: {
+            /** Body */
+            body: string;
+            /** House */
+            house: number;
+            /** Retrograde */
+            retrograde: boolean;
+            /** Sign */
+            sign: string;
+            /** Status */
+            status: string;
+        };
         /** Preview */
         Preview: {
             /** Chart Id */
@@ -1624,22 +1661,32 @@ export interface components {
             /** Version */
             version: number;
         };
-        /** SignReading */
-        SignReading: {
-            /** Background */
+        /** SignHoroscope */
+        SignHoroscope: {
+            /** Areas */
+            areas: components["schemas"]["Area"][];
+            /**
+             * Background
+             * @default []
+             */
             background: components["schemas"]["Background"][];
-            /** Chandrashtama */
+            /**
+             * Chandrashtama
+             * @default false
+             */
             chandrashtama: boolean;
+            /** Dates */
+            dates?: string | null;
             /** Headline */
             headline: string;
             /** Moon House */
             moon_house: number;
             /** Moon Moves */
             moon_moves: string | null;
-            /** Reading */
-            reading: string;
-            /** Sanskrit */
-            sanskrit: string;
+            /** Name */
+            name: string;
+            /** Planets */
+            planets: components["schemas"]["PlanetRow"][];
             /** Sign */
             sign: string;
             /** Slug */
@@ -2630,6 +2677,39 @@ export interface operations {
             };
         };
     };
+    horoscope_api_horoscope__system__get: {
+        parameters: {
+            query?: {
+                date?: string | null;
+            };
+            header?: never;
+            path: {
+                system: "vedic" | "western";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyHoroscope"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     place_order_api_orders_post: {
         parameters: {
             query?: never;
@@ -2979,37 +3059,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductOut"][];
-                };
-            };
-        };
-    };
-    rashiphal_api_rashiphal_get: {
-        parameters: {
-            query?: {
-                date?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DailyRashiphal"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

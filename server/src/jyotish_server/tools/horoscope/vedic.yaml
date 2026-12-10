@@ -1,0 +1,160 @@
+# Vedic Moon sign horoscope texts (docs/specs/daily-horoscope.md §3.5). Drafts from Narasimha Rao,
+# Vedic Astrology: An Integrated Approach, tables 53-59, for review. Keys are houses from the janma rashi.
+areas:
+  career:
+    1: You come across well and others respond to your ideas. A good day to present work, meet people and take a visible role; keep plans realistic.
+    2: Work may feel slow, with small obstacles in getting things approved. Stick to routine tasks and don't promise more than you can deliver.
+    3: Effort pays off today. Good for calls, short trips, pitches and taking the initiative on something you have put off.
+    4: Concentration may be patchy and colleagues harder to read. Keep to familiar work and leave big decisions about your job for another day.
+    5: Plans may not land as hoped and results can disappoint. Review rather than launch, and don't take setbacks personally.
+    6: A productive day for clearing backlogs, solving problems and handling competition. Steady work gets noticed.
+    7: Meetings, negotiations and partnerships go well. A good day to agree terms, meet clients and work with others.
+    8: Not a day to start important work, sign agreements or confront anyone. Finish what is in hand, double-check details and keep a low profile.
+    9: Your mind may wander and support from seniors may be slow to come. Plan and study rather than push for results.
+    10: 'One of the best days for work: effort is recognised and authority is with you. Present, decide and ask for what you need.'
+    11: Gains and help from colleagues and contacts come easily. A good day to follow up, network and close what is pending.
+    12: Energy is lower and work can feel thankless. Handle background tasks, tidy up and avoid commitments you may regret.
+  finance:
+    1: A comfortable day for money if you keep to your budget; plan rather than splurge.
+    2: Money can slip away in small ways today. Avoid lending, impulse buying and hasty financial decisions.
+    3: Gains through your own effort are favoured. Good for selling, small deals and collecting what is owed to you.
+    4: Household expenses may need attention. Keep to essentials and postpone big purchases, especially for the home or a vehicle.
+    5: Avoid speculation and risky investments today; expected returns may disappoint.
+    6: A good day to settle debts, recover money and sort out paperwork. Careful handling brings results.
+    7: Shared money and dealings with partners or clients go smoothly. Fair agreements made today tend to work out.
+    8: Avoid big purchases, investments, loans and lending today. Losses come from haste; check every figure twice.
+    9: Expected money may be delayed. Review your plans and give generously if you can, but take no financial risks.
+    10: Favourable for earnings and decisions linked to your work. Ask for what is due to you.
+    11: 'One of the best days for gains: income, returns and help from friends or elder siblings are favoured.'
+    12: Expenses rise easily today. Track your spending and avoid buying on impulse; money spent on others or on a good cause is well spent.
+  relationships:
+    1: You feel at ease with yourself, and that makes you easy company. A good day for time with the people you love.
+    2: Words can land harder than you mean. Speak gently with family and avoid arguments over money.
+    3: 'A good day for reaching out: call your brothers and sisters, meet friends and make plans together.'
+    4: Moods at home may be unsettled. Be patient with family and don't read too much into small things.
+    5: Feelings are easily hurt today, and hopes of a partner or children may not be met. Keep things light.
+    6: Relationships run smoothly when you are helpful and practical. A good day to clear up a misunderstanding.
+    7: 'Partnership is favoured: time with your spouse or partner, meeting new people and social plans all go well.'
+    8: Misunderstandings come easily today. Avoid serious conversations and arguments; give others, and yourself, some space.
+    9: You may feel unsupported or distant from people you rely on. Respect for elders and patience help; don't force decisions.
+    10: You are respected and listened to. A good day for family decisions and for being someone others can rely on.
+    11: Friends and well-wishers are close and helpful. A good day for gatherings and for asking for support.
+    12: You may want time to yourself, and that is fine. Avoid saying hurtful things when you are tired.
+  health:
+    1: You feel well in body and mind. Keep a balanced routine and enjoy the good energy.
+    2: Watch what you eat and drink; small upsets of the throat, teeth or eyes are possible. Eat simply.
+    3: Energy and stamina are good. A good day for exercise and time outdoors.
+    4: Restlessness or poor sleep may show. Look after your digestion, rest well and don't overwork.
+    5: Low spirits may sap your energy. Go easy on yourself, eat on time and keep stress in check.
+    6: 'Good for health: your resilience is high, and it is a good day to start or keep a healthy routine.'
+    7: Generally good health; enjoy shared meals, in moderation.
+    8: Energy and resistance are lower. Avoid strain, risks and late nights; drive carefully and rest more than usual.
+    9: Mental unease can tire you. A gentle routine, prayer or meditation and fresh air help.
+    10: Energy is good and steady. Keep your routine and don't let work eat into rest.
+    11: A day of good health and spirits. Enjoy it, and keep to your usual routine.
+    12: Tiredness and small injuries are more likely. Sleep well, take care when travelling and don't overspend your energy.
+planets:
+  Sun:
+    1: a tiring, restless stretch; money and comfort need care.
+    2: spending and small worries; take care of your eyes and your words.
+    3: courage and good health; effort succeeds.
+    4: friction at home and over standing; keep your temper.
+    5: lower vitality and some opposition; go steadily.
+    6: success over rivals and good health.
+    7: travel and fatigue; go easy on partners.
+    8: health and family need care; avoid strain.
+    9: worries and obstacles in plans; be patient with elders.
+    10: success, recognition and gains at work.
+    11: prosperity, good health and honours.
+    12: expenses and losses; spend carefully.
+  Mars:
+    1: irritability and fatigue; avoid haste.
+    2: quarrels and losses through haste; guard your words and your money.
+    3: courage, drive and gains.
+    4: home and health need care; tempers run high.
+    5: friction with rivals and worry over children.
+    6: you overcome opposition; energy and success.
+    7: arguments with partners come easily; keep calm.
+    8: accidents and worries are possible; take care.
+    9: setbacks and losses; avoid confrontations.
+    10: pressure and changes at work; use your energy carefully.
+    11: gains, authority and a good name.
+    12: expenses and disputes; rest and avoid risks.
+  Mercury:
+    1: poor advice and disputes; check before deciding.
+    2: success with money and words.
+    3: scattered plans and trouble with officials; stay focused.
+    4: gains and harmony in the family.
+    5: tension with partner and children; speak kindly.
+    6: recognition and success through skill.
+    7: arguments and unease; think before you speak.
+    8: unexpected success and gains.
+    9: worry and obstacles in plans.
+    10: money, success and harmony at home.
+    11: gains, happiness and good news.
+    12: minor illness and disharmony; rest your mind.
+  Jupiter:
+    1: restless, with money and judgement needing care.
+    2: happiness, family harmony and success.
+    3: obstacles and changes of position; persevere.
+    4: troubles and setbacks at home; stay steady.
+    5: wisdom, prosperity and good news about children.
+    6: worry and opposition; keep faith and keep working.
+    7: health, happiness and well-being in partnership.
+    8: a heavier time for health and peace of mind; go carefully.
+    9: success, fortune and good luck.
+    10: career and money need care; avoid risks.
+    11: recovery, gains and happiness.
+    12: expenses and a loss of standing; act with integrity.
+  Venus:
+    1: comforts, pleasure and good spirits.
+    2: money, good fortune and enjoyment.
+    3: respect, wealth and good spirits.
+    4: comfort at home and prosperity.
+    5: recognition and a good name.
+    6: quarrels and a dented reputation; be tactful.
+    7: strain in relationships; avoid excess.
+    8: comforts and gains, with some worry.
+    9: fortune, comforts and harmony in marriage.
+    10: awkward moments and some embarrassment; be discreet.
+    11: gains, comforts and prosperity.
+    12: new friends, pleasures and gains.
+  Saturn:
+    1: pressure, worry and tiredness; patience is needed.
+    2: strain on money and health; spend wisely.
+    3: health, wealth and success through steady work.
+    4: trouble at home and with digestion; keep steady.
+    5: worries about children and quarrels; avoid hasty words.
+    6: freedom from illness and rivals; success.
+    7: strain in partnership and with officials.
+    8: a hard, slow stretch for health and standing; go carefully.
+    9: obstacles and fatigue; keep to your duties.
+    10: pressure and changes at work; work steadily.
+    11: gains, success and steady income.
+    12: expenses, tiredness and low spirits; rest and simplify.
+  Rahu:
+    1: confusion and restlessness; keep to what you know.
+    2: unsettled finances and speech; be cautious.
+    3: courage and unconventional gains.
+    4: unease at home; avoid hasty moves.
+    5: muddled judgement; avoid speculation.
+    6: victory over rivals and obstacles.
+    7: misunderstandings with partners; be clear.
+    8: sudden setbacks and worry; go carefully.
+    9: doubts and obstacles; stay grounded.
+    10: unexpected changes at work; stay steady.
+    11: gains, often from unexpected quarters.
+    12: expenses and restlessness; rest well.
+  Ketu:
+    1: detachment and low energy; look after yourself.
+    2: losses and harsh words; be careful.
+    3: courage and success in effort.
+    4: unease at home; be patient.
+    5: disappointment and worry; keep perspective.
+    6: you overcome obstacles and illness.
+    7: distance in partnership; be patient.
+    8: sudden worries; take care of your health.
+    9: obstacles and doubt; keep faith.
+    10: uncertainty at work; stay focused.
+    11: gains and wishes fulfilled.
+    12: detachment and expenses; good for spiritual practice.

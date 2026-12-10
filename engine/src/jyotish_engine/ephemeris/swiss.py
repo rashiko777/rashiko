@@ -23,7 +23,7 @@ from typing import Final
 
 import swisseph as swe
 
-from jyotish_engine.domain import Graha, normalize_degrees
+from jyotish_engine.domain import Graha, WesternBody, normalize_degrees
 from jyotish_engine.ephemeris import Angles, BodyPosition
 from jyotish_engine.profile import (
     Ayanamsa,
@@ -57,6 +57,18 @@ _PLANET_BODY: Final[dict[Graha, int]] = {
     Graha.JUPITER: swe.JUPITER,
     Graha.VENUS: swe.VENUS,
     Graha.SATURN: swe.SATURN,
+}
+_WESTERN_BODY: Final[dict[WesternBody, int]] = {
+    WesternBody.SUN: swe.SUN,
+    WesternBody.MOON: swe.MOON,
+    WesternBody.MERCURY: swe.MERCURY,
+    WesternBody.VENUS: swe.VENUS,
+    WesternBody.MARS: swe.MARS,
+    WesternBody.JUPITER: swe.JUPITER,
+    WesternBody.SATURN: swe.SATURN,
+    WesternBody.URANUS: swe.URANUS,
+    WesternBody.NEPTUNE: swe.NEPTUNE,
+    WesternBody.PLUTO: swe.PLUTO,
 }
 _POSITION_FLAGS: Final[dict[PositionType, int]] = {
     PositionType.TRUE: swe.FLG_TRUEPOS | swe.FLG_NONUT,
@@ -153,6 +165,22 @@ class SwissEphemeris:
         with _LOCK:
             self._activate(profile)
             return self._body_locked(jd_ut, graha, profile)
+
+    def tropical_positions(self, jd_ut: float) -> dict[WesternBody, BodyPosition]:
+        """Western astrology's positions: tropical, apparent (aberration, light time, nutation),
+        geocentric. No ayanamsa and no sidereal mode."""
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED
+        with _LOCK:
+            if getattr(_thread_state, "path", None) != self._path:
+                swe.set_ephe_path(self._path)
+                _thread_state.path = self._path
+            result = {}
+            for body, number in _WESTERN_BODY.items():
+                lon, lat, _dist, speed, *_ = self._calc(jd_ut, number, flags, body.value)
+                result[body] = BodyPosition(
+                    longitude=normalize_degrees(lon), latitude=lat, speed=speed
+                )
+            return result
 
     def ayanamsa(self, jd_ut: float, profile: CalculationProfile) -> float:
         with _LOCK:

@@ -6,7 +6,7 @@ Run locally with ``make api`` (http://127.0.0.1:8000/docs for the interactive do
 import datetime as dt
 import uuid
 from collections import OrderedDict
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import structlog
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
@@ -66,9 +66,11 @@ from jyotish_server.studio.changes import StudioError
 from jyotish_server.studio.routes import blocks_router, releases_router
 from jyotish_server.studio.routes import router as studio_router
 from jyotish_server.support.routes import router as support_router
+from jyotish_server.tools.horoscope.common import DailyHoroscope
+from jyotish_server.tools.horoscope.vedic import vedic_horoscope
+from jyotish_server.tools.horoscope.western import western_horoscope
 from jyotish_server.tools.milan import MilanRequest, MilanScore, guna_milan
 from jyotish_server.tools.panchang import DailyPanchang, PanchangError, daily_panchang
-from jyotish_server.tools.rashiphal import DailyRashiphal, daily_rashiphal
 
 log = structlog.get_logger()
 
@@ -174,8 +176,8 @@ async def _panchang_error(_request: Request, exc: Exception) -> JSONResponse:
     return _error("not_calculable", str(exc).capitalize() + ".", 422)
 
 
-_RASHIPHAL: OrderedDict[tuple[dt.date, str], DailyRashiphal] = OrderedDict()
-"""Each day's rashiphal per rule release, worked out once (the last few days are kept)."""
+_HOROSCOPES: OrderedDict[tuple[str, dt.date, str], DailyHoroscope] = OrderedDict()
+"""Each day's horoscope per system and rule release, worked out once (recent days are kept)."""
 
 
 async def _signature_error(_request: Request, _exc: Exception) -> JSONResponse:
@@ -313,24 +315,38 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             profile=svc.profile,
         )
 
-    @app.get("/api/rashiphal")
-    def rashiphal(svc: Svc, db: Db, date: dt.date | None = None) -> DailyRashiphal:
-        """The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);
-        from yesterday to a week ahead."""
+    @app.get("/api/horoscope/{system}")
+    def horoscope(
+        svc: Svc, db: Db, system: Literal["vedic", "western"], date: dt.date | None = None
+    ) -> DailyHoroscope:
+        """The daily horoscope for all twelve signs: ``vedic`` (Moon sign, sidereal, Chandra
+        gochara) or ``western`` (Sun sign, tropical, solar houses and aspects); two separate
+        methods (docs/specs/daily-horoscope.md). ``date`` defaults to today in India; from
+        yesterday to a week ahead."""
         sky = svc.catalog.sky_place
         today = svc.clock().astimezone(load_zone(sky.timezone)).date()
         day = date or today
         if not today - dt.timedelta(days=1) <= day <= today + dt.timedelta(days=7):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
         rules = svc.rule_sets(db)
-        key = (day, rules.version)
-        if key not in _RASHIPHAL:
-            _RASHIPHAL[key] = daily_rashiphal(
-                day, place=sky, ephemeris=svc.ephemeris, profile=svc.profile, texts=rules.texts
+        key = (system, day, rules.version)
+        if key not in _HOROSCOPES:
+            _HOROSCOPES[key] = (
+                vedic_horoscope(
+                    day, place=sky, ephemeris=svc.ephemeris, profile=svc.profile, texts=rules.texts
+                )
+                if system == "vedic"
+                else western_horoscope(
+                    day,
+                    place=sky,
+                    ephemeris=svc.ephemeris,
+                    tropical=svc.ephemeris,
+                    profile=svc.profile,
+                )
             )
-            while len(_RASHIPHAL) > 16:
-                _RASHIPHAL.popitem(last=False)
-        return _RASHIPHAL[key]
+            while len(_HOROSCOPES) > 32:
+                _HOROSCOPES.popitem(last=False)
+        return _HOROSCOPES[key]
 
     @app.post("/api/tools/milan", dependencies=[Depends(rate_limited("milan"))])
     def milan(svc: Svc, db: Db, body: MilanRequest) -> MilanScore:
