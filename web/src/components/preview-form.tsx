@@ -144,7 +144,6 @@ export function PreviewForm() {
                 ["Lagna (ascendant)", preview.lagna],
                 ["Moon sign (rashi)", preview.moon_sign],
                 ["Birth nakshatra", preview.moon_nakshatra],
-                ["Sun sign", preview.sun_sign],
                 ["Running now", preview.dasha ? `${preview.dasha.mahadasha} mahadasha, ${preview.dasha.antardasha} antardasha until ${preview.dasha.until}` : "Not available"],
               ].map(([term, value]) => (
                 <div key={term} className="border-b border-rule pb-3">
@@ -169,6 +168,24 @@ export function PreviewForm() {
               </Link>
             </div>
           </div>
+        </section>
+      )}
+      {preview && preview.details.length > 0 && (
+        <section aria-labelledby="signs-heading" className="lg:col-span-2">
+          <h2 id="signs-heading" className="font-display text-3xl font-bold">Know your signs</h2>
+          <dl className="mt-6 grid gap-x-8 gap-y-5 rounded-xl border border-gold-soft bg-white/70 p-6 sm:grid-cols-2 lg:grid-cols-3">
+            {preview.details.map((d) => (
+              <div key={d.label}>
+                <dt className="text-sm text-slate">{d.label}</dt>
+                <dd className="mt-0.5 text-[17px] font-semibold text-ink">{d.value}</dd>
+                {d.note && <dd className="mt-1 text-[13px] leading-snug text-slate">{d.note}</dd>}
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[15px] text-slate">
+            Your Moon sign is the one to follow in the{" "}
+            <Link href={`/rashiphal#${preview.moon_sign.toLowerCase()}`} className="text-ink underline underline-offset-4">daily rashiphal</Link>.
+          </p>
         </section>
       )}
       {preview && preview.personality.length > 0 && (

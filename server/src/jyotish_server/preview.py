@@ -27,6 +27,7 @@ from jyotish_server.reports.chapters import passage
 from jyotish_server.reports.config import KundliConfig
 from jyotish_server.reports.methodology import methodology
 from jyotish_server.sky import SKY_STYLE
+from jyotish_server.tools.signs import Detail, sign_details
 
 
 class PreviewRequest(BaseModel):
@@ -83,6 +84,8 @@ class ChartPreview(BaseModel):
     dasha: PreviewDasha | None
     personality: tuple[Reading, ...]
     """Lagna, Moon sign and Moon nakshatra, in that order (whatever the rule set provides)."""
+    details: tuple[Detail, ...] = ()
+    """'Know your signs': Moon sign, nakshatra, name letters, Sun signs, Manglik, Sade Sati..."""
     svg: str
 
 
@@ -113,13 +116,13 @@ def build_preview(
     if place is None:
         raise OrderError("unknown_place", "Please choose the birth place from the list.")
     birth = check_birth(request.birth_date, request.birth_time, request.fold, place, now)
-    facts = build_chart_facts(birth, profile, ephemeris, as_of=now)
+    facts = build_chart_facts(birth, profile, ephemeris, as_of=now, with_transits=True)
     planets = facts.planet_table.planets
     moon = planets[Graha.MOON]
     current = facts.vimshottari.current
     dasha = None
+    zone = load_zone(place.timezone)
     if len(current) >= 2:
-        zone = load_zone(place.timezone)
         dasha = PreviewDasha(
             mahadasha=current[0].lord.value,
             antardasha=current[1].lord.value,
@@ -135,6 +138,7 @@ def build_preview(
         sun_sign=planets[Graha.SUN].rashi.english,
         dasha=dasha,
         personality=_personality(rule_set, facts),
+        details=sign_details(facts, now, zone),
         svg=draw(chart_data(facts, title="Rasi (D1)"), SKY_STYLE),
     )
 

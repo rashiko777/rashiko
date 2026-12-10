@@ -1,0 +1,17 @@
+id: transit-moon-9
+version: 1
+name: Moon transiting the 9th sign from the Moon
+kind: transit
+source:
+  text: Phaladeepika
+  chapter: "Results of transits (gochara) (chapter number to be verified)"
+  note: >-
+    The Moon's daily transit counted from the Moon's sign at birth, as gochara is traditionally
+    read; used for the daily rashiphal.
+when:
+  block: always
+effect:
+  domains: [personality]
+  polarity: mixed
+  strength: weak
+text: transit-moon-9

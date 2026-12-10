@@ -3,7 +3,9 @@
 Run locally with ``make api`` (http://127.0.0.1:8000/docs for the interactive documentation).
 """
 
+import datetime as dt
 import uuid
+from collections import OrderedDict
 from typing import Annotated, Any
 
 import structlog
@@ -14,6 +16,7 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import text
 
+from jyotish_engine.chrono import load_zone
 from jyotish_server.admin_auth import COOKIE, SESSION_VALID, Admin
 from jyotish_server.api.deps import (
     Db,
@@ -23,7 +26,7 @@ from jyotish_server.api.deps import (
     current_admin,
 )
 from jyotish_server.api.ratelimit import RateLimitedError, rate_limited
-from jyotish_server.db import make_engine
+from jyotish_server.db import Place, make_engine
 from jyotish_server.fulfilment import read_report
 from jyotish_server.geo import PlaceResult, search_places
 from jyotish_server.logging import configure_logging
@@ -63,6 +66,9 @@ from jyotish_server.studio.changes import StudioError
 from jyotish_server.studio.routes import blocks_router, releases_router
 from jyotish_server.studio.routes import router as studio_router
 from jyotish_server.support.routes import router as support_router
+from jyotish_server.tools.milan import MilanRequest, MilanScore, guna_milan
+from jyotish_server.tools.panchang import DailyPanchang, PanchangError, daily_panchang
+from jyotish_server.tools.rashiphal import DailyRashiphal, daily_rashiphal
 
 log = structlog.get_logger()
 
@@ -164,6 +170,14 @@ async def _rate_limited(_request: Request, exc: Exception) -> JSONResponse:
     return response
 
 
+async def _panchang_error(_request: Request, exc: Exception) -> JSONResponse:
+    return _error("not_calculable", str(exc).capitalize() + ".", 422)
+
+
+_RASHIPHAL: OrderedDict[tuple[dt.date, str], DailyRashiphal] = OrderedDict()
+"""Each day's rashiphal per rule release, worked out once (the last few days are kept)."""
+
+
 async def _signature_error(_request: Request, _exc: Exception) -> JSONResponse:
     return _error("invalid_signature", "The payment response could not be verified.", 400)
 
@@ -190,6 +204,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
     app.add_exception_handler(StudioError, _studio_error)
     app.add_exception_handler(RateLimitedError, _rate_limited)
     app.add_exception_handler(GatewayError, _gateway_error)
+    app.add_exception_handler(PanchangError, _panchang_error)
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware,
@@ -272,6 +287,55 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
     def sky(svc: Svc) -> SkyNow:
         """The chart of this moment over the catalogue's sky place (home page)."""
         return sky_now(svc.catalog.sky_place, svc.clock(), svc.ephemeris, svc.profile)
+
+    @app.get("/api/panchang", dependencies=[Depends(rate_limited("panchang"))])
+    def panchang(
+        svc: Svc,
+        db: Db,
+        geonames_id: Annotated[int, Query(gt=0)],
+        date: dt.date | None = None,
+    ) -> DailyPanchang:
+        """The day's panchang for a place: the five limbs with their end times, sunrise and
+        sunset, Rahu Kaal, Yamaganda, Gulika and Abhijit. ``date`` defaults to today there."""
+        place = db.get(Place, geonames_id)
+        if place is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown place")
+        day = date or svc.clock().astimezone(load_zone(place.timezone)).date()
+        if not dt.date(1900, 1, 1) <= day <= dt.date(2100, 12, 31):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
+        return daily_panchang(
+            place=place.label,
+            latitude=place.latitude,
+            longitude=place.longitude,
+            timezone=place.timezone,
+            day=day,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+        )
+
+    @app.get("/api/rashiphal")
+    def rashiphal(svc: Svc, db: Db, date: dt.date | None = None) -> DailyRashiphal:
+        """The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);
+        from yesterday to a week ahead."""
+        sky = svc.catalog.sky_place
+        today = svc.clock().astimezone(load_zone(sky.timezone)).date()
+        day = date or today
+        if not today - dt.timedelta(days=1) <= day <= today + dt.timedelta(days=7):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
+        rules = svc.rule_sets(db)
+        key = (day, rules.version)
+        if key not in _RASHIPHAL:
+            _RASHIPHAL[key] = daily_rashiphal(
+                day, place=sky, ephemeris=svc.ephemeris, profile=svc.profile, texts=rules.texts
+            )
+            while len(_RASHIPHAL) > 16:
+                _RASHIPHAL.popitem(last=False)
+        return _RASHIPHAL[key]
+
+    @app.post("/api/tools/milan", dependencies=[Depends(rate_limited("milan"))])
+    def milan(svc: Svc, db: Db, body: MilanRequest) -> MilanScore:
+        """The free guna milan of two birth charts: computed on request, nothing stored."""
+        return guna_milan(db, body, ephemeris=svc.ephemeris, profile=svc.profile, now=svc.clock())
 
     @app.get("/api/places", dependencies=[Depends(rate_limited("places"))])
     def places(

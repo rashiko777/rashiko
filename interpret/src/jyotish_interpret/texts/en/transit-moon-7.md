@@ -1,0 +1,1 @@
+The Moon is in the seventh sign from yours. Partnerships, company and meeting people are favoured today: conversations go well and others are well disposed towards you. A good day for time with your partner, for agreements and for social plans.

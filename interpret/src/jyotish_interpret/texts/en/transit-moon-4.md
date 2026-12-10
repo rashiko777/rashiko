@@ -1,0 +1,1 @@
+The Moon is in the fourth sign from yours. Mood and comfort at home can feel unsettled, and small worries may loom larger than they are. Keep the day unhurried, look after your home and your rest, and leave big decisions for a calmer day.

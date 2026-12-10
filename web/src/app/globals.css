@@ -174,6 +174,7 @@ html {
   fill: #9b2c1c; /* the Lagna */
 }
 
-.zodiac-ring text {
+.zodiac-ring text,
+.zodiac-glyph {
   font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
 }

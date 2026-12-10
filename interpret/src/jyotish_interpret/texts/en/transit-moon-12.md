@@ -1,0 +1,1 @@
+The Moon is in the twelfth sign from yours. Expenses and tiredness can creep up today, and the mind may want to withdraw. Keep spending in check, get enough sleep and give time to quiet, spiritual or charitable things; it is a day to rest rather than to push.

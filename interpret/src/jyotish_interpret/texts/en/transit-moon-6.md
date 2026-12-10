@@ -1,0 +1,1 @@
+The Moon is in the sixth sign from yours, a favourable position. You have the energy to deal with problems, debts and rivals, and health tends to be good. A good day for clearing pending work, routine tasks and anything that needs steady effort.

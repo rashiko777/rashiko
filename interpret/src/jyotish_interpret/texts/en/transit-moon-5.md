@@ -1,0 +1,1 @@
+The Moon is in the fifth sign from yours. The mind can be restless or easily discouraged today, and plans may meet small delays. Go gently with children and with your own expectations; study, quiet creative work and patience suit the day better than risk.

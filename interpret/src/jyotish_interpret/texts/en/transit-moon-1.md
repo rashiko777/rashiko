@@ -1,0 +1,1 @@
+The Moon passes over your own Moon sign today. You tend to feel more like yourself: settled, comfortable and in tune with your own needs. A good day for simple pleasures, good food, rest and time with people you are at ease with.

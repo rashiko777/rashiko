@@ -14,17 +14,27 @@ interface Item {
 }
 
 const KUNDLI = [
-  { label: "Free chart", href: "/preview", note: "Your Rasi chart and dasha, instantly" },
   { label: "Janma Kundli", href: "/order?product=janma-kundli", note: "Your complete Kundli with readings" },
   { label: "Brihat Kundli", href: "/order?product=brihat-kundli", note: "All sixteen divisional charts and more" },
+  { label: "All reports", href: "/#reports", note: "What each report contains" },
+];
+
+const TOOLS = [
+  { label: "Your signs and chart", href: "/preview", note: "Moon sign, nakshatra, name letters, Manglik" },
+  { label: "Daily rashiphal", href: "/rashiphal", note: "Today for your Moon sign" },
+  { label: "Panchang and Rahu Kaal", href: "/panchang", note: "Tithi, nakshatra and timings for any city" },
+  { label: "Guna milan", href: "/milan", note: "Kundli matching score out of 36" },
 ];
 
 const ITEMS: Item[] = [
   { label: "Home", href: "/", current: (p) => p === "/" },
-  { label: "Kundli", href: "/order", children: KUNDLI, current: (p) => p === "/preview" || p.startsWith("/order") },
-  { label: "Reports", href: "/#reports" },
-  { label: "Compatibility", href: "/order?product=kundli-milan" },
-  { label: "How it works", href: "/#how" },
+  { label: "Kundli", href: "/order", children: KUNDLI, current: (p) => p.startsWith("/order") },
+  {
+    label: "Free tools", href: "/preview", children: TOOLS,
+    current: (p) => ["/preview", "/milan"].includes(p),
+  },
+  { label: "Rashiphal", href: "/rashiphal", current: (p) => p === "/rashiphal" },
+  { label: "Panchang", href: "/panchang", current: (p) => p === "/panchang" },
 ];
 
 const link = "text-[15px] text-paper/80 transition-colors hover:text-gold";
@@ -92,17 +102,22 @@ export function MainNav({ cta }: { cta: string }) {
               <path d="M6 6l12 12M18 6 6 18" className="hidden group-open:block" />
             </svg>
           </summary>
-          <div className="absolute top-full right-0 z-30 mt-3 w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-gold/30 bg-ink p-3 shadow-2xl shadow-black/50">
+          <div className="absolute top-full right-0 z-30 mt-3 max-h-[calc(100vh-6rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-gold/30 bg-ink p-3 shadow-2xl shadow-black/50">
             <ul className="space-y-1">
-              {ITEMS.filter((i) => !i.children).slice(0, 1).map((item) => (
-                <li key={item.label}><Link href={item.href} className="block rounded-md px-3 py-2.5 text-paper hover:bg-deep">{item.label}</Link></li>
-              ))}
-              {KUNDLI.map((child) => (
-                <li key={child.href}><Link href={child.href} className="block rounded-md px-3 py-2.5 text-paper hover:bg-deep">{child.label}</Link></li>
-              ))}
-              {ITEMS.filter((i) => !i.children).slice(1).map((item) => (
-                <li key={item.label}><Link href={item.href} className="block rounded-md px-3 py-2.5 text-paper hover:bg-deep">{item.label}</Link></li>
-              ))}
+              {ITEMS.map((item) =>
+                item.children ? (
+                  <li key={item.label} className="pt-2">
+                    <p className="px-3 pb-1 text-xs tracking-wider text-gold/80 uppercase">{item.label}</p>
+                    <ul>
+                      {item.children.map((child) => (
+                        <li key={child.href}><Link href={child.href} className="block rounded-md px-3 py-2.5 text-paper hover:bg-deep">{child.label}</Link></li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li key={item.label}><Link href={item.href} className="block rounded-md px-3 py-2.5 text-paper hover:bg-deep">{item.label}</Link></li>
+                ),
+              )}
             </ul>
             <Link href="/order" className="mt-3 block rounded-md bg-gold px-4 py-3 text-center font-semibold text-ink">
               {cta}

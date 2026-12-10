@@ -634,6 +634,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/panchang": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Panchang
+         * @description The day's panchang for a place: the five limbs with their end times, sunrise and
+         *     sunset, Rahu Kaal, Yamaganda, Gulika and Abhijit. ``date`` defaults to today there.
+         */
+        get: operations["panchang_api_panchang_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/places": {
         parameters: {
             query?: never;
@@ -711,6 +732,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/rashiphal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Rashiphal
+         * @description The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);
+         *     from yesterday to a week ahead.
+         */
+        get: operations["rashiphal_api_rashiphal_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sky": {
         parameters: {
             query?: never;
@@ -725,6 +767,26 @@ export interface paths {
         get: operations["sky_api_sky_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tools/milan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Milan
+         * @description The free guna milan of two birth charts: computed on request, nothing stored.
+         */
+        post: operations["milan_api_tools_milan_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -769,6 +831,34 @@ export interface components {
              * Format: email
              */
             email: string;
+        };
+        /** Background */
+        Background: {
+            /** House */
+            house: number;
+            /** Planet */
+            planet: string;
+            /** Sign */
+            sign: string;
+            /** Text */
+            text: string;
+        };
+        /** BirthIn */
+        BirthIn: {
+            /**
+             * Birth Date
+             * Format: date
+             */
+            birth_date: string;
+            /**
+             * Birth Time
+             * Format: time
+             */
+            birth_time: string;
+            /** Fold */
+            fold?: (0 | 1) | null;
+            /** Geonames Id */
+            geonames_id: number;
         };
         /** BlockSpec */
         BlockSpec: {
@@ -817,6 +907,11 @@ export interface components {
             /** Birth */
             birth: string;
             dasha: components["schemas"]["PreviewDasha"] | null;
+            /**
+             * Details
+             * @default []
+             */
+            details: components["schemas"]["Detail"][];
             /** Lagna */
             lagna: string;
             /** Moon Nakshatra */
@@ -901,6 +996,62 @@ export interface components {
             /** Status Token */
             status_token: string;
         };
+        /** DailyPanchang */
+        DailyPanchang: {
+            abhijit: components["schemas"]["Period"];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            gulika: components["schemas"]["Period"];
+            /** Karana */
+            karana: components["schemas"]["Limb"][];
+            /** Moon Sign */
+            moon_sign: components["schemas"]["Limb"][];
+            /** Nakshatra */
+            nakshatra: components["schemas"]["Limb"][];
+            /** Place */
+            place: string;
+            rahu_kaal: components["schemas"]["Period"];
+            /** Sun Sign */
+            sun_sign: string;
+            /** Sunrise */
+            sunrise: string;
+            /** Sunset */
+            sunset: string;
+            /** Timezone */
+            timezone: string;
+            /** Tithi */
+            tithi: components["schemas"]["Limb"][];
+            /** Vara */
+            vara: string;
+            yamaganda: components["schemas"]["Period"];
+            /** Yoga */
+            yoga: components["schemas"]["Limb"][];
+        };
+        /** DailyRashiphal */
+        DailyRashiphal: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            /** Moon Sign */
+            moon_sign: string;
+            /** Nakshatra */
+            nakshatra: string;
+            /** Place */
+            place: string;
+            /** Signs */
+            signs: components["schemas"]["SignReading"][];
+            /** Tithi */
+            tithi: string;
+        };
         /** DeletionRequestIn */
         DeletionRequestIn: {
             /**
@@ -908,6 +1059,15 @@ export interface components {
              * Format: email
              */
             email: string;
+        };
+        /** Detail */
+        Detail: {
+            /** Label */
+            label: string;
+            /** Note */
+            note?: string | null;
+            /** Value */
+            value: string;
         };
         /**
          * Domain
@@ -965,11 +1125,72 @@ export interface components {
          * @enum {string}
          */
         Kind: "yoga" | "dosha" | "placement" | "period" | "transit";
+        /** KootaOut */
+        KootaOut: {
+            /** About */
+            about: string;
+            /** Bride */
+            bride: string;
+            /** Groom */
+            groom: string;
+            /** Maximum */
+            maximum: number;
+            /** Name */
+            name: string;
+            /** Points */
+            points: number;
+        };
         /** LifeArea */
         LifeArea: {
             domain: components["schemas"]["Domain"];
             /** Title */
             title: string;
+        };
+        /** Limb */
+        Limb: {
+            /** Name */
+            name: string;
+            /** Until */
+            until: string;
+        };
+        /** MilanRequest */
+        MilanRequest: {
+            bride: components["schemas"]["BirthIn"];
+            groom: components["schemas"]["BirthIn"];
+        };
+        /** MilanScore */
+        MilanScore: {
+            /** Band Label */
+            band_label: string;
+            /** Band Text */
+            band_text: string;
+            bride: components["schemas"]["MilanSide"];
+            /** Doshas */
+            doshas: string[];
+            /** Exceptions */
+            exceptions: string[];
+            /** Exceptions Intro */
+            exceptions_intro: string;
+            groom: components["schemas"]["MilanSide"];
+            /** Kootas */
+            kootas: components["schemas"]["KootaOut"][];
+            /** Mangal */
+            mangal: string;
+            /** Maximum */
+            maximum: number;
+            /** Total */
+            total: number;
+        };
+        /** MilanSide */
+        MilanSide: {
+            /** Manglik */
+            manglik: boolean;
+            /** Moon Sign */
+            moon_sign: string;
+            /** Nakshatra */
+            nakshatra: string;
+            /** Place */
+            place: string;
         };
         /** NewRuleIn */
         NewRuleIn: {
@@ -1120,6 +1341,13 @@ export interface components {
             /** Product Name */
             product_name: string;
             status: components["schemas"]["OrderStatus"];
+        };
+        /** Period */
+        Period: {
+            /** End */
+            end: string;
+            /** Start */
+            start: string;
         };
         /**
          * PersonIn
@@ -1395,6 +1623,32 @@ export interface components {
             status: string;
             /** Version */
             version: number;
+        };
+        /** SignReading */
+        SignReading: {
+            /** Background */
+            background: components["schemas"]["Background"][];
+            /** Chandrashtama */
+            chandrashtama: boolean;
+            /** Headline */
+            headline: string;
+            /** Moon House */
+            moon_house: number;
+            /** Moon Moves */
+            moon_moves: string | null;
+            /** Reading */
+            reading: string;
+            /** Sanskrit */
+            sanskrit: string;
+            /** Sign */
+            sign: string;
+            /** Slug */
+            slug: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
         };
         /** SkyNow */
         SkyNow: {
@@ -2578,6 +2832,38 @@ export interface operations {
             };
         };
     };
+    panchang_api_panchang_get: {
+        parameters: {
+            query: {
+                geonames_id: number;
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyPanchang"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     places_api_places_get: {
         parameters: {
             query: {
@@ -2697,6 +2983,37 @@ export interface operations {
             };
         };
     };
+    rashiphal_api_rashiphal_get: {
+        parameters: {
+            query?: {
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyRashiphal"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     sky_api_sky_get: {
         parameters: {
             query?: never;
@@ -2713,6 +3030,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SkyNow"];
+                };
+            };
+        };
+    };
+    milan_api_tools_milan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilanScore"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

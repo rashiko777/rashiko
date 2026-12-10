@@ -1,0 +1,1 @@
+The Moon is in the eleventh sign from yours, one of its happiest positions. Gains, good news and help from friends come more easily today. A good day to meet friends, ask for what you need and enjoy what you have worked for.

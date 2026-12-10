@@ -1,0 +1,1 @@
+The Moon is in the ninth sign from yours. Things may take more effort than expected and plans can be held up by others today. A good day for prayer, reading and reflection rather than pushing ahead; respect for elders and teachers helps.

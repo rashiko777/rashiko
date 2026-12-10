@@ -1,0 +1,1 @@
+The Moon is in the tenth sign from yours, a strong position for work. Tasks get done, your efforts are noticed and dealings with seniors go well. A good day to finish important work, present ideas and take on responsibility.

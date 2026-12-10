@@ -1,0 +1,1 @@
+The Moon is in the third sign from yours, one of its best positions. Energy and courage are up, and efforts tend to succeed. A good day to take the initiative, make calls, write, travel short distances and see brothers, sisters or neighbours.

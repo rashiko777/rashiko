@@ -28,6 +28,8 @@ LIMITS: dict[str, tuple[Limit, ...]] = {
     "preview": (Limit(30, MINUTE), Limit(300, HOUR)),
     "preview_pdf": (Limit(6, MINUTE), Limit(40, HOUR)),
     "places": (Limit(120, MINUTE),),
+    "panchang": (Limit(60, MINUTE), Limit(600, HOUR)),
+    "milan": (Limit(20, MINUTE), Limit(200, HOUR)),
     "order": (Limit(20, HOUR),),
     "payment": (Limit(40, HOUR),),
     "admin_link": (Limit(5, HOUR),),

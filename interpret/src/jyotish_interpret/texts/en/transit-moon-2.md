@@ -1,0 +1,1 @@
+The Moon is in the second sign from yours. Money and words need a little care today: spending runs easily and a careless remark can land harder than you meant. Keep accounts and conversations simple, and family matters go more smoothly.

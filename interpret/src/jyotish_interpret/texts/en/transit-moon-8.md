@@ -1,0 +1,1 @@
+The Moon is in the eighth sign from yours: Chandrashtama, the two or three days a month tradition advises taking gently. Energy and patience can run low and misunderstandings come easily. Avoid starting important new things, drive and spend carefully, and rest more than usual. It passes in a couple of days.

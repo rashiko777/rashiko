@@ -38,6 +38,76 @@
         "title": "AdminSignInLinkIn",
         "type": "object"
       },
+      "Background": {
+        "properties": {
+          "house": {
+            "title": "House",
+            "type": "integer"
+          },
+          "planet": {
+            "title": "Planet",
+            "type": "string"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "planet",
+          "sign",
+          "house",
+          "text"
+        ],
+        "title": "Background",
+        "type": "object"
+      },
+      "BirthIn": {
+        "additionalProperties": false,
+        "properties": {
+          "birth_date": {
+            "format": "date",
+            "title": "Birth Date",
+            "type": "string"
+          },
+          "birth_time": {
+            "format": "time",
+            "title": "Birth Time",
+            "type": "string"
+          },
+          "fold": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fold"
+          },
+          "geonames_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Geonames Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "birth_date",
+          "birth_time",
+          "geonames_id"
+        ],
+        "title": "BirthIn",
+        "type": "object"
+      },
       "BlockSpec": {
         "properties": {
           "description": {
@@ -151,6 +221,14 @@
                 "type": "null"
               }
             ]
+          },
+          "details": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Detail"
+            },
+            "title": "Details",
+            "type": "array"
           },
           "lagna": {
             "title": "Lagna",
@@ -378,6 +456,158 @@
         "title": "CreatedOrder",
         "type": "object"
       },
+      "DailyPanchang": {
+        "properties": {
+          "abhijit": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "gulika": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "karana": {
+            "items": {
+              "$ref": "#/components/schemas/Limb"
+            },
+            "title": "Karana",
+            "type": "array"
+          },
+          "moon_sign": {
+            "items": {
+              "$ref": "#/components/schemas/Limb"
+            },
+            "title": "Moon Sign",
+            "type": "array"
+          },
+          "nakshatra": {
+            "items": {
+              "$ref": "#/components/schemas/Limb"
+            },
+            "title": "Nakshatra",
+            "type": "array"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          },
+          "rahu_kaal": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "sun_sign": {
+            "title": "Sun Sign",
+            "type": "string"
+          },
+          "sunrise": {
+            "title": "Sunrise",
+            "type": "string"
+          },
+          "sunset": {
+            "title": "Sunset",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "tithi": {
+            "items": {
+              "$ref": "#/components/schemas/Limb"
+            },
+            "title": "Tithi",
+            "type": "array"
+          },
+          "vara": {
+            "title": "Vara",
+            "type": "string"
+          },
+          "yamaganda": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "yoga": {
+            "items": {
+              "$ref": "#/components/schemas/Limb"
+            },
+            "title": "Yoga",
+            "type": "array"
+          }
+        },
+        "required": [
+          "place",
+          "date",
+          "date_label",
+          "timezone",
+          "vara",
+          "sunrise",
+          "sunset",
+          "tithi",
+          "nakshatra",
+          "yoga",
+          "karana",
+          "moon_sign",
+          "sun_sign",
+          "rahu_kaal",
+          "yamaganda",
+          "gulika",
+          "abhijit"
+        ],
+        "title": "DailyPanchang",
+        "type": "object"
+      },
+      "DailyRashiphal": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "moon_sign": {
+            "title": "Moon Sign",
+            "type": "string"
+          },
+          "nakshatra": {
+            "title": "Nakshatra",
+            "type": "string"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          },
+          "signs": {
+            "items": {
+              "$ref": "#/components/schemas/SignReading"
+            },
+            "title": "Signs",
+            "type": "array"
+          },
+          "tithi": {
+            "title": "Tithi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "date_label",
+          "place",
+          "moon_sign",
+          "nakshatra",
+          "tithi",
+          "signs"
+        ],
+        "title": "DailyRashiphal",
+        "type": "object"
+      },
       "DeletionRequestIn": {
         "additionalProperties": false,
         "properties": {
@@ -391,6 +621,35 @@
           "email"
         ],
         "title": "DeletionRequestIn",
+        "type": "object"
+      },
+      "Detail": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "Detail",
         "type": "object"
       },
       "Domain": {
@@ -530,6 +789,44 @@
         "title": "Kind",
         "type": "string"
       },
+      "KootaOut": {
+        "properties": {
+          "about": {
+            "title": "About",
+            "type": "string"
+          },
+          "bride": {
+            "title": "Bride",
+            "type": "string"
+          },
+          "groom": {
+            "title": "Groom",
+            "type": "string"
+          },
+          "maximum": {
+            "title": "Maximum",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "about",
+          "groom",
+          "bride",
+          "points",
+          "maximum"
+        ],
+        "title": "KootaOut",
+        "type": "object"
+      },
       "LifeArea": {
         "properties": {
           "domain": {
@@ -545,6 +842,139 @@
           "title"
         ],
         "title": "LifeArea",
+        "type": "object"
+      },
+      "Limb": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "until": {
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "until"
+        ],
+        "title": "Limb",
+        "type": "object"
+      },
+      "MilanRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "bride": {
+            "$ref": "#/components/schemas/BirthIn"
+          },
+          "groom": {
+            "$ref": "#/components/schemas/BirthIn"
+          }
+        },
+        "required": [
+          "groom",
+          "bride"
+        ],
+        "title": "MilanRequest",
+        "type": "object"
+      },
+      "MilanScore": {
+        "properties": {
+          "band_label": {
+            "title": "Band Label",
+            "type": "string"
+          },
+          "band_text": {
+            "title": "Band Text",
+            "type": "string"
+          },
+          "bride": {
+            "$ref": "#/components/schemas/MilanSide"
+          },
+          "doshas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Doshas",
+            "type": "array"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Exceptions",
+            "type": "array"
+          },
+          "exceptions_intro": {
+            "title": "Exceptions Intro",
+            "type": "string"
+          },
+          "groom": {
+            "$ref": "#/components/schemas/MilanSide"
+          },
+          "kootas": {
+            "items": {
+              "$ref": "#/components/schemas/KootaOut"
+            },
+            "title": "Kootas",
+            "type": "array"
+          },
+          "mangal": {
+            "title": "Mangal",
+            "type": "string"
+          },
+          "maximum": {
+            "title": "Maximum",
+            "type": "number"
+          },
+          "total": {
+            "title": "Total",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total",
+          "maximum",
+          "band_label",
+          "band_text",
+          "kootas",
+          "doshas",
+          "exceptions_intro",
+          "exceptions",
+          "mangal",
+          "groom",
+          "bride"
+        ],
+        "title": "MilanScore",
+        "type": "object"
+      },
+      "MilanSide": {
+        "properties": {
+          "manglik": {
+            "title": "Manglik",
+            "type": "boolean"
+          },
+          "moon_sign": {
+            "title": "Moon Sign",
+            "type": "string"
+          },
+          "nakshatra": {
+            "title": "Nakshatra",
+            "type": "string"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place",
+          "moon_sign",
+          "nakshatra",
+          "manglik"
+        ],
+        "title": "MilanSide",
         "type": "object"
       },
       "NewRuleIn": {
@@ -904,6 +1334,24 @@
           "created_at"
         ],
         "title": "OrderView",
+        "type": "object"
+      },
+      "Period": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Period",
         "type": "object"
       },
       "PersonIn": {
@@ -1674,6 +2122,79 @@
           "status"
         ],
         "title": "RuleSummary",
+        "type": "object"
+      },
+      "SignReading": {
+        "properties": {
+          "background": {
+            "items": {
+              "$ref": "#/components/schemas/Background"
+            },
+            "title": "Background",
+            "type": "array"
+          },
+          "chandrashtama": {
+            "title": "Chandrashtama",
+            "type": "boolean"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "moon_house": {
+            "title": "Moon House",
+            "type": "integer"
+          },
+          "moon_moves": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moon Moves"
+          },
+          "reading": {
+            "title": "Reading",
+            "type": "string"
+          },
+          "sanskrit": {
+            "title": "Sanskrit",
+            "type": "string"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "sign",
+          "sanskrit",
+          "moon_house",
+          "tone",
+          "headline",
+          "chandrashtama",
+          "reading",
+          "moon_moves",
+          "background"
+        ],
+        "title": "SignReading",
         "type": "object"
       },
       "SkyNow": {
@@ -3372,6 +3893,64 @@
         "summary": "Download Report"
       }
     },
+    "/api/panchang": {
+      "get": {
+        "description": "The day's panchang for a place: the five limbs with their end times, sunrise and\nsunset, Rahu Kaal, Yamaganda, Gulika and Abhijit. ``date`` defaults to today there.",
+        "operationId": "panchang_api_panchang_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "geonames_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Geonames Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyPanchang"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Panchang"
+      }
+    },
     "/api/places": {
       "get": {
         "operationId": "places_api_places_get",
@@ -3543,6 +4122,54 @@
         "summary": "Products"
       }
     },
+    "/api/rashiphal": {
+      "get": {
+        "description": "The daily rashiphal for all twelve Moon signs (``date`` defaults to today in India);\nfrom yesterday to a week ahead.",
+        "operationId": "rashiphal_api_rashiphal_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyRashiphal"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rashiphal"
+      }
+    },
     "/api/sky": {
       "get": {
         "description": "The chart of this moment over the catalogue's sky place (home page).",
@@ -3560,6 +4187,45 @@
           }
         },
         "summary": "Sky"
+      }
+    },
+    "/api/tools/milan": {
+      "post": {
+        "description": "The free guna milan of two birth charts: computed on request, nothing stored.",
+        "operationId": "milan_api_tools_milan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MilanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MilanScore"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Milan"
       }
     },
     "/api/webhooks/{gateway_name}": {

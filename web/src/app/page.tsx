@@ -18,7 +18,7 @@ import {
   ZodiacRing,
 } from "@/components/art";
 import { Tiers } from "@/components/tiers";
-import { getProducts, getSky } from "@/lib/server-api";
+import { getPanchang, getProducts, getRashiphal, getSky } from "@/lib/server-api";
 import { SITE } from "@/lib/site";
 
 const SERVICES: {
@@ -47,9 +47,9 @@ const SERVICES: {
   },
   {
     title: "Kundli Matching",
-    text: "All eight kootas out of 36, Nadi, Bhakoot and Mangal dosha for two charts.",
+    text: "Your guna milan score out of 36, with Nadi, Bhakoot and Mangal dosha.",
     icon: <MatchIcon size={34} />,
-    href: null,
+    href: "/milan",
   },
   {
     title: "Career & Finance",
@@ -111,6 +111,60 @@ function HeroChartPlaceholder() {
       <ZodiacRing className="absolute inset-0 h-full w-full" />
       <div className="parchment absolute inset-[20%] rounded-[3px]" />
     </div>
+  );
+}
+
+const TONE_DOT: Record<string, string> = {
+  favourable: "bg-[#6b8f3a]",
+  mixed: "bg-gold",
+  careful: "bg-[#b5533a]",
+};
+
+async function TodayRashiphal() {
+  const day = await getRashiphal();
+  if (!day) return <p className="text-slate">Today&rsquo;s rashiphal is unavailable at the moment.</p>;
+  return (
+    <div>
+      <p className="text-[15px] text-slate">
+        {day.date_label}: the Moon is in {day.moon_sign}, {day.nakshatra} nakshatra.
+      </p>
+      <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {day.signs.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/rashiphal#${s.slug}`}
+              className="flex h-full items-start gap-2.5 rounded-lg border border-gold-soft bg-white/70 px-3 py-2.5 hover:border-gold">
+              <span aria-hidden className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${TONE_DOT[s.tone]}`} />
+              <span className="leading-tight">
+                <span className="block font-semibold text-ink">{s.sanskrit} <span className="font-normal text-slate">({s.sign})</span></span>
+                <span className="block text-[13px] text-slate">{s.headline}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+async function TodayPanchang() {
+  const day = await getPanchang();
+  if (!day) return <p className="text-paper/70">Today&rsquo;s panchang is unavailable at the moment.</p>;
+  const rows: [string, string][] = [
+    ["Tithi", `${day.tithi[0].name}, until ${day.tithi[0].until}`],
+    ["Nakshatra", `${day.nakshatra[0].name}, until ${day.nakshatra[0].until}`],
+    ["Sunrise and sunset", `${day.sunrise} and ${day.sunset}`],
+    ["Rahu Kaal", `${day.rahu_kaal.start} to ${day.rahu_kaal.end}`],
+    ["Abhijit muhurta", `${day.abhijit.start} to ${day.abhijit.end}`],
+  ];
+  return (
+    <dl className="mt-4 space-y-3">
+      {rows.map(([term, value]) => (
+        <div key={term} className="flex flex-wrap justify-between gap-x-4 border-b border-paper/10 pb-2">
+          <dt className="text-sm text-paper/65">{term}</dt>
+          <dd className="font-semibold text-paper">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -220,6 +274,36 @@ export default function Home() {
               );
             })}
           </ul>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- today */}
+      <section id="today" className="mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
+        <SectionTitle
+          title="Today in the Sky"
+          lead="The daily rashiphal for every Moon sign and today's panchang, worked out from where the planets are."
+        />
+        <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <div>
+            <h3 className="font-display text-2xl font-bold">Rashiphal</h3>
+            <Suspense fallback={<p className="mt-4 text-slate">Working out today&rsquo;s sky</p>}>
+              <TodayRashiphal />
+            </Suspense>
+            <p className="mt-4 text-[15px]">
+              <Link href="/rashiphal" className="font-semibold text-turmeric-deep hover:text-ink">Read today&rsquo;s rashiphal</Link>
+              <span className="text-slate"> · Don&rsquo;t know your Moon sign? </span>
+              <Link href="/preview" className="font-semibold text-turmeric-deep hover:text-ink">Find it free</Link>
+            </p>
+          </div>
+          <div className="on-dark rounded-2xl bg-ink p-6 text-paper">
+            <h3 className="font-display text-2xl font-bold text-paper">Panchang, New Delhi</h3>
+            <Suspense fallback={<p className="mt-4 text-paper/70">Calculating</p>}>
+              <TodayPanchang />
+            </Suspense>
+            <Link href="/panchang" className="mt-5 inline-block font-semibold text-gold hover:text-paper">
+              Panchang for your city
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -43,9 +43,12 @@ export function SiteFooter() {
             ; it uses the Swiss Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
           </p>
         </div>
-        <nav aria-label="Reports" className="flex flex-col gap-2.5">
-          <p className="mb-1 font-display text-lg text-gold">Reports</p>
+        <nav aria-label="Free tools and reports" className="flex flex-col gap-2.5">
+          <p className="mb-1 font-display text-lg text-gold">Free tools and reports</p>
           <Link href="/preview" className="hover:text-gold">Free chart</Link>
+          <Link href="/rashiphal" className="hover:text-gold">Daily rashiphal</Link>
+          <Link href="/panchang" className="hover:text-gold">Panchang and Rahu Kaal</Link>
+          <Link href="/milan" className="hover:text-gold">Guna milan</Link>
           <Link href="/order?product=janma-kundli" className="hover:text-gold">Janma Kundli</Link>
           <Link href="/order?product=brihat-kundli" className="hover:text-gold">Brihat Kundli</Link>
           <Link href="/#how" className="hover:text-gold">How it works</Link>
