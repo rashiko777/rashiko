@@ -3,5 +3,12 @@
 <h2>How this report is calculated</h2>
 <table class="facts">{% for k, v in c.methodology %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
 <p>{{ c.methodology_note }}</p>
+{% if c.precise_positions is defined and c.precise_positions %}
+<h3>Technical detail: full precision</h3>
+<table class="facts precise">{% for k, v in c.precise_positions %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<p class="small-note">Positions in the report are shown to the second (truncated, never rounded up). Every
+calculation (signs, nakshatras and padas, the divisional charts D2 to D60 and the dashas) uses the
+full-precision longitude; values are rounded only for display.</p>
+{% endif %}
 <p class="disclaimer">{{ c.disclaimer }}</p>
 </div>

@@ -13,13 +13,20 @@ SIGN_ABBREVIATIONS: dict[Rashi, str] = dict(
 """Two-letter sign abbreviations as used by Jagannatha Hora."""
 
 
-def dms(degrees: float) -> str:
-    """Degrees, minutes, seconds, truncated (never rounds 29°59'59.9" up to 30°)."""
-    total = math.floor(abs(degrees) * 3600 + 1e-7)
-    d, rest = divmod(total, 3600)
+def dms(degrees: float, *, hundredths: bool = False) -> str:
+    """Degrees, minutes, seconds, truncated (never rounds 29°59'59.9" up to 30°): "7° 55′ 08″".
+    With ``hundredths``, the technical detail: "7° 55′ 08.40″".
+
+    Display only (docs/adr/0015-precision-standard.md): calculations always use the full-precision
+    longitude; nothing is rounded before a sign, nakshatra, pada, varga or dasha is worked out."""
+    scale = 360000 if hundredths else 3600
+    total = math.floor(abs(degrees) * scale + 1e-7)
+    whole, fraction = divmod(total, 100) if hundredths else (total, 0)
+    d, rest = divmod(whole, 3600)
     m, s = divmod(rest, 60)
     sign = "-" if degrees < 0 else ""
-    return f"{sign}{d}° {m:02d}′ {s:02d}″"
+    seconds = f"{s:02d}.{fraction:02d}" if hundredths else f"{s:02d}"
+    return f"{sign}{d}° {m:02d}′ {seconds}″"
 
 
 def coordinate(value: float, positive: str, negative: str) -> str:

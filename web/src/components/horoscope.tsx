@@ -70,10 +70,10 @@ export function SignGrid({ day, system }: { day: Horoscope; system: HoroscopeSys
         <li key={s.slug}>
           <Link
             href={`${SYSTEM[system].path}/${s.slug}`}
-            className="group flex h-full items-start gap-3 rounded-lg border border-gold-soft bg-white/75 p-3.5 transition-colors hover:border-gold hover:bg-white"
+            className="group flex h-full flex-col items-start gap-2 rounded-lg border border-gold-soft bg-white/75 p-3 transition-colors hover:border-gold hover:bg-white min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:p-3.5"
           >
             <Glyph slug={s.slug} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xl text-gold" />
-            <span className="min-w-0 leading-tight">
+            <span className="min-w-0 leading-tight break-words">
               <span className="block font-semibold text-ink group-hover:underline group-hover:underline-offset-4">
                 {system === "vedic" ? s.name : s.sign}
               </span>
@@ -159,8 +159,8 @@ function AreaCard({ area }: { area: SignHoroscope["areas"][number] }) {
 export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHoroscope; system: HoroscopeSystem }) {
   const [general, ...areas] = sign.areas;
   return (
-    <div className="grid gap-10">
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+    <div className="grid grid-cols-1 gap-10">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
           <DateLine day={day} />
           <p className={`mt-5 inline-block rounded-full px-4 py-1.5 font-semibold ${TONE_BADGE[sign.tone]}`}>{sign.headline}</p>
@@ -181,7 +181,7 @@ export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHo
         </aside>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {areas.map((a) => <AreaCard key={a.key} area={a} />)}
       </div>
 
@@ -190,24 +190,24 @@ export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHo
           {system === "vedic" ? `The planets from ${sign.name}` : `The planets in your solar houses`}
         </h2>
         <div className="mt-4 overflow-x-auto rounded-xl border border-gold-soft bg-white/75">
-          <table className="w-full min-w-[34rem] text-left text-[15px]">
+          <table className="w-full text-left text-[13px] min-[360px]:text-sm sm:text-[15px]">
             <thead className="border-b border-rule text-sm text-slate">
               <tr>
-                <th scope="col" className="px-4 py-2.5 font-semibold">Planet</th>
-                <th scope="col" className="px-4 py-2.5 font-semibold">Sign</th>
-                <th scope="col" className="px-4 py-2.5 font-semibold">{system === "vedic" ? "House from your Moon sign" : "Solar house"}</th>
-                <th scope="col" className="px-4 py-2.5 font-semibold">{system === "vedic" ? "Gochara" : "Aspect to your sign"}</th>
+                <th scope="col" className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 font-semibold">Planet</th>
+                <th scope="col" className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 font-semibold">Sign</th>
+                <th scope="col" className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 font-semibold"><span className="sm:hidden">House</span><span className="hidden sm:inline">{system === "vedic" ? "House from your Moon sign" : "Solar house"}</span></th>
+                <th scope="col" className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 font-semibold">{system === "vedic" ? "Gochara" : <><span className="sm:hidden">Aspect</span><span className="hidden sm:inline">Aspect to your sign</span></>}</th>
               </tr>
             </thead>
             <tbody>
               {sign.planets.map((p) => (
                 <tr key={p.body} className="border-b border-rule last:border-0">
-                  <th scope="row" className="px-4 py-2.5 font-semibold text-ink">
-                    {p.body}{p.retrograde && <span className="ml-1 text-sm font-normal text-slate">(retrograde)</span>}
+                  <th scope="row" className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 font-semibold text-ink">
+                    {p.body}{p.retrograde && <span className="block text-xs font-normal text-slate sm:ml-1 sm:inline sm:text-sm">(retrograde)</span>}
                   </th>
-                  <td className="px-4 py-2.5">{p.sign}</td>
-                  <td className="px-4 py-2.5">{ordinal(p.house)}</td>
-                  <td className="px-4 py-2.5 text-slate">{p.status}</td>
+                  <td className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5">{p.sign}</td>
+                  <td className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5">{ordinal(p.house)}</td>
+                  <td className="px-1.5 py-2 first:pl-2.5 min-[360px]:px-2.5 sm:px-4 sm:py-2.5 text-slate">{p.status}</td>
                 </tr>
               ))}
             </tbody>

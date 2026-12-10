@@ -156,9 +156,9 @@ async function TodayPanchang() {
   return (
     <dl className="mt-4 space-y-3">
       {rows.map(([term, value]) => (
-        <div key={term} className="flex flex-wrap justify-between gap-x-4 border-b border-rule pb-2">
+        <div key={term} className="grid grid-cols-1 gap-0.5 border-b border-rule pb-2 min-[420px]:grid-cols-[auto_1fr] min-[420px]:gap-x-4">
           <dt className="text-sm text-slate">{term}</dt>
-          <dd className="font-semibold text-ink">{value}</dd>
+          <dd className="font-semibold text-ink min-[420px]:text-right">{value}</dd>
         </div>
       ))}
     </dl>

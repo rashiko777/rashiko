@@ -115,6 +115,9 @@ class KundliContext(BaseModel):
     yogini_readings: YoginiReadings | None = None
     methodology: tuple[tuple[str, str], ...]
     methodology_note: str
+    precise_positions: tuple[tuple[str, str], ...] = ()
+    """Technical detail (ADR-0015): each point's position to 1/100 of an arcsecond and its full
+    sidereal longitude, as used in every calculation."""
     disclaimer: str
     footer: str
 
@@ -350,6 +353,21 @@ def _ashtakavarga(facts: ChartFacts) -> Table:
     return Table(title="Ashtakavarga (bindus per sign)", header=header, rows=tuple(rows))
 
 
+def precise_positions(facts: ChartFacts) -> tuple[tuple[str, str], ...]:
+    """The Lagna and the nine grahas at full precision (ADR-0015)."""
+    points = [(LAGNA, facts.planet_table.lagna)] + [
+        (graha.value, row) for graha, row in facts.planet_table.planets.items()
+    ]
+    return tuple(
+        (
+            name,
+            f"{row.rashi.english} {fmt.dms(row.deg_in_sign, hundredths=True)} "
+            f"(longitude {row.longitude:.6f}°)",
+        )
+        for name, row in points
+    )
+
+
 def build_kundli_context(
     facts: ChartFacts,
     subject: ReportSubject,
@@ -442,6 +460,7 @@ def build_kundli_context(
         ),
         methodology=methodology(facts.profile),
         methodology_note=config.methodology_note,
+        precise_positions=precise_positions(facts),
         disclaimer=config.disclaimer,
         footer=footer,
     )

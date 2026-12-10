@@ -25,24 +25,24 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
   const day = await getHoroscope(system);
   if (!day) return <p className="mt-6 text-slate">{UNAVAILABLE}</p>;
   return (
-    <div className="mt-6 grid gap-8">
-      <div className="grid gap-3">
+    <div className="mt-6 grid grid-cols-1 gap-8">
+      <div className="grid grid-cols-1 gap-3">
         <DateLine day={day} />
         <p className="text-[15px] text-slate">{day.sky.join(". ")}.</p>
       </div>
       <SignGrid day={day} system={system} />
-      <ul className="grid gap-5 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {day.signs.map((s) => (
           <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-white/75 p-5">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <h2 className="flex items-center gap-3 font-display text-2xl font-bold">
-                <Glyph slug={s.slug} className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-xl text-gold" />
+                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-xl text-gold" />
                 <span>
                   {system === "vedic" ? s.name : s.sign}
                   <span className="block text-sm font-normal text-slate">{system === "vedic" ? s.sign : s.dates}</span>
                 </span>
               </h2>
-              <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${TONE_BADGE[s.tone]}`}>{s.headline}</span>
+              <span className={`rounded-full px-3 py-1 text-sm font-semibold ${TONE_BADGE[s.tone]}`}>{s.headline}</span>
             </div>
             <p className="mt-3 leading-relaxed">{s.areas[0].text}</p>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-slate">
@@ -62,7 +62,7 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
 
 export function HoroscopeOverviewPage({ system }: { system: HoroscopeSystem }) {
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-8 pb-16 sm:px-8">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-8 pb-16 sm:px-8">
       <div>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{SYSTEM[system].title}</h1>
@@ -86,8 +86,8 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="flex items-center gap-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          <Glyph slug={slug} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-3xl text-gold" />
+        <h1 className="flex min-w-0 items-center gap-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-3xl text-gold" />
           <span>
             {system === "vedic" ? `${sign.name} rashiphal` : `${sign.sign} horoscope`}
             <span className="block text-lg font-normal tracking-normal text-slate">
@@ -100,7 +100,7 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
       <div className="mt-8">
         <SignDetail day={day} sign={sign} system={system} />
       </div>
-      <div className="mt-12 grid gap-4">
+      <div className="mt-12 grid grid-cols-1 gap-4">
         <h2 className="font-display text-xl font-bold">Other signs</h2>
         <SignNav day={day} system={system} current={slug} />
       </div>
@@ -111,7 +111,7 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
 export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; slug: string }) {
   if (!(SLUGS as readonly string[]).includes(slug)) notFound();
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-8 pb-16 sm:px-8">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-8 pb-16 sm:px-8">
       <div>
         <p className="mb-4 text-sm text-slate">
           <Link href={SYSTEM[system].path} className="hover:text-ink hover:underline">{SYSTEM[system].title}</Link>
