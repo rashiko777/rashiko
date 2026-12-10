@@ -3,6 +3,7 @@
  * not hit the API on every visit, and still shows a sky that is at most a minute old.
  */
 import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 
 import type { components } from "./api/schema";
 
@@ -27,7 +28,16 @@ function cacheFor(result: unknown): void {
   else cacheLife("minutes");
 }
 
+/* Each reader below waits for a request (``connection()``) before its cached fetch: the data is
+ * live (today's sky, today's horoscope), so it is never baked into the build, where the API is
+ * unreachable; between requests it is still served from the cache. Callers sit in <Suspense>. */
+
 export async function getSky(): Promise<SkyNow | null> {
+  await connection();
+  return cachedSky();
+}
+
+async function cachedSky(): Promise<SkyNow | null> {
   "use cache";
   const sky = await getJson<SkyNow>("/api/sky");
   cacheFor(sky);
@@ -35,6 +45,11 @@ export async function getSky(): Promise<SkyNow | null> {
 }
 
 export async function getProducts(): Promise<Product[]> {
+  await connection();
+  return cachedProducts();
+}
+
+async function cachedProducts(): Promise<Product[]> {
   "use cache";
   const products = await getJson<Product[]>("/api/products");
   cacheFor(products);
@@ -52,6 +67,11 @@ export const DEFAULT_PANCHANG_PLACE = 1261481;
 /** Today's horoscope for all twelve signs. The API works each day out once; a new day shows
  * within minutes of midnight in India. */
 export async function getHoroscope(system: HoroscopeSystem): Promise<Horoscope | null> {
+  await connection();
+  return cachedHoroscope(system);
+}
+
+async function cachedHoroscope(system: HoroscopeSystem): Promise<Horoscope | null> {
   "use cache";
   const day = await getJson<Horoscope>(`/api/horoscope/${system}`);
   cacheFor(day);
@@ -59,6 +79,11 @@ export async function getHoroscope(system: HoroscopeSystem): Promise<Horoscope |
 }
 
 export async function getPanchang(geonamesId: number = DEFAULT_PANCHANG_PLACE): Promise<Panchang | null> {
+  await connection();
+  return cachedPanchang(geonamesId);
+}
+
+async function cachedPanchang(geonamesId: number): Promise<Panchang | null> {
   "use cache";
   const day = await getJson<Panchang>(`/api/panchang?geonames_id=${geonamesId}`);
   cacheFor(day);
