@@ -1,31 +1,27 @@
 import Link from "next/link";
 
+import { LotusMark } from "@/components/art";
+import { MainNav } from "@/components/main-nav";
 import { SITE } from "@/lib/site";
+
+export function Logo({ small = false }: { small?: boolean }) {
+  return (
+    <Link href="/" className="group flex items-center gap-2.5 text-paper" aria-label="Rashiko home">
+      <LotusMark size={small ? 30 : 38} className="text-gold" />
+      <span className="flex flex-col leading-none">
+        <span className={`font-logo tracking-[0.08em] text-paper ${small ? "text-xl" : "text-[1.6rem]"}`}>RASHIKO</span>
+        <span className="mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90">VEDIC ASTROLOGY</span>
+      </span>
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   return (
-    <header className="mb-6 border-b-[3px] border-gold bg-ink text-paper">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-2xl font-bold tracking-tight text-paper">
-          Rashiko
-        </Link>
-        <nav aria-label="Main" className="flex items-center gap-6 text-[15px]">
-          <Link href="/preview" className="text-paper/85 hover:text-paper">
-            Free chart
-          </Link>
-          <Link href="/#reports" className="hidden text-paper/85 hover:text-paper sm:inline">
-            Reports
-          </Link>
-          <Link href="/privacy" className="hidden text-paper/85 hover:text-paper sm:inline">
-            Privacy
-          </Link>
-          <Link
-            href="/order"
-            className="rounded-sm bg-turmeric px-4 py-2 font-semibold text-ink hover:bg-gold"
-          >
-            {SITE.free ? "Get your Kundli" : "Order"}
-          </Link>
-        </nav>
+    <header className="on-dark sticky top-0 z-40 mb-6 border-b border-gold/25 bg-ink">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
+        <Logo />
+        <MainNav cta={SITE.free ? "Get Free Kundli" : "Order"} />
       </div>
     </header>
   );
@@ -33,29 +29,36 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t-[3px] border-gold bg-ink text-paper/80">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-10 text-sm sm:grid-cols-[1fr_auto]">
-        <div className="max-w-prose space-y-2">
-          <p className="font-display text-base font-bold text-gold">Rashiko</p>
-          <p>
+    <footer className="on-dark mt-24 border-t border-gold/30 bg-ink text-paper/75">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="max-w-md space-y-3">
+          <Logo small />
+          <p className="pt-2">
             Reports are calculations made with classical Vedic (Parashari) methods, offered for
             guidance and interest. They are not medical, legal, financial or psychological advice.
           </p>
-          <p>Place data © GeoNames, CC BY 4.0.</p>
           <p>
             {SITE.free && "Free and non-commercial. "}Rashiko is open source under the{" "}
-            <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-paper">GNU AGPL v3</a>
-            ; it uses the Swiss Ephemeris under the same licence.
+            <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-gold">GNU AGPL v3</a>
+            ; it uses the Swiss Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
           </p>
         </div>
-        <nav aria-label="Footer" className="flex flex-col gap-2 sm:items-end">
-          <Link href="/privacy" className="hover:text-paper">Privacy policy</Link>
-          <Link href="/terms" className="hover:text-paper">Terms</Link>
-          {!SITE.free && <Link href="/refunds" className="hover:text-paper">Refunds</Link>}
-          <Link href="/contact" className="hover:text-paper">Contact us</Link>
-          <Link href="/delete-my-data" className="hover:text-paper">Delete my data</Link>
-          <Link href="/credits" className="hover:text-paper">Credits</Link>
-          <a href={SITE.sourceUrl} className="hover:text-paper">Source code</a>
+        <nav aria-label="Reports" className="flex flex-col gap-2.5">
+          <p className="mb-1 font-display text-lg text-gold">Reports</p>
+          <Link href="/preview" className="hover:text-gold">Free chart</Link>
+          <Link href="/order?product=janma-kundli" className="hover:text-gold">Janma Kundli</Link>
+          <Link href="/order?product=brihat-kundli" className="hover:text-gold">Brihat Kundli</Link>
+          <Link href="/#how" className="hover:text-gold">How it works</Link>
+        </nav>
+        <nav aria-label="Footer" className="flex flex-col gap-2.5">
+          <p className="mb-1 font-display text-lg text-gold">Rashiko</p>
+          <Link href="/privacy" className="hover:text-gold">Privacy policy</Link>
+          <Link href="/terms" className="hover:text-gold">Terms</Link>
+          {!SITE.free && <Link href="/refunds" className="hover:text-gold">Refunds</Link>}
+          <Link href="/contact" className="hover:text-gold">Contact us</Link>
+          <Link href="/delete-my-data" className="hover:text-gold">Delete my data</Link>
+          <Link href="/credits" className="hover:text-gold">Credits</Link>
+          <a href={SITE.sourceUrl} className="hover:text-gold">Source code</a>
         </nav>
       </div>
     </footer>

@@ -1,69 +1,116 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import type { ReactNode } from "react";
 
+import {
+  ArrowRight,
+  BookIcon,
+  CareerIcon,
+  ChartIcon,
+  DashaIcon,
+  Horizon,
+  LayersIcon,
+  MatchIcon,
+  PlayIcon,
+  ShieldIcon,
+  SparkIcon,
+  TargetIcon,
+  ZodiacRing,
+} from "@/components/art";
 import { Tiers } from "@/components/tiers";
-import { formatPrice } from "@/lib/api/client";
 import { getProducts, getSky } from "@/lib/server-api";
 import { SITE } from "@/lib/site";
 
-const INSIDE = [
-  ["Birth details and panchanga", "Tithi, weekday, nakshatra, yoga, karana, sunrise and sunset for your birth."],
-  ["Rasi, Navamsa and Chandra Lagna charts", "Drawn in North Indian or South Indian style, or both."],
-  ["Planet table", "Sign, degree, nakshatra and pada, house, dignity, retrograde and combustion."],
-  ["Houses", "Where each house begins and ends, and which planets sit in it."],
-  ["Divisional charts", "D2, D3, D7, D10, D12, D30 and D60, each drawn, with a summary table."],
-  ["Vimshottari dasha", "Every mahadasha with dates, the antardashas you are in now and next."],
-  ["Ashtakavarga", "Benefic points for each planet and sign, with the totals."],
-  ["How it is calculated", "Every setting we use, and why another program's dates can differ by a few days."],
-] as const;
+const SERVICES: {
+  title: string;
+  text: string;
+  icon: ReactNode;
+  href: string | null;
+}[] = [
+  {
+    title: "Birth Chart (Kundli)",
+    text: "Your complete Janma Kundli, with readings on every planet and house.",
+    icon: <ChartIcon size={34} />,
+    href: "/order?product=janma-kundli",
+  },
+  {
+    title: "Divisional Charts",
+    text: "D9, D10, D12, D60 and the rest: all sixteen vargas in the Brihat Kundli.",
+    icon: <LayersIcon size={34} />,
+    href: "/order?product=brihat-kundli",
+  },
+  {
+    title: "Vimshottari Dasha",
+    text: "Every planetary period of your life, with dates, and the one you are in now.",
+    icon: <DashaIcon size={34} />,
+    href: "/order?product=janma-kundli",
+  },
+  {
+    title: "Kundli Matching",
+    text: "All eight kootas out of 36, Nadi, Bhakoot and Mangal dosha for two charts.",
+    icon: <MatchIcon size={34} />,
+    href: null,
+  },
+  {
+    title: "Career & Finance",
+    text: "What your houses and planets say about work, money and resources.",
+    icon: <CareerIcon size={34} />,
+    href: "/order?product=janma-kundli",
+  },
+  {
+    title: "AI Astrologer",
+    text: "Ask personal questions and get answers drawn from your own birth chart.",
+    icon: <SparkIcon size={34} />,
+    href: null,
+  },
+];
 
 const CHECKS = [
-  ["Ayanamsa", "identical"],
-  ["Planet positions", "within 0.01″"],
-  ["Lagna", "within 0.01″"],
-  ["Sunrise and sunset", "within 1 second"],
-  ["Dasha start times", "within 2 minutes"],
+  ["identical", "Ayanamsa"],
+  ["0.01″", "Planet positions"],
+  ["0.01″", "Lagna"],
+  ["1 second", "Sunrise and sunset"],
+  ["2 minutes", "Dasha start times"],
 ] as const;
 
-async function LiveSky() {
+async function HeroChart() {
   const sky = await getSky();
-  if (!sky) {
-    return (
-      <p className="max-w-sm text-slate">
-        The live chart is unavailable at the moment. Your report is not affected.
-      </p>
-    );
-  }
   return (
-    <figure className="w-full max-w-[420px]">
-      <div
-        className="chart-draw sky-glow aspect-square w-full p-3 [&_svg]:h-full [&_svg]:w-full"
-        // The SVG is produced by our own API from computed data, with all text escaped.
-        dangerouslySetInnerHTML={{ __html: sky.svg }}
-      />
-      <figcaption className="mt-4 text-[15px] leading-relaxed text-slate">
-        The sky over {sky.place} at {sky.local_time} today: Lagna in {sky.lagna}, Moon in{" "}
-        {sky.moon_sign} ({sky.moon_nakshatra}), {sky.tithi}, {sky.vara}. Calculated a moment ago
-        by the same engine that prepares your report.
+    <figure className="relative mx-auto w-full max-w-[34rem]">
+      <div className="relative aspect-square w-full">
+        <ZodiacRing className="absolute inset-0 h-full w-full" />
+        <div className="absolute inset-[20%] rounded-[3px]">
+          {sky ? (
+            <div
+              className="parchment chart-draw h-full w-full rounded-[3px] p-[3%] [&_svg]:h-full [&_svg]:w-full"
+              // The SVG is produced by our own API from computed data, with all text escaped.
+              dangerouslySetInnerHTML={{ __html: sky.svg }}
+            />
+          ) : (
+            <div className="parchment h-full w-full rounded-[3px]" />
+          )}
+        </div>
+      </div>
+      <figcaption className="mx-auto -mt-2 max-w-sm text-center text-[13px] leading-relaxed text-paper/65">
+        {sky ? (
+          <>
+            Live: the sky over {sky.place} at {sky.local_time} today. Lagna in {sky.lagna}, Moon in{" "}
+            {sky.moon_sign} ({sky.moon_nakshatra}). Drawn a moment ago by the engine that makes your Kundli.
+          </>
+        ) : (
+          "The live chart is unavailable at the moment. Your report is not affected."
+        )}
       </figcaption>
     </figure>
   );
 }
 
-function SkyPlaceholder() {
-  return <div className="aspect-square w-full max-w-[420px] border border-rule" aria-hidden />;
-}
-
-async function OrderButton() {
-  const kundli = (await getProducts()).find((p) => p.id === "janma-kundli");
-  const price = kundli ? ` for ${formatPrice(kundli.amount, kundli.currency)}` : "";
+function HeroChartPlaceholder() {
   return (
-    <Link
-      href="/order"
-      className="inline-block rounded-sm bg-turmeric px-6 py-3 text-lg font-semibold text-ink hover:bg-turmeric-deep hover:text-paper"
-    >
-      {SITE.free ? "Get your Janma Kundli, free" : `Order your Janma Kundli${price}`}
-    </Link>
+    <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+      <ZodiacRing className="absolute inset-0 h-full w-full" />
+      <div className="parchment absolute inset-[20%] rounded-[3px]" />
+    </div>
   );
 }
 
@@ -71,122 +118,226 @@ async function ReportTiers() {
   return <Tiers products={await getProducts()} />;
 }
 
+function SectionTitle({ id, title, lead }: { id?: string; title: string; lead: string }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <div className="flex items-center justify-center gap-4">
+        <span className="hidden h-px w-16 bg-gradient-to-r from-transparent to-turmeric-deep sm:block" aria-hidden />
+        <h2 id={id} className="font-display text-[2rem] leading-tight font-bold sm:text-[2.5rem]">{title}</h2>
+        <span className="hidden h-px w-16 bg-gradient-to-l from-transparent to-turmeric-deep sm:block" aria-hidden />
+      </div>
+      <p className="mx-auto mt-3 max-w-2xl text-[17px] text-slate">{lead}</p>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-10 pb-20 md:grid-cols-[1.1fr_1fr]">
-        <div className="max-w-xl">
-          <h1 className="font-display text-[2.6rem] leading-[1.12] font-extrabold tracking-tight sm:text-[3.4rem]">
-            Your birth chart, calculated to the arc-second.
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-slate">
-            Rashiko prepares your Janma Kundli with the astronomy professional astrologers rely on,
-            and checks it against Jagannatha Hora.{" "}
-            {SITE.free
-              ? "It is free: you download a clear, printable PDF a minute or two after entering the birth details."
-              : "You receive a clear, printable PDF by email, usually within a few minutes."}
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Suspense fallback={<span className="text-slate">Loading price</span>}>
-              <OrderButton />
-            </Suspense>
-            <Link href="/preview" className="text-ink underline decoration-rule underline-offset-4 hover:decoration-turmeric">
-              Or see your chart free first
-            </Link>
+      {/* ---------------------------------------------------------------- hero */}
+      <section className="on-dark night-sky relative -mt-6 overflow-hidden text-paper">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pt-12 pb-28 sm:px-8 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-32">
+          <div className="max-w-xl">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-paper/75 uppercase">
+              Ancient wisdom · Precise calculation · Personal guidance
+            </p>
+            <h1 className="mt-5 font-display text-[2.75rem] leading-[1.04] font-bold text-paper sm:text-[3.6rem] xl:text-[4.1rem]">
+              Your Birth Chart, Calculated to the <span className="text-gold">Arc-Second.</span>
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-paper/85 sm:text-lg">
+              Rashiko prepares your Janma Kundli with the precision of traditional Vedic astrology
+              and modern astronomical computation.{" "}
+              {SITE.free ? "It's free, instant and easy to understand." : "Clear, printable and easy to understand."}
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link
+                href="/order"
+                className="inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#e6c766] to-gold px-7 py-3.5 text-lg font-semibold text-ink shadow-[0_8px_30px_rgb(212_175_55/0.35)] transition hover:from-[#f0d57f] hover:to-[#ddb946]"
+              >
+                {SITE.free ? "Get Your Free Kundli" : "Order Your Kundli"}
+                <ArrowRight size={20} />
+              </Link>
+              <Link href="/#how" className="group inline-flex items-center gap-3 text-paper/90 hover:text-gold">
+                <PlayIcon size={36} className="text-gold" />
+                <span className="text-[17px]">See How It Works</span>
+              </Link>
+            </div>
+            <ul className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-paper/15 text-[13px] leading-snug text-paper/80">
+              {[
+                [<TargetIcon key="t" size={26} />, "High precision calculations"],
+                [<LayersIcon key="l" size={26} />, "Detailed analysis"],
+                [<ShieldIcon key="s" size={26} />, SITE.free ? "Free and instant" : "Private and secure"],
+              ].map(([icon, label]) => (
+                <li key={String(label)} className="flex items-center gap-2.5 px-3 first:pl-0 sm:px-4">
+                  <span className="shrink-0 text-gold">{icon}</span>
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
+          <Suspense fallback={<HeroChartPlaceholder />}>
+            <HeroChart />
+          </Suspense>
         </div>
-        <Suspense fallback={<SkyPlaceholder />}>
-          <LiveSky />
-        </Suspense>
+        <Horizon className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full sm:h-32" />
       </section>
 
-      <section id="inside" className="border-t border-rule bg-paper-deep/60">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1fr_2fr]">
-          <div>
-            <h2 className="font-display text-3xl font-bold">What your Kundli contains</h2>
-            <p className="mt-4 text-slate">About nine A4 pages, ready to print or share with your astrologer.</p>
-          </div>
-          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {INSIDE.map(([term, detail]) => (
-              <div key={term}>
-                <dt className="font-semibold">{term}</dt>
-                <dd className="mt-1 text-[15px] leading-relaxed text-slate">{detail}</dd>
+      {/* ---------------------------------------------------------------- services */}
+      <section id="services" className="bg-paper py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <SectionTitle
+            title="Explore the Power of Vedic Astrology"
+            lead="Accurate charts, deeper insights and practical guidance for life's important areas."
+          />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+            {SERVICES.map((s) => {
+              const body = (
+                <>
+                  <span className="shrink-0 text-turmeric-deep">{s.icon}</span>
+                  <span className="flex flex-1 flex-col sm:items-center">
+                    <h3 className="font-display text-[1.35rem] leading-tight font-bold sm:mt-4">{s.title}</h3>
+                    <span className="mt-1.5 text-[14px] leading-snug text-slate sm:mt-2">{s.text}</span>
+                    <span className={`mt-auto pt-3 text-[13px] font-semibold sm:pt-4 ${s.href ? "text-turmeric-deep" : "text-slate/80"}`}>
+                      {s.href ? (SITE.free ? "Get it free" : "Order") : "Coming soon"}
+                    </span>
+                  </span>
+                </>
+              );
+              const card = "flex h-full items-start gap-4 rounded-xl border px-5 py-5 text-left sm:flex-col sm:items-center sm:gap-0 sm:py-7 sm:text-center";
+              return (
+                <li key={s.title}>
+                  {s.href ? (
+                    <Link
+                      href={s.href}
+                      className={`${card} border-gold-soft bg-white/70 shadow-[0_1px_0_rgb(212_175_55/0.25)] transition hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-[0_10px_30px_-12px_rgb(140_109_31/0.45)]`}
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className={`${card} border-dashed border-gold-soft bg-paper-deep/60`}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- why */}
+      <section id="why" className="border-y border-rule bg-paper-deep py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <SectionTitle
+            title="Why Choose Rashiko"
+            lead="The same care a good astrologer takes, with the astronomy done properly."
+          />
+          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              [<BookIcon key="b" size={30} />, "Classical methodology",
+                "Parashari methods from Brihat Parashara Hora Shastra and the Lahiri (Chitrapaksha) ayanamsa, with the same settings as Jagannatha Hora, the reference many astrologers use."],
+              [<TargetIcon key="t" size={30} />, "Accuracy you can check",
+                "Planet positions from the Swiss Ephemeris, the astronomy professional software uses, and every result compared with Jagannatha Hora."],
+              [<LayersIcon key="l" size={30} />, "Detailed analysis",
+                "About 110 pages in the Janma Kundli and over 200 in the Brihat: charts, tables, dashas, yogas and readings on every area of life."],
+              [<ShieldIcon key="s" size={30} />, "Private and secure",
+                SITE.free
+                  ? `Birth details are encrypted before they are stored, no email or payment is asked for, and everything is deleted after ${SITE.freeRetentionDays} days, or at once if you wish.`
+                  : "Birth details and email addresses are encrypted before they are stored, and deleted automatically after a year, or at once if you wish."],
+            ].map(([icon, title, text]) => (
+              <div key={String(title)}>
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold-soft bg-paper text-turmeric-deep">
+                  {icon}
+                </span>
+                <h3 className="mt-5 font-display text-2xl font-bold">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">{text}</p>
               </div>
             ))}
-          </dl>
-        </div>
-      </section>
+          </div>
 
-      <section id="reports" className="mx-auto w-full max-w-6xl px-6 py-16">
-        <h2 className="font-display text-3xl font-bold">Choose your report</h2>
-        <p className="mt-3 mb-10 max-w-2xl text-slate">
-          Start with a free look at your chart. Every report is calculated the same way and checked
-          against Jagannatha Hora; the readings are added on top, never instead.
-        </p>
-        <Suspense fallback={<p className="text-slate">Loading reports</p>}>
-          <ReportTiers />
-        </Suspense>
-      </section>
-
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1fr_2fr]">
-        <div>
-          <h2 className="font-display text-3xl font-bold">Checked, not assumed</h2>
-          <p className="mt-4 max-w-sm text-slate">
-            We compare our results with Jagannatha Hora, the reference software many astrologers
-            use. In our test charts the differences are:
+          <div className="on-dark mt-14 rounded-2xl bg-ink px-6 py-8 text-paper sm:px-10">
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_2.4fr]">
+              <div>
+                <h3 className="font-display text-2xl font-bold text-paper">Checked, not assumed</h3>
+                <p className="mt-2 text-[15px] text-paper/70">
+                  Differences from Jagannatha Hora in our test charts.
+                </p>
+              </div>
+              <dl className="grid grid-cols-2 gap-6 sm:grid-cols-5">
+                {CHECKS.map(([value, what]) => (
+                  <div key={what} className="border-l border-gold/30 pl-4">
+                    <dt className="text-[13px] text-paper/65">{what}</dt>
+                    <dd className="order-first font-display text-2xl font-bold text-gold">
+                      {value === "identical" ? "Identical" : `within ${value}`}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+          <p className="mt-6 text-center text-[15px] text-slate">
+            Read how we handle your data in our{" "}
+            <Link href="/privacy" className="text-ink underline underline-offset-4">privacy policy</Link>, or{" "}
+            <Link href="/delete-my-data" className="text-ink underline underline-offset-4">delete it yourself</Link>.
           </p>
         </div>
-        <table className="w-full max-w-xl self-start text-left">
-          <caption className="sr-only">Differences from Jagannatha Hora in our test charts</caption>
-          <tbody>
-            {CHECKS.map(([what, result]) => (
-              <tr key={what} className="border-b border-rule">
-                <th scope="row" className="py-3 pr-6 font-medium">{what}</th>
-                <td className="py-3 font-display text-lg text-ink">{result}</td>
-              </tr>
+      </section>
+
+      {/* ---------------------------------------------------------------- reports */}
+      <section id="reports" className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <SectionTitle
+          title="Choose Your Report"
+          lead="Start with a free look at your chart. Every report is calculated the same way; the readings are added on top, never instead."
+        />
+        <div className="mt-12">
+          <Suspense fallback={<p className="text-center text-slate">Loading reports</p>}>
+            <ReportTiers />
+          </Suspense>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- how */}
+      <section id="how" className="-mb-24 scroll-mt-24 border-t border-rule bg-paper-deep py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <SectionTitle title="How It Works" lead="Three steps, a couple of minutes." />
+          <ol className="mt-12 grid gap-10 sm:grid-cols-3">
+            {[
+              ["Enter the birth details", "Date, exact time and place of birth. We find the place's coordinates and time zone for you."],
+              ...(SITE.free
+                ? [
+                    ["Wait a minute or two", "The chart is calculated and the report written while you watch the page."],
+                    ["Download your PDF", "Save it and print it. No payment, no email address, no account."],
+                  ]
+                : [
+                    ["Pay securely", "UPI, card or netbanking through Razorpay. We never see your card details."],
+                    ["Receive your PDF", "It arrives by email, usually within a few minutes of payment."],
+                  ]),
+            ].map(([title, text], index) => (
+              <li key={title} className="text-center">
+                <span
+                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold bg-ink font-display text-2xl font-bold text-gold"
+                  aria-hidden
+                >
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 font-display text-2xl font-bold">{title}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-[15px] leading-relaxed text-slate">{text}</p>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <h2 className="font-display text-3xl font-bold">How ordering works</h2>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-3">
-          {[
-            ["Enter the birth details", "Date, exact time and place of birth. We find the place's coordinates and time zone for you."],
-            ...(SITE.free
-              ? [
-                  ["Wait a minute or two", "The chart is calculated and the report written while you watch the page."],
-                  ["Download your PDF", "Save it and print it. No payment, no email address, no account."],
-                ]
-              : [
-                  ["Pay securely", "UPI, card or netbanking through Razorpay. We never see your card details."],
-                  ["Receive your PDF", "It arrives by email, usually within a few minutes of payment."],
-                ]),
-          ].map(([title, text], index) => (
-            <li key={title}>
-              <span className="font-display text-4xl font-extrabold text-turmeric" aria-hidden>
-                {index + 1}
-              </span>
-              <h3 className="mt-2 text-lg font-semibold">{title}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-slate">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="border-t border-rule">
-        <div className="mx-auto w-full max-w-6xl px-6 py-16">
-          <h2 className="font-display text-3xl font-bold">Your birth details stay private</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-slate">
-            {SITE.free
-              ? `Names and birth details are encrypted before they are stored and are used only to prepare your report. We ask for no email address. Everything is deleted automatically after ${SITE.freeRetentionDays} days, and you can`
-              : "Names, birth details and email addresses are encrypted before they are stored and are used only to prepare and send your report. Everything is deleted automatically after a year, and you can"}{" "}
-            <Link href="/delete-my-data" className="text-ink underline underline-offset-4">
-              delete it yourself
-            </Link>{" "}
-            at any time.
-          </p>
+          </ol>
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/order"
+              className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-lg font-semibold text-paper hover:bg-deep"
+            >
+              {SITE.free ? "Get Your Free Kundli" : "Order Your Kundli"}
+              <ArrowRight size={20} className="text-gold" />
+            </Link>
+            <Link
+              href="/preview"
+              className="inline-flex items-center rounded-full border border-ink/30 px-7 py-3.5 text-lg font-semibold text-ink hover:border-ink"
+            >
+              See your chart first
+            </Link>
+          </div>
         </div>
       </section>
     </>

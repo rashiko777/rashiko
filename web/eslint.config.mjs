@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     ".next-e2e/**", // the browser tests' build (scripts/e2e.sh)
+    ".next-preview/**", // a preview server's build (NEXT_DIST_DIR=.next-preview)
     "out/**",
     "build/**",
     "next-env.d.ts",

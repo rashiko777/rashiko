@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Hind, Martel } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Hind } from "next/font/google";
 
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 import "./globals.css";
 
-// Both from the Indian Type Foundry, both with Devanagari: ready for Hindi pages later.
-const martel = Martel({
-  variable: "--font-martel",
-  weight: ["400", "700", "800"],
-  subsets: ["latin", "devanagari"],
+// Cormorant Garamond for headings, Cinzel for the RASHIKO wordmark only, Hind (with Devanagari,
+// ready for Hindi pages) for text. All self-hosted by Next.js: no request to Google at runtime.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["600", "700"],
+  subsets: ["latin"],
 });
+const cinzel = Cinzel({ variable: "--font-cinzel", weight: ["600"], subsets: ["latin"] });
 const hind = Hind({
   variable: "--font-hind",
   weight: ["400", "500", "600"],
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${martel.variable} ${hind.variable} h-full`}>
+    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${hind.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

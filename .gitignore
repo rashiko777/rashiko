@@ -52,3 +52,6 @@ deploy/backups/
 .ssh_key*
 *.pem
 id_*
+
+# Browser-tool screenshots
+.playwright-mcp/

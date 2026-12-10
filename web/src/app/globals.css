@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
-/* Rashiko: the warm palette of Indian astrology (cream, maroon, saffron and gold), kept calm.
-   Token names are kept: ink = maroon, turmeric = saffron; kumkum red marks errors and the Lagna. */
+/* Rashiko: midnight navy, antique gold and ivory. Token names are kept from the first theme so
+   every page follows: ink = navy (headings), turmeric = gold (buttons), turmeric-deep = the darker
+   gold used for text and hovers on light backgrounds (4.9:1 on cream). */
 @theme {
-  --color-paper: #fff8ec;
-  --color-paper-deep: #fbebd2;
-  --color-ink: #5c1a1b;
-  --color-slate: #6b5646;
-  --color-rule: #e8d3b0;
-  --color-turmeric: #e8740c;
-  --color-turmeric-deep: #b85600;
+  --color-paper: #fff9ef; /* warm cream: the page */
+  --color-paper-deep: #f8f3e6; /* ivory: alternate sections */
+  --color-ink: #101a30; /* midnight navy */
+  --color-deep: #1e2d59; /* deep blue */
+  --color-body: #1e2d59;
+  --color-slate: #55607a;
+  --color-rule: #e7dcc2;
+  --color-turmeric: #d4af37; /* antique gold */
+  --color-turmeric-deep: #8c6d1f;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e9d9a8;
   --color-kumkum: #b3261e;
-  --color-gold: #d4a017;
-  --color-body: #2e1d16;
 
-  --font-display: var(--font-martel), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-logo: var(--font-cinzel), var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-hind), "Segoe UI", Arial, sans-serif;
 }
 
@@ -30,6 +34,10 @@ html {
   outline: 2px solid var(--color-turmeric-deep);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,14 +119,61 @@ html {
   text-underline-offset: 4px;
 }
 
-/* Headings in maroon; body text in a softer dark brown. */
-h1,
-h2,
-h3 {
-  color: var(--color-ink);
+/* Headings in navy (in the base layer, so a utility such as text-paper overrides it). */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+  }
 }
 
-/* A soft saffron glow behind the live chart. */
+/* A soft gold glow behind a chart. */
 .sky-glow {
-  background: radial-gradient(closest-side, rgb(232 116 12 / 0.16), rgb(212 160 23 / 0.06) 60%, transparent);
+  background: radial-gradient(closest-side, rgb(212 175 55 / 0.18), rgb(212 175 55 / 0.06) 60%, transparent);
+}
+
+/* ---- Home page hero: night sky, zodiac ring and the live chart on parchment ---- */
+.night-sky {
+  background-color: var(--color-ink);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='30' r='.8' opacity='.7'/%3E%3Ccircle cx='64' cy='140' r='.6' opacity='.5'/%3E%3Ccircle cx='98' cy='22' r='1.1' opacity='.8'/%3E%3Ccircle cx='150' cy='88' r='.7' opacity='.6'/%3E%3Ccircle cx='190' cy='250' r='.9' opacity='.7'/%3E%3Ccircle cx='230' cy='40' r='.6' opacity='.5'/%3E%3Ccircle cx='276' cy='170' r='1.2' opacity='.9'/%3E%3Ccircle cx='300' cy='290' r='.7' opacity='.6'/%3E%3Ccircle cx='40' cy='230' r='1' opacity='.7'/%3E%3Ccircle cx='120' cy='300' r='.6' opacity='.5'/%3E%3Ccircle cx='250' cy='118' r='.5' opacity='.5'/%3E%3Ccircle cx='170' cy='180' r='.5' opacity='.4'/%3E%3Ccircle cx='20' cy='120' r='.5' opacity='.4'/%3E%3Ccircle cx='312' cy='60' r='.8' opacity='.6'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 55% 45% at 78% 30%, rgb(98 76 168 / 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 95% 70%, rgb(30 45 89 / 0.9), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 15% 10%, rgb(30 45 89 / 0.8), transparent 70%),
+    linear-gradient(180deg, #101a30 0%, #16234a 60%, #1e2d59 100%);
+  background-size: 320px 320px, auto, auto, auto, auto;
+}
+
+/* The engine's chart SVG, recoloured for the parchment card (CSS beats SVG presentation
+   attributes; the chart itself comes unchanged from the API). */
+.parchment {
+  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #f7ebcb 55%, #ecd9a6 100%);
+  box-shadow:
+    0 0 0 1px rgb(212 175 55 / 0.9),
+    0 0 28px rgb(212 175 55 / 0.55),
+    0 0 90px rgb(212 175 55 / 0.35);
+}
+.parchment svg rect {
+  fill: transparent;
+  stroke: #8c6d1f;
+}
+.parchment svg line {
+  stroke: #7a5c17;
+}
+.parchment svg text {
+  fill: #101a30;
+  font-weight: 600;
+  font-size: 15px;
+}
+.parchment svg text.sign-number {
+  fill: #8c6d1f;
+  font-size: 11px;
+}
+.parchment svg text[fill="#B85600"] {
+  fill: #9b2c1c; /* the Lagna */
+}
+
+.zodiac-ring text {
+  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
 }
