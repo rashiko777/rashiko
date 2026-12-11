@@ -38,7 +38,7 @@ export function SiteFooter() {
             guidance and interest. They are not medical, legal, financial or psychological advice.
           </p>
           <p>
-            {SITE.free && "Free and non-commercial. "}Rashiko is open source under the{" "}
+            {SITE.free && "Free during beta. "}Rashiko is open source under the{" "}
             <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-gold">GNU AGPL v3</a>
             ; it uses the Swiss Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
           </p>

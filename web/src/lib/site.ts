@@ -19,5 +19,5 @@ export const SITE = {
   unpaidExpiryHours: 24,
   expiredRetentionDays: 7,
   lastUpdated: "26 November 2026",
-  freeUpdated: "8 December 2026",
+  freeUpdated: "11 December 2026",
 } as const;

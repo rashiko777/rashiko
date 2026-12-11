@@ -28,7 +28,7 @@ function toTier(p: Product): Tier {
   return {
     id: p.id,
     name: p.name,
-    price: formatPrice(p.amount, p.currency),
+    price: p.amount === 0 ? "Free during beta" : formatPrice(p.amount, p.currency),
     lines: p.highlights,
     action: p.orderable
       ? { href: `/order?product=${p.id}`, label: testing ? "Order (testing only)" : p.amount === 0 ? `Get the ${p.name}` : `Order the ${p.name}` }

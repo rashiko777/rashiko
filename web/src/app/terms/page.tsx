@@ -10,14 +10,15 @@ function FreeTerms() {
   return (
     <Prose title="Terms of use" updated={SITE.freeUpdated}>
       <p>
-        These terms apply when you make a report on {SITE.brand}, a free, non-commercial project. By
+        These terms apply when you make a report on {SITE.brand}, which is free while it is in beta. By
         making a report you accept them.
       </p>
 
       <h2>The service</h2>
       <p>
         We calculate a Vedic birth chart from the birth details you give and prepare a PDF report
-        for you to download. It is free. The service is offered as it is, may change or stop at any
+        for you to download. It is free during the beta; if paid reports are introduced, the price is
+        shown before you order and nothing already made is charged for. The service is offered as it is, may change or stop at any
         time, and some reports are marked as beta while parts of them are still being checked.
       </p>
 
@@ -47,7 +48,7 @@ function FreeTerms() {
 
       <h2>Liability</h2>
       <p>
-        The service is free and provided without any warranty. To the extent the law allows, we are not
+        During the beta the service is free and provided without any warranty. To the extent the law allows, we are not
         liable for any loss arising from its use or from decisions made on the basis of a report.
       </p>
 

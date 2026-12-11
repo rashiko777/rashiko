@@ -198,7 +198,7 @@ export default function Home() {
             <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-paper/85 sm:text-lg">
               Rashiko prepares your Janma Kundli with the precision of traditional Vedic astrology
               and modern astronomical computation.{" "}
-              {SITE.free ? "It's free, instant and easy to understand." : "Clear, printable and easy to understand."}
+              {SITE.free ? "Free while we test, instant and easy to understand." : "Clear, printable and easy to understand."}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link
@@ -217,7 +217,7 @@ export default function Home() {
               {[
                 [<TargetIcon key="t" size={26} />, "High precision calculations"],
                 [<LayersIcon key="l" size={26} />, "Detailed analysis"],
-                [<ShieldIcon key="s" size={26} />, SITE.free ? "Free and instant" : "Private and secure"],
+                [<ShieldIcon key="s" size={26} />, SITE.free ? "Free during beta" : "Private and secure"],
               ].map(([icon, label]) => (
                 <li key={String(label)} className="flex items-center gap-2.5 px-3 first:pl-0 sm:px-4">
                   <span className="shrink-0 text-gold">{icon}</span>
@@ -249,7 +249,7 @@ export default function Home() {
                     <h3 className="font-display text-[1.35rem] leading-tight font-bold sm:mt-4">{s.title}</h3>
                     <span className="mt-1.5 text-[14px] leading-snug text-slate sm:mt-2">{s.text}</span>
                     <span className={`mt-auto pt-3 text-[13px] font-semibold sm:pt-4 ${s.href ? "text-turmeric-deep" : "text-slate/80"}`}>
-                      {s.href ? (SITE.free ? "Get it free" : "Order") : "Coming soon"}
+                      {s.href ? (SITE.free ? "Free during beta" : "Order") : "Coming soon"}
                     </span>
                   </span>
                 </>
@@ -316,7 +316,7 @@ export default function Home() {
                 "About 110 pages in the Janma Kundli and over 200 in the Brihat: charts, tables, dashas, yogas and readings on every area of life."],
               [<ShieldIcon key="s" size={30} />, "Private and secure",
                 SITE.free
-                  ? `Birth details are encrypted before they are stored, no email or payment is asked for, and everything is deleted after ${SITE.freeRetentionDays} days, or at once if you wish.`
+                  ? `Birth details are encrypted before they are stored, no email or payment is asked for while we test, and everything is deleted after ${SITE.freeRetentionDays} days, or at once if you wish.`
                   : "Birth details and email addresses are encrypted before they are stored, and deleted automatically after a year, or at once if you wish."],
             ].map(([icon, title, text]) => (
               <div key={String(title)}>
@@ -380,7 +380,7 @@ export default function Home() {
               ...(SITE.free
                 ? [
                     ["Wait a minute or two", "The chart is calculated and the report written while you watch the page."],
-                    ["Download your PDF", "Save it and print it. No payment, no email address, no account."],
+                    ["Download your PDF", "Save it and print it. While we test there is no payment, email address or account."],
                   ]
                 : [
                     ["Pay securely", "UPI, card or netbanking through Razorpay. We never see your card details."],

@@ -12,7 +12,7 @@ export default function ContactPage() {
         <p>
           For questions about a report or your data, write to{" "}
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Please quote the order
-          reference shown on your report&apos;s page. {SITE.brand} is a free, non-commercial project.
+          reference shown on your report&apos;s page. {SITE.brand} is free while it is in beta.
         </p>
         <p>
           Found a problem in the software? The source code is at{" "}

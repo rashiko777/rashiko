@@ -11,7 +11,7 @@ function FreePrivacy() {
     <Prose title="Privacy policy" updated={SITE.freeUpdated}>
       <p>
         This policy explains what {SITE.brand} collects, why, how it is protected and how it is
-        deleted. {SITE.brand} is a free, non-commercial project.
+        deleted. {SITE.brand} is free while it is in beta.
       </p>
 
       <h2>What we collect</h2>
