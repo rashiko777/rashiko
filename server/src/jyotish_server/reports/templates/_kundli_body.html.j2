@@ -59,7 +59,9 @@ reference and for your astrologer.</p>
     {% if chart.table %}<table class="dtable"><thead><tr>{% for h in chart.table.header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
     <tbody>{% for r in chart.table.rows %}<tr>{% for cell in r.cells %}{% if loop.first %}<th>{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}
   </div>
+  {% if chart.note %}<p class="convention">{{ chart.note }}</p>{% endif %}
   {% if chart.convention %}<p class="convention">{{ chart.convention }}</p>{% endif %}
+  {% if chart.scope %}<p class="convention">{{ chart.scope }}</p>{% endif %}
 </div>
 {% endfor %}
 {{ table(c.vargas, "compact") }}

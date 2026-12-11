@@ -111,7 +111,7 @@ _PART_RULE: dict[int, str] = {
         "themselves, fixed signs from the 9th, dual signs from the 5th)"
     ),
     10: "counted from the sign itself for odd signs and from the 9th sign for even signs",
-    11: "counted continuously from Aries through the zodiac, as Jagannatha Hora's D-11",
+    11: "counted continuously from Aries through the zodiac",
     12: "counted from the sign itself",
     16: "counted from Aries for movable signs, Leo for fixed signs and Sagittarius for dual signs",
     20: "counted from Aries for movable signs, Sagittarius for fixed signs and Leo for dual signs",
@@ -124,6 +124,9 @@ _PART_RULE: dict[int, str] = {
     45: "counted from Aries for movable signs, Leo for fixed signs and Sagittarius for dual signs",
     60: "counted from the sign itself",
 }
+SHODASAVARGA = frozenset({1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60})
+"""The sixteen divisions of Brihat Parashara Hora Shastra; others (D5, D6, D8, D11) are later
+additions, calculated as Jagannatha Hora does."""
 _TRIMSAMSA = (
     "Each sign is divided into five unequal parts. Odd signs: 5° Aries (Mars), 5° Aquarius "
     "(Saturn), 8° Sagittarius (Jupiter), 7° Gemini (Mercury), 5° Libra (Venus). Even signs, in "
@@ -161,7 +164,15 @@ def varga_convention(division: int, method: VargaMethod) -> str:
         return f"D30, Brihat Parashara Hora Shastra: {_TRIMSAMSA}"
     else:
         rule = _PART_RULE[division]
-    source = "Brihat Parashara Hora Shastra" if method is VargaMethod.PARASHARA else VARGA[method]
+    if method is not VargaMethod.PARASHARA:
+        source = VARGA[method]
+    elif division in SHODASAVARGA:
+        source = "Brihat Parashara Hora Shastra"
+    else:
+        source = (
+            "as Jagannatha Hora calculates it (not one of the sixteen divisions of Brihat "
+            "Parashara Hora Shastra)"
+        )
     return (
         f"D{division}, {source}: each sign is divided into {division} equal parts of "
         f"{_part_size(division)}; {rule}."

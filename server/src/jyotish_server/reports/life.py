@@ -20,6 +20,7 @@ from jyotish_server.reports.chapters import (
     passage,
     varga_chapters,
 )
+from jyotish_server.reports.chart_readings import chart_readings
 from jyotish_server.reports.citations import public_citation
 from jyotish_server.reports.config import KundliConfig
 from jyotish_server.reports.context import (
@@ -29,7 +30,7 @@ from jyotish_server.reports.context import (
     _display_zone,
     build_kundli_context,
 )
-from jyotish_server.reports.life_areas import life_area_chapters
+from jyotish_server.reports.life_areas import area_texts, life_area_chapters
 from jyotish_server.reports.numerology import numerology_chapter
 from jyotish_server.reports.tables import Row, Table
 
@@ -144,6 +145,22 @@ def _age_words(age: int) -> str:
     return f"{age} year{'s' if age > 1 else ''} old"
 
 
+def interpretation_scope(division: int) -> str:
+    """Whether and where the readings interpret divisional chart D``division``."""
+    areas = [f"“{a.title}”" for a in area_texts().areas if a.varga == division]
+    where = []
+    if division in chart_readings().vargas:
+        where.append("its own chapter under “Your divisional charts”")
+    if areas:
+        where.append(f"the life area{'s' if len(areas) > 1 else ''} {' and '.join(areas)}")
+    if not where:
+        return (
+            "Interpretation: none. Rashiko has no interpretation method for this chart yet; "
+            "it is shown for reference and for your astrologer."
+        )
+    return f"Interpretation: read in this report, in {' and in '.join(where)}."
+
+
 def build_life_context(
     facts: ChartFacts,
     subject: ReportSubject,
@@ -180,6 +197,13 @@ def build_life_context(
     )
     if not subject.time_unknown:  # the life areas and divisional charts need the exact time
         chapters += life_area_chapters(facts, _display_zone(facts), generated_at)
+        scoped = tuple(
+            view.model_copy(update={"scope": interpretation_scope(spec.division)})
+            for spec, view in zip(
+                kundli_config.divisional_charts, kundli.divisional_charts, strict=True
+            )
+        )
+        kundli = kundli.model_copy(update={"divisional_charts": scoped})
         chart_specs = (*kundli_config.charts, *kundli_config.divisional_charts)
         drawn = (*kundli.charts, *kundli.divisional_charts)
         svgs = {

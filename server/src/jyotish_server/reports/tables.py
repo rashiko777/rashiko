@@ -29,3 +29,7 @@ class ChartView(BaseModel):
     """Divisional charts: the Lagna and nine grahas with sign, sign number and house."""
     convention: str | None = None
     """Divisional charts: how this division is calculated."""
+    note: str | None = None
+    """Divisional charts: e.g. why an optional chart is included."""
+    scope: str | None = None
+    """Divisional charts: whether and where this report interprets the chart."""

@@ -213,6 +213,7 @@ def draw_charts(
                     svgs=svgs,
                     table=varga_table(facts, spec.division),
                     convention=varga_convention(spec.division, method),
+                    note=spec.note,
                 )
             )
         else:

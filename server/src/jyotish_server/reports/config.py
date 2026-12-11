@@ -21,6 +21,8 @@ class ChartSpec(BaseModel):
     """Text in the middle of the drawing (South Indian style); defaults to the title."""
     reference: str = "Lagna"
     degrees: bool = False
+    note: str | None = None
+    """Printed under a divisional chart, e.g. why an optional chart is included."""
 
 
 class KundliConfig(BaseModel):

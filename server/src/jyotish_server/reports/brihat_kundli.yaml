@@ -7,11 +7,12 @@ charts:
   - {division: 9, title: "Navamsa (D9)"}
   - {division: 1, reference: Moon, title: "Chandra Lagna"}
   - {division: 1, reference: Sun, title: "Surya Lagna"}
-divisional_charts: # the sixteen divisions (shodashavarga), with what each is read for
+divisional_charts: # the sixteen divisions (shodashavarga) and D5, D6, D8, D11, with what each is read for
   - {division: 2, label: "D2", title: "Hora (D2): wealth"}
   - {division: 3, label: "D3", title: "Drekkana (D3): siblings, courage"}
   - {division: 4, label: "D4", title: "Chaturthamsa (D4): property, home and fortune"}
   - {division: 5, label: "D5", title: "Panchamsa (D5): authority, influence and spiritual merit"}
+  - {division: 6, label: "D6", title: "Shashtamsa (D6): health, illness and opponents", note: "An optional chart, outside the sixteen main divisions; traditionally consulted for health, illness and opponents."}
   - {division: 7, label: "D7", title: "Saptamsa (D7): children"}
   - {division: 8, label: "D8", title: "Ashtamsa (D8): longevity and challenges"}
   - {division: 10, label: "D10", title: "Dasamsa (D10): career"}
@@ -25,7 +26,7 @@ divisional_charts: # the sixteen divisions (shodashavarga), with what each is re
   - {division: 40, label: "D40", title: "Khavedamsa (D40): auspicious and inauspicious influences"}
   - {division: 45, label: "D45", title: "Akshavedamsa (D45): character, conduct and deeper traits"}
   - {division: 60, label: "D60", title: "Shashtiamsa (D60): overall"}
-key_vargas: [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 16, 20, 24, 27, 30, 40, 45, 60]
+key_vargas: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 24, 27, 30, 40, 45, 60]
 antardasha_tables: 2
 all_antardashas: true
 pratyantar_mahadashas: 2 # the running main period and the next
