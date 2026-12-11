@@ -21,7 +21,7 @@ export function SiteHeader() {
     <header className="on-dark sticky top-0 z-40 mb-6 border-b border-gold/25 bg-ink">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
         <Logo />
-        <MainNav cta={SITE.free ? "Get Free Kundli" : "Order"} />
+        <MainNav />
       </div>
     </header>
   );
@@ -52,7 +52,7 @@ export function SiteFooter() {
           <Link href="/milan" className="hover:text-gold">Guna milan</Link>
           <Link href="/order?product=janma-kundli" className="hover:text-gold">Janma Kundli</Link>
           <Link href="/order?product=brihat-kundli" className="hover:text-gold">Brihat Kundli</Link>
-          <Link href="/#how" className="hover:text-gold">How it works</Link>
+          <Link href="/#start" className="hover:text-gold">How it works</Link>
         </nav>
         <nav aria-label="Footer" className="flex flex-col gap-2.5">
           <p className="mb-1 font-display text-lg text-gold">Rashiko</p>

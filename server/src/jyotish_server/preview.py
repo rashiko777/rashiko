@@ -26,7 +26,7 @@ from jyotish_server.reports import format as fmt
 from jyotish_server.reports.chapters import passage
 from jyotish_server.reports.config import KundliConfig
 from jyotish_server.reports.methodology import methodology
-from jyotish_server.sky import SKY_STYLE
+from jyotish_server.sky import SKY_STYLE, SkyBody, sky_bodies
 from jyotish_server.tools.signs import Detail, sign_details
 
 
@@ -87,6 +87,8 @@ class ChartPreview(BaseModel):
     details: tuple[Detail, ...] = ()
     """'Know your signs': Moon sign, nakshatra, name letters, Sun signs, Manglik, Sade Sati..."""
     svg: str
+    bodies: tuple[SkyBody, ...] = ()
+    """The Lagna and grahas at birth, for drawing the chart on the website."""
 
 
 PERSONALITY = ("lagna-", "moon-sign-", "moon-nakshatra-")
@@ -140,6 +142,7 @@ def build_preview(
         personality=_personality(rule_set, facts),
         details=sign_details(facts, now, zone),
         svg=draw(chart_data(facts, title="Rasi (D1)"), SKY_STYLE),
+        bodies=sky_bodies(facts),
     )
 
 

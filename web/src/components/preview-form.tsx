@@ -1,19 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PlaceSearch } from "@/components/place-search";
+import { analyticsHeaders } from "@/lib/analytics";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
+import { forgetMyChart, placeName, saveMyChart, signSlug, useMyChart } from "@/lib/me";
+import { takePreview } from "@/lib/preview-handoff";
+import { SITE } from "@/lib/site";
 
 type Preview = components["schemas"]["ChartPreview"];
 
 /** Paragraph labels in readings ("Work and money: ..."), shown in bold (as in the PDFs). */
 const LABELS = ["Work and money", "Relationships", "Health and energy", "Mind and mood"];
 
-/** The free preview: birth details in, Rasi chart and key facts out. Nothing is stored. */
+/** The free preview: birth details in, Rasi chart and key facts out. Nothing is stored on our
+ * side; the visitor can choose to remember the chart in their own browser. */
 export function PreviewForm() {
+  const me = useMyChart();
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");
   const [place, setPlace] = useState<Place | null>(null);
@@ -25,6 +31,48 @@ export function PreviewForm() {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
+  /** The details the shown chart was made from (the form may have changed since). */
+  const [shown, setShown] = useState<{ birthDate: string; birthTime: string; place: Place; style: "north" | "south" } | null>(null);
+
+  // A chart made on the home page opens here already shown (no second calculation).
+  useEffect(() => {
+    const handoff = takePreview();
+    if (!handoff) return;
+    void Promise.resolve().then(() => {
+      const { request: r, preview: p } = handoff;
+      setBirthDate(r.birth_date);
+      setBirthTime(r.birth_time);
+      setPlace(r.place);
+      setPreview(p);
+      setShown({ birthDate: r.birth_date, birthTime: r.birth_time, place: r.place, style: "north" });
+    });
+  }, []);
+
+  function fillSaved() {
+    if (!me) return;
+    setBirthDate(me.birthDate);
+    setBirthTime(me.birthTime);
+    setPlace(me.place);
+    setStyle(me.chartStyle);
+  }
+
+  function remember() {
+    if (!preview || !shown) return;
+    saveMyChart({
+      birthDate: shown.birthDate,
+      birthTime: shown.birthTime,
+      place: shown.place,
+      chartStyle: shown.style,
+      moonSign: preview.moon_sign,
+      moonNakshatra: preview.moon_nakshatra,
+      lagna: preview.lagna,
+      dasha: preview.dasha,
+    });
+  }
+
+  const remembered = Boolean(
+    me && shown && me.birthDate === shown.birthDate && me.birthTime === shown.birthTime && me.place.geonames_id === shown.place.geonames_id,
+  );
 
   const request = () => ({
     birth_date: birthDate,
@@ -40,7 +88,7 @@ export function PreviewForm() {
     try {
       const response = await fetch("/api/preview/pdf", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...analyticsHeaders() },
         body: JSON.stringify(request()),
       });
       if (!response.ok) throw new Error(String(response.status));
@@ -71,6 +119,7 @@ export function PreviewForm() {
     setBusy(false);
     if (data) {
       setPreview(data);
+      setShown({ birthDate, birthTime, place, style });
       return;
     }
     if (isApiError(failure)) {
@@ -84,6 +133,16 @@ export function PreviewForm() {
   return (
     <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,26rem)_1fr]">
       <form onSubmit={submit} noValidate className="grid gap-6">
+        {me && !preview && (
+          <div className="rounded-lg border border-gold-soft bg-white/70 p-4">
+            <p className="text-[15px] text-ink">
+              Your chart is remembered on this device: {me.moonSign} Moon, born {me.birthDate} in {placeName(me.place)}.
+            </p>
+            <button type="button" onClick={fillSaved} className="mt-2 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink">
+              Fill in my details
+            </button>
+          </div>
+        )}
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="birth_date" className="label">Date of birth</label>
@@ -158,13 +217,32 @@ export function PreviewForm() {
               {downloading ? "Preparing the PDF" : "Download as PDF"}
             </button>
             {downloadError && <p role="alert" className="mt-2 text-kumkum">{downloadError}</p>}
+            <div className="mt-8 rounded-lg border border-gold-soft bg-paper-deep/70 p-4">
+              {remembered ? (
+                <p className="text-[15px] text-ink">
+                  Remembered on this device. The rashiphal, panchang and report form now start from your chart.{" "}
+                  <button type="button" onClick={forgetMyChart} className="text-slate underline underline-offset-4 hover:text-ink">Forget it</button>
+                </p>
+              ) : (
+                <>
+                  <p className="text-[15px] leading-relaxed text-ink">
+                    Remember this chart on this device, and Rashiko shows you the day for your Moon sign, the
+                    panchang for your city and fills in the report form for you. It stays in this browser only.
+                  </p>
+                  <button type="button" onClick={remember} className="mt-3 rounded-sm bg-ink px-4 py-2 font-semibold text-paper hover:bg-deep">
+                    Remember on this device
+                  </button>
+                </>
+              )}
+            </div>
             <div className="mt-8 border-l-[3px] border-turmeric pl-5">
               <p className="leading-relaxed">
-                The full Janma Kundli adds the Navamsa and seven divisional charts, every planet&rsquo;s degree,
-                nakshatra and dignity, all dasha periods with dates, and Ashtakavarga, as a printable PDF.
+                The Janma Kundli report adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
+                nakshatra and dignity, readings on every area of life, all dasha periods with dates and
+                Ashtakavarga, as a printable PDF of about 110 pages.
               </p>
               <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-sm bg-turmeric px-5 py-2.5 font-semibold text-ink hover:bg-turmeric-deep hover:text-paper">
-                Order the full Janma Kundli
+                {SITE.free ? "Get the Janma Kundli report, free" : "Get the Janma Kundli report"}
               </Link>
             </div>
           </div>
@@ -184,7 +262,7 @@ export function PreviewForm() {
           </dl>
           <p className="mt-4 text-[15px] text-slate">
             Your Moon sign is the one to follow in the{" "}
-            <Link href={`/rashiphal/${preview.moon_sign.toLowerCase()}`} className="text-ink underline underline-offset-4">daily rashiphal</Link>.
+            <Link href={`/rashiphal/${signSlug(preview.moon_sign)}`} className="text-ink underline underline-offset-4">daily rashiphal</Link>.
           </p>
         </section>
       )}

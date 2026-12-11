@@ -19,6 +19,7 @@
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-logo: var(--font-cinzel), var(--font-cormorant), Georgia, serif;
+  --font-deva: var(--font-tiro), var(--font-hind), serif;
   --font-sans: var(--font-hind), "Segoe UI", Arial, sans-serif;
 }
 
@@ -133,7 +134,7 @@ html {
   background: radial-gradient(closest-side, rgb(212 175 55 / 0.18), rgb(212 175 55 / 0.06) 60%, transparent);
 }
 
-/* ---- Home page hero: night sky, zodiac ring and the live chart on parchment ---- */
+/* ---- Home page hero: the night sky behind the instrument ---- */
 .night-sky {
   background-color: var(--color-ink);
   background-image:
@@ -145,36 +146,45 @@ html {
   background-size: 320px 320px, auto, auto, auto, auto;
 }
 
-/* The engine's chart SVG, recoloured for the parchment card (CSS beats SVG presentation
-   attributes; the chart itself comes unchanged from the API). */
-.parchment {
-  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #f7ebcb 55%, #ecd9a6 100%);
-  box-shadow:
-    0 0 0 1px rgb(212 175 55 / 0.9),
-    0 0 28px rgb(212 175 55 / 0.55),
-    0 0 90px rgb(212 175 55 / 0.35);
-}
-.parchment svg rect {
-  fill: transparent;
-  stroke: #8c6d1f;
-}
-.parchment svg line {
-  stroke: #7a5c17;
-}
-.parchment svg text {
-  fill: #101a30;
-  font-weight: 600;
-  font-size: 15px;
-}
-.parchment svg text.sign-number {
-  fill: #8c6d1f;
-  font-size: 11px;
-}
-.parchment svg text[fill="#B85600"] {
-  fill: #9b2c1c; /* the Lagna */
-}
-
-.zodiac-ring text,
+/* Zodiac glyphs (horoscope cards): symbol fonts, so they are never drawn as emoji. */
 .zodiac-glyph {
   font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif;
+}
+
+/* ---- The sky instrument (home hero) ---- */
+.font-deva {
+  font-family: var(--font-tiro), var(--font-hind), serif;
+}
+@keyframes instrument-in {
+  from { opacity: 0; transform: rotate(-24deg) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.instrument-in {
+  animation: instrument-in 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .instrument-in { animation: none; }
+}
+
+/* ---- Report pages, fanned out like a book (home page) ---- */
+.book-page {
+  transform-origin: 50% 120%;
+  transform: translateX(calc(var(--i) * 46%)) rotate(calc(var(--i) * 6deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.book:hover .book-page {
+  transform: translateX(calc(var(--i) * 62%)) rotate(calc(var(--i) * 4deg));
+}
+.book .book-page:hover {
+  transform: translateX(calc(var(--i) * 62%)) translateY(-28px) rotate(0deg);
+  z-index: 10;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-page { transition: none; }
+}
+@media (max-width: 639px) {
+  .book-page,
+  .book:hover .book-page {
+    transform: translateX(calc(var(--i) * 34%)) rotate(calc(var(--i) * 5deg));
+  }
 }

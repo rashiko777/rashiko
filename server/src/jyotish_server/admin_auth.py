@@ -68,33 +68,57 @@ class AdminAuth:
     def _allowed_indexes(self) -> set[bytes]:
         return {self.indexer.email(a) for a in self.admins}
 
-    def request_link(self, session: Session, email: str) -> None:
-        """Queue a sign-in link if the address is an admin. Callers answer the same way always."""
-        if normalise_email(email) not in {normalise_email(a) for a in self.admins}:
-            log.info("admin_link_refused")
-            return
+    def _new_link(self, session: Session, email: str, *, to_send: bool) -> tuple[uuid.UUID, str]:
         now = self.clock()
         link_id, token = uuid.uuid4(), secrets.token_urlsafe(32)
         session.add(
             AdminLoginLink(
                 id=link_id,
                 email_index=self.indexer.email(email),
-                link_ct=self.envelope.seal_json(
-                    {"email": email, "token": token}, context=link_context(link_id)
+                link_ct=(
+                    self.envelope.seal_json(
+                        {"email": email, "token": token}, context=link_context(link_id)
+                    )
+                    if to_send
+                    else None
                 ),
                 token_hash=_hash(token),
                 created_at=now,
                 expires_at=now + LINK_VALID,
             )
         )
-        enqueue(session, SEND_ADMIN_LINK, now=now, ref_id=link_id, max_attempts=3)
+        return link_id, token
+
+    def _is_admin(self, email: str) -> bool:
+        return normalise_email(email) in {normalise_email(a) for a in self.admins}
+
+    def request_link(self, session: Session, email: str) -> None:
+        """Queue a sign-in link if the address is an admin. Callers answer the same way always."""
+        if not self._is_admin(email):
+            log.info("admin_link_refused")
+            return
+        link_id, _ = self._new_link(session, email, to_send=True)
+        enqueue(session, SEND_ADMIN_LINK, now=self.clock(), ref_id=link_id, max_attempts=3)
+
+    def issue_link(self, session: Session, email: str) -> str | None:
+        """A sign-in link handed straight to the operator, not emailed: for ``admin_link``, run
+        on the server (only someone who can log in to the server can get one). Same rules as an
+        emailed link: single use, 15 minutes, allow-listed address. None if not an admin."""
+        if not self._is_admin(email):
+            return None
+        link_id, token = self._new_link(session, email, to_send=False)
+        session.add(AuditLog(actor="operator", action="admin_link_issued_on_server"))
+        return self.link_url(link_id, token)
+
+    def link_url(self, link_id: uuid.UUID, token: str) -> str:
+        return f"{self.mail.public_base_url.rstrip('/')}/admin/sign-in#{link_id}.{token}"
 
     def send_link(self, session: Session, job: Job) -> None:
         link = session.get(AdminLoginLink, job.ref_id, with_for_update=True)
         if link is None or link.link_ct is None:
             return
         secret = self.envelope.open_json(link.link_ct, context=link_context(link.id))
-        url = f"{self.mail.public_base_url.rstrip('/')}/admin/sign-in#{link.id}.{secret['token']}"
+        url = self.link_url(link.id, secret["token"])
         minutes = int(LINK_VALID.total_seconds() // 60)
         self.sender.send(
             Email(

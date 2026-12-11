@@ -4,7 +4,7 @@ ifeq ($(shell uname -s),Darwin)
 export DYLD_FALLBACK_LIBRARY_PATH ?= /opt/homebrew/lib:/usr/local/lib
 endif
 
-.PHONY: verification-pack prod-rehearsal prod-rehearsal-down charts reports keys places dev share ngrok api worker rules-import rules-export web-install web web-check api-types e2e db-up db-down migrate install ephe fmt lint typecheck arch test check hooks
+.PHONY: verification-pack staging staging-down admin-login prod-rehearsal prod-rehearsal-down charts reports keys places dev share ngrok api worker rules-import rules-export web-install web web-check api-types e2e db-up db-down migrate install ephe fmt lint typecheck arch test check hooks
 
 install:          ## Create/refresh the virtual environment from uv.lock
 	uv sync
@@ -93,6 +93,15 @@ rules-export: ## Write the active Rule Studio release back to the rule and text 
 
 verification-pack: ## Ten test births with their Kundli PDFs and a checklist, for checking against JH (out/verification/)
 	uv run python scripts/verification_pack.py
+
+staging: ## Staging: the production setup on this computer, its own database; look here before going live
+	./scripts/rehearse.sh
+
+staging-down: ## Stop staging and delete its data
+	./scripts/rehearse.sh down
+
+admin-login: ## Sign in to the live admin pages without email (over SSH)
+	./scripts/admin-login.sh
 
 prod-rehearsal: ## Run the production setup (deploy/) on this computer with Mailpit and fake payments
 	./scripts/rehearse.sh

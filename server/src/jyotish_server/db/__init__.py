@@ -5,6 +5,7 @@ from sqlalchemy import Engine, create_engine
 from jyotish_server.db.models import (
     AdminLoginLink,
     AdminSession,
+    AnalyticsEvent,
     AuditLog,
     Base,
     ChartSnapshot,
@@ -27,6 +28,7 @@ from jyotish_server.db.models import (
 __all__ = [
     "AdminLoginLink",
     "AdminSession",
+    "AnalyticsEvent",
     "AuditLog",
     "Base",
     "ChartSnapshot",

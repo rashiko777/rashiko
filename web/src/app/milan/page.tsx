@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { NextSteps } from "@/components/next-steps";
 import { MilanForm } from "@/components/milan-form";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function MilanPage() {
         chart, scored out of 36, with Nadi, Bhakoot and Mangal dosha checked.
       </p>
       <MilanForm />
+      <NextSteps from="milan" />
     </div>
   );
 }

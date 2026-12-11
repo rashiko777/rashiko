@@ -7,9 +7,18 @@
  */
 import createClient from "openapi-fetch";
 
+import { analyticsHeaders } from "@/lib/analytics";
+
 import type { components, paths } from "./schema";
 
 export const api = createClient<paths>({ baseUrl: "" });
+// Our own analytics: lets the API count which features are used (ADR-0016).
+api.use({
+  onRequest({ request }) {
+    for (const [name, value] of Object.entries(analyticsHeaders())) request.headers.set(name, value);
+    return request;
+  },
+});
 
 export type Product = components["schemas"]["ProductOut"];
 export type Place = components["schemas"]["PlaceResult"];

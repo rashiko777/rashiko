@@ -7,7 +7,6 @@ import {
   DateLine,
   Glyph,
   MethodNote,
-  PersonalCta,
   SignDetail,
   SignGrid,
   SignNav,
@@ -17,6 +16,8 @@ import {
   TONE_BADGE,
   signLabel,
 } from "@/components/horoscope";
+import { NextSteps } from "@/components/next-steps";
+import { PersonalCta } from "@/components/personal-cta";
 import { getHoroscope, type HoroscopeSystem } from "@/lib/server-api";
 
 const UNAVAILABLE = "Today’s horoscope is unavailable at the moment. Please try again shortly.";
@@ -74,6 +75,7 @@ export function HoroscopeOverviewPage({ system }: { system: HoroscopeSystem }) {
       </div>
       <PersonalCta />
       <MethodNote system={system} />
+      <NextSteps from="today" />
     </div>
   );
 }
@@ -120,8 +122,9 @@ export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; s
           <Sign system={system} slug={slug} />
         </Suspense>
       </div>
-      <PersonalCta />
+      <PersonalCta slug={system === "vedic" ? slug : undefined} />
       <MethodNote system={system} />
+      <NextSteps from="today" />
     </div>
   );
 }

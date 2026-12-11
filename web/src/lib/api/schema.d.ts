@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/admin/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin Analytics
+         * @description The dashboard: the ``days`` days up to ``end`` (default today), India time.
+         */
+        get: operations["admin_analytics_api_admin_analytics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/blocks": {
         parameters: {
             query?: never;
@@ -507,6 +527,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Browser Event
+         * @description A page view, for the admin dashboard (ADR-0016). Always 204: nothing to tell.
+         */
+        post: operations["browser_event_api_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -893,6 +933,25 @@ export interface components {
             name: string;
         };
         /**
+         * BrowserEvent
+         * @description A page view sent by the browser (first-party analytics, ADR-0016).
+         */
+        BrowserEvent: {
+            /** Language */
+            language?: string | null;
+            /**
+             * Name
+             * @constant
+             */
+            name: "page_view";
+            /** Path */
+            path: string;
+            /** Referrer */
+            referrer?: string | null;
+            /** Region */
+            region?: string | null;
+        };
+        /**
          * ChangeInfo
          * @description The rule's open change (draft or in review), if any.
          */
@@ -929,6 +988,11 @@ export interface components {
         ChartPreview: {
             /** Birth */
             birth: string;
+            /**
+             * Bodies
+             * @default []
+             */
+            bodies: components["schemas"]["SkyBody"][];
             dasha: components["schemas"]["PreviewDasha"] | null;
             /**
              * Details
@@ -1004,6 +1068,13 @@ export interface components {
             /** Options */
             options: (string | number)[];
         };
+        /** Count */
+        Count: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
+        };
         /** CreatedOrder */
         CreatedOrder: {
             /** Amount */
@@ -1075,6 +1146,65 @@ export interface components {
             yamaganda: components["schemas"]["Period"];
             /** Yoga */
             yoga: components["schemas"]["Limb"][];
+        };
+        /** Dashboard */
+        Dashboard: {
+            /** Browsers */
+            browsers: components["schemas"]["Count"][];
+            /** Days */
+            days: components["schemas"]["Day"][];
+            /** Devices */
+            devices: components["schemas"]["Count"][];
+            /** Downloaders */
+            downloaders: number;
+            /** Downloads */
+            downloads: number;
+            /** Downloads By Report */
+            downloads_by_report: components["schemas"]["Count"][];
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Features */
+            features: components["schemas"]["Count"][];
+            /** New Visitors */
+            new_visitors: number;
+            /** Page Views */
+            page_views: number;
+            /** Pages Per Session */
+            pages_per_session: number;
+            /** Referrers */
+            referrers: components["schemas"]["Count"][];
+            /** Regions */
+            regions: components["schemas"]["Count"][];
+            /** Sessions */
+            sessions: number;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Systems */
+            systems: components["schemas"]["Count"][];
+            /** Top Pages */
+            top_pages: components["schemas"]["Count"][];
+            /** Visitors */
+            visitors: number;
+        };
+        /** Day */
+        Day: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Downloads */
+            downloads: number;
+            /** Page Views */
+            page_views: number;
+            /** Visitors */
+            visitors: number;
         };
         /** DeletionRequestIn */
         DeletionRequestIn: {
@@ -1697,8 +1827,36 @@ export interface components {
              */
             tone: "favourable" | "mixed" | "careful";
         };
+        /**
+         * SkyBody
+         * @description One point of a chart, for drawing it on the website (sidereal, as the reports).
+         */
+        SkyBody: {
+            /** Degree */
+            degree: number;
+            /** Longitude */
+            longitude: number;
+            /** Nakshatra */
+            nakshatra: string;
+            /** Name */
+            name: string;
+            /** Pada */
+            pada: number;
+            /**
+             * Retrograde
+             * @default false
+             */
+            retrograde: boolean;
+            /** Sign */
+            sign: string;
+        };
         /** SkyNow */
         SkyNow: {
+            /**
+             * Bodies
+             * @default []
+             */
+            bodies: components["schemas"]["SkyBody"][];
             /**
              * Computed At
              * Format: date-time
@@ -1768,6 +1926,38 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    admin_analytics_api_admin_analytics_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_blocks_api_admin_blocks_get: {
         parameters: {
             query?: never;
@@ -2633,6 +2823,41 @@ export interface operations {
             };
         };
     };
+    browser_event_api_events_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrowserEvent"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -2713,7 +2938,11 @@ export interface operations {
     place_order_api_orders_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2884,6 +3113,9 @@ export interface operations {
             query?: never;
             header: {
                 "x-order-token": string;
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
             };
             path: {
                 order_id: string;
@@ -2918,7 +3150,11 @@ export interface operations {
                 geonames_id: number;
                 date?: string | null;
             };
-            header?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2980,7 +3216,11 @@ export interface operations {
     preview_api_preview_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3013,7 +3253,11 @@ export interface operations {
     preview_pdf_api_preview_pdf_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3086,7 +3330,11 @@ export interface operations {
     milan_api_tools_milan_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };

@@ -386,3 +386,25 @@ class RateLimitWindow(Base):
     key: Mapped[bytes] = mapped_column(LargeBinary, primary_key=True)
     window_start: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
     hits: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class AnalyticsEvent(Base):
+    """One page view or action, for the admin dashboard (first-party analytics, ADR-0016). No IP
+    address, name, birth detail, order or cookie: a random browser ID and coarse device facts."""
+
+    __tablename__ = "analytics_events"
+    __table_args__ = (Index("ix_analytics_events_occurred_at", "occurred_at"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    occurred_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    name: Mapped[str] = mapped_column(String(40), nullable=False)
+    visitor_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    session_id: Mapped[uuid.UUID | None]
+    path: Mapped[str | None] = mapped_column(String(200))
+    referrer: Mapped[str | None] = mapped_column(String(100))
+    device: Mapped[str | None] = mapped_column(String(10))
+    browser: Mapped[str | None] = mapped_column(String(20))
+    os: Mapped[str | None] = mapped_column(String(20))
+    region: Mapped[str | None] = mapped_column(String(40))
+    language: Mapped[str | None] = mapped_column(String(10))
+    detail: Mapped[str | None] = mapped_column(String(60))

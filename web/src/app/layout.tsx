@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Hind } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Hind, Tiro_Devanagari_Hindi } from "next/font/google";
 
+import { Analytics } from "@/components/analytics";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 import "./globals.css";
@@ -12,6 +13,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["600", "700"],
   subsets: ["latin"],
 });
+const tiro = Tiro_Devanagari_Hindi({ variable: "--font-tiro", weight: ["400"], subsets: ["devanagari", "latin"] });
 const cinzel = Cinzel({ variable: "--font-cinzel", weight: ["600"], subsets: ["latin"] });
 const hind = Hind({
   variable: "--font-hind",
@@ -28,11 +30,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${hind.variable} h-full`}>
+    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${hind.variable} ${tiro.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

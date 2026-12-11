@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PlaceSearch } from "@/components/place-search";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
+import { placeName, useMyChart } from "@/lib/me";
 
 type Panchang = components["schemas"]["DailyPanchang"];
 type Limb = components["schemas"]["Limb"];
@@ -24,6 +25,7 @@ function Limbs({ items }: { items: Limb[] }) {
 
 /** The day's panchang: shown for New Delhi first; any city and date on request. */
 export function PanchangView({ initial }: { initial: Panchang | null }) {
+  const me = useMyChart();
   const [day, setDay] = useState<Panchang | null>(initial);
   const [place, setPlace] = useState<Place | null>(null);
   const [date, setDate] = useState(initial?.date ?? "");
@@ -36,10 +38,14 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
       setError("Choose a city from the list.");
       return;
     }
+    await load(place);
+  }
+
+  async function load(city: Place) {
     setBusy(true);
     setError("");
     const { data, error: failure } = await api.GET("/api/panchang", {
-      params: { query: { geonames_id: place.geonames_id, ...(date ? { date } : {}) } },
+      params: { query: { geonames_id: city.geonames_id, ...(date ? { date } : {}) } },
     });
     setBusy(false);
     if (data) setDay(data);
@@ -72,6 +78,12 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
           {busy ? "Calculating" : "Show panchang"}
         </button>
       </form>
+      {me && day?.place !== me.place.label && (
+        <button type="button" disabled={busy} onClick={() => { setPlace(me.place); void load(me.place); }}
+          className="mt-3 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink disabled:opacity-60">
+          Show it for {placeName(me.place)}, from my chart
+        </button>
+      )}
       {error && <p role="alert" className="mt-3 text-kumkum">{error}</p>}
 
       {day ? (

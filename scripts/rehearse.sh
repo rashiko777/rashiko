@@ -40,13 +40,21 @@ fi
 
 "${COMPOSE[@]}" up -d --build --wait
 "${COMPOSE[@]}" exec -T api python scripts/import_rules.py --force >/dev/null
+# Place search: copied once from the development database, if it has the places loaded.
+psql_rehearsal() { "${COMPOSE[@]}" exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -qtA "$@"' sh "$@"; }
+if [ "$(psql_rehearsal -c "SELECT count(*) > 0 FROM places")" != "t" ] &&
+   docker compose exec -T db true 2>/dev/null; then
+  echo "Copying the place-search data from the development database (once)"
+  docker compose exec -T db sh -c 'pg_dump -U "${POSTGRES_USER:-jyotish}" -d "${POSTGRES_DB:-jyotish}" --data-only -t places -t place_names' |
+    "${COMPOSE[@]}" exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -q' >/dev/null
+fi
 cat <<EOT
 
-  Production rehearsal running
+  Staging (production rehearsal) running: its own database, fake payments, Mailpit
     Website      http://localhost:8080
-    Rule Studio  http://localhost:8080/admin   (admin1@example.com / admin2@example.com)
+    Admin        ./scripts/admin-login.sh --staging   (signs in as admin1@example.com)
     Mailpit      http://127.0.0.1:8026
   Place search is empty until:  ${COMPOSE[*]} exec api python scripts/load_places.py --data-dir /tmp/geonames
-  Stop and delete it:  make prod-rehearsal-down
+  Stop and delete it:  make staging-down
 
 EOT

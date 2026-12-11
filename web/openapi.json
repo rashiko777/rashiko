@@ -187,6 +187,64 @@
         "title": "BlockSpec",
         "type": "object"
       },
+      "BrowserEvent": {
+        "additionalProperties": false,
+        "description": "A page view sent by the browser (first-party analytics, ADR-0016).",
+        "properties": {
+          "language": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "name": {
+            "const": "page_view",
+            "title": "Name",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 500,
+            "title": "Path",
+            "type": "string"
+          },
+          "referrer": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referrer"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ],
+        "title": "BrowserEvent",
+        "type": "object"
+      },
       "ChangeInfo": {
         "description": "The rule's open change (draft or in review), if any.",
         "properties": {
@@ -264,6 +322,14 @@
           "birth": {
             "title": "Birth",
             "type": "string"
+          },
+          "bodies": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SkyBody"
+            },
+            "title": "Bodies",
+            "type": "array"
           },
           "dasha": {
             "anyOf": [
@@ -476,6 +542,24 @@
         "title": "Choice",
         "type": "object"
       },
+      "Count": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "Count",
+        "type": "object"
+      },
       "CreatedOrder": {
         "properties": {
           "amount": {
@@ -661,6 +745,162 @@
           "abhijit"
         ],
         "title": "DailyPanchang",
+        "type": "object"
+      },
+      "Dashboard": {
+        "properties": {
+          "browsers": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Browsers",
+            "type": "array"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/Day"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Devices",
+            "type": "array"
+          },
+          "downloaders": {
+            "title": "Downloaders",
+            "type": "integer"
+          },
+          "downloads": {
+            "title": "Downloads",
+            "type": "integer"
+          },
+          "downloads_by_report": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Downloads By Report",
+            "type": "array"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "new_visitors": {
+            "title": "New Visitors",
+            "type": "integer"
+          },
+          "page_views": {
+            "title": "Page Views",
+            "type": "integer"
+          },
+          "pages_per_session": {
+            "title": "Pages Per Session",
+            "type": "number"
+          },
+          "referrers": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Referrers",
+            "type": "array"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Regions",
+            "type": "array"
+          },
+          "sessions": {
+            "title": "Sessions",
+            "type": "integer"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "systems": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Systems",
+            "type": "array"
+          },
+          "top_pages": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Top Pages",
+            "type": "array"
+          },
+          "visitors": {
+            "title": "Visitors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "visitors",
+          "new_visitors",
+          "sessions",
+          "page_views",
+          "pages_per_session",
+          "downloads",
+          "downloaders",
+          "days",
+          "features",
+          "downloads_by_report",
+          "top_pages",
+          "referrers",
+          "devices",
+          "browsers",
+          "systems",
+          "regions"
+        ],
+        "title": "Dashboard",
+        "type": "object"
+      },
+      "Day": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "downloads": {
+            "title": "Downloads",
+            "type": "integer"
+          },
+          "page_views": {
+            "title": "Page Views",
+            "type": "integer"
+          },
+          "visitors": {
+            "title": "Visitors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "visitors",
+          "page_views",
+          "downloads"
+        ],
+        "title": "Day",
         "type": "object"
       },
       "DeletionRequestIn": {
@@ -2307,8 +2547,60 @@
         "title": "SignHoroscope",
         "type": "object"
       },
+      "SkyBody": {
+        "description": "One point of a chart, for drawing it on the website (sidereal, as the reports).",
+        "properties": {
+          "degree": {
+            "title": "Degree",
+            "type": "number"
+          },
+          "longitude": {
+            "title": "Longitude",
+            "type": "number"
+          },
+          "nakshatra": {
+            "title": "Nakshatra",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pada": {
+            "title": "Pada",
+            "type": "integer"
+          },
+          "retrograde": {
+            "default": false,
+            "title": "Retrograde",
+            "type": "boolean"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "longitude",
+          "sign",
+          "degree",
+          "nakshatra",
+          "pada"
+        ],
+        "title": "SkyBody",
+        "type": "object"
+      },
       "SkyNow": {
         "properties": {
+          "bodies": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SkyBody"
+            },
+            "title": "Bodies",
+            "type": "array"
+          },
           "computed_at": {
             "format": "date-time",
             "title": "Computed At",
@@ -2482,6 +2774,66 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/admin/analytics": {
+      "get": {
+        "description": "The dashboard: the ``days`` days up to ``end`` (default today), India time.",
+        "operationId": "admin_analytics_api_admin_analytics_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 400,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Analytics"
+      }
+    },
     "/api/admin/blocks": {
       "get": {
         "description": "Every building block with its parameters as form fields.",
@@ -3668,6 +4020,90 @@
         "summary": "Confirm Deletion"
       }
     },
+    "/api/events": {
+      "post": {
+        "description": "A page view, for the admin dashboard (ADR-0016). Always 204: nothing to tell.",
+        "operationId": "browser_event_api_events_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Browser Event"
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "health_api_health_get",
@@ -3776,6 +4212,58 @@
     "/api/orders": {
       "post": {
         "operationId": "place_order_api_orders_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -4041,6 +4529,56 @@
               "title": "X-Order-Token",
               "type": "string"
             }
+          },
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
           }
         ],
         "responses": {
@@ -4094,6 +4632,56 @@
                 }
               ],
               "title": "Date"
+            }
+          },
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
             }
           }
         ],
@@ -4200,6 +4788,58 @@
       "post": {
         "description": "The free preview: computed and returned, nothing stored.",
         "operationId": "preview_api_preview_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -4239,6 +4879,58 @@
       "post": {
         "description": "The free preview as a PDF, made on request and not stored.",
         "operationId": "preview_pdf_api_preview_pdf_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -4316,6 +5008,58 @@
       "post": {
         "description": "The free guna milan of two birth charts: computed on request, nothing stored.",
         "operationId": "milan_api_tools_milan_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {

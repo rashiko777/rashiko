@@ -6,6 +6,7 @@ Run locally with ``make api`` (http://127.0.0.1:8000/docs for the interactive do
 import datetime as dt
 import uuid
 from collections import OrderedDict
+from dataclasses import replace
 from typing import Annotated, Any, Literal
 
 import structlog
@@ -17,7 +18,9 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import text
 
 from jyotish_engine.chrono import load_zone
+from jyotish_server import analytics
 from jyotish_server.admin_auth import COOKIE, SESSION_VALID, Admin
+from jyotish_server.analytics import Dashboard, EventName
 from jyotish_server.api.deps import (
     Db,
     Services,
@@ -193,6 +196,35 @@ async def _gateway_error(_request: Request, exc: Exception) -> JSONResponse:
     )
 
 
+class BrowserEvent(BaseModel):
+    """A page view sent by the browser (first-party analytics, ADR-0016)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: Literal["page_view"]
+    path: str = Field(max_length=500)
+    referrer: str | None = Field(default=None, max_length=500)
+    region: str | None = Field(default=None, max_length=60)
+    """The browser's time zone, e.g. Asia/Kolkata (no IP address is used)."""
+    language: str | None = Field(default=None, max_length=20)
+
+
+def visit_of(
+    user_agent: Annotated[str | None, Header()] = None,
+    x_rashiko_visitor: Annotated[str | None, Header(max_length=64)] = None,
+    x_rashiko_session: Annotated[str | None, Header(max_length=64)] = None,
+) -> analytics.Visit:
+    """Who is asking, as far as analytics goes: the browser's random IDs, if it sent them."""
+    return analytics.Visit(
+        visitor=analytics.parse_id(x_rashiko_visitor),
+        session=analytics.parse_id(x_rashiko_session),
+        user_agent=user_agent,
+    )
+
+
+Visit = Annotated[analytics.Visit, Depends(visit_of)]
+
+
 def create_app(settings: Settings | None = None, *, svc: Services | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.log_format)
@@ -246,9 +278,9 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         ]
 
     @app.post("/api/preview", dependencies=[Depends(rate_limited("preview"))])
-    def preview(svc: Svc, db: Db, body: PreviewRequest) -> ChartPreview:
+    def preview(svc: Svc, db: Db, body: PreviewRequest, visit: Visit) -> ChartPreview:
         """The free preview: computed and returned, nothing stored."""
-        return build_preview(
+        chart = build_preview(
             db,
             body,
             ephemeris=svc.ephemeris,
@@ -256,6 +288,8 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             rule_set=svc.rule_sets(db),
             now=svc.clock(),
         )
+        analytics.record(db, EventName.CHART_PREVIEW, visit, now=svc.clock())
+        return chart
 
     @app.post(
         "/api/preview/pdf",
@@ -263,7 +297,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         response_class=Response,
         responses={200: {"content": {"application/pdf": {}}}},
     )
-    def preview_pdf(svc: Svc, db: Db, body: PreviewRequest) -> Response:
+    def preview_pdf(svc: Svc, db: Db, body: PreviewRequest, visit: Visit) -> Response:
         """The free preview as a PDF, made on request and not stored."""
         now = svc.clock()
         chart = build_preview(
@@ -276,6 +310,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         )
         document = preview_document(chart, svc.profile, kundli_config(), now)
         pdf = svc.renderer.render(render_preview_html(document))
+        analytics.record(db, EventName.PREVIEW_PDF, visit, now=now)
         return Response(
             pdf,
             media_type="application/pdf",
@@ -294,6 +329,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
     def panchang(
         svc: Svc,
         db: Db,
+        visit: Visit,
         geonames_id: Annotated[int, Query(gt=0)],
         date: dt.date | None = None,
     ) -> DailyPanchang:
@@ -305,6 +341,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         day = date or svc.clock().astimezone(load_zone(place.timezone)).date()
         if not dt.date(1900, 1, 1) <= day <= dt.date(2100, 12, 31):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
+        analytics.record(db, EventName.PANCHANG, visit, now=svc.clock(), detail=place.label)
         return daily_panchang(
             place=place.label,
             latitude=place.latitude,
@@ -349,9 +386,11 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         return _HOROSCOPES[key]
 
     @app.post("/api/tools/milan", dependencies=[Depends(rate_limited("milan"))])
-    def milan(svc: Svc, db: Db, body: MilanRequest) -> MilanScore:
+    def milan(svc: Svc, db: Db, body: MilanRequest, visit: Visit) -> MilanScore:
         """The free guna milan of two birth charts: computed on request, nothing stored."""
-        return guna_milan(db, body, ephemeris=svc.ephemeris, profile=svc.profile, now=svc.clock())
+        score = guna_milan(db, body, ephemeris=svc.ephemeris, profile=svc.profile, now=svc.clock())
+        analytics.record(db, EventName.MILAN, visit, now=svc.clock())
+        return score
 
     @app.get("/api/places", dependencies=[Depends(rate_limited("places"))])
     def places(
@@ -374,7 +413,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         status_code=status.HTTP_201_CREATED,
         dependencies=[Depends(rate_limited("order"))],
     )
-    def place_order(svc: Svc, db: Db, body: OrderRequest) -> CreatedOrder:
+    def place_order(svc: Svc, db: Db, body: OrderRequest, visit: Visit) -> CreatedOrder:
         created = create_order(
             db,
             body,
@@ -388,6 +427,10 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         if created.amount == 0:  # the free site: no payment, the report is made right away
             release_free_order(db, created.order_id, svc.clock())
             created = created.model_copy(update={"status": OrderStatus.PAID})
+        product = svc.catalog.get(body.product_id)
+        analytics.record(
+            db, EventName.ORDER, visit, now=svc.clock(), detail=product.name if product else None
+        )
         return created
 
     @app.get("/api/orders/{order_id}")
@@ -405,7 +448,11 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         responses={200: {"content": {"application/pdf": {}}}},
     )
     def download_report(
-        svc: Svc, db: Db, order_id: uuid.UUID, x_order_token: Annotated[str, Header(max_length=128)]
+        svc: Svc,
+        db: Db,
+        order_id: uuid.UUID,
+        x_order_token: Annotated[str, Header(max_length=128)],
+        visit: Visit,
     ) -> Response:
         """The report PDF, for whoever holds the order's status link (same secret as the page)."""
         order = find_order(db, order_id, x_order_token)
@@ -417,6 +464,13 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             raise HTTPException(status.HTTP_404_NOT_FOUND, "report not ready") from None
         product = svc.catalog.get(order.product_id)
         name = (product.name if product else "report").lower().replace(" ", "-")
+        analytics.record(
+            db,
+            EventName.REPORT_DOWNLOAD,
+            visit,
+            now=svc.clock(),
+            detail=product.name if product else None,
+        )
         return Response(
             pdf,
             media_type="application/pdf",
@@ -534,6 +588,34 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
     def admin_sign_in_link(svc: Svc, db: Db, body: AdminSignInLinkIn) -> dict[str, str]:
         svc.admin_auth.request_link(db, body.email)
         return {"message": ADMIN_LINK_SENT}  # identical for admins and everyone else
+
+    @app.post(
+        "/api/events",
+        status_code=status.HTTP_204_NO_CONTENT,
+        dependencies=[Depends(rate_limited("events"))],
+    )
+    def browser_event(svc: Svc, db: Db, body: BrowserEvent, visit: Visit) -> None:
+        """A page view, for the admin dashboard (ADR-0016). Always 204: nothing to tell."""
+        analytics.record(
+            db,
+            EventName(body.name),
+            replace(visit, region=body.region, language=body.language),
+            now=svc.clock(),
+            path=body.path,
+            referrer=body.referrer,
+        )
+
+    @app.get("/api/admin/analytics", dependencies=[Depends(current_admin)])
+    def admin_analytics(
+        svc: Svc,
+        db: Db,
+        days: Annotated[int, Query(ge=1, le=400)] = 30,
+        end: dt.date | None = None,
+    ) -> Dashboard:
+        """The dashboard: the ``days`` days up to ``end`` (default today), India time."""
+        zone = load_zone("Asia/Kolkata")
+        last = end or svc.clock().astimezone(zone).date()
+        return analytics.dashboard(db, last - dt.timedelta(days=days - 1), last, zone)
 
     @app.post("/api/admin/session")
     def admin_session(svc: Svc, db: Db, body: AdminSessionIn) -> JSONResponse:

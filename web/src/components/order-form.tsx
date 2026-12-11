@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { PlaceSearch } from "@/components/place-search";
 import { api, isApiError, type Place } from "@/lib/api/client";
+import { placeName, useMyChart } from "@/lib/me";
 import { statusUrl } from "@/lib/order-link";
 
 type FieldErrors = Partial<Record<string, string>>;
@@ -167,6 +168,10 @@ export function OrderForm({ productId, price, free = false, people = 1 }: {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const me = useMyChart();
+  const fromChart = Boolean(
+    me && first.birthDate === me.birthDate && first.birthTime === me.birthTime && first.place?.geonames_id === me.place.geonames_id,
+  );
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -234,7 +239,20 @@ export function OrderForm({ productId, price, free = false, people = 1 }: {
           <PersonFields person={second} onChange={setSecond} errors={errors} prefix="partner." heading="Bride (girl)" />
         </>
       ) : (
-        <PersonFields person={first} onChange={setFirst} errors={errors} prefix="" />
+        <>
+          {me && !fromChart && (
+            <div className="rounded-lg border border-gold-soft bg-white/70 p-4">
+              <p className="text-[15px] text-ink">
+                Your chart is remembered on this device ({me.moonSign} Moon, born {me.birthDate} in {placeName(me.place)}).
+              </p>
+              <button type="button" className="mt-2 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink"
+                onClick={() => setFirst({ ...first, birthDate: me.birthDate, birthTime: me.birthTime, place: me.place, fold: null, askFold: false })}>
+                Fill in my birth details
+              </button>
+            </div>
+          )}
+          <PersonFields person={first} onChange={setFirst} errors={errors} prefix="" />
+        </>
       )}
 
       <fieldset>

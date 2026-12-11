@@ -142,45 +142,6 @@ export function ArrowRight(props: IconProps) {
   );
 }
 
-const SIGNS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
-
-/** The zodiac wheel around the hero chart: twelve signs, degree ticks, two gold rings. */
-export function ZodiacRing({ className }: { className?: string }) {
-  const c = 250;
-  return (
-    <svg viewBox="0 0 500 500" className={`zodiac-ring ${className ?? ""}`} aria-hidden="true">
-      <circle cx={c} cy={c} r={244} fill="none" stroke="#d4af37" strokeOpacity={0.55} strokeWidth={1.4} />
-      <circle cx={c} cy={c} r={198} fill="none" stroke="#d4af37" strokeOpacity={0.4} strokeWidth={1} />
-      {Array.from({ length: 72 }, (_, i) => {
-        const a = (i * 5 * Math.PI) / 180;
-        const long = i % 6 === 3; // sign boundaries, between the glyphs
-        const r1 = 244, r2 = long ? 198 : 236;
-        return (
-          <line
-            key={i}
-            x1={c + r1 * Math.sin(a)} y1={c - r1 * Math.cos(a)}
-            x2={c + r2 * Math.sin(a)} y2={c - r2 * Math.cos(a)}
-            stroke="#d4af37" strokeOpacity={long ? 0.45 : 0.3} strokeWidth={1}
-          />
-        );
-      })}
-      {SIGNS.map((sign, i) => {
-        const a = (i * 30 * Math.PI) / 180; // never at 45°, where the chart's corners are
-        return (
-          <text
-            key={sign}
-            x={c + 220 * Math.sin(a)} y={c - 220 * Math.cos(a)}
-            textAnchor="middle" dominantBaseline="central"
-            fontSize={24} fill="#e6c766"
-          >
-            {sign + "︎"}
-          </text>
-        );
-      })}
-    </svg>
-  );
-}
-
 /** Hills and a temple on the horizon at the foot of the hero, with a lamp's glow. */
 export function Horizon({ className }: { className?: string }) {
   return (

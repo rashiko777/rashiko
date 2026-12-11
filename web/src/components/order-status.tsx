@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import { analyticsHeaders } from "@/lib/analytics";
 import { api, formatPrice, isApiError, type OrderView } from "@/lib/api/client";
 import { parseStatusFragment } from "@/lib/order-link";
 import { payWithRazorpay } from "@/lib/razorpay";
@@ -121,7 +122,9 @@ export function OrderStatus() {
     setDownloading(true);
     setDownloadError("");
     try {
-      const response = await fetch(`/api/orders/${link.orderId}/report`, { headers: { "X-Order-Token": link.token } });
+      const response = await fetch(`/api/orders/${link.orderId}/report`, {
+        headers: { "X-Order-Token": link.token, ...analyticsHeaders() },
+      });
       if (!response.ok) throw new Error(String(response.status));
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement("a");

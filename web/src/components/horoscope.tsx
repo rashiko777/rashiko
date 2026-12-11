@@ -119,23 +119,6 @@ export function SystemSwitch({ system, slug }: { system: HoroscopeSystem; slug?:
   );
 }
 
-export function PersonalCta() {
-  return (
-    <div className="on-dark flex flex-col items-start gap-4 rounded-2xl bg-ink p-6 text-paper sm:flex-row sm:items-center sm:justify-between sm:p-8">
-      <div>
-        <p className="font-display text-2xl font-bold text-paper">Your own chart says more</p>
-        <p className="mt-1 max-w-xl text-paper/75">
-          A sign horoscope is the same for everyone with that sign. Find your own Moon sign,
-          nakshatra and the dasha you are running now, free, from your birth details.
-        </p>
-      </div>
-      <Link href="/preview" className="shrink-0 rounded-md bg-gold px-6 py-3 font-semibold text-ink hover:bg-gold-soft">
-        Discover Your Personal Horoscope
-      </Link>
-    </div>
-  );
-}
-
 function AreaCard({ area }: { area: SignHoroscope["areas"][number] }) {
   return (
     <section aria-labelledby={`area-${area.key}`} className="rounded-xl border border-gold-soft bg-white/75 p-5">

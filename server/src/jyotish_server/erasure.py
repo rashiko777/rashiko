@@ -26,6 +26,7 @@ import structlog
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
+from jyotish_server import analytics
 from jyotish_server.db import (
     AuditLog,
     DeletionRequest,
@@ -200,6 +201,7 @@ class Erasure:
         )
         due = session.scalars(select(Order.id).where(Order.purge_after <= now)).all()
         erased = self.erase_orders(session, due, reason="retention")
+        analytics.purge(session, now)
         session.execute(
             delete(DeletionRequest).where(
                 DeletionRequest.created_at < now - dt.timedelta(days=self.catalog.retention_days)

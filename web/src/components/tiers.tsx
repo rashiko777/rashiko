@@ -18,7 +18,7 @@ const PREVIEW: Tier = {
   name: "Free preview",
   price: "Free",
   lines: ["Your Rasi chart, drawn instantly", "Your personality, read from your Lagna, Moon sign and nakshatra", "The dasha you are running now", "Nothing stored, no email needed"],
-  action: { href: "/preview", label: "See your chart" },
+  action: { href: "/preview", label: "See my free chart" },
   note: null,
   now: true,
 };

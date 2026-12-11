@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { NextSteps } from "@/components/next-steps";
 import { PanchangView } from "@/components/panchang-view";
 import { getPanchang } from "@/lib/server-api";
 
@@ -33,6 +34,7 @@ export default function PanchangPage() {
         daytime, by weekday; Abhijit is the eighth of the day&rsquo;s fifteen muhurtas. Published
         panchangs can differ from these times by a minute or two.
       </p>
+      <NextSteps from="panchang" />
     </div>
   );
 }

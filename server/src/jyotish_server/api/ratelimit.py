@@ -34,6 +34,7 @@ LIMITS: dict[str, tuple[Limit, ...]] = {
     "payment": (Limit(40, HOUR),),
     "admin_link": (Limit(5, HOUR),),
     "deletion": (Limit(5, HOUR),),
+    "events": (Limit(120, MINUTE), Limit(2000, HOUR)),
 }
 """Per client. Generous for people, tight enough that a script cannot flood the service."""
 

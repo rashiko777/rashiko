@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { useMyChart } from "@/lib/me";
+
 interface Item {
   label: string;
   href: string;
@@ -13,43 +15,35 @@ interface Item {
   current?: (path: string) => boolean;
 }
 
-const KUNDLI = [
-  { label: "Janma Kundli", href: "/order?product=janma-kundli", note: "Your complete Kundli with readings" },
-  { label: "Brihat Kundli", href: "/order?product=brihat-kundli", note: "All sixteen divisional charts and more" },
-  { label: "All reports", href: "/#reports", note: "What each report contains" },
+const REPORTS = [
+  { label: "Janma Kundli", href: "/order?product=janma-kundli", note: "About 110 pages: every chart, dashas and readings" },
+  { label: "Brihat Kundli", href: "/order?product=brihat-kundli", note: "Over 200 pages: everything, year by year" },
+  { label: "Compare the reports", href: "/#reports", note: "What each one contains" },
 ];
 
-const TOOLS = [
-  { label: "Your signs and chart", href: "/preview", note: "Moon sign, nakshatra, name letters, Manglik" },
-  { label: "Daily horoscope", href: "/rashiphal", note: "Vedic Moon sign and Western Sun sign" },
-  { label: "Panchang and Rahu Kaal", href: "/panchang", note: "Tithi, nakshatra and timings for any city" },
-  { label: "Guna milan", href: "/milan", note: "Kundli matching score out of 36" },
-];
-
-const HOROSCOPE = [
+const RASHIPHAL = [
   { label: "Vedic Moon sign (rashiphal)", href: "/rashiphal", note: "Chandra gochara, sidereal zodiac" },
   { label: "Western Sun sign", href: "/horoscope", note: "Tropical zodiac, solar houses and aspects" },
 ];
 
 const ITEMS: Item[] = [
-  { label: "Home", href: "/", current: (p) => p === "/" },
-  { label: "Kundli", href: "/order", children: KUNDLI, current: (p) => p.startsWith("/order") },
+  { label: "Free chart", href: "/preview", current: (p) => p === "/preview" },
   {
-    label: "Free tools", href: "/preview", children: TOOLS,
-    current: (p) => ["/preview", "/milan"].includes(p),
-  },
-  {
-    label: "Horoscope", href: "/rashiphal", children: HOROSCOPE,
+    label: "Rashiphal", href: "/rashiphal", children: RASHIPHAL,
     current: (p) => p.startsWith("/rashiphal") || p.startsWith("/horoscope"),
   },
   { label: "Panchang", href: "/panchang", current: (p) => p === "/panchang" },
+  { label: "Milan", href: "/milan", current: (p) => p === "/milan" },
+  { label: "Reports", href: "/#reports", children: REPORTS, current: (p) => p.startsWith("/order") },
 ];
 
 const link = "text-[15px] text-paper/80 transition-colors hover:text-gold";
 
 /** The main navigation: a row on wide screens, a menu button on small ones. */
-export function MainNav({ cta }: { cta: string }) {
+export function MainNav() {
   const path = usePathname();
+  const me = useMyChart();
+  const cta = me ? "My chart" : "See my free chart";
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (menu.current) menu.current.open = false; // close the mobile menu after navigating
@@ -95,7 +89,7 @@ export function MainNav({ cta }: { cta: string }) {
 
       <div className="flex items-center gap-3">
         <Link
-          href="/order"
+          href="/preview"
           className="hidden rounded-md bg-gold px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:bg-[#e2c25a] sm:inline-block"
         >
           {cta}
@@ -127,7 +121,7 @@ export function MainNav({ cta }: { cta: string }) {
                 ),
               )}
             </ul>
-            <Link href="/order" className="mt-3 block rounded-md bg-gold px-4 py-3 text-center font-semibold text-ink">
+            <Link href="/preview" className="mt-3 block rounded-md bg-gold px-4 py-3 text-center font-semibold text-ink">
               {cta}
             </Link>
           </div>

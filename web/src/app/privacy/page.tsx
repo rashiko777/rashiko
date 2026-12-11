@@ -6,6 +6,34 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
+/** The same in both versions of the policy (ADR-0016). */
+function VisitCounting() {
+  return (
+    <>
+      <h2>&ldquo;Remember on this device&rdquo;</h2>
+      <p>
+        If you choose to remember your free chart, your date, time and place of birth and your
+        chart&apos;s main facts are kept in your own browser&apos;s local storage, not on our servers.
+        They are sent to us only when you ask for something with them, such as a chart or a report.
+        &ldquo;Forget it&rdquo; on the free chart page, or clearing your browser&apos;s site data, removes them.
+      </p>
+
+      <h2>Counting visits</h2>
+      <p>
+        To see how many people use {SITE.brand} and which parts they use, we count visits ourselves.
+        Nothing is sent to Google Analytics or any other company.
+      </p>
+      <ul>
+        <li>Your browser keeps a random number that identifies the browser, not you. It is stored in the browser&apos;s local storage, not in a cookie. Clearing your browser&apos;s site data removes it.</li>
+        <li>With each page you open, we record the page&apos;s address (without anything after <code>?</code> or <code>#</code>, so never your report&apos;s link), the site you came from, the kind of device and browser, your time zone and language, and which free tools or reports were used or downloaded.</li>
+        <li>We do not record your IP address, and visit counts are never linked to your name, birth details, report or email address.</li>
+        <li>If your browser is set to ask sites not to track you (Do Not Track or Global Privacy Control), nothing is counted.</li>
+        <li>Visit counts are kept 14 months, then deleted automatically.</li>
+      </ul>
+    </>
+  );
+}
+
 function FreePrivacy() {
   return (
     <Prose title="Privacy policy" updated={SITE.freeUpdated}>
@@ -20,6 +48,7 @@ function FreePrivacy() {
         <li>Nothing else: no email address, no phone number, no account and no payment details.</li>
       </ul>
       <p>We do not use advertising or tracking cookies, and we do not sell or share your data.</p>
+      <VisitCounting />
 
       <h2>How we use it</h2>
       <p>Only to calculate your chart and prepare the report you download.</p>
@@ -74,6 +103,7 @@ export default function PrivacyPage() {
         <li>For payment: Razorpay processes your payment. We receive only a payment reference, the amount and whether it succeeded; never card, UPI or bank details.</li>
       </ul>
       <p>We do not use advertising or tracking cookies, and we do not sell or share your data for marketing.</p>
+      <VisitCounting />
 
       <h2>How we use it</h2>
       <p>Only to calculate and prepare your report, email it to you, handle payment and refunds, and answer your questions.</p>

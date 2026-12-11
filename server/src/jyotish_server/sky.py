@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 from jyotish_engine.chrono import load_zone
 from jyotish_engine.domain import Graha
 from jyotish_engine.ephemeris import Ephemeris
-from jyotish_engine.facts import BirthInput, build_chart_facts
+from jyotish_engine.facts import BirthInput, ChartFacts, build_chart_facts
 from jyotish_engine.profile import CalculationProfile
 from jyotish_server.charts import ChartStyle, chart_data, north_indian_svg
 from jyotish_server.orders.catalog import SkyPlace
@@ -26,6 +26,43 @@ SKY_STYLE = ChartStyle(
 )
 
 
+class SkyBody(BaseModel):
+    """One point of a chart, for drawing it on the website (sidereal, as the reports)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    name: str
+    """"Lagna", or a graha: "Sun", "Moon", ... "Ketu"."""
+    longitude: float
+    """Sidereal longitude, 0-360 degrees from 0 Aries."""
+    sign: str
+    degree: float
+    """Degrees within the sign, 0-30."""
+    nakshatra: str
+    pada: int
+    retrograde: bool = False
+
+
+def sky_bodies(facts: ChartFacts) -> tuple[SkyBody, ...]:
+    """The Lagna and the nine grahas, in the usual order."""
+    table = facts.planet_table
+    rows = [("Lagna", table.lagna, False)] + [
+        (g.value, row, row.retrograde) for g, row in table.planets.items()
+    ]
+    return tuple(
+        SkyBody(
+            name=name,
+            longitude=round(row.longitude, 4),
+            sign=row.rashi.english,
+            degree=round(row.deg_in_sign, 4),
+            nakshatra=row.nakshatra.english,
+            pada=row.pada,
+            retrograde=retro,
+        )
+        for name, row, retro in rows
+    )
+
+
 class SkyNow(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -39,6 +76,7 @@ class SkyNow(BaseModel):
     tithi: str
     vara: str
     svg: str
+    bodies: tuple[SkyBody, ...] = ()
 
 
 def sky_now(
@@ -70,4 +108,5 @@ def sky_now(
         tithi=facts.panchanga.tithi.display,
         vara=facts.panchanga.vara.english,
         svg=north_indian_svg(data, SKY_STYLE),
+        bodies=sky_bodies(facts),
     )
