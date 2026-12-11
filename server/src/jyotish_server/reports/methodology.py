@@ -2,6 +2,8 @@
 the text can never drift from what the engine did. Every profile option must be described here
 (a test enforces it), so a new option cannot reach a report unexplained."""
 
+from fractions import Fraction
+
 from jyotish_engine.profile import (
     Ayanamsa,
     BhavaSystem,
@@ -87,4 +89,80 @@ def methodology(profile: CalculationProfile) -> tuple[tuple[str, str], ...]:
             + DASHA_YEAR[profile.dasha_year],
         ),
         ("Ashtakavarga", "Parashara's benefic points (Brihat Parashara Hora Shastra)"),
+    )
+
+
+_PART_RULE: dict[int, str] = {
+    2: (
+        "odd signs: the 1st half is Leo (the Sun's hora), the 2nd Cancer (the Moon's); "
+        "even signs the reverse"
+    ),
+    3: "counted from the sign itself, then the 5th and 9th signs from it",
+    4: "counted from the sign itself, then the 4th, 7th and 10th signs from it",
+    5: (
+        "odd signs: Aries, Aquarius, Sagittarius, Gemini, Libra; "
+        "even signs: Taurus, Virgo, Pisces, Capricorn, Scorpio"
+    ),
+    6: "counted from Aries for odd signs and from Libra for even signs",
+    7: "counted from the sign itself for odd signs and from the 7th sign for even signs",
+    8: "counted from Aries for movable signs, Sagittarius for fixed signs and Leo for dual signs",
+    9: (
+        "counted continuously from Aries through the zodiac (the same as: movable signs from "
+        "themselves, fixed signs from the 9th, dual signs from the 5th)"
+    ),
+    10: "counted from the sign itself for odd signs and from the 9th sign for even signs",
+    11: "counted continuously from Aries through the zodiac, as Jagannatha Hora's D-11",
+    12: "counted from the sign itself",
+    16: "counted from Aries for movable signs, Leo for fixed signs and Sagittarius for dual signs",
+    20: "counted from Aries for movable signs, Sagittarius for fixed signs and Leo for dual signs",
+    24: "counted from Leo for odd signs and from Cancer for even signs",
+    27: (
+        "counted continuously from Aries through the zodiac (fire signs from Aries, earth from "
+        "Cancer, air from Libra, water from Capricorn)"
+    ),
+    40: "counted from Aries for odd signs and from Libra for even signs",
+    45: "counted from Aries for movable signs, Leo for fixed signs and Sagittarius for dual signs",
+    60: "counted from the sign itself",
+}
+_TRIMSAMSA = (
+    "Each sign is divided into five unequal parts. Odd signs: 5° Aries (Mars), 5° Aquarius "
+    "(Saturn), 8° Sagittarius (Jupiter), 7° Gemini (Mercury), 5° Libra (Venus). Even signs, in "
+    "reverse: 5° Taurus (Venus), 7° Virgo (Mercury), 8° Pisces (Jupiter), 5° Capricorn (Saturn), "
+    "5° Scorpio (Mars)."
+)
+
+
+def _part_size(division: int) -> str:
+    """E.g. 16 -> "1° 52′ 30″"; 7 -> "4° 17′ 8.6″" (tenths of a second when not exact)."""
+    exact = Fraction(30 * 3600, division)
+    whole = int(exact)
+    d, rest = divmod(whole, 3600)
+    m, s = divmod(rest, 60)
+    seconds = str(s) if exact == whole else f"{float(s + exact - whole):.1f}"
+    parts = (
+        f"{d}°" if d else "",
+        f"{m}′" if m else "",
+        f"{seconds}″" if exact != 0 and seconds != "0" else "",
+    )
+    return " ".join(p for p in parts if p)
+
+
+def varga_convention(division: int, method: VargaMethod) -> str:
+    """How divisional chart D``division`` is worked out with ``method``, in plain words (the
+    same rules as :mod:`jyotish_engine.varga`)."""
+    if method is VargaMethod.CYCLIC:
+        rule = "counted continuously from Aries through the zodiac (parivritti)"
+    elif method is VargaMethod.UMA_SHAMBHU_HORA:
+        rule = (
+            "the Uma-Shambhu hora: for a sign numbered s from Aries (0), odd signs give the "
+            "signs 2s and 2s+1, even signs 2s+1 and 2s"
+        )
+    elif division == 30:
+        return f"D30, Brihat Parashara Hora Shastra: {_TRIMSAMSA}"
+    else:
+        rule = _PART_RULE[division]
+    source = "Brihat Parashara Hora Shastra" if method is VargaMethod.PARASHARA else VARGA[method]
+    return (
+        f"D{division}, {source}: each sign is divided into {division} equal parts of "
+        f"{_part_size(division)}; {rule}."
     )

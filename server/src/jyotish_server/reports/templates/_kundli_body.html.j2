@@ -47,14 +47,21 @@
 {% if c.divisional_charts %}
 <div class="section">
 <h2>Divisional charts</h2>
-<div class="vgrid">
+<p class="small-note">Each chart below shows the placements of the Lagna and the nine grahas and how
+the chart is calculated; every placement uses the full-precision longitude. A divisional chart is
+interpreted only where Rashiko has an interpretation method for it; the others are shown for
+reference and for your astrologer.</p>
 {% for chart in c.divisional_charts %}
-<div class="vchart">
+<div class="dchart">
   <h3>{{ chart.title }}</h3>
-  <div class="drawings">{% for svg in chart.svgs %}{{ svg | safe }}{% endfor %}</div>
+  <div class="dchart-body">
+    <div class="drawings{% if chart.svgs | length > 1 %} two{% endif %}">{% for svg in chart.svgs %}{{ svg | safe }}{% endfor %}</div>
+    {% if chart.table %}<table class="dtable"><thead><tr>{% for h in chart.table.header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in chart.table.rows %}<tr>{% for cell in r.cells %}{% if loop.first %}<th>{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}
+  </div>
+  {% if chart.convention %}<p class="convention">{{ chart.convention }}</p>{% endif %}
 </div>
 {% endfor %}
-</div>
 {{ table(c.vargas, "compact") }}
 </div>
 {% elif c.vargas %}

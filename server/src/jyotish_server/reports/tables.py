@@ -25,3 +25,7 @@ class ChartView(BaseModel):
 
     title: str
     svgs: tuple[str, ...]
+    table: Table | None = None
+    """Divisional charts: the Lagna and nine grahas with sign, sign number and house."""
+    convention: str | None = None
+    """Divisional charts: how this division is calculated."""

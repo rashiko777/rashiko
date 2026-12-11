@@ -38,7 +38,7 @@ from jyotish_server.reports.dasha_readings import (
 )
 from jyotish_server.reports.jaimini_readings import JaiminiReadings, jaimini_readings
 from jyotish_server.reports.manglik import ManglikCheck, manglik_check
-from jyotish_server.reports.methodology import methodology
+from jyotish_server.reports.methodology import methodology, varga_convention
 from jyotish_server.reports.months import Months, build_months
 from jyotish_server.reports.shadbala_report import ShadbalaPages, shadbala_pages
 from jyotish_server.reports.tables import ChartView, Row, Table
@@ -190,7 +190,10 @@ def draw_charts(
     style: ChartStyleChoice,
     *,
     show_lagna: bool = True,
+    details: bool = False,
 ) -> tuple[ChartView, ...]:
+    """With ``details`` (divisional charts), each chart also gets its table of placements and its
+    calculation convention."""
     views = []
     for spec in specs:
         data = chart_data(
@@ -201,10 +204,42 @@ def draw_charts(
             degrees=spec.degrees,
             show_lagna=show_lagna,
         )
-        views.append(
-            ChartView(title=spec.title, svgs=tuple(d(data, _CHART_STYLE) for d in drawers(style)))
-        )
+        svgs = tuple(d(data, _CHART_STYLE) for d in drawers(style))
+        if details:
+            method = facts.profile.varga_method(spec.division)
+            views.append(
+                ChartView(
+                    title=spec.title,
+                    svgs=svgs,
+                    table=varga_table(facts, spec.division),
+                    convention=varga_convention(spec.division, method),
+                )
+            )
+        else:
+            views.append(ChartView(title=spec.title, svgs=svgs))
     return tuple(views)
+
+
+def varga_table(facts: ChartFacts, division: int) -> Table:
+    """The Lagna and the nine grahas in D``division``: sign, sign number (Aries 1) and house
+    counted from this chart's own Lagna."""
+    signs = facts.vargas[division]
+    lagna = signs[LAGNA]
+    return Table(
+        title=f"D{division} placements",
+        header=("", "Sign", "No.", "House"),
+        rows=tuple(
+            Row(
+                cells=(
+                    body,
+                    signs[body].english,
+                    str(int(signs[body]) + 1),
+                    str((int(signs[body]) - int(lagna)) % 12 + 1),
+                )
+            )
+            for body in (LAGNA, *(g.value for g in Graha))
+        ),
+    )
 
 
 def _planets(facts: ChartFacts) -> Table:
@@ -393,7 +428,7 @@ def build_kundli_context(
         birth=_birth(facts, subject),
         panchanga=_panchanga(facts),
         charts=draw_charts(facts, config.charts, chart_style),
-        divisional_charts=draw_charts(facts, config.divisional_charts, chart_style),
+        divisional_charts=draw_charts(facts, config.divisional_charts, chart_style, details=True),
         planets=_planets(facts),
         bhavas=_bhavas(facts),
         vargas=_vargas(facts, config),

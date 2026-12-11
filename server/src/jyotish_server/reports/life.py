@@ -187,7 +187,7 @@ def build_life_context(
             for s, v in zip(chart_specs, drawn, strict=True)
             if s.reference == LAGNA and s.division > 1
         }
-        chapters += varga_chapters(facts, sorted(svgs), svgs)
+        chapters += varga_chapters(facts, sorted(svgs), svgs)  # only divisions with readings
     chapters.append(numerology_chapter(subject.name, facts.input.local_date))
     by_domain: dict[Domain, list[Finding]] = {s.domain: [] for s in config.sections}
     for finding in rest:

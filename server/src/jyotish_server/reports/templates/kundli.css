@@ -108,3 +108,14 @@ table.saturn td:nth-child(-n+2) { white-space: nowrap; }
 .chapter .passage p, .life-section .passage p { font-size: 10.5pt; line-height: 1.6; }
 .chapter .passage h3 { font-size: 12pt; margin-top: 3mm; }
 .yogini-period { page-break-inside: avoid; margin-top: 4mm; }
+/* Divisional charts with their placements and convention: one per block, never split. */
+.dchart { page-break-inside: avoid; margin: 0 0 6mm; }
+.dchart h3 { font-size: 10.5pt; margin: 1mm 0 2mm; }
+.dchart-body { display: flex; gap: 6mm; align-items: flex-start; }
+.dchart .drawings { display: flex; gap: 3mm; }
+.dchart svg { width: 50mm; height: 50mm; }
+.dchart .drawings.two svg { width: 46mm; height: 46mm; }
+table.dtable { font-size: 8pt; border-collapse: collapse; width: auto; flex: 0 0 auto; margin: 0; }
+table.dtable th, table.dtable td { padding: 0.6mm 2mm; border-bottom: 0.2mm solid #ddd; text-align: left; }
+table.dtable thead th { color: #555; font-weight: normal; }
+.dchart .convention { font-size: 8pt; color: #555; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }

@@ -9,12 +9,20 @@ charts:
 divisional_charts:
   - {division: 2, label: "D2", title: "Hora (D2): wealth"}
   - {division: 3, label: "D3", title: "Drekkana (D3): siblings, courage"}
+  - {division: 4, label: "D4", title: "Chaturthamsa (D4): property, home and fortune"}
+  - {division: 5, label: "D5", title: "Panchamsa (D5): authority, influence and spiritual merit"}
   - {division: 7, label: "D7", title: "Saptamsa (D7): children"}
+  - {division: 8, label: "D8", title: "Ashtamsa (D8): longevity and challenges"}
   - {division: 10, label: "D10", title: "Dasamsa (D10): career"}
+  - {division: 11, label: "D11", title: "Rudramsa (D11): challenges, transformation and difficulties"}
   - {division: 12, label: "D12", title: "Dwadasamsa (D12): parents"}
+  - {division: 16, label: "D16", title: "Shodasamsa (D16): vehicles, comforts and happiness"}
+  - {division: 27, label: "D27", title: "Bhamsa (Nakshatramsa, D27): strengths and weaknesses"}
   - {division: 30, label: "D30", title: "Trimsamsa (D30): challenges"}
+  - {division: 40, label: "D40", title: "Khavedamsa (D40): auspicious and inauspicious influences"}
+  - {division: 45, label: "D45", title: "Akshavedamsa (D45): character, conduct and deeper traits"}
   - {division: 60, label: "D60", title: "Shashtiamsa (D60): overall"}
-key_vargas: [2, 3, 7, 10, 12, 30, 60]
+key_vargas: [2, 3, 4, 5, 7, 8, 10, 11, 12, 16, 27, 30, 40, 45, 60]
 antardasha_tables: 2 # antardashas of the current mahadasha and the next one(s)
 manglik: true # the Mangal dosha check, with its working
 varshaphal_years: 1 # annual charts from this year's birthday

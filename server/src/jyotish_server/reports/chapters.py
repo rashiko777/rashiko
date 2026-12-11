@@ -470,11 +470,15 @@ def build_chapters(
 def varga_chapters(
     facts: ChartFacts, divisions: Iterable[int], svgs: dict[int, tuple[str, ...]]
 ) -> list[Chapter]:
-    """One chapter per divisional chart: what it is read for, its Lagna and each planet in it."""
+    """One chapter per divisional chart that has readings (``chart_readings.yaml``): what it is read
+    for, its Lagna and each planet in it. Divisions without readings are skipped (ADR-0015's
+    companion rule: interpret only where there is a validated method)."""
     texts = chart_readings()
     birth = facts.vargas[1]
     chapters = []
     for d in divisions:
+        if d not in texts.vargas:
+            continue
         signs = facts.vargas[d]
         lagna = signs[LAGNA]
 
