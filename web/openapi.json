@@ -1840,6 +1840,28 @@
         "title": "PlanetRow",
         "type": "object"
       },
+      "Position": {
+        "properties": {
+          "latitude": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
       "Preview": {
         "properties": {
           "chart_id": {
@@ -4784,6 +4806,45 @@
         "summary": "Places"
       }
     },
+    "/api/places/nearest": {
+      "post": {
+        "description": "The town nearest a position (from the visitor's browser, if they allow it). The\nposition comes in the body, so it never appears in an address or a log line; it is used\nfor this answer only and not stored.",
+        "operationId": "nearest_api_places_nearest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Position"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nearest"
+      }
+    },
     "/api/preview": {
       "post": {
         "description": "The free preview: computed and returned, nothing stored.",
@@ -4987,8 +5048,27 @@
     },
     "/api/sky": {
       "get": {
-        "description": "The chart of this moment over the catalogue's sky place (home page).",
+        "description": "The chart of this moment over a place: the catalogue's sky place (Ujjain) unless\n``geonames_id`` names another (the visitor's own town, from the home page).",
         "operationId": "sky_api_sky_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "geonames_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geonames Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -4999,6 +5079,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "summary": "Sky"

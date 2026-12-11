@@ -61,7 +61,7 @@ export function AnalyticsDashboard() {
       <div role="tablist" aria-label="Period" className="flex flex-wrap gap-1">
         {RANGES.map(([value, label]) => (
           <button key={value} type="button" role="tab" aria-selected={days === value} onClick={() => setDays(value)}
-            className={`rounded-sm px-3 py-1.5 text-[15px] ${days === value ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}>
+            className={`rounded-sm px-3 py-1.5 text-[15px] ${days === value ? "bg-surface text-ivory" : "text-slate hover:text-ink"}`}>
             {label}
           </button>
         ))}

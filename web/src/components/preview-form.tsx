@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { BirthChart } from "@/components/birth-chart";
 import { PlaceSearch } from "@/components/place-search";
+import { BodyReadout } from "@/components/sky-instrument";
+import { SkySphere } from "@/components/sky-sphere";
 import { analyticsHeaders } from "@/lib/analytics";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import { forgetMyChart, placeName, saveMyChart, signSlug, useMyChart } from "@/lib/me";
+import { forgetMyChart, placeName, saveMyChart, signSlug, useMyChart, westernSunOf } from "@/lib/me";
 import { takePreview } from "@/lib/preview-handoff";
 import { SITE } from "@/lib/site";
 
@@ -29,6 +32,8 @@ export function PreviewForm() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<Preview | null>(null);
+  const [view, setView] = useState<"chart" | "sky">("chart");
+  const [skyPick, setSkyPick] = useState<string | null>("Moon");
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
   /** The details the shown chart was made from (the form may have changed since). */
@@ -64,6 +69,7 @@ export function PreviewForm() {
       place: shown.place,
       chartStyle: shown.style,
       moonSign: preview.moon_sign,
+      westernSun: westernSunOf(preview.details),
       moonNakshatra: preview.moon_nakshatra,
       lagna: preview.lagna,
       dasha: preview.dasha,
@@ -134,7 +140,7 @@ export function PreviewForm() {
     <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,26rem)_1fr]">
       <form onSubmit={submit} noValidate className="grid gap-6">
         {me && !preview && (
-          <div className="rounded-lg border border-gold-soft bg-white/70 p-4">
+          <div className="rounded-lg border border-gold-soft bg-surface/70 p-4">
             <p className="text-[15px] text-ink">
               Your chart is remembered on this device: {me.moonSign} Moon, born {me.birthDate} in {placeName(me.place)}.
             </p>
@@ -186,7 +192,7 @@ export function PreviewForm() {
         {error && <p role="alert" className="text-kumkum">{error}</p>}
         <div>
           <button type="submit" disabled={busy}
-            className="rounded-sm bg-ink px-6 py-3 text-lg font-semibold text-paper hover:bg-turmeric-deep disabled:opacity-60">
+            className="rounded-sm bg-gold px-6 py-3 text-lg font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
             {busy ? "Calculating" : "Show my chart"}
           </button>
           <p className="mt-3 text-sm text-slate">Calculated on request and not stored. No name or email needed.</p>
@@ -194,30 +200,55 @@ export function PreviewForm() {
       </form>
 
       {preview && (
-        <section aria-labelledby="preview-heading" className="grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr]">
-          <h2 id="preview-heading" className="sr-only">Your chart</h2>
-          <div className="aspect-square w-full [&_svg]:h-full [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: preview.svg }} />
-          <div>
-            <dl className="grid gap-4">
+        <section aria-labelledby="preview-heading" className="grid gap-8">
+          <div className="on-dark night-sky relative overflow-hidden rounded-3xl p-5 text-ivory shadow-[0_40px_90px_-40px_rgb(16_26_48/0.8)] sm:p-8">
+            <div className="scanline" aria-hidden />
+            <h2 id="preview-heading" className="sr-only">Your chart</h2>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 xl:grid-cols-[1fr_1fr_1fr_1.7fr]">
               {[
                 ["Lagna (ascendant)", preview.lagna],
                 ["Moon sign (rashi)", preview.moon_sign],
                 ["Birth nakshatra", preview.moon_nakshatra],
                 ["Running now", preview.dasha ? `${preview.dasha.mahadasha} mahadasha, ${preview.dasha.antardasha} antardasha until ${preview.dasha.until}` : "Not available"],
               ].map(([term, value]) => (
-                <div key={term} className="border-b border-rule pb-3">
-                  <dt className="text-sm text-slate">{term}</dt>
-                  <dd className="text-lg font-semibold">{value}</dd>
+                <div key={term} className="border-l border-gold/40 pl-4">
+                  <dt className="text-[13px] text-ivory/60">{term}</dt>
+                  <dd className="mt-0.5 font-display text-[1.35rem] leading-tight font-bold sm:text-[1.6rem]">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-sm text-slate">For {preview.place}.</p>
-            <button type="button" onClick={downloadPdf} disabled={downloading}
-              className="mt-5 rounded-sm border border-ink/40 px-5 py-2.5 font-semibold text-ink hover:border-ink disabled:opacity-60">
-              {downloading ? "Preparing the PDF" : "Download as PDF"}
-            </button>
-            {downloadError && <p role="alert" className="mt-2 text-kumkum">{downloadError}</p>}
-            <div className="mt-8 rounded-lg border border-gold-soft bg-paper-deep/70 p-4">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <div role="tablist" aria-label="How to show the chart" className="inline-flex rounded-full border border-gold/30 bg-surface/50 p-1">
+                {([["chart", shown?.style === "south" ? "South Indian chart" : "North Indian chart"], ["sky", "As the sky"]] as const).map(([v, label]) => (
+                  <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}
+                    className={`rounded-full px-4 py-1.5 text-[14px] font-semibold transition ${view === v ? "bg-gold text-ink" : "text-ivory/75 hover:text-ivory"}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[14px] text-ivory/60">For {preview.place}.</p>
+            </div>
+            <div className="mt-6">
+              {view === "chart" ? (
+                <BirthChart key={`${preview.birth}-${shown?.style}`} bodies={preview.bodies} style={shown?.style ?? "north"} />
+              ) : (
+                <div className="mx-auto grid max-w-xl gap-3">
+                  <SkySphere bodies={preview.bodies} highlightSign={preview.moon_sign} selected={skyPick} onSelect={setSkyPick}
+                    label={`The sky at birth: Lagna ${preview.lagna}, Moon in ${preview.moon_sign}`} />
+                  <div className="text-center"><BodyReadout body={preview.bodies.find((b) => b.name === skyPick)} /></div>
+                </div>
+              )}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button type="button" onClick={downloadPdf} disabled={downloading}
+                className="rounded-full border border-gold/50 px-5 py-2.5 font-semibold text-gold hover:bg-gold/10 disabled:opacity-60">
+                {downloading ? "Preparing the PDF" : "Download as PDF"}
+              </button>
+              {downloadError && <p role="alert" className="text-[#f29bb1]">{downloadError}</p>}
+            </div>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-gold-soft bg-paper-deep/70 p-5">
               {remembered ? (
                 <p className="text-[15px] text-ink">
                   Remembered on this device. The rashiphal, panchang and report form now start from your chart.{" "}
@@ -229,19 +260,19 @@ export function PreviewForm() {
                     Remember this chart on this device, and Rashiko shows you the day for your Moon sign, the
                     panchang for your city and fills in the report form for you. It stays in this browser only.
                   </p>
-                  <button type="button" onClick={remember} className="mt-3 rounded-sm bg-ink px-4 py-2 font-semibold text-paper hover:bg-deep">
+                  <button type="button" onClick={remember} className="mt-3 rounded-sm bg-gold px-4 py-2 font-semibold text-void hover:bg-[#f7ab60]">
                     Remember on this device
                   </button>
                 </>
               )}
             </div>
-            <div className="mt-8 border-l-[3px] border-turmeric pl-5">
+            <div className="rounded-2xl border-l-[3px] border-turmeric bg-surface/60 p-5">
               <p className="leading-relaxed">
                 The Janma Kundli report adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
                 nakshatra and dignity, readings on every area of life, all dasha periods with dates and
                 Ashtakavarga, as a printable PDF of about 110 pages.
               </p>
-              <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-sm bg-turmeric px-5 py-2.5 font-semibold text-ink hover:bg-turmeric-deep hover:text-paper">
+              <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-sm bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
                 {SITE.free ? "Get the Janma Kundli report, free" : "Get the Janma Kundli report"}
               </Link>
             </div>
@@ -251,7 +282,7 @@ export function PreviewForm() {
       {preview && preview.details.length > 0 && (
         <section aria-labelledby="signs-heading" className="lg:col-span-2">
           <h2 id="signs-heading" className="font-display text-3xl font-bold">Know your signs</h2>
-          <dl className="mt-6 grid gap-x-8 gap-y-5 rounded-xl border border-gold-soft bg-white/70 p-6 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-6 grid gap-x-8 gap-y-5 rounded-xl border border-gold-soft bg-surface/70 p-6 sm:grid-cols-2 lg:grid-cols-3">
             {preview.details.map((d) => (
               <div key={d.label}>
                 <dt className="text-sm text-slate">{d.label}</dt>

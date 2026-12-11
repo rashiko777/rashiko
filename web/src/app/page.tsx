@@ -2,15 +2,17 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { BookIcon, Horizon, LayersIcon, ShieldIcon, TargetIcon } from "@/components/art";
-import { DayArc } from "@/components/day-arc";
+import { LocationPrompt } from "@/components/here-picker";
+import { MySign } from "@/components/my-sign";
 import { Journey } from "@/components/home-personal";
+import { LocalDay } from "@/components/local-day";
 import { DateLine, SignGrid, SYSTEM } from "@/components/horoscope";
 import { HoroscopeTabs } from "@/components/horoscope-tabs";
 import { PersonalCta } from "@/components/personal-cta";
 import { ReportBook } from "@/components/report-book";
 import { SkyHero } from "@/components/sky-hero";
 import { Tiers } from "@/components/tiers";
-import { getHoroscope, getPanchang, getProducts, getSky, type Horoscope } from "@/lib/server-api";
+import { DEFAULT_PANCHANG_PLACE, getHoroscope, getPanchang, getProducts, getSky, type Horoscope } from "@/lib/server-api";
 import { SITE } from "@/lib/site";
 
 const CHECKS = [
@@ -37,6 +39,7 @@ async function DailyHoroscope() {
             All twelve {system === "vedic" ? "rashis" : "Sun signs"} in full
           </Link>
         </div>
+        <MySign day={day} system={system} />
         <SignGrid day={day} system={system} />
         <p className="max-w-3xl text-[14px] leading-relaxed text-slate">{SYSTEM[system].method}</p>
       </div>
@@ -54,27 +57,9 @@ async function DailyHoroscope() {
 }
 
 async function TodayPanchang() {
-  const day = await getPanchang();
-  if (!day) return <p className="text-slate">Today&rsquo;s panchang is unavailable at the moment.</p>;
-  const rows: [string, string][] = [
-    ["Tithi", `${day.tithi[0].name}, until ${day.tithi[0].until}`],
-    ["Nakshatra", `${day.nakshatra[0].name}, until ${day.nakshatra[0].until}`],
-    ["Rahu Kaal", `${day.rahu_kaal.start} to ${day.rahu_kaal.end}`],
-    ["Abhijit muhurta", `${day.abhijit.start} to ${day.abhijit.end}`],
-  ];
-  return (
-    <div className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr]">
-      <DayArc day={day} />
-      <dl className="space-y-3">
-        {rows.map(([term, value]) => (
-          <div key={term} className="grid grid-cols-1 gap-0.5 border-b border-rule pb-2 min-[420px]:grid-cols-[auto_1fr] min-[420px]:gap-x-4">
-            <dt className="text-sm text-slate">{term}</dt>
-            <dd className="font-semibold text-ink min-[420px]:text-right">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
+  const [day, sky] = await Promise.all([getPanchang(), getSky()]);
+  const at = (name: string) => sky?.bodies.find((b) => b.name === name)?.longitude;
+  return <LocalDay initial={day} initialId={DEFAULT_PANCHANG_PLACE} sun={at("Sun")} moon={at("Moon")} />;
 }
 
 async function ReportTiers() {
@@ -98,12 +83,13 @@ export default function Home() {
   return (
     <>
       {/* ---------------------------------------------------------------- hero */}
-      <section className="on-dark night-sky relative -mt-6 overflow-hidden text-paper">
+      <section className="on-dark night-sky relative -mt-6 overflow-hidden text-ivory">
         <Suspense fallback={<SkyHero sky={null} vedic={null} />}>
           <Hero />
         </Suspense>
         <Horizon className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full sm:h-32" />
       </section>
+      <LocationPrompt />
 
       {/* ---------------------------------------------------------------- the journey */}
       <section id="start" className="bg-paper py-16 sm:py-20">
@@ -127,16 +113,10 @@ export default function Home() {
             <DailyHoroscope />
           </Suspense>
         </div>
-        <div className="mt-12 rounded-3xl border border-gold-soft bg-white/70 p-6 sm:p-9">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="font-display text-[1.9rem] font-bold">The day over New Delhi</h3>
-            <Link href="/panchang" className="font-semibold text-turmeric-deep hover:text-ink">Panchang for your city</Link>
-          </div>
-          <div className="mt-6">
-            <Suspense fallback={<p className="text-slate">Calculating</p>}>
-              <TodayPanchang />
-            </Suspense>
-          </div>
+        <div className="mt-12 rounded-3xl border border-gold-soft bg-surface/70 p-6 sm:p-9">
+          <Suspense fallback={<p className="text-slate">Working out the day</p>}>
+            <TodayPanchang />
+          </Suspense>
         </div>
         <div className="mt-8">
           <PersonalCta />
@@ -189,18 +169,18 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="on-dark mt-14 rounded-2xl bg-ink px-6 py-8 text-paper sm:px-10">
+          <div className="on-dark mt-14 rounded-2xl bg-surface px-6 py-8 text-ivory sm:px-10">
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_2.4fr]">
               <div>
-                <h3 className="font-display text-2xl font-bold text-paper">Checked, not assumed</h3>
-                <p className="mt-2 text-[15px] text-paper/70">
+                <h3 className="font-display text-2xl font-bold text-ivory">Checked, not assumed</h3>
+                <p className="mt-2 text-[15px] text-ivory/70">
                   Differences from Jagannatha Hora in our test charts.
                 </p>
               </div>
               <dl className="grid grid-cols-2 gap-6 sm:grid-cols-5">
                 {CHECKS.map(([value, what]) => (
                   <div key={what} className="border-l border-gold/30 pl-4">
-                    <dt className="text-[13px] text-paper/65">{what}</dt>
+                    <dt className="text-[13px] text-ivory/65">{what}</dt>
                     <dd className="order-first font-display text-2xl font-bold text-gold">
                       {value === "identical" ? "Identical" : `within ${value}`}
                     </dd>

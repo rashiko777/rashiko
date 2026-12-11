@@ -61,8 +61,8 @@ export type SignHoroscope = components["schemas"]["SignHoroscope"];
 export type HoroscopeSystem = "vedic" | "western";
 export type Panchang = components["schemas"]["DailyPanchang"];
 
-/** New Delhi: the panchang shown before a visitor picks their own city. */
-export const DEFAULT_PANCHANG_PLACE = 1261481;
+/** Ujjain (see DEFAULT_PLACE in lib/here.ts): until the visitor chooses their own town. */
+export const DEFAULT_PANCHANG_PLACE = 1253914;
 
 /** Today's horoscope for all twelve signs. The API works each day out once; a new day shows
  * within minutes of midnight in India. */

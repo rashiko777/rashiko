@@ -48,6 +48,7 @@ class Place(Base):
     """A city or town from GeoNames (public reference data, not personal data)."""
 
     __tablename__ = "places"
+    __table_args__ = (Index("ix_places_position", "latitude", "longitude"),)
 
     geonames_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)

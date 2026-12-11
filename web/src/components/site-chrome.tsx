@@ -6,10 +6,10 @@ import { SITE } from "@/lib/site";
 
 export function Logo({ small = false }: { small?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5 text-paper" aria-label="Rashiko home">
+    <Link href="/" className="group flex items-center gap-2.5 text-ivory" aria-label="Rashiko home">
       <LotusMark size={small ? 30 : 38} className="text-gold" />
       <span className="flex flex-col leading-none">
-        <span className={`font-logo tracking-[0.08em] text-paper ${small ? "text-xl" : "text-[1.6rem]"}`}>RASHIKO</span>
+        <span className={`font-logo tracking-[0.08em] text-ivory ${small ? "text-xl" : "text-[1.6rem]"}`}>RASHIKO</span>
         <span className="mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90">VEDIC ASTROLOGY</span>
       </span>
     </Link>
@@ -18,7 +18,7 @@ export function Logo({ small = false }: { small?: boolean }) {
 
 export function SiteHeader() {
   return (
-    <header className="on-dark sticky top-0 z-40 mb-6 border-b border-gold/25 bg-ink">
+    <header className="on-dark sticky top-0 z-40 mb-6 border-b border-gold/25 bg-surface" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
         <Logo />
         <MainNav />
@@ -29,7 +29,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark mt-24 border-t border-gold/30 bg-ink text-paper/75">
+    <footer className="on-dark mt-24 border-t border-gold/30 bg-surface text-ivory/75">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-md space-y-3">
           <Logo small />

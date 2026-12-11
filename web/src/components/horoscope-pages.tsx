@@ -8,8 +8,8 @@ import {
   Glyph,
   MethodNote,
   SignDetail,
-  SignGrid,
   SignNav,
+  SANSKRIT,
   SLUGS,
   SYSTEM,
   SystemSwitch,
@@ -18,7 +18,19 @@ import {
 } from "@/components/horoscope";
 import { NextSteps } from "@/components/next-steps";
 import { PersonalCta } from "@/components/personal-cta";
+import { MySign } from "@/components/my-sign";
+import { SignDial } from "@/components/sign-dial";
 import { getHoroscope, type HoroscopeSystem } from "@/lib/server-api";
+
+/** Holds the page's space while the day streams in, so nothing below it jumps. */
+function SkyPlaceholder() {
+  return (
+    <div className="mt-6 min-h-[110vh]" aria-busy="true">
+      <p className="text-slate">Working out today&rsquo;s sky</p>
+      <div className="night-sky mt-6 aspect-square w-full max-w-[44rem] animate-pulse rounded-3xl opacity-60" />
+    </div>
+  );
+}
 
 const UNAVAILABLE = "Today’s horoscope is unavailable at the moment. Please try again shortly.";
 
@@ -31,13 +43,14 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
         <DateLine day={day} />
         <p className="text-[15px] text-slate">{day.sky.join(". ")}.</p>
       </div>
-      <SignGrid day={day} system={system} />
+      <MySign day={day} system={system} />
+      <SignDial day={day} system={system} />
       <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {day.signs.map((s) => (
-          <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-white/75 p-5">
+          <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-surface/75 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h2 className="flex items-center gap-3 font-display text-2xl font-bold">
-                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-xl text-gold" />
+                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-gold" />
                 <span>
                   {system === "vedic" ? s.name : s.sign}
                   <span className="block text-sm font-normal text-slate">{system === "vedic" ? s.sign : s.dates}</span>
@@ -69,7 +82,7 @@ export function HoroscopeOverviewPage({ system }: { system: HoroscopeSystem }) {
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{SYSTEM[system].title}</h1>
           <SystemSwitch system={system} />
         </div>
-        <Suspense fallback={<p className="mt-6 text-slate">Working out today&rsquo;s sky</p>}>
+        <Suspense fallback={<SkyPlaceholder />}>
           <Overview system={system} />
         </Suspense>
       </div>
@@ -89,7 +102,7 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="flex min-w-0 items-center gap-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-3xl text-gold" />
+          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface text-3xl text-gold" />
           <span>
             {system === "vedic" ? `${sign.name} rashiphal` : `${sign.sign} horoscope`}
             <span className="block text-lg font-normal tracking-normal text-slate">
@@ -110,32 +123,41 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
   );
 }
 
-export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; slug: string }) {
-  if (!(SLUGS as readonly string[]).includes(slug)) notFound();
+/** A sign's page. The address is read inside a Suspense boundary, so navigating here shows the
+ * page's frame at once and streams the sign in (no blocking on the URL). */
+export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; slug: Promise<string> }) {
   return (
     <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-8 pb-16 sm:px-8">
-      <div>
-        <p className="mb-4 text-sm text-slate">
-          <Link href={SYSTEM[system].path} className="hover:text-ink hover:underline">{SYSTEM[system].title}</Link>
-        </p>
-        <Suspense fallback={<p className="text-slate">Working out today&rsquo;s sky</p>}>
-          <Sign system={system} slug={slug} />
-        </Suspense>
-      </div>
-      <PersonalCta slug={system === "vedic" ? slug : undefined} />
+      <Suspense fallback={<SkyPlaceholder />}>
+        <SignBody system={system} slug={slug} />
+      </Suspense>
       <MethodNote system={system} />
       <NextSteps from="today" />
     </div>
   );
 }
 
+async function SignBody({ system, slug: slugPromise }: { system: HoroscopeSystem; slug: Promise<string> }) {
+  const slug = await slugPromise;
+  if (!(SLUGS as readonly string[]).includes(slug)) notFound();
+  return (
+    <>
+      <div>
+        <p className="mb-4 text-sm text-slate">
+          <Link href={SYSTEM[system].path} className="hover:text-ink hover:underline">{SYSTEM[system].title}</Link>
+        </p>
+        <Sign system={system} slug={slug} />
+      </div>
+      <PersonalCta slug={system === "vedic" ? slug : undefined} />
+    </>
+  );
+}
+
 const NAME = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1);
-const SANSKRIT: Record<string, string> = {
-  aries: "Mesha", taurus: "Vrishabha", gemini: "Mithuna", cancer: "Karka", leo: "Simha", virgo: "Kanya",
-  libra: "Tula", scorpio: "Vrischika", sagittarius: "Dhanu", capricorn: "Makara", aquarius: "Kumbha", pisces: "Meena",
-};
 
 export function signMetadata(system: HoroscopeSystem, slug: string): Metadata {
+  // Metadata is worked out before the page streams, so an unknown sign is a real 404 here.
+  if (!(SLUGS as readonly string[]).includes(slug)) notFound();
   return system === "vedic"
     ? {
         title: `${SANSKRIT[slug] ?? NAME(slug)} (${NAME(slug)}) rashiphal today`,

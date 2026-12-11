@@ -90,7 +90,7 @@ export function OrderStatus() {
           order_id: checkout.gateway_order_id,
           name: "Rashiko",
           description: order?.product_name ?? "Report",
-          theme: { color: "#1D2150" },
+          theme: { color: "#20162e" },
         });
         if (!result) {
           setMessage("Payment was not completed. You can try again whenever you are ready.");
@@ -192,7 +192,7 @@ export function OrderStatus() {
             prepared as soon as the payment goes through.
           </p>
           <button type="button" onClick={pay} disabled={paying}
-            className="mt-8 rounded-sm bg-turmeric px-6 py-3 text-lg font-semibold text-ink hover:bg-turmeric-deep hover:text-paper disabled:opacity-60">
+            className="mt-8 rounded-sm bg-turmeric px-6 py-3 text-lg font-semibold text-void hover:bg-turmeric-deep hover:text-ivory disabled:opacity-60">
             {paying ? "Opening payment" : `Pay ${price}`}
           </button>
           <p className="mt-4 text-sm text-slate">Keep this page&apos;s address to come back to your order. Unpaid orders expire after a day.</p>
@@ -223,7 +223,7 @@ export function OrderStatus() {
               : "We have emailed it as a PDF. If it is not in your inbox within a few minutes, check the spam folder, or download it here."}
           </p>
           <button type="button" onClick={download} disabled={downloading}
-            className="mt-6 rounded-sm bg-ink px-6 py-3 font-semibold text-paper hover:bg-turmeric-deep disabled:opacity-60">
+            className="mt-6 rounded-sm bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
             {downloading ? "Preparing the PDF" : "Download your report (PDF)"}
           </button>
           {downloadError && <p role="alert" className="mt-3 text-kumkum">{downloadError}</p>}

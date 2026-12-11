@@ -1,6 +1,7 @@
 """Import GeoNames places into Postgres and search them by name prefix."""
 
 import io
+import math
 from collections.abc import Iterable
 
 from pydantic import BaseModel, ConfigDict
@@ -140,3 +141,39 @@ def search_places(
         },
     )
     return [PlaceResult.model_validate(row._mapping) for row in rows]
+
+
+# Each tenfold of population counts as this much nearer (degrees of latitude, about 4.4 km):
+# someone in a city's neighbourhood sees the city's name, someone in a village near a town the
+# town's (the panchang is the same within a few kilometres; a known name is easier to recognise).
+SIZE_BONUS = 0.04
+_NEAREST = text(
+    """
+    SELECT geonames_id, label, country_code, latitude, longitude, timezone, population
+    FROM places
+    WHERE latitude BETWEEN :lat - :span AND :lat + :span
+      AND longitude BETWEEN :lon - :lon_span AND :lon + :lon_span
+    ORDER BY sqrt(power(latitude - :lat, 2) + power((longitude - :lon) * :cos_lat, 2))
+               - :bonus * log(population + 1),
+             geonames_id
+    LIMIT 1
+    """
+)
+
+
+def nearest_place(conn: Connection, latitude: float, longitude: float) -> PlaceResult | None:
+    """The town for a position, within about 60 km: the nearest, with larger towns favoured."""
+    span = 0.55  # degrees of latitude, about 60 km
+    cos_lat = max(math.cos(math.radians(latitude)), 0.05)
+    row = conn.execute(
+        _NEAREST,
+        {
+            "lat": latitude,
+            "lon": longitude,
+            "span": span,
+            "lon_span": span / cos_lat,
+            "cos_lat": cos_lat,
+            "bonus": SIZE_BONUS,
+        },
+    ).first()
+    return PlaceResult.model_validate(row._mapping) if row else None

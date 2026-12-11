@@ -186,7 +186,7 @@ export function QuickReading() {
             {patterns.map((p) => <option key={p.name} value={p.name}>{p.title}</option>)}
           </select>
         </div>
-        <p className="flex flex-wrap items-center gap-2 rounded-sm border border-rule bg-white p-4 text-lg" data-testid="quick-sentence">
+        <p className="flex flex-wrap items-center gap-2 rounded-sm border border-rule bg-surface p-4 text-lg" data-testid="quick-sentence">
           {pattern.sentence.map((part, i) =>
             typeof part === "string" ? (
               <span key={i}>{part}</span>
@@ -246,7 +246,7 @@ export function QuickReading() {
             <Box label="Work and money" value={parts.work} onChange={(v) => setParts({ ...parts, work: v })} />
             <Box label="Relationships" value={parts.relationships} onChange={(v) => setParts({ ...parts, relationships: v })} />
             <div className="space-y-2">
-              <select aria-label="Heading of the last paragraph" className="rounded-sm border border-rule bg-white px-2 py-1 text-[15px] font-semibold"
+              <select aria-label="Heading of the last paragraph" className="rounded-sm border border-rule bg-surface px-2 py-1 text-[15px] font-semibold"
                 value={parts.wellbeingLabel} onChange={(e) => setParts({ ...parts, wellbeingLabel: e.target.value as QuickParts["wellbeingLabel"] })}>
                 <option>Health and energy</option>
                 <option>Mind and mood</option>
@@ -268,7 +268,7 @@ export function QuickReading() {
             )}
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" disabled={saving || !ready}
-                className="rounded-sm bg-ink px-5 py-2.5 font-semibold text-paper hover:bg-turmeric-deep disabled:opacity-60" onClick={save}>
+                className="rounded-sm bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60" onClick={save}>
                 Save draft
               </button>
               {!parts.opening.trim() && <span className="text-sm text-slate">Write what it means first.</span>}

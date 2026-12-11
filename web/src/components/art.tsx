@@ -144,31 +144,29 @@ export function ArrowRight(props: IconProps) {
 
 /** Hills and a temple on the horizon at the foot of the hero, with a lamp's glow. */
 export function Horizon({ className }: { className?: string }) {
+  // The edge of the Earth seen from orbit, lit by a thin line of saffron-to-kumkum light.
   return (
     <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
       <defs>
-        <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#ffd77a" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#ffd77a" stopOpacity="0" />
-        </radialGradient>
+        <linearGradient id="limb" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#e8356d" stopOpacity="0" />
+          <stop offset="0.3" stopColor="#e8356d" />
+          <stop offset="0.6" stopColor="#ff9a3c" />
+          <stop offset="0.8" stopColor="#ffd2a6" />
+          <stop offset="1" stopColor="#ff9a3c" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="limb-air" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ff9a3c" stopOpacity="0" />
+          <stop offset="1" stopColor="#e8356d" stopOpacity="0.22" />
+        </linearGradient>
+        <filter id="limb-blur" x="-10%" y="-200%" width="120%" height="500%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
       </defs>
-      <path d="M0 120 C180 90 320 105 480 96 S820 70 980 88 C1100 98 1170 82 1240 80 S1360 86 1440 90 V160 H0Z" fill="#172453" opacity="0.9" />
-      {/* a Nagara temple on the right-hand hill: mandapa, curved shikhara, amalaka and flag */}
-      <g fill="#0d1630">
-        <path d="M1186 84 h112 v-6 h-112Z" />
-        <path d="M1194 78 v-12 h30 v12Z" />
-        <path d="M1192 66 c4 -10 12 -15 17 -15 s13 5 17 15Z" />
-        <path d="M1232 78 v-22 c0 -18 6 -34 14 -46 c8 12 14 28 14 46 v22Z" />
-        <ellipse cx="1246" cy="9" rx="7" ry="3" />
-        <path d="M1244 7 v-6 h4 v6Z" />
-        <path d="M1247 1 v-9 l9 4 -9 4" />
-        <path d="M1264 78 v-10 h24 v10Z" />
-        <path d="M1262 68 c3 -7 9 -11 14 -11 s11 4 14 11Z" />
-      </g>
-      <path d="M0 136 C240 116 420 128 640 122 S1080 104 1440 116 V160 H0Z" fill="#0d1630" />
-      <circle cx="1120" cy="118" r="26" fill="url(#lamp)" />
-      <path d="M1112 122 q8 6 16 0 l-3 5 h-10Z" fill="#c99a2e" />
-      <path d="M1120 109 q3 5 0 10 q-3 -5 0 -10Z" fill="#ffe7a6" />
+      <path d="M-200 160 Q720 40 1640 160Z" fill="url(#limb-air)" />
+      <path d="M-200 168 Q720 72 1640 168Z" fill="#0a0812" />
+      <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="6" filter="url(#limb-blur)" />
+      <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="1.4" />
     </svg>
   );
 }

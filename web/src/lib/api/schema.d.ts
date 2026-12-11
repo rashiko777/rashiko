@@ -735,6 +735,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/places/nearest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nearest
+         * @description The town nearest a position (from the visitor's browser, if they allow it). The
+         *     position comes in the body, so it never appears in an address or a log line; it is used
+         *     for this answer only and not stored.
+         */
+        post: operations["nearest_api_places_nearest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/preview": {
         parameters: {
             query?: never;
@@ -804,7 +826,8 @@ export interface paths {
         };
         /**
          * Sky
-         * @description The chart of this moment over the catalogue's sky place (home page).
+         * @description The chart of this moment over a place: the catalogue's sky place (Ujjain) unless
+         *     ``geonames_id`` names another (the visitor's own town, from the home page).
          */
         get: operations["sky_api_sky_get"];
         put?: never;
@@ -1587,6 +1610,13 @@ export interface components {
             sign: string;
             /** Status */
             status: string;
+        };
+        /** Position */
+        Position: {
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
         };
         /** Preview */
         Preview: {
@@ -3213,6 +3243,39 @@ export interface operations {
             };
         };
     };
+    nearest_api_places_nearest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Position"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaceResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     preview_api_preview_post: {
         parameters: {
             query?: never;
@@ -3309,7 +3372,9 @@ export interface operations {
     };
     sky_api_sky_get: {
         parameters: {
-            query?: never;
+            query?: {
+                geonames_id?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3323,6 +3388,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SkyNow"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

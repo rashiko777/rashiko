@@ -54,7 +54,7 @@ export function NextSteps({ from, title = "Where next" }: { from: Step; title?: 
           <li key={item.key}>
             <Link
               href={item.href}
-              className="group flex h-full flex-col rounded-xl border border-gold-soft bg-white/70 p-5 transition-colors hover:border-gold hover:bg-white"
+              className="group flex h-full flex-col rounded-xl border border-gold-soft bg-surface/70 p-5 transition-colors hover:border-gold hover:bg-surface"
             >
               <span className="font-display text-[1.45rem] leading-tight font-bold text-ink group-hover:underline group-hover:decoration-gold group-hover:underline-offset-4">
                 {item.title}

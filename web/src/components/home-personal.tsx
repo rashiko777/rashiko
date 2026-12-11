@@ -35,7 +35,7 @@ export function Journey() {
   return (
     <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
       {steps.map((step, index) => (
-        <li key={step.title} className="relative flex flex-col rounded-2xl border border-gold-soft bg-white/70 p-6">
+        <li key={step.title} className="relative flex flex-col rounded-2xl border border-gold-soft bg-surface/70 p-6">
           <span aria-hidden className="font-display text-5xl leading-none font-bold text-gold">{index + 1}</span>
           <h3 className="mt-3 font-display text-[1.7rem] leading-tight font-bold">{step.title}</h3>
           <p className="mt-2 flex-1 text-[15px] leading-relaxed text-slate">{step.text}</p>

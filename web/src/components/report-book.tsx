@@ -13,14 +13,14 @@ export function ReportBook() {
     <figure className="mx-auto max-w-6xl overflow-x-clip">
       <div className="book relative mx-auto flex h-[260px] items-end justify-center sm:h-[420px] lg:h-[480px]">
         {PAGES.map((p, i) => (
-          <div key={p.src} className="book-page group absolute bottom-0 w-[44%] max-w-[330px] sm:w-[34%]" style={{ "--i": i - 1.5 } as React.CSSProperties}>
+          <div key={p.src} className="book-page group absolute bottom-0 w-[44%] max-w-[330px] sm:w-[34%]" style={{ "--i": i - 1.5, "--abs": Math.abs(i - 1.5) } as React.CSSProperties}>
             <Image
               src={p.src}
               alt={p.alt}
               width={909}
               height={1286}
               sizes="(min-width: 640px) 330px, 44vw"
-              className="block h-auto w-full rounded-[3px] bg-white shadow-[0_24px_50px_-18px_rgb(16_26_48/0.45),0_0_0_1px_rgb(16_26_48/0.06)]"
+              className="block h-auto w-full rounded-[3px] bg-surface shadow-[0_24px_50px_-18px_rgb(16_26_48/0.45),0_0_0_1px_rgb(16_26_48/0.06)]"
             />
           </div>
         ))}

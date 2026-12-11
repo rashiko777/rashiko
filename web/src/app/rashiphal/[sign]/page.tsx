@@ -10,6 +10,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return signMetadata("vedic", (await params).sign);
 }
 
-export default async function SignPage({ params }: Props) {
-  return <HoroscopeSignPage system="vedic" slug={(await params).sign} />;
+export default function SignPage({ params }: Props) {
+  return <HoroscopeSignPage system="vedic" slug={params.then((p) => p.sign)} />;
 }

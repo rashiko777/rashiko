@@ -22,7 +22,7 @@ export function HoroscopeTabs({ tabs }: { tabs: Tab[] }) {
   return (
     <div>
       <div role="tablist" aria-label="Horoscope system" onKeyDown={onKey}
-        className="inline-flex rounded-lg border border-gold-soft bg-white/70 p-1">
+        className="inline-flex rounded-lg border border-gold-soft bg-surface/70 p-1">
         {tabs.map((tab, i) => (
           <button
             key={tab.id}
@@ -34,7 +34,7 @@ export function HoroscopeTabs({ tabs }: { tabs: Tab[] }) {
             aria-controls={`panel-${tab.id}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`rounded-md px-4 py-2 text-sm font-semibold sm:px-5 sm:text-base ${i === active ? "bg-ink text-paper" : "text-ink hover:bg-paper-deep"}`}
+            className={`rounded-md px-4 py-2 text-sm font-semibold sm:px-5 sm:text-base ${i === active ? "bg-surface text-ivory" : "text-ink hover:bg-paper-deep"}`}
           >
             {tab.label}
           </button>

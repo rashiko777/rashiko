@@ -33,7 +33,7 @@ const unwrap = (t: string) => t.replace(/([^\n])\n(?!\n)/g, "$1 ").trim();
 const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
 
 const button = "rounded-sm px-5 py-2.5 font-semibold disabled:opacity-60";
-const primary = `${button} bg-ink text-paper hover:bg-turmeric-deep`;
+const primary = `${button} bg-surface text-ivory hover:bg-turmeric-deep`;
 const secondary = `${button} border border-ink/30 text-ink hover:border-ink`;
 
 function SideBySide({ before, after }: { before: string; after: string }) {
@@ -42,7 +42,7 @@ function SideBySide({ before, after }: { before: string; after: string }) {
     <div className="grid gap-4 md:grid-cols-2">
       <div>
         <h4 className="text-sm font-semibold text-slate">Published now</h4>
-        <p data-testid="diff-before" className="mt-1 rounded-sm border border-rule bg-white p-4 leading-relaxed">
+        <p data-testid="diff-before" className="mt-1 rounded-sm border border-rule bg-surface p-4 leading-relaxed">
           {parts.filter((p) => p.kind !== "added").map((p, i) =>
             p.kind === "removed" ? (
               <del key={i} className="bg-kumkum/10 text-kumkum decoration-kumkum/60">{p.text}</del>
@@ -54,7 +54,7 @@ function SideBySide({ before, after }: { before: string; after: string }) {
       </div>
       <div>
         <h4 className="text-sm font-semibold text-slate">Proposed</h4>
-        <p data-testid="diff-after" className="mt-1 rounded-sm border border-rule bg-white p-4 leading-relaxed">
+        <p data-testid="diff-after" className="mt-1 rounded-sm border border-rule bg-surface p-4 leading-relaxed">
           {parts.filter((p) => p.kind !== "removed").map((p, i) =>
             p.kind === "added" ? (
               <ins key={i} className="bg-turmeric/25 no-underline">{p.text}</ins>
@@ -132,7 +132,7 @@ export function TextChange({ ruleId, published, editable, change, onChanged }: P
   if (!editing) {
     return (
       <div className="space-y-4">
-        <p className="rounded-sm border border-rule bg-white p-4 leading-relaxed">{published}</p>
+        <p className="rounded-sm border border-rule bg-surface p-4 leading-relaxed">{published}</p>
         {editable ? (
           <button type="button" className={secondary} onClick={() => setEditing(true)}>Edit text</button>
         ) : (

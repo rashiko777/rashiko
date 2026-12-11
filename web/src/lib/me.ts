@@ -18,6 +18,9 @@ export interface MyChart {
   chartStyle: "north" | "south";
   /** English sign names as the API gives them, e.g. "Gemini". */
   moonSign: string;
+  /** The Western (tropical) Sun sign, for the Western horoscope. Missing in charts saved before
+   * 11 December 2026: see ``sunSign``. */
+  westernSun?: string;
   moonNakshatra: string;
   lagna: string;
   dasha: { mahadasha: string; antardasha: string; until: string } | null;
@@ -89,4 +92,26 @@ export function signSlug(sign: string): string {
 /** "Pune" from "Pune, Maharashtra, India". */
 export function placeName(place: Place): string {
   return place.label.split(",")[0].trim();
+}
+
+/** The Western Sun sign from a free chart's details. */
+export function westernSunOf(details: readonly { label: string; value: string }[]): string | undefined {
+  return details.find((d) => d.label === "Sun sign (Western)")?.value;
+}
+
+// Usual tropical dates the Sun enters each sign (a day either way in some years).
+const SUN_ENTERS: [number, number, string][] = [
+  [1, 20, "Aquarius"], [2, 19, "Pisces"], [3, 21, "Aries"], [4, 20, "Taurus"], [5, 21, "Gemini"],
+  [6, 21, "Cancer"], [7, 23, "Leo"], [8, 23, "Virgo"], [9, 23, "Libra"], [10, 23, "Scorpio"],
+  [11, 22, "Sagittarius"], [12, 22, "Capricorn"],
+];
+
+/** The visitor's Western Sun sign: as calculated for their chart, or (for a chart saved before it
+ * was kept) from the usual dates. */
+export function sunSign(me: MyChart): string {
+  if (me.westernSun) return me.westernSun;
+  const [, month, day] = me.birthDate.split("-").map(Number);
+  let sign = "Capricorn";
+  for (const [m, d, name] of SUN_ENTERS) if (month > m || (month === m && day >= d)) sign = name;
+  return sign;
 }

@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { DayArc } from "@/components/day-arc";
 
 import { PlaceSearch } from "@/components/place-search";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
+import { DEFAULT_PLACE, setHere, useHere } from "@/lib/here";
 import { placeName, useMyChart } from "@/lib/me";
 
 type Panchang = components["schemas"]["DailyPanchang"];
@@ -23,9 +26,12 @@ function Limbs({ items }: { items: Limb[] }) {
   );
 }
 
-/** The day's panchang: shown for New Delhi first; any city and date on request. */
+/** The day's panchang: for the visitor's town (Ujjain until they choose); any city and date on
+ * request. */
 export function PanchangView({ initial }: { initial: Panchang | null }) {
   const me = useMyChart();
+  const here = useHere();
+  const loadedHere = useRef(false);
   const [day, setDay] = useState<Panchang | null>(initial);
   const [place, setPlace] = useState<Place | null>(null);
   const [date, setDate] = useState(initial?.date ?? "");
@@ -52,6 +58,17 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
     else setError(isApiError(failure) ? failure.error.message : "The panchang could not be calculated just now. Please try again.");
   }
 
+  // The visitor's own town, once known (the page itself is drawn for Ujjain).
+  useEffect(() => {
+    if (!here || loadedHere.current || here.place.geonames_id === DEFAULT_PLACE.geonames_id) return;
+    loadedHere.current = true;
+    void Promise.resolve().then(() => {
+      setPlace(here.place);
+      void load(here.place);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the town is first known
+  }, [here]);
+
   const timings: [string, string, string][] = day
     ? [
         ["Rahu Kaal", `${day.rahu_kaal.start} to ${day.rahu_kaal.end}`, "Traditionally avoided for starting new things."],
@@ -63,7 +80,7 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
 
   return (
     <div>
-      <form onSubmit={show} className="grid items-end gap-4 rounded-xl border border-gold-soft bg-white/70 p-5 sm:grid-cols-[1fr_12rem_auto]">
+      <form onSubmit={show} className="grid items-end gap-4 rounded-xl border border-gold-soft bg-surface/70 p-5 sm:grid-cols-[1fr_12rem_auto]">
         <div>
           <label htmlFor="panchang-place" className="label">City</label>
           <PlaceSearch id="panchang-place" value={place} onChange={setPlace} />
@@ -74,10 +91,16 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
             value={date} onChange={(e) => setDate(e.target.value)} />
         </div>
         <button type="submit" disabled={busy}
-          className="rounded-md bg-ink px-6 py-3 font-semibold text-paper hover:bg-deep disabled:opacity-60">
+          className="rounded-md bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
           {busy ? "Calculating" : "Show panchang"}
         </button>
       </form>
+      {place && day?.place === place.label && here?.place.geonames_id !== place.geonames_id && (
+        <button type="button" onClick={() => setHere({ place, from: "chosen" })}
+          className="mt-3 mr-6 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink">
+          Make {placeName(place)} my town on this site
+        </button>
+      )}
       {me && day?.place !== me.place.label && (
         <button type="button" disabled={busy} onClick={() => { setPlace(me.place); void load(me.place); }}
           className="mt-3 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink disabled:opacity-60">
@@ -91,8 +114,12 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
           <h2 className="font-display text-3xl font-bold">{day.date_label}</h2>
           <p className="mt-1 text-slate">{day.place}. Times are local ({day.timezone}).</p>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-            <dl className="grid gap-x-8 gap-y-5 rounded-xl border border-gold-soft bg-white/70 p-6 sm:grid-cols-2">
+          <div className="mt-8 rounded-xl border border-gold-soft bg-surface/70 px-4 pt-6 pb-4 sm:px-10">
+            <DayArc day={day} today={day.date === initial?.date} />
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+            <dl className="grid gap-x-8 gap-y-5 rounded-xl border border-gold-soft bg-surface/70 p-6 sm:grid-cols-2">
               {([
                 ["Vara (weekday)", <span key="v" className="font-semibold text-ink">{day.vara}</span>],
                 ["Sunrise and sunset", <span key="s" className="font-semibold text-ink">{day.sunrise} and {day.sunset}</span>],
@@ -109,14 +136,14 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
                 </div>
               ))}
             </dl>
-            <div className="on-dark rounded-xl bg-ink p-6 text-paper">
-              <h3 className="font-display text-2xl font-bold text-paper">Timings</h3>
+            <div className="on-dark rounded-xl bg-surface p-6 text-ivory">
+              <h3 className="font-display text-2xl font-bold text-ivory">Timings</h3>
               <dl className="mt-4 space-y-4">
                 {timings.map(([name, when, note]) => (
                   <div key={name} className="border-l border-gold/40 pl-4">
-                    <dt className="text-sm text-paper/70">{name}</dt>
+                    <dt className="text-sm text-ivory/70">{name}</dt>
                     <dd className="font-display text-2xl font-bold text-gold">{when}</dd>
-                    <dd className="text-sm text-paper/60">{note}</dd>
+                    <dd className="text-sm text-ivory/60">{note}</dd>
                   </div>
                 ))}
               </dl>

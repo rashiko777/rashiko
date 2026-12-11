@@ -21,7 +21,7 @@ export function AdminHome() {
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <p className="text-slate">Signed in as {email}</p>
         <div className="flex flex-wrap items-baseline gap-5">
-          <Link href="/admin/rule/quick" className="rounded-sm bg-ink px-4 py-2 font-semibold text-paper hover:bg-turmeric-deep">Add a reading</Link>
+          <Link href="/admin/rule/quick" className="rounded-sm bg-gold px-4 py-2 font-semibold text-void hover:bg-[#f7ab60]">Add a reading</Link>
           <Link href="/admin/rule/new" className="text-ink underline underline-offset-4">New rule (advanced)</Link>
           <Link href="/admin/analytics" className="text-ink underline underline-offset-4">Visitors and usage</Link>
           <Link href="/admin/orders" className="text-ink underline underline-offset-4">Orders</Link>

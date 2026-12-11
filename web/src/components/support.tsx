@@ -57,7 +57,7 @@ export function OrdersList() {
         <div role="tablist" aria-label="Which orders" className="flex flex-wrap gap-1">
           {FILTERS.map(([value, label]) => (
             <button key={value} type="button" role="tab" aria-selected={filter === value} onClick={() => setFilter(value)}
-              className={`rounded-sm px-3 py-1.5 text-[15px] ${filter === value ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}>
+              className={`rounded-sm px-3 py-1.5 text-[15px] ${filter === value ? "bg-surface text-ivory" : "text-slate hover:text-ink"}`}>
               {label}
             </button>
           ))}
@@ -184,7 +184,7 @@ export function OrderPage() {
       {error && <p role="alert" className="text-kumkum">{error}</p>}
       <div className="flex flex-wrap gap-3">
         {order.can_retry && (
-          <button type="button" disabled={busy} className={`${button} bg-ink text-paper hover:bg-turmeric-deep`}
+          <button type="button" disabled={busy} className={`${button} bg-surface text-ivory hover:bg-turmeric-deep`}
             onClick={() => act("retry", "Queued: the report will be made again and emailed.")}>Retry the report</button>
         )}
         {order.can_resend && (

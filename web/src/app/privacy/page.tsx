@@ -18,6 +18,16 @@ function VisitCounting() {
         &ldquo;Forget it&rdquo; on the free chart page, or clearing your browser&apos;s site data, removes them.
       </p>
 
+      <h2>Your town for the panchang and the sky</h2>
+      <p>
+        If you choose &ldquo;Use my location&rdquo;, your browser asks your permission and then gives
+        us your position rounded to about a kilometre. We use it once to find the nearest town and do
+        not store or log it. The town you use, whether found this way or chosen by name, is kept only
+        in your browser&apos;s local storage; it is sent to us only to work out that town&apos;s
+        panchang and sky. Choosing &ldquo;Back to Ujjain&rdquo;, or clearing your browser&apos;s site
+        data, removes it.
+      </p>
+
       <h2>Counting visits</h2>
       <p>
         To see how many people use {SITE.brand} and which parts they use, we count visits ourselves.

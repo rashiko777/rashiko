@@ -134,7 +134,7 @@ function NodeEditor({ node, blocks, onChange, onRemove }: {
     return (
       <fieldset className="space-y-3 rounded-sm border border-rule bg-paper p-4">
         <legend className="px-1">
-          <select aria-label="How the conditions combine" className="rounded-sm border border-rule bg-white px-2 py-1 text-[15px] font-semibold"
+          <select aria-label="How the conditions combine" className="rounded-sm border border-rule bg-surface px-2 py-1 text-[15px] font-semibold"
             value={op} onChange={(e) => onChange(e.target.value === "all" ? { all: parts } : { any: parts })}>
             <option value="all">All of these</option>
             <option value="any">At least one of these</option>
@@ -170,7 +170,7 @@ function NodeEditor({ node, blocks, onChange, onRemove }: {
   if (!spec) return <p className="text-kumkum">Unknown condition {node.block}</p>;
   const params = node as Record<string, unknown>;
   return (
-    <div className="space-y-3 rounded-sm border border-rule bg-white p-4" data-testid="condition">
+    <div className="space-y-3 rounded-sm border border-rule bg-surface p-4" data-testid="condition">
       <p className="text-[15px] text-slate">{spec.description}</p>
       <div className="grid gap-3 md:grid-cols-2">
         {spec.fields.map((field) => (
@@ -422,7 +422,7 @@ export function RuleEditor({ mode = "edit" }: { mode?: "edit" | "new" }) {
         )}
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={saving || !problems || problems.length > 0 || (isNew && !text.trim())}
-            className="rounded-sm bg-ink px-5 py-2.5 font-semibold text-paper hover:bg-turmeric-deep disabled:opacity-60" onClick={save}>
+            className="rounded-sm bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60" onClick={save}>
             Save draft
           </button>
           <Link href={back} className="px-2 py-2.5 text-slate underline underline-offset-4">Cancel</Link>

@@ -53,7 +53,7 @@ export function DeletionRequestForm() {
       {state === "error" && <p role="alert" className="text-kumkum">{message}</p>}
       <div>
         <button type="submit" disabled={state === "sending"}
-          className="rounded-sm bg-ink px-6 py-3 font-semibold text-paper hover:bg-turmeric-deep disabled:opacity-60">
+          className="rounded-sm bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
           {state === "sending" ? "Sending" : "Email me a deletion link"}
         </button>
       </div>
@@ -122,7 +122,7 @@ export function DeletionConfirm() {
       </p>
       {state === "error" && <p role="alert" className="text-kumkum">Something went wrong. Please try again.</p>}
       <button type="button" onClick={confirm} disabled={state === "deleting"}
-        className="rounded-sm bg-kumkum px-6 py-3 font-semibold text-paper hover:bg-ink disabled:opacity-60">
+        className="rounded-sm bg-kumkum px-6 py-3 font-semibold text-ivory hover:bg-surface disabled:opacity-60">
         {state === "deleting" ? "Deleting" : "Delete my data"}
       </button>
     </div>

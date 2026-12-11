@@ -125,7 +125,7 @@ export function Releases() {
                     <div className="space-y-2">
                       <p>Reports will use this release from now on.</p>
                       <div className="flex gap-3">
-                        <button type="button" className="rounded-sm bg-ink px-3 py-1.5 font-semibold text-paper hover:bg-turmeric-deep"
+                        <button type="button" className="rounded-sm bg-gold px-3 py-1.5 font-semibold text-void hover:bg-[#f7ab60]"
                           onClick={() => activate(r.version)}>Use release {r.version}</button>
                         <button type="button" className="text-slate underline underline-offset-4" onClick={() => setConfirming(null)}>Cancel</button>
                       </div>

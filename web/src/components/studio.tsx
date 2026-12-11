@@ -92,7 +92,7 @@ export function RuleList() {
         <div role="tablist" aria-label="Kind of rule" className="flex gap-1">
           {KINDS.map(([value, label]) => (
             <button key={value} type="button" role="tab" aria-selected={kind === value} onClick={() => setKind(value)}
-              className={`rounded-sm px-3 py-1.5 text-[15px] ${kind === value ? "bg-ink text-paper" : "text-slate hover:text-ink"}`}>
+              className={`rounded-sm px-3 py-1.5 text-[15px] ${kind === value ? "bg-surface text-ivory" : "text-slate hover:text-ink"}`}>
               {label}
             </button>
           ))}
@@ -173,11 +173,11 @@ function RuleComparison({ published, change }: { published: RuleDetail; change: 
       <p className="text-slate">This change alters the rule. Published now and proposed:</p>
       {conditionChanged && (
         <div className="grid gap-4 md:grid-cols-2" data-testid="condition-comparison">
-          <div className="rounded-sm border border-rule bg-white p-4">
+          <div className="rounded-sm border border-rule bg-surface p-4">
             <h4 className="text-sm font-semibold text-slate">Published now</h4>
             <ul className="mt-2 ml-5 list-disc space-y-1"><Condition node={published.condition} /></ul>
           </div>
-          <div className="rounded-sm border border-turmeric bg-white p-4">
+          <div className="rounded-sm border border-turmeric bg-surface p-4">
             <h4 className="text-sm font-semibold text-slate">Proposed</h4>
             <ul className="mt-2 ml-5 list-disc space-y-1"><Condition node={change.condition} /></ul>
           </div>
@@ -326,7 +326,7 @@ export function RuleView() {
                     Version {v.version}, {v.status === "published" ? "in use" : "replaced"}, by {v.author}
                     {v.note ? `: ${v.note}` : ""}
                   </summary>
-                  <p className="mt-2 mb-3 rounded-sm border border-rule bg-white p-3 text-ink">{v.text}</p>
+                  <p className="mt-2 mb-3 rounded-sm border border-rule bg-surface p-3 text-ink">{v.text}</p>
                 </details>
               </li>
             ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import type { components } from "@/lib/api/schema";
 
@@ -56,7 +56,7 @@ function between(a: number, b: number, t: number): number {
   return norm(a + d * t);
 }
 
-function useAnimatedBodies(target: readonly SkyBody[], duration = 2600): SkyBody[] {
+export function useAnimatedBodies(target: readonly SkyBody[], duration = 2600): SkyBody[] {
   const [shown, setShown] = useState<SkyBody[]>([...target]);
   const from = useRef<SkyBody[]>([...target]);
   const current = useRef<SkyBody[]>([...target]);
@@ -101,6 +101,35 @@ function placeMarkers(bodies: readonly SkyBody[]): Map<string, number> {
   return radius;
 }
 
+/** The rashi band, nakshatra band and degree scale for a Lagna at 0 Aries (turned by the caller). */
+const Dial = memo(function Dial({ highlightSign, moonNak }: { highlightSign: string | null; moonNak: number | null }) {
+  return (
+    <>
+      {RASHIS.map(([, english], i) => {
+        const lit = highlightSign === english;
+        return (
+          <path key={english} d={arc(i * 30, i * 30 + 30, 0, R_RASHI_OUT, R_RASHI_IN)} fill={lit ? "#ee9237" : i % 2 ? "#1c122a" : "#20142f"} fillOpacity={lit ? 0.28 : 1} stroke="#ee9237" strokeOpacity="0.45" strokeWidth="1.2" />
+        );
+      })}
+      {moonNak !== null && <path d={arc((moonNak * 360) / 27, ((moonNak + 1) * 360) / 27, 0, R_RASHI_IN, R_NAK_IN)} fill="#ee9237" fillOpacity="0.22" />}
+      {Array.from({ length: 27 }, (_, i) => {
+        const a = (i * 360) / 27;
+        const [x1, y1] = point(a, 0, R_RASHI_IN);
+        const [x2, y2] = point(a, 0, R_NAK_IN);
+        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ee9237" strokeOpacity="0.5" strokeWidth="1" />;
+      })}
+      <circle cx={C} cy={C} r={R_NAK_IN} fill="none" stroke="#ee9237" strokeOpacity="0.5" strokeWidth="1" />
+      {Array.from({ length: 360 }, (_, d) => {
+        const len = d % 30 === 0 ? 18 : d % 10 === 0 ? 12 : d % 5 === 0 ? 8 : 4;
+        const [x1, y1] = point(d, 0, R_OUTER);
+        const [x2, y2] = point(d, 0, R_OUTER - len);
+        return <line key={d} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ee9237" strokeOpacity={d % 10 === 0 ? 0.85 : 0.45} strokeWidth={d % 30 === 0 ? 2 : 1} />;
+      })}
+      <circle cx={C} cy={C} r={R_OUTER} fill="none" stroke="#ee9237" strokeOpacity="0.8" strokeWidth="2" />
+    </>
+  );
+});
+
 export const dms = (deg: number) => {
   const total = Math.floor(deg * 3600 + 1e-6);
   return `${Math.floor(total / 3600)}° ${String(Math.floor((total % 3600) / 60)).padStart(2, "0")}′ ${String(total % 60).padStart(2, "0")}″`;
@@ -132,74 +161,58 @@ export function SkyInstrument({
   const moonNak = moon ? Math.floor(moon.longitude / (360 / 27)) : null;
 
   return (
-    <svg viewBox="0 0 1000 1000" role="img" aria-label={label} className="h-full w-full select-none">
+    <div role="group" aria-label={label} className="relative h-full w-full select-none">
+    <svg viewBox="0 0 1000 1000" aria-hidden className="absolute inset-0 h-full w-full drop-shadow-[0_30px_60px_rgb(0_0_0/0.55)]">
       <defs>
         <radialGradient id="sky-face" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#1e2d59" />
-          <stop offset="70%" stopColor="#141f3d" />
-          <stop offset="100%" stopColor="#0d1529" />
+          <stop offset="0%" stopColor="#231733" />
+          <stop offset="70%" stopColor="#181023" />
+          <stop offset="100%" stopColor="#100a17" />
         </radialGradient>
         <linearGradient id="horizon-glow" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#d4af37" stopOpacity="0" />
-          <stop offset="100%" stopColor="#d4af37" stopOpacity="0.10" />
+          <stop offset="0%" stopColor="#ee9237" stopOpacity="0" />
+          <stop offset="100%" stopColor="#ee9237" stopOpacity="0.10" />
         </linearGradient>
       </defs>
 
       {/* face, and the half of the sky below the horizon, a shade darker */}
       <circle cx={C} cy={C} r={R_OUTER} fill="url(#sky-face)" />
-      <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 0 ${C + R_RASHI_IN} ${C}Z`} fill="#070c1a" opacity="0.45" />
+      <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 0 ${C + R_RASHI_IN} ${C}Z`} fill="#0a060f" opacity="0.45" />
       <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 1 ${C + R_RASHI_IN} ${C}Z`} fill="url(#horizon-glow)" />
 
-      {/* rashi band */}
+      {/* The dial is drawn once, the right way up for a Lagna at 0 Aries, and turned as a whole:
+          a moving sky costs one transform per frame, not 400 redrawn lines. */}
+      <g transform={`rotate(${lagna.toFixed(3)} ${C} ${C})`}>
+        <Dial highlightSign={highlightSign ?? null} moonNak={moonNak} />
+      </g>
+      {/* the sign names stay upright, so they are placed for the real Lagna */}
       {RASHIS.map(([deva, english], i) => {
         const lit = highlightSign === english;
-        const mid = i * 30 + 15;
-        const [tx, ty] = point(mid, lagna, (R_RASHI_OUT + R_RASHI_IN) / 2);
-        const [ex, ey] = [tx, ty + 24];
+        const [tx, ty] = point(i * 30 + 15, lagna, (R_RASHI_OUT + R_RASHI_IN) / 2);
         return (
           <g key={english}>
-            <path d={arc(i * 30, i * 30 + 30, lagna, R_RASHI_OUT, R_RASHI_IN)} fill={lit ? "#d4af37" : i % 2 ? "#17224a" : "#1a2752"} fillOpacity={lit ? 0.28 : 1} stroke="#d4af37" strokeOpacity="0.45" strokeWidth="1.2" />
-            <text x={tx} y={ty - 6} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="30" fill={lit ? "#f3dd8f" : "#e9d9a8"}>{deva}</text>
-            <text x={ex} y={ey} textAnchor="middle" dominantBaseline="middle" fontSize="14" letterSpacing="1" fill="#e9d9a8" fillOpacity="0.55">{english}</text>
+            <text x={tx} y={ty - 6} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="30" fill={lit ? "#ffcc99" : "#f4cca4"}>{deva}</text>
+            <text x={tx} y={ty + 24} textAnchor="middle" dominantBaseline="middle" fontSize="14" letterSpacing="1" fill="#f4cca4" fillOpacity="0.55">{english}</text>
           </g>
         );
       })}
-
-      {/* nakshatra band: 27 divisions; the Moon's nakshatra is lit */}
-      {Array.from({ length: 27 }, (_, i) => {
-        const a = (i * 360) / 27;
-        const [x1, y1] = point(a, lagna, R_RASHI_IN);
-        const [x2, y2] = point(a, lagna, R_NAK_IN);
-        return (
-          <g key={i}>
-            {moonNak === i && <path d={arc(a, a + 360 / 27, lagna, R_RASHI_IN, R_NAK_IN)} fill="#d4af37" fillOpacity="0.22" />}
-            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#d4af37" strokeOpacity="0.5" strokeWidth="1" />
-          </g>
-        );
-      })}
-      <circle cx={C} cy={C} r={R_NAK_IN} fill="none" stroke="#d4af37" strokeOpacity="0.5" strokeWidth="1" />
-
-      {/* degree scale */}
-      {Array.from({ length: 360 }, (_, d) => {
-        const len = d % 30 === 0 ? 18 : d % 10 === 0 ? 12 : d % 5 === 0 ? 8 : 4;
-        const [x1, y1] = point(d, lagna, R_OUTER);
-        const [x2, y2] = point(d, lagna, R_OUTER - len);
-        return <line key={d} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#d4af37" strokeOpacity={d % 10 === 0 ? 0.85 : 0.45} strokeWidth={d % 30 === 0 ? 2 : 1} />;
-      })}
-      <circle cx={C} cy={C} r={R_OUTER} fill="none" stroke="#d4af37" strokeOpacity="0.8" strokeWidth="2" />
 
       {/* the horizon: east (the Lagna) on the left */}
-      <line x1={C - R_NAK_IN} y1={C} x2={C + R_NAK_IN} y2={C} stroke="#d4af37" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="6 8" />
-      <text x={C - R_NAK_IN + 14} y={C - 14} fontSize="17" fill="#e9d9a8" fillOpacity="0.8">East (Lagna)</text>
-      <text x={C + R_NAK_IN - 14} y={C - 14} fontSize="17" textAnchor="end" fill="#e9d9a8" fillOpacity="0.6">West</text>
-      <text x={C} y={C - 150} fontSize="15" textAnchor="middle" fill="#e9d9a8" fillOpacity="0.45">above the horizon</text>
-      <text x={C} y={C + 160} fontSize="15" textAnchor="middle" fill="#e9d9a8" fillOpacity="0.35">below the horizon</text>
-      <circle cx={C} cy={C} r="5" fill="#d4af37" />
+      <line x1={C - R_NAK_IN} y1={C} x2={C + R_NAK_IN} y2={C} stroke="#ee9237" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="6 8" />
+      <text x={C - R_NAK_IN + 14} y={C - 14} fontSize="17" fill="#f4cca4" fillOpacity="0.8">East (Lagna)</text>
+      <text x={C + R_NAK_IN - 14} y={C - 14} fontSize="17" textAnchor="end" fill="#f4cca4" fillOpacity="0.6">West</text>
+      <text x={C} y={C - 150} fontSize="15" textAnchor="middle" fill="#f4cca4" fillOpacity="0.45">above the horizon</text>
+      <text x={C} y={C + 160} fontSize="15" textAnchor="middle" fill="#f4cca4" fillOpacity="0.35">below the horizon</text>
+      <circle cx={C} cy={C} r="5" fill="#ee9237" />
 
+    </svg>
+
+    {/* the planets float above the face of the instrument */}
+    <svg viewBox="0 0 1000 1000" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
       {/* Lagna pointer */}
       {(() => {
         const [x, y] = point(lagna, lagna, R_OUTER + 2);
-        return <path d={`M${x - 2} ${y} l-22 -12 v24z`} fill="#b3261e" />;
+        return <path d={`M${x - 2} ${y} l-22 -12 v24z`} fill="#e8356d" />;
       })()}
 
       {/* the grahas */}
@@ -219,36 +232,37 @@ export function SkyInstrument({
               aria-pressed={active}
               onMouseEnter={() => onSelect(b.name)}
               onFocus={() => onSelect(b.name)}
-              onClick={() => onSelect(active ? null : b.name)}
+              onClick={() => onSelect(b.name)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  onSelect(active ? null : b.name);
+                  onSelect(b.name);
                 }
               }}
-              className="cursor-pointer outline-none"
+              className="pointer-events-auto cursor-pointer outline-none"
             >
-              <line x1={x} y1={y} x2={tx} y2={ty} stroke="#d4af37" strokeOpacity={active ? 0.9 : 0.35} strokeWidth={active ? 2 : 1} />
+              <line x1={x} y1={y} x2={tx} y2={ty} stroke="#ee9237" strokeOpacity={active ? 0.9 : 0.35} strokeWidth={active ? 2 : 1} />
               <circle cx={x} cy={y} r="46" fill="transparent" />
-              <circle cx={x} cy={y} r={active ? 30 : 26} fill={active ? "#d4af37" : "#0d1529"} stroke="#d4af37" strokeWidth="2" className="transition-[r] duration-200" />
-              <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="24" fill={active ? "#101a30" : "#f3dd8f"}>
+              <circle cx={x} cy={y} r={active ? 30 : 26} fill={active ? "#ee9237" : "#100a17"} stroke="#ee9237" strokeWidth="2" className="transition-[r] duration-200" />
+              <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="24" fill={active ? "#130c1b" : "#ffcc99"}>
                 {GRAHA_SHORT[b.name] ?? b.name.slice(0, 2)}
               </text>
-              {b.retrograde && <circle cx={x + 22} cy={y - 22} r="6" fill="#b3261e" stroke="#0d1529" strokeWidth="2" />}
+              {b.retrograde && <circle cx={x + 22} cy={y - 22} r="6" fill="#e8356d" stroke="#100a17" strokeWidth="2" />}
             </g>
           );
         })}
     </svg>
+    </div>
   );
 }
 
 /** The selected body's exact place, under the instrument. */
 export function BodyReadout({ body }: { body: SkyBody | undefined }) {
   if (!body) {
-    return <p className="text-[15px] text-paper/60">Touch a planet to read its exact place.</p>;
+    return <p className="text-[15px] text-ivory/60">Touch a planet to read its exact place.</p>;
   }
   return (
-    <p className="text-[15px] text-paper/85" aria-live="polite">
+    <p className="text-[15px] text-ivory/85" aria-live="polite">
       <span className="font-semibold text-gold">{body.name}</span>
       {body.retrograde ? " (retrograde)" : ""} at {dms(body.degree)} {body.sign}, in {body.nakshatra} pada {body.pada}
     </p>

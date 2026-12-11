@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import type { components } from "@/lib/api/schema";
 
@@ -48,45 +48,72 @@ export function DayArc({ day, today = true }: { day: Panchang; today?: boolean }
     return `M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}`;
   };
   const marks: { key: string; label: string; start: string; end: string; color: string; width: number }[] = [
-    { key: "rahu", label: "Rahu Kaal", start: day.rahu_kaal.start, end: day.rahu_kaal.end, color: "#b3261e", width: 14 },
+    { key: "rahu", label: "Rahu Kaal", start: day.rahu_kaal.start, end: day.rahu_kaal.end, color: "#e8356d", width: 14 },
     { key: "yama", label: "Yamaganda", start: day.yamaganda.start, end: day.yamaganda.end, color: "#8a7360", width: 8 },
     { key: "gulika", label: "Gulika", start: day.gulika.start, end: day.gulika.end, color: "#8a7360", width: 8 },
-    { key: "abhijit", label: "Abhijit", start: day.abhijit.start, end: day.abhijit.end, color: "#d4af37", width: 14 },
+    { key: "abhijit", label: "Abhijit", start: day.abhijit.start, end: day.abhijit.end, color: "#ee9237", width: 14 },
   ];
+  const [probe, setProbe] = useState<number | null>(null);
   const daytime = today && now !== null && now >= rise && now <= set;
+  const fmt = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+  const during = (t: number) =>
+    marks.find((m) => minutes(m.start) <= t && t < minutes(m.end))?.label ?? null;
+
+  function scrub(e: React.PointerEvent<SVGSVGElement>) {
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * W - CX;
+    const y = CY - ((e.clientY - box.top) / box.height) * (H + 24);
+    const angle = Math.atan2(Math.max(y, 0), x); // 0 at sunset, pi at sunrise
+    setProbe(Math.round(rise + (1 - angle / Math.PI) * (set - rise)));
+  }
+  const probeAt = probe !== null ? at(probe) : null;
+  const probeWhat = probe !== null ? during(probe) : null;
   const sun = daytime && now !== null ? at(now) : null;
 
   return (
     <figure>
-      <svg viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-label={`Sunrise ${day.sunrise}, sunset ${day.sunset}; Rahu Kaal ${day.rahu_kaal.start} to ${day.rahu_kaal.end}; Abhijit ${day.abhijit.start} to ${day.abhijit.end}`} className="w-full">
-        <line x1={CX - R - 30} y1={CY} x2={CX + R + 30} y2={CY} stroke="#8c6d1f" strokeOpacity="0.5" strokeWidth="1.5" />
-        <path d={`M${CX - R} ${CY} A${R} ${R} 0 0 1 ${CX + R} ${CY}`} fill="none" stroke="#e7dcc2" strokeWidth="14" strokeLinecap="round" />
+      <svg viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-label={`Sunrise ${day.sunrise}, sunset ${day.sunset}; Rahu Kaal ${day.rahu_kaal.start} to ${day.rahu_kaal.end}; Abhijit ${day.abhijit.start} to ${day.abhijit.end}`} className="w-full touch-pan-y" onPointerMove={scrub} onPointerDown={scrub} onPointerLeave={() => setProbe(null)}>
+        <line x1={CX - R - 30} y1={CY} x2={CX + R + 30} y2={CY} stroke="#b35f10" strokeOpacity="0.5" strokeWidth="1.5" />
+        <path d={`M${CX - R} ${CY} A${R} ${R} 0 0 1 ${CX + R} ${CY}`} fill="none" stroke="#33284a" strokeWidth="14" strokeLinecap="round" />
         {marks.map((m) => (
           <path key={m.key} d={band(m.start, m.end)} fill="none" stroke={m.color} strokeWidth={m.width} strokeLinecap="butt" />
         ))}
         {sun && (
           <g>
-            <circle cx={sun[0]} cy={sun[1]} r="16" fill="#d4af37" fillOpacity="0.25" />
-            <circle cx={sun[0]} cy={sun[1]} r="9" fill="#d4af37" stroke="#8c6d1f" strokeWidth="1.5" />
+            <circle cx={sun[0]} cy={sun[1]} r="16" fill="#ee9237" fillOpacity="0.25" />
+            <circle cx={sun[0]} cy={sun[1]} r="9" fill="#ee9237" stroke="#b35f10" strokeWidth="1.5" />
           </g>
         )}
-        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#55607a">Sunrise {day.sunrise}</text>
-        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#55607a">Sunset {day.sunset}</text>
+        {probeAt && probe !== null && (
+          <g pointerEvents="none">
+            <line x1={CX} y1={CY} x2={probeAt[0]} y2={probeAt[1]} stroke="#b35f10" strokeOpacity="0.35" strokeDasharray="4 5" />
+            <circle cx={probeAt[0]} cy={probeAt[1]} r="11" fill="#f5ede1" stroke="#130c1b" strokeWidth="2" />
+            <text x={CX} y={CY - 70} textAnchor="middle" fontSize="34" fontWeight="700" fill="#130c1b" className="font-display">{fmt(probe)}</text>
+            <text x={CX} y={CY - 38} textAnchor="middle" fontSize="17" fill={probeWhat === "Rahu Kaal" ? "#e8356d" : probeWhat === "Abhijit" ? "#b35f10" : "#3f3849"}>
+              {probeWhat ?? "Clear of Rahu Kaal, Yamaganda and Gulika"}
+            </text>
+          </g>
+        )}
+        {!probeAt && (
+          <text x={CX} y={CY - 46} textAnchor="middle" fontSize="15" fill="#3f3849" fillOpacity="0.8">Point along the arc to read any time</text>
+        )}
+        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3f3849">Sunrise {day.sunrise}</text>
+        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3f3849">Sunset {day.sunset}</text>
         {(() => {
           const [x, y] = at(minutes(day.abhijit.start));
-          return <text x={x} y={y - 18} textAnchor="middle" fontSize="15" fontWeight="600" fill="#8c6d1f">Abhijit</text>;
+          return <text x={x} y={y - 18} textAnchor="middle" fontSize="15" fontWeight="600" fill="#b35f10">Abhijit</text>;
         })()}
         {(() => {
           const mid = (minutes(day.rahu_kaal.start) + minutes(day.rahu_kaal.end)) / 2;
           const [x, y] = at(mid);
-          return <text x={x + (x - CX) * 0.12} y={y + 34 + (CY - y) * 0.06} textAnchor="middle" fontSize="15" fontWeight="600" fill="#b3261e">Rahu Kaal</text>;
+          return <text x={x + (x - CX) * 0.12} y={y + 34 + (CY - y) * 0.06} textAnchor="middle" fontSize="15" fontWeight="600" fill="#e8356d">Rahu Kaal</text>;
         })()}
       </svg>
       <figcaption className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-slate">
         <span className="sr-only">The Sun&rsquo;s path through the day, with the day&rsquo;s timings marked on it.</span>
         {[
-          ["#d4af37", "Abhijit, the most auspicious hour"],
-          ["#b3261e", "Rahu Kaal, avoided for new beginnings"],
+          ["#ee9237", "Abhijit, the most auspicious hour"],
+          ["#e8356d", "Rahu Kaal, avoided for new beginnings"],
           ["#8a7360", "Yamaganda and Gulika"],
         ].map(([color, text]) => (
           <span key={text} className="inline-flex items-center gap-2">

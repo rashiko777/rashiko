@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ToneBar } from "@/components/tone-bar";
+
 import type { Horoscope, HoroscopeSystem, SignHoroscope } from "@/lib/server-api";
 
 export const SLUGS = [
@@ -10,6 +12,12 @@ export const SLUGS = [
 export const GLYPH: Record<string, string> = {
   aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍",
   libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓",
+};
+
+/** The rashis' Sanskrit names, by English slug. */
+export const SANSKRIT: Record<string, string> = {
+  aries: "Mesha", taurus: "Vrishabha", gemini: "Mithuna", cancer: "Karka", leo: "Simha", virgo: "Kanya",
+  libra: "Tula", scorpio: "Vrischika", sagittarius: "Dhanu", capricorn: "Makara", aquarius: "Kumbha", pisces: "Meena",
 };
 
 /** The two horoscopes: separate methods, separate pages. */
@@ -35,15 +43,15 @@ export const SYSTEM: Record<HoroscopeSystem, { path: string; title: string; shor
 };
 
 export const TONE_BADGE: Record<string, string> = {
-  favourable: "bg-[#e3eed6] text-[#35521a]",
-  mixed: "bg-gold-soft/70 text-turmeric-deep",
-  careful: "bg-[#f3dfd8] text-[#8a2f1d]",
+  favourable: "bg-[#5fc985]/15 text-[#9be7b4]",
+  mixed: "bg-gold/15 text-turmeric-deep",
+  careful: "bg-kumkum/15 text-[#ff9db4]",
 };
 
 export const TONE_DOT: Record<string, string> = {
-  favourable: "bg-[#6b8f3a]",
+  favourable: "bg-[#5fc985]",
   mixed: "bg-gold",
-  careful: "bg-[#b5533a]",
+  careful: "bg-[#f0507a]",
 };
 
 const TONE_WORD: Record<string, string> = { favourable: "Favourable", mixed: "Mixed", careful: "Go gently" };
@@ -70,9 +78,9 @@ export function SignGrid({ day, system }: { day: Horoscope; system: HoroscopeSys
         <li key={s.slug}>
           <Link
             href={`${SYSTEM[system].path}/${s.slug}`}
-            className="group flex h-full flex-col items-start gap-2 rounded-lg border border-gold-soft bg-white/75 p-3 transition-colors hover:border-gold hover:bg-white min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:p-3.5"
+            className="group flex h-full flex-col items-start gap-2 rounded-lg border border-gold-soft bg-surface/75 p-3 transition-colors hover:border-gold hover:bg-surface min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:p-3.5"
           >
-            <Glyph slug={s.slug} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xl text-gold" />
+            <Glyph slug={s.slug} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-gold" />
             <span className="min-w-0 leading-tight break-words">
               <span className="block font-semibold text-ink group-hover:underline group-hover:underline-offset-4">
                 {system === "vedic" ? s.name : s.sign}
@@ -93,7 +101,7 @@ export function SignGrid({ day, system }: { day: Horoscope; system: HoroscopeSys
 export function DateLine({ day }: { day: Horoscope }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-slate">
-      <time dateTime={day.date} className="rounded-full bg-ink px-3 py-1 text-sm font-semibold text-gold">
+      <time dateTime={day.date} className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-gold">
         {day.date_label}
       </time>
       <span>Updated every day at midnight, India time</span>
@@ -104,13 +112,13 @@ export function DateLine({ day }: { day: Horoscope }) {
 /** Switch between the two systems' pages (they are different methods, not two labels). */
 export function SystemSwitch({ system, slug }: { system: HoroscopeSystem; slug?: string }) {
   return (
-    <nav aria-label="Horoscope system" className="inline-flex rounded-lg border border-gold-soft bg-white/70 p-1">
+    <nav aria-label="Horoscope system" className="inline-flex rounded-lg border border-gold-soft bg-surface/70 p-1">
       {(["vedic", "western"] as const).map((s) => (
         <Link
           key={s}
           href={slug ? `${SYSTEM[s].path}/${slug}` : SYSTEM[s].path}
           aria-current={s === system ? "page" : undefined}
-          className={`rounded-md px-4 py-2 text-sm font-semibold ${s === system ? "bg-ink text-paper" : "text-ink hover:bg-paper-deep"}`}
+          className={`rounded-md px-4 py-2 text-sm font-semibold ${s === system ? "bg-surface text-ivory" : "text-ink hover:bg-paper-deep"}`}
         >
           {SYSTEM[s].short}
         </Link>
@@ -121,7 +129,7 @@ export function SystemSwitch({ system, slug }: { system: HoroscopeSystem; slug?:
 
 function AreaCard({ area }: { area: SignHoroscope["areas"][number] }) {
   return (
-    <section aria-labelledby={`area-${area.key}`} className="rounded-xl border border-gold-soft bg-white/75 p-5">
+    <section aria-labelledby={`area-${area.key}`} className="rounded-xl border border-gold-soft bg-surface/75 p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 id={`area-${area.key}`} className="font-display text-xl font-bold">{area.title}</h2>
         <span className={`rounded-full px-3 py-0.5 text-sm font-semibold ${TONE_BADGE[area.tone]}`}>{TONE_WORD[area.tone]}</span>
@@ -147,7 +155,10 @@ export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHo
         <div>
           <DateLine day={day} />
           <p className={`mt-5 inline-block rounded-full px-4 py-1.5 font-semibold ${TONE_BADGE[sign.tone]}`}>{sign.headline}</p>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed">{general.text}</p>
+          <div className="mt-5 grid max-w-md gap-2" role="group" aria-label="Today's balance by area">
+            {areas.map((a) => <ToneBar key={a.key} score={a.score} tone={a.tone} label={a.title} />)}
+          </div>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed">{general.text}</p>
           {general.why.length > 0 && (
             <ul className="mt-3 max-w-3xl space-y-1 text-[15px] text-slate">
               {general.why.map((line) => <li key={line}>{line}</li>)}
@@ -172,7 +183,7 @@ export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHo
         <h2 id="planets-heading" className="font-display text-2xl font-bold">
           {system === "vedic" ? `The planets from ${sign.name}` : `The planets in your solar houses`}
         </h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-gold-soft bg-white/75">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-gold-soft bg-surface/75">
           <table className="w-full text-left text-[13px] min-[360px]:text-sm sm:text-[15px]">
             <thead className="border-b border-rule text-sm text-slate">
               <tr>
@@ -224,7 +235,7 @@ export function SignNav({ day, system, current }: { day: Horoscope; system: Horo
           key={s.slug}
           href={`${SYSTEM[system].path}/${s.slug}`}
           aria-current={s.slug === current ? "page" : undefined}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ${s.slug === current ? "border-ink bg-ink text-paper" : "border-gold-soft bg-white/70 text-ink hover:border-gold"}`}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ${s.slug === current ? "border-ink bg-surface text-ivory" : "border-gold-soft bg-surface/70 text-ink hover:border-gold"}`}
         >
           <Glyph slug={s.slug} />
           {system === "vedic" ? s.name : s.sign}

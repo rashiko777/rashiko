@@ -29,9 +29,10 @@ from jyotish_server.api.deps import (
     current_admin,
 )
 from jyotish_server.api.ratelimit import RateLimitedError, rate_limited
+from jyotish_server.api.ratelimit import check as check_rate
 from jyotish_server.db import Place, make_engine
 from jyotish_server.fulfilment import read_report
-from jyotish_server.geo import PlaceResult, search_places
+from jyotish_server.geo import PlaceResult, nearest_place, search_places
 from jyotish_server.logging import configure_logging
 from jyotish_server.orders import (
     CreatedOrder,
@@ -43,6 +44,7 @@ from jyotish_server.orders import (
     load_catalog,
     order_status,
 )
+from jyotish_server.orders.catalog import SkyPlace
 from jyotish_server.orders.status import OrderStatus
 from jyotish_server.payments import (
     CheckoutInfo,
@@ -106,6 +108,11 @@ class CheckoutConfirmation(BaseModel):
     gateway_order_id: str
     payment_id: str
     signature: str
+
+
+class Position(BaseModel):
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
 
 
 class DeletionRequestIn(BaseModel):
@@ -321,9 +328,27 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         )
 
     @app.get("/api/sky")
-    def sky(svc: Svc) -> SkyNow:
-        """The chart of this moment over the catalogue's sky place (home page)."""
-        return sky_now(svc.catalog.sky_place, svc.clock(), svc.ephemeris, svc.profile)
+    def sky(
+        svc: Svc,
+        db: Db,
+        request: Request,
+        geonames_id: Annotated[int | None, Query(gt=0)] = None,
+    ) -> SkyNow:
+        """The chart of this moment over a place: the catalogue's sky place (Ujjain) unless
+        ``geonames_id`` names another (the visitor's own town, from the home page)."""
+        place = svc.catalog.sky_place
+        if geonames_id is not None:
+            check_rate(svc, "panchang", request.client.host if request.client else "unknown")
+            row = db.get(Place, geonames_id)
+            if row is None:
+                raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown place")
+            place = SkyPlace(
+                label=row.label.split(",")[0],
+                latitude=row.latitude,
+                longitude=row.longitude,
+                timezone=row.timezone,
+            )
+        return sky_now(place, svc.clock(), svc.ephemeris, svc.profile)
 
     @app.get("/api/panchang", dependencies=[Depends(rate_limited("panchang"))])
     def panchang(
@@ -407,6 +432,16 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             prefer_country=svc.catalog.prefer_country,
             limit=limit,
         )
+
+    @app.post("/api/places/nearest", dependencies=[Depends(rate_limited("places"))])
+    def nearest(db: Db, body: Position) -> PlaceResult:
+        """The town nearest a position (from the visitor's browser, if they allow it). The
+        position comes in the body, so it never appears in an address or a log line; it is used
+        for this answer only and not stored."""
+        place = nearest_place(db.connection(), body.latitude, body.longitude)
+        if place is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "no town near this position")
+        return place
 
     @app.post(
         "/api/orders",

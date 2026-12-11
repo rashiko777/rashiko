@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { TONE_DOT } from "@/components/horoscope";
+import { HerePicker, useHerePlace } from "@/components/here-picker";
 import { PlaceSearch } from "@/components/place-search";
-import { BodyReadout, SkyInstrument, type SkyBody } from "@/components/sky-instrument";
+import { BodyReadout, type SkyBody } from "@/components/sky-instrument";
+import { SkySphere } from "@/components/sky-sphere";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import { placeName, saveMyChart, signSlug, useMyChart } from "@/lib/me";
+import { DEFAULT_PLACE } from "@/lib/here";
+import { placeName, saveMyChart, signSlug, useMyChart, westernSunOf } from "@/lib/me";
 import { stashPreview } from "@/lib/preview-handoff";
 import type { Horoscope } from "@/lib/server-api";
 import { SITE } from "@/lib/site";
@@ -18,11 +21,36 @@ type Sky = components["schemas"]["SkyNow"];
 type Preview = components["schemas"]["ChartPreview"];
 
 const gold =
-  "inline-flex items-center justify-center rounded-full bg-gradient-to-b from-[#ecd27a] to-gold px-7 py-3.5 text-[17px] font-semibold text-ink shadow-[0_10px_40px_-8px_rgb(212_175_55/0.55)] transition hover:from-[#f5df92] hover:to-[#ddb946] disabled:opacity-60";
-const quiet = "text-[16px] text-paper/85 underline decoration-gold/50 underline-offset-[6px] hover:text-gold";
+  "inline-flex items-center justify-center rounded-full bg-gradient-to-b from-[#fdc185] to-gold px-7 py-3.5 text-[17px] font-semibold text-ink shadow-[0_10px_40px_-8px_rgb(212_175_55/0.55)] transition hover:from-[#ffcc99] hover:to-[#f59e49] disabled:opacity-60";
+const quiet = "text-[16px] text-ivory/85 underline decoration-gold/50 underline-offset-[6px] hover:text-gold";
+
+/** The sky now over the visitor's town (Ujjain until they choose), refreshed every two minutes:
+ * the Lagna moves a degree every four minutes or so, so the wheel visibly turns. */
+function useLiveSky(initial: Sky | null): Sky | null {
+  const here = useHerePlace();
+  const [live, setLive] = useState<{ id: number; sky: Sky } | null>(null);
+  useEffect(() => {
+    let stop = false;
+    const id = here.geonames_id;
+    const load = async () => {
+      const { data } = await api.GET("/api/sky", {
+        params: { query: id === DEFAULT_PLACE.geonames_id ? {} : { geonames_id: id } },
+      });
+      if (!stop && data) setLive({ id, sky: data });
+    };
+    if (id !== DEFAULT_PLACE.geonames_id) void load();
+    const timer = setInterval(load, 120_000);
+    return () => {
+      stop = true;
+      clearInterval(timer);
+    };
+  }, [here.geonames_id]);
+  return live?.id === here.geonames_id ? live.sky : initial;
+}
 
 /** The home page's first screen: the real sky as an instrument, turned to your birth on request. */
-export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | null }) {
+export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Horoscope | null }) {
+  const sky = useLiveSky(initialSky);
   const me = useMyChart();
   const router = useRouter();
   const [stage, setStage] = useState<"now" | "ask" | "birth">("now");
@@ -84,7 +112,8 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
     if (!birth || !place) return;
     saveMyChart({
       birthDate, birthTime, place, chartStyle: "north",
-      moonSign: birth.moon_sign, moonNakshatra: birth.moon_nakshatra, lagna: birth.lagna, dasha: birth.dasha,
+      moonSign: birth.moon_sign, westernSun: westernSunOf(birth.details), moonNakshatra: birth.moon_nakshatra,
+      lagna: birth.lagna, dasha: birth.dasha,
     });
   }
 
@@ -96,10 +125,10 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
         {stage === "birth" && birth ? (
           <>
             <p className="text-[16px] text-gold">{birth.birth}, {birth.place}</p>
-            <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-paper sm:text-[3.6rem]">
+            <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-ivory sm:text-[3.6rem]">
               The sky the moment you were born
             </h1>
-            <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 text-paper">
+            <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 text-ivory">
               {[
                 ["Lagna", birth.lagna],
                 ["Moon sign", birth.moon_sign],
@@ -107,7 +136,7 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
                 ["Period now", birth.dasha ? `${birth.dasha.mahadasha}–${birth.dasha.antardasha}` : "Not available"],
               ].map(([k, v]) => (
                 <div key={k} className="border-l border-gold/40 pl-4">
-                  <dt className="text-[14px] text-paper/60">{k}</dt>
+                  <dt className="text-[14px] text-ivory/60">{k}</dt>
                   <dd className="font-display text-[1.6rem] leading-tight font-bold">{v}</dd>
                 </div>
               ))}
@@ -116,23 +145,23 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
               <button type="button" onClick={openFullChart} className={gold}>See my whole chart, free</button>
               {me ? null : <button type="button" onClick={remember} className={quiet}>Remember on this device</button>}
             </div>
-            <button type="button" onClick={() => { setStage("now"); setSelected(null); }} className="mt-6 text-[14px] text-paper/55 hover:text-paper">
+            <button type="button" onClick={() => { setStage("now"); setSelected(null); }} className="mt-6 text-[14px] text-ivory/55 hover:text-ivory">
               Back to the sky now
             </button>
           </>
         ) : me ? (
           <>
             <p className="text-[16px] text-gold">Namaste. {vedic ? vedic.date_label : "Today"}</p>
-            <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-paper sm:text-[3.6rem]">
+            <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-ivory sm:text-[3.6rem]">
               Today for your {me.moonSign} Moon
             </h1>
             {today && (
-              <p className="mt-5 flex items-start gap-3 text-[19px] leading-relaxed text-paper/90">
+              <p className="mt-5 flex items-start gap-3 text-[19px] leading-relaxed text-ivory/90">
                 <span aria-hidden className={`mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full ${TONE_DOT[today.tone]}`} />
                 {today.headline}
               </p>
             )}
-            <p className="mt-4 text-[16px] text-paper/70">
+            <p className="mt-4 text-[16px] text-ivory/70">
               {me.moonNakshatra}
               {me.dasha ? `; ${me.dasha.mahadasha}–${me.dasha.antardasha} period until ${me.dasha.until}` : ""}.
             </p>
@@ -143,42 +172,47 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
                 {busy ? "Turning the sky" : "Turn the sky to my birth"}
               </button>
             </div>
-            <p className="mt-5 text-[14px] text-paper/55">Your Moon sign is lit on the wheel. Panchang for <Link href="/panchang" className="underline underline-offset-4 hover:text-gold">{placeName(me.place)}</Link>.</p>
+            <p className="mt-5 text-[14px] text-ivory/55">Your Moon sign is lit on the wheel. Panchang for <Link href="/panchang" className="underline underline-offset-4 hover:text-gold">{placeName(me.place)}</Link>.</p>
           </>
         ) : (
           <>
-            <h1 className="font-display text-[2.8rem] leading-[1.02] font-bold text-balance text-paper sm:text-[3.8rem] xl:text-[4.3rem]">
+            <h1 className="font-display text-[2.8rem] leading-[1.02] font-bold text-balance text-ivory sm:text-[3.8rem] xl:text-[4.3rem]">
               The sky, exactly as it is.
             </h1>
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed text-paper/80">
+            <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed text-ivory/80">
               {sky
-                ? `This is the sky over ${sky.place.split(",")[0]}, the old meridian of Indian astronomy, at ${sky.local_time} today: every planet at its true degree, worked out to the arc-second. Turn it to the moment you were born.`
+                ? sky.place === "Ujjain"
+                  ? `This is the sky over Ujjain, the old meridian of Indian astronomy, at ${sky.local_time} today: every planet at its true degree, worked out to the arc-second. Turn it to the moment you were born.`
+                  : `This is the sky over ${sky.place} at ${sky.local_time} today: every planet at its true degree, worked out to the arc-second, and the sign rising in your east. Turn it to the moment you were born.`
                 : "Every planet at its true degree, worked out to the arc-second. Turn the sky to the moment you were born."}
             </p>
+            <div className="mt-4 flex items-center gap-3 text-[14px] text-ivory/60">
+              Sky over <HerePicker tone="dark" />
+            </div>
             {stage === "ask" ? (
               <form
                 onSubmit={(e) => { e.preventDefault(); void turn({ birthDate, birthTime, place }); }}
-                className="mt-8 grid max-w-lg gap-4 rounded-2xl border border-gold/30 bg-ink/60 p-5 backdrop-blur-sm"
+                className="mt-8 grid max-w-lg gap-4 rounded-2xl border border-gold/30 bg-surface/60 p-5 backdrop-blur-sm"
                 noValidate
               >
                 <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
-                  <label className="grid gap-1.5 text-[14px] text-paper/70">
+                  <label className="grid gap-1.5 text-[14px] text-ivory/70">
                     Date of birth
                     <input type="date" required min="1800-01-01" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="field" />
                   </label>
-                  <label className="grid gap-1.5 text-[14px] text-paper/70">
+                  <label className="grid gap-1.5 text-[14px] text-ivory/70">
                     Time of birth
                     <input type="time" step={1} required value={birthTime} onChange={(e) => setBirthTime(e.target.value)} className="field" />
                   </label>
                 </div>
-                <div className="grid gap-1.5 text-[14px] text-paper/70">
+                <div className="grid gap-1.5 text-[14px] text-ivory/70">
                   <label htmlFor="hero-place">Place of birth</label>
                   <PlaceSearch id="hero-place" value={place} onChange={setPlace} />
                 </div>
-                {error && <p role="alert" className="text-[15px] text-[#f2a49b]">{error}</p>}
+                {error && <p role="alert" className="text-[15px] text-[#f29bb1]">{error}</p>}
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   <button type="submit" disabled={busy} className={gold}>{busy ? "Turning the sky" : "Turn the sky"}</button>
-                  <span className="text-[13px] text-paper/55">Nothing is stored. No name or email.</span>
+                  <span className="text-[13px] text-ivory/55">Nothing is stored. No name or email.</span>
                 </div>
               </form>
             ) : (
@@ -187,27 +221,26 @@ export function SkyHero({ sky, vedic }: { sky: Sky | null; vedic: Horoscope | nu
                 <Link href="/rashiphal" className={quiet}>Today&rsquo;s rashiphal</Link>
               </div>
             )}
-            <p className="mt-7 text-[14px] text-paper/55">
+            <p className="mt-7 text-[14px] text-ivory/55">
               {SITE.free ? "Free during beta. " : ""}Checked against Jagannatha Hora, the reference software astrologers use.
             </p>
           </>
         )}
       </div>
 
-      <figure ref={wheel} className="mx-auto w-full max-w-[40rem] scroll-mt-24">
-        <div className="instrument-in aspect-square w-full drop-shadow-[0_30px_80px_rgb(0_0_0/0.55)]">
-          {bodies.length > 0 ? (
-            <SkyInstrument
-              bodies={bodies}
-              highlightSign={stage === "birth" ? birth?.moon_sign : me?.moonSign}
-              selected={selected}
-              onSelect={setSelected}
-              label={stage === "birth" && birth ? `The sky at birth: Lagna ${birth.lagna}, Moon in ${birth.moon_sign}` : sky ? `The sky over ${sky.place} at ${sky.local_time}: Lagna ${sky.lagna}, Moon in ${sky.moon_sign}` : "The sky"}
-            />
-          ) : (
-            <div className="h-full w-full rounded-full border border-gold/40" />
-          )}
-        </div>
+      <figure ref={wheel} className="mx-auto w-full min-w-0 max-w-[40rem] scroll-mt-24">
+        {bodies.length > 0 ? (
+          <SkySphere
+            className="instrument-in"
+            bodies={bodies}
+            highlightSign={stage === "birth" ? birth?.moon_sign : me?.moonSign}
+            selected={selected}
+            onSelect={setSelected}
+            label={stage === "birth" && birth ? `The sky at birth: Lagna ${birth.lagna}, Moon in ${birth.moon_sign}` : sky ? `The sky over ${sky.place} at ${sky.local_time}: Lagna ${sky.lagna}, Moon in ${sky.moon_sign}` : "The sky"}
+          />
+        ) : (
+          <div className="aspect-square w-full rounded-full border border-gold/40" />
+        )}
         <figcaption className="mt-4 min-h-[3rem] text-center">
           <BodyReadout body={body} />
         </figcaption>

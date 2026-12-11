@@ -22,7 +22,7 @@ export default function PanchangPage() {
       <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Panchang and Rahu Kaal</h1>
       <p className="mt-4 mb-8 max-w-2xl text-lg leading-relaxed text-slate">
         The five limbs of the day with the times each one ends, and the day&rsquo;s timings. Shown for
-        New Delhi; choose your own city and any date.
+        your town once you choose it (Ujjain until then); any city and any date.
       </p>
       <Suspense fallback={<p className="text-slate">Calculating today&rsquo;s panchang</p>}>
         <Today />

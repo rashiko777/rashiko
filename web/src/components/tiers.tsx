@@ -62,7 +62,7 @@ export function Tiers({ products }: { products: Product[] }) {
             {t.note && <p className="mb-3 text-sm text-slate italic">{t.note}</p>}
             {t.action && (
               <Link href={t.action.href}
-                className={`inline-block rounded-sm px-5 py-2.5 font-semibold ${t.id === "janma-kundli" ? "bg-turmeric text-ink hover:bg-turmeric-deep hover:text-paper" : "border border-ink/40 text-ink hover:border-ink"}`}>
+                className={`inline-block rounded-sm px-5 py-2.5 font-semibold ${t.id === "janma-kundli" ? "bg-turmeric text-ink hover:bg-turmeric-deep hover:text-ivory" : "border border-ink/40 text-ink hover:border-ink"}`}>
                 {t.action.label}
               </Link>
             )}
