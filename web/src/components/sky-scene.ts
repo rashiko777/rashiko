@@ -15,6 +15,21 @@ const SAFFRON = new THREE.Color("#ff9a3c");
 const KUMKUM = new THREE.Color("#e8356d");
 const IVORY = new THREE.Color("#f5ede1");
 
+/**
+ * Surface maps of the seven bodies (Solar System Scope, CC BY 4.0, from NASA mission data; see
+ * the credits page). Rahu and Ketu are not bodies but the Moon's nodes, the points where
+ * eclipses happen, so they are drawn as dark eclipse points with a glowing rim.
+ */
+const SURFACE: Record<string, { map: string; size: number }> = {
+  Sun: { map: "/textures/sun.jpg", size: 0.078 },
+  Moon: { map: "/textures/moon.jpg", size: 0.055 },
+  Mars: { map: "/textures/mars.jpg", size: 0.05 },
+  Mercury: { map: "/textures/mercury.jpg", size: 0.045 },
+  Jupiter: { map: "/textures/jupiter.jpg", size: 0.068 },
+  Venus: { map: "/textures/venus.jpg", size: 0.054 },
+  Saturn: { map: "/textures/saturn.jpg", size: 0.06 },
+};
+
 /** Traditional colours of the grahas, kept light enough to glow on black. */
 const GRAHA_COLOUR: Record<string, string> = {
   Sun: "#ffb347", Moon: "#f3efe6", Mars: "#ff5a4f", Mercury: "#7fe0a0", Jupiter: "#ffd36b",
@@ -132,8 +147,10 @@ export interface SkyScene {
 
 interface Graha {
   group: THREE.Group;
-  core: THREE.Mesh;
+  core: THREE.Object3D;
   glow: THREE.Sprite;
+  /** The glow's size when not selected. */
+  glowSize: number;
   hit: THREE.Mesh;
   stalk: THREE.Line;
   label: THREE.Sprite;
@@ -220,11 +237,14 @@ export async function createSkyScene(
     );
     line.computeLineDistances();
     world.add(line);
-    const east = textSprite([{ text: "East (Lagna)", font: fonts.sans, colour: "#ffc999", size: 22 }], 0.07);
-    east.position.set(-0.68, 0.05, 0.08);
-    const west = textSprite([{ text: "West", font: fonts.sans, colour: "rgba(255,201,153,0.6)", size: 22 }], 0.07);
-    west.position.set(0.74, 0.05, 0.08);
-    world.add(east, west);
+    // Facing south, as an Indian chart is drawn: the east (where signs rise) on the left
+    const east = textSprite([{ text: "East", font: fonts.sans, colour: "#ffc999", size: 24 }], 0.075);
+    east.position.set(-R_RASHI_OUT - 0.1, 0.14, 0);
+    const west = textSprite([{ text: "West", font: fonts.sans, colour: "rgba(255,201,153,0.75)", size: 24 }], 0.075);
+    west.position.set(R_RASHI_OUT + 0.1, 0.14, 0);
+    const up = textSprite([{ text: "Above the horizon", font: fonts.sans, colour: "rgba(255,201,153,0.45)", size: 20 }], 0.06);
+    up.position.set(0, 0.03, -0.55);
+    world.add(east, west, up);
     // the Lagna pointer, outside the band in the east
     const pointer = new THREE.Mesh(track(new THREE.ConeGeometry(0.035, 0.11, 3)), track(new THREE.MeshBasicMaterial({ color: KUMKUM })));
     pointer.rotation.z = -Math.PI / 2;
@@ -234,10 +254,6 @@ export async function createSkyScene(
     lagnaGlow.scale.setScalar(0.3);
     lagnaGlow.position.copy(pointer.position);
     world.add(lagnaGlow);
-    // the Earth, at the centre
-    const earth = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: SAFFRON, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-    earth.scale.setScalar(0.12);
-    world.add(earth);
   }
 
   // the rashi band, nakshatra band and degree scale (on the dial, which turns with the Lagna)
@@ -275,28 +291,94 @@ export async function createSkyScene(
   const hitTargets: THREE.Mesh[] = [];
   // invisible but still hit-tested: a generous target for a finger
   const hitMaterial = track(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
-  const sphere = track(new THREE.SphereGeometry(0.042, 24, 16));
+  const sphere = track(new THREE.SphereGeometry(1, 32, 20));
   const hitSphere = track(new THREE.SphereGeometry(0.13, 8, 6));
+  // light for the bodies: from the upper left and a little in front, so each shows a lit side
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const sunlight = new THREE.DirectionalLight(0xfff1e0, 2.2);
+  sunlight.position.set(-2, 3, 3);
+  scene.add(sunlight);
+  const loader = new THREE.TextureLoader();
+  function surface(url: string): THREE.Texture {
+    const t = track(loader.load(url, () => wake()));
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
+  // the Earth at the centre: the zodiac and the grahas are the sky as seen from here
+  {
+    const earth = new THREE.Mesh(sphere, track(new THREE.MeshLambertMaterial({ map: surface("/textures/earth.jpg") })));
+    earth.scale.setScalar(0.07);
+    earth.position.y = 0.07;
+    earth.rotation.set(0.41, 1.4, 0); // the axis tilted, India towards the viewer
+    const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: new THREE.Color("#7fb2ff"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.5 }));
+    air.scale.setScalar(0.24);
+    air.position.y = 0.07;
+    world.add(air, earth);
+    const you = textSprite([{ text: "Earth", font: fonts.sans, colour: "rgba(190,215,255,0.8)", size: 20 }], 0.055);
+    you.position.set(0, 0.19, 0);
+    world.add(you);
+  }
+  function body(name: string): { core: THREE.Object3D; glowSize: number } {
+    const kind = SURFACE[name];
+    if (!kind) {
+      // Rahu, Ketu: a dark point with a glowing rim, like the Moon in front of the Sun
+      const dot = new THREE.Mesh(sphere, track(new THREE.MeshBasicMaterial({ color: new THREE.Color("#1c1c24") })));
+      dot.scale.setScalar(0.045);
+      const core = new THREE.Group(); // scaled when selected; the dot keeps its own size inside
+      core.add(dot);
+      return { core, glowSize: 0.26 };
+    }
+    const material =
+      name === "Sun"
+        ? new THREE.MeshBasicMaterial({ map: surface(kind.map) })
+        : new THREE.MeshLambertMaterial({ map: surface(kind.map) });
+    const ball = new THREE.Mesh(sphere, track(material));
+    ball.rotation.set(0.35, Math.random() * Math.PI * 2, 0.12);
+    const core = new THREE.Group();
+    core.add(ball);
+    ball.scale.setScalar(kind.size);
+    if (name === "Saturn") {
+      const ring = new THREE.RingGeometry(kind.size * 1.25, kind.size * 2.25, 64, 1);
+      // map u across the ring (inner to outer), as the ring texture runs
+      const pos = ring.attributes.position as THREE.BufferAttribute;
+      const uv = ring.attributes.uv as THREE.BufferAttribute;
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        uv.setXY(i, (v.length() - kind.size * 1.25) / (kind.size * 1.0), 0.5);
+      }
+      const rings = new THREE.Mesh(
+        track(ring),
+        track(new THREE.MeshLambertMaterial({ map: surface("/textures/saturn-ring.png"), transparent: true, side: THREE.DoubleSide, depthWrite: false })),
+      );
+      rings.rotation.x = -Math.PI / 2 + 0.45;
+      core.add(rings);
+    }
+    return { core, glowSize: name === "Sun" ? 0.34 : kind.size * 2.6 };
+  }
   function graha(name: string): Graha {
     const existing = grahas.get(name);
     if (existing) return existing;
     const colour = new THREE.Color(GRAHA_COLOUR[name] ?? "#ffffff");
     const group = new THREE.Group();
-    const core = new THREE.Mesh(sphere, track(new THREE.MeshBasicMaterial({ color: colour })));
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: colour, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 }));
-    halo.scale.setScalar(0.26);
+    const { core, glowSize } = body(name);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: colour, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: SURFACE[name] && name !== "Sun" ? 0.45 : 0.9 }));
+    halo.scale.setScalar(glowSize);
     const hit = new THREE.Mesh(hitSphere, hitMaterial);
     hit.userData.name = name;
     hitTargets.push(hit);
     const label = textSprite([{ text: GRAHA_SHORT[name] ?? name.slice(0, 2), font: fonts.deva, colour: "#fff3e4", size: 40 }], 0.085);
-    label.position.y = 0.1;
-    group.add(core, halo, hit, label);
+    label.position.y = 0.13;
+    // the glow behind the body
+    halo.renderOrder = -1;
+    group.add(halo, core, hit, label);
     const stalk = new THREE.Line(
       track(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()])),
       track(new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.35 })),
     );
     dial.add(group, stalk);
-    const g = { group, core, glow: halo, hit, stalk, label };
+    const g = { group, core, glow: halo, glowSize, hit, stalk, label };
     grahas.set(name, g);
     return g;
   }
@@ -332,8 +414,8 @@ export async function createSkyScene(
   function paint() {
     for (const [name, g] of grahas) {
       const on = name === selected;
-      g.core.scale.setScalar(on ? 1.6 : 1);
-      g.glow.scale.setScalar(on ? 0.5 : 0.26);
+      g.core.scale.setScalar(on ? 1.5 : 1);
+      g.glow.scale.setScalar(g.glowSize * (on ? 1.7 : 1));
       (g.stalk.material as THREE.LineBasicMaterial).opacity = on ? 0.95 : 0.35;
     }
     wake();

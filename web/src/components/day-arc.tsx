@@ -87,21 +87,21 @@ export function DayArc({ day, today = true }: { day: Panchang; today?: boolean }
         {probeAt && probe !== null && (
           <g pointerEvents="none">
             <line x1={CX} y1={CY} x2={probeAt[0]} y2={probeAt[1]} stroke="#b35f10" strokeOpacity="0.35" strokeDasharray="4 5" />
-            <circle cx={probeAt[0]} cy={probeAt[1]} r="11" fill="#f5ede1" stroke="#121114" strokeWidth="2" />
-            <text x={CX} y={CY - 70} textAnchor="middle" fontSize="34" fontWeight="700" fill="#121114" className="font-display">{fmt(probe)}</text>
-            <text x={CX} y={CY - 38} textAnchor="middle" fontSize="17" fill={probeWhat === "Rahu Kaal" ? "#e8356d" : probeWhat === "Abhijit" ? "#b35f10" : "#3a3942"}>
+            <circle cx={probeAt[0]} cy={probeAt[1]} r="11" fill="var(--background)" stroke="var(--foreground)" strokeWidth="2" />
+            <text x={CX} y={CY - 70} textAnchor="middle" fontSize="34" fontWeight="700" fill="var(--foreground)" className="font-display">{fmt(probe)}</text>
+            <text x={CX} y={CY - 38} textAnchor="middle" fontSize="17" fill={probeWhat === "Rahu Kaal" ? "#e8356d" : probeWhat === "Abhijit" ? "var(--primary-text)" : "var(--muted-foreground)"}>
               {probeWhat ?? "Clear of Rahu Kaal, Yamaganda and Gulika"}
             </text>
           </g>
         )}
         {!probeAt && (
-          <text x={CX} y={CY - 46} textAnchor="middle" fontSize="15" fill="#3a3942" fillOpacity="0.8">Point along the arc to read any time</text>
+          <text x={CX} y={CY - 46} textAnchor="middle" fontSize="15" fill="var(--muted-foreground)" fillOpacity="0.8">Point along the arc to read any time</text>
         )}
-        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3a3942">Sunrise {day.sunrise}</text>
-        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3a3942">Sunset {day.sunset}</text>
+        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="var(--muted-foreground)">Sunrise {day.sunrise}</text>
+        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="var(--muted-foreground)">Sunset {day.sunset}</text>
         {(() => {
           const [x, y] = at(minutes(day.abhijit.start));
-          return <text x={x} y={y - 18} textAnchor="middle" fontSize="15" fontWeight="600" fill="#b35f10">Abhijit</text>;
+          return <text x={x} y={y - 18} textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--primary-text)">Abhijit</text>;
         })()}
         {(() => {
           const mid = (minutes(day.rahu_kaal.start) + minutes(day.rahu_kaal.end)) / 2;

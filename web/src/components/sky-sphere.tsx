@@ -103,7 +103,10 @@ export function SkySphere({
       </div>
       {ready && (
         <div role="group" aria-label={label}>
-          <p className="mt-1 text-center text-[12px] text-ivory/45">Drag to turn the sky</p>
+          <p className="mt-1 text-center text-[12px] text-ivory/50">
+            The sky as seen from Earth (at the centre): the band is the zodiac, each planet sits over the sign it is in now.
+            Seen facing south, as an Indian chart is drawn, so signs rise in the east (left) and set in the west (right). Drag to turn it.
+          </p>
           <ul className="no-scrollbar mt-3 flex snap-x gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
             {planets.map((b) => {
               const active = selected === b.name;

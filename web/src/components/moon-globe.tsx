@@ -23,6 +23,11 @@ function litPath(elongation: number): string {
   return `${rim} A${round(rx)} ${R} 0 0 ${sweep} ${C} ${C - R}Z`;
 }
 
+function ordinal(n: number): string {
+  const tail = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
+  return `${n}${tail}`;
+}
+
 export function MoonGlobe({ sun, moon, tithi, size = 180 }: { sun: number; moon: number; tithi: string; size?: number }) {
   const { elongation, lit, waxing } = moonPhase(sun, moon);
   const percent = Math.round(lit * 100);
@@ -30,11 +35,6 @@ export function MoonGlobe({ sun, moon, tithi, size = 180 }: { sun: number; moon:
     <figure className="moon-globe flex flex-col items-center gap-3">
       <svg viewBox="0 0 200 200" width={size} height={size} role="img" aria-label={`Tonight's Moon: ${tithi}, ${percent}% lit, ${waxing ? "waxing" : "waning"}`}>
         <defs>
-          <radialGradient id="moon-lit" cx={waxing ? "62%" : "38%"} cy="38%" r="70%">
-            <stop offset="0%" stopColor="#f5ede1" />
-            <stop offset="55%" stopColor="#f6cca2" />
-            <stop offset="100%" stopColor="#cfa379" />
-          </radialGradient>
           <radialGradient id="moon-dark" cx="50%" cy="45%" r="60%">
             <stop offset="0%" stopColor="#25242a" />
             <stop offset="100%" stopColor="#0f0f11" />
@@ -53,17 +53,13 @@ export function MoonGlobe({ sun, moon, tithi, size = 180 }: { sun: number; moon:
         <circle cx={C} cy={C} r={R + 10} fill="url(#moon-glow)" />
         <circle cx={C} cy={C} r={R} fill="url(#moon-dark)" />
         <g clipPath="url(#moon-disc)">
-          <path d={litPath(elongation)} fill="url(#moon-lit)" />
-          {/* maria: the dark "seas", seen only where the Moon is lit */}
-          <g clipPath="url(#moon-lit-part)">
-            {[[78, 70, 18], [112, 62, 12], [96, 104, 22], [128, 118, 10], [70, 128, 9], [118, 146, 7]].map(([x, y, r]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#6f6650" opacity="0.2" />
-            ))}
-          </g>
-          {/* earthshine: the dark side faintly visible */}
-          <circle cx={C} cy={C} r={R} fill="#f4cca4" opacity="0.04" />
+          {/* the real near side (from NASA data, see the credits), faintly where it is dark ... */}
+          <image href="/textures/moon-disc.jpg" x={C - R} y={C - R} width={2 * R} height={2 * R} opacity="0.13" />
+          {/* ... and in full where the Sun lights it */}
+          <image href="/textures/moon-disc.jpg" x={C - R} y={C - R} width={2 * R} height={2 * R} clipPath="url(#moon-lit-part)" />
+          <path d={litPath(elongation)} fill="#fff1dc" opacity="0.28" />
           {/* the curve of the sphere */}
-          <circle cx={C} cy={C} r={R} fill="none" stroke="#000" strokeOpacity="0.25" strokeWidth="16" />
+          <circle cx={C} cy={C} r={R} fill="none" stroke="#000" strokeOpacity="0.3" strokeWidth="18" />
         </g>
         <circle cx={C} cy={C} r={R} fill="none" stroke="#ee9237" strokeOpacity="0.35" strokeWidth="1" />
       </svg>
@@ -71,6 +67,10 @@ export function MoonGlobe({ sun, moon, tithi, size = 180 }: { sun: number; moon:
         <span className="block font-display text-[1.35rem] leading-tight font-bold">{tithi}</span>
         <span className="text-[14px] text-slate">
           {percent}% lit, {waxing ? "waxing (Shukla paksha)" : "waning (Krishna paksha)"}
+        </span>
+        <span className="mt-1 block max-w-[17rem] text-[13px] leading-snug text-slate">
+          The Moon is {Math.round(elongation)}° past the Sun. Every 12° is one tithi, so this is the{" "}
+          {ordinal(Math.floor(elongation / 12) + 1)} of the month&rsquo;s 30.
         </span>
       </figcaption>
     </figure>
