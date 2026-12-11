@@ -28,7 +28,7 @@ export function AdminSignIn() {
       body: JSON.stringify({ link_id: link.linkId, token: link.token }),
     }).then((response) => {
       if (!active) return;
-      if (response.ok) router.replace("/admin");
+      if (response.ok) router.replace("/dashboard");
       else setState("failed");
     });
     return () => {

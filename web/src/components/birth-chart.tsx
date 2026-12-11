@@ -96,9 +96,9 @@ export function BirthChart({ bodies, style }: { bodies: readonly SkyBody[]; styl
             <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
         </defs>
-        <rect x="0" y="0" width={S} height={S} fill="#130c1b" stroke="#ee9237" strokeOpacity="0.7" strokeWidth="3" rx="6" />
+        <rect x="0" y="0" width={S} height={S} fill="#121114" stroke="#ee9237" strokeOpacity="0.7" strokeWidth="3" rx="6" />
         {style === "south" && (
-          <rect x={S / 4} y={S / 4} width={S / 2} height={S / 2} fill="#0e0915" stroke="#ee9237" strokeOpacity="0.35" strokeWidth="2" />
+          <rect x={S / 4} y={S / 4} width={S / 2} height={S / 2} fill="#0e0d0f" stroke="#ee9237" strokeOpacity="0.35" strokeWidth="2" />
         )}
         {list.map((h, idx) => {
           const on = h.number === active;
@@ -152,8 +152,8 @@ export function BirthChart({ bodies, style }: { bodies: readonly SkyBody[]; styl
                 const y = ly - 10 + row * 64 - (Math.ceil(h.bodies.length / per) - 1) * 32;
                 return (
                   <g key={b.name} className="chart-planet" style={{ animationDelay: `${600 + idx * 45 + j * 60}ms` }}>
-                    <circle cx={x} cy={y} r="28" fill={on ? "#ee9237" : "#1c122a"} stroke="#ee9237" strokeWidth="2" />
-                    <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" className="font-deva" fill={on ? "#130c1b" : "#ffcc99"}>{GRAHA_SHORT[b.name]}</text>
+                    <circle cx={x} cy={y} r="28" fill={on ? "#ee9237" : "#1b1a1f"} stroke="#ee9237" strokeWidth="2" />
+                    <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" className="font-deva" fill={on ? "#121114" : "#ffcc99"}>{GRAHA_SHORT[b.name]}</text>
                     {b.retrograde && <circle cx={x + 22} cy={y - 22} r="7" fill="#e8356d" />}
                   </g>
                 );

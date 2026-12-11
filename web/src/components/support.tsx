@@ -49,10 +49,6 @@ export function OrdersList() {
   if (!email) return <p className="text-slate">Checking your sign-in</p>;
   return (
     <div className="space-y-6">
-      <div>
-        <Link href="/admin" className="text-slate underline underline-offset-4">Rule Studio</Link>
-        <h2 className="mt-3 font-display text-3xl font-bold">Orders</h2>
-      </div>
       <div className="flex flex-wrap items-end gap-6">
         <div role="tablist" aria-label="Which orders" className="flex flex-wrap gap-1">
           {FILTERS.map(([value, label]) => (
@@ -88,7 +84,7 @@ export function OrdersList() {
             {rows.map((r) => (
               <tr key={r.id} className={`border-b border-rule/60 align-top ${r.attention ? "bg-kumkum/5" : ""}`}>
                 <td className="py-2 pr-4 font-mono">
-                  <Link href={`/admin/order?id=${r.id}`} className="underline decoration-rule underline-offset-4 hover:decoration-turmeric">{r.reference}</Link>
+                  <Link href={`/dashboard/order?id=${r.id}`} className="underline decoration-rule underline-offset-4 hover:decoration-turmeric">{r.reference}</Link>
                 </td>
                 <td className="py-2 pr-4 text-slate">{when(r.created_at)}</td>
                 <td className="py-2 pr-4">{r.product}</td>
@@ -166,13 +162,13 @@ export function OrderPage() {
 
   if (!email) return <p className="text-slate">Checking your sign-in</p>;
   if (order === null) return <p className="text-slate">Loading the order</p>;
-  if (order === "missing") return <p>This order does not exist. <Link href="/admin/orders" className="underline">All orders</Link></p>;
+  if (order === "missing") return <p>This order does not exist. <Link href="/dashboard/orders" className="underline">All orders</Link></p>;
   const o = order.order;
   const button = "rounded-sm px-5 py-2.5 font-semibold disabled:opacity-60";
   return (
     <article className="max-w-4xl space-y-8">
       <div>
-        <Link href="/admin/orders" className="text-slate underline underline-offset-4">All orders</Link>
+        <Link href="/dashboard/orders" className="text-slate underline underline-offset-4">All orders</Link>
         <h2 className="mt-3 font-display text-3xl font-bold">Order {o.reference}</h2>
         <p className="mt-1 text-slate">
           {o.product}, {formatPrice(o.amount, o.currency)}, placed {when(o.created_at)}. Status: <span className="font-semibold capitalize text-ink">{words(o.status)}</span>.

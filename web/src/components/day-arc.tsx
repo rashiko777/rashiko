@@ -74,7 +74,7 @@ export function DayArc({ day, today = true }: { day: Panchang; today?: boolean }
     <figure>
       <svg viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-label={`Sunrise ${day.sunrise}, sunset ${day.sunset}; Rahu Kaal ${day.rahu_kaal.start} to ${day.rahu_kaal.end}; Abhijit ${day.abhijit.start} to ${day.abhijit.end}`} className="w-full touch-pan-y" onPointerMove={scrub} onPointerDown={scrub} onPointerLeave={() => setProbe(null)}>
         <line x1={CX - R - 30} y1={CY} x2={CX + R + 30} y2={CY} stroke="#b35f10" strokeOpacity="0.5" strokeWidth="1.5" />
-        <path d={`M${CX - R} ${CY} A${R} ${R} 0 0 1 ${CX + R} ${CY}`} fill="none" stroke="#33284a" strokeWidth="14" strokeLinecap="round" />
+        <path d={`M${CX - R} ${CY} A${R} ${R} 0 0 1 ${CX + R} ${CY}`} fill="none" stroke="var(--muted-foreground)" strokeOpacity="0.28" strokeWidth="14" strokeLinecap="round" />
         {marks.map((m) => (
           <path key={m.key} d={band(m.start, m.end)} fill="none" stroke={m.color} strokeWidth={m.width} strokeLinecap="butt" />
         ))}
@@ -87,18 +87,18 @@ export function DayArc({ day, today = true }: { day: Panchang; today?: boolean }
         {probeAt && probe !== null && (
           <g pointerEvents="none">
             <line x1={CX} y1={CY} x2={probeAt[0]} y2={probeAt[1]} stroke="#b35f10" strokeOpacity="0.35" strokeDasharray="4 5" />
-            <circle cx={probeAt[0]} cy={probeAt[1]} r="11" fill="#f5ede1" stroke="#130c1b" strokeWidth="2" />
-            <text x={CX} y={CY - 70} textAnchor="middle" fontSize="34" fontWeight="700" fill="#130c1b" className="font-display">{fmt(probe)}</text>
-            <text x={CX} y={CY - 38} textAnchor="middle" fontSize="17" fill={probeWhat === "Rahu Kaal" ? "#e8356d" : probeWhat === "Abhijit" ? "#b35f10" : "#3f3849"}>
+            <circle cx={probeAt[0]} cy={probeAt[1]} r="11" fill="#f5ede1" stroke="#121114" strokeWidth="2" />
+            <text x={CX} y={CY - 70} textAnchor="middle" fontSize="34" fontWeight="700" fill="#121114" className="font-display">{fmt(probe)}</text>
+            <text x={CX} y={CY - 38} textAnchor="middle" fontSize="17" fill={probeWhat === "Rahu Kaal" ? "#e8356d" : probeWhat === "Abhijit" ? "#b35f10" : "#3a3942"}>
               {probeWhat ?? "Clear of Rahu Kaal, Yamaganda and Gulika"}
             </text>
           </g>
         )}
         {!probeAt && (
-          <text x={CX} y={CY - 46} textAnchor="middle" fontSize="15" fill="#3f3849" fillOpacity="0.8">Point along the arc to read any time</text>
+          <text x={CX} y={CY - 46} textAnchor="middle" fontSize="15" fill="#3a3942" fillOpacity="0.8">Point along the arc to read any time</text>
         )}
-        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3f3849">Sunrise {day.sunrise}</text>
-        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3f3849">Sunset {day.sunset}</text>
+        <text x={CX - R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3a3942">Sunrise {day.sunrise}</text>
+        <text x={CX + R} y={CY + 22} textAnchor="middle" fontSize="17" fill="#3a3942">Sunset {day.sunset}</text>
         {(() => {
           const [x, y] = at(minutes(day.abhijit.start));
           return <text x={x} y={y - 18} textAnchor="middle" fontSize="15" fontWeight="600" fill="#b35f10">Abhijit</text>;

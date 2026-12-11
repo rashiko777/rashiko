@@ -13,7 +13,8 @@ export interface paths {
         };
         /**
          * Admin Analytics
-         * @description The dashboard: the ``days`` days up to ``end`` (default today), India time.
+         * @description The dashboard: the ``days`` days up to ``end`` (default today), India time, for the
+         *     visits matching every filter given, with the period before for comparison.
          */
         get: operations["admin_analytics_api_admin_analytics_get"];
         put?: never;
@@ -1189,14 +1190,42 @@ export interface components {
              * Format: date
              */
             end: string;
+            /**
+             * Entry Pages
+             * @default []
+             */
+            entry_pages: components["schemas"]["Count"][];
             /** Features */
             features: components["schemas"]["Count"][];
+            /**
+             * Filtered
+             * @default false
+             */
+            filtered: boolean;
+            /**
+             * Funnel
+             * @default []
+             */
+            funnel: components["schemas"]["Count"][];
+            /**
+             * Hours
+             * @default []
+             */
+            hours: number[];
+            /**
+             * Languages
+             * @default []
+             */
+            languages: components["schemas"]["Count"][];
             /** New Visitors */
             new_visitors: number;
+            options?: components["schemas"]["Options"] | null;
+            orders?: components["schemas"]["OrdersSummary"] | null;
             /** Page Views */
             page_views: number;
             /** Pages Per Session */
             pages_per_session: number;
+            previous?: components["schemas"]["Totals"] | null;
             /** Referrers */
             referrers: components["schemas"]["Count"][];
             /** Regions */
@@ -1212,11 +1241,22 @@ export interface components {
             systems: components["schemas"]["Count"][];
             /** Top Pages */
             top_pages: components["schemas"]["Count"][];
+            totals?: components["schemas"]["Totals"] | null;
             /** Visitors */
             visitors: number;
+            /**
+             * Weekdays
+             * @default []
+             */
+            weekdays: number[];
         };
         /** Day */
         Day: {
+            /**
+             * Conversions
+             * @default 0
+             */
+            conversions: number;
             /**
              * Date
              * Format: date
@@ -1226,6 +1266,11 @@ export interface components {
             downloads: number;
             /** Page Views */
             page_views: number;
+            /**
+             * Sessions
+             * @default 0
+             */
+            sessions: number;
             /** Visitors */
             visitors: number;
         };
@@ -1383,6 +1428,24 @@ export interface components {
             /** Note */
             note?: string | null;
         };
+        /**
+         * Options
+         * @description The values each filter can take in the period (most common first).
+         */
+        Options: {
+            /** Browsers */
+            browsers: string[];
+            /** Devices */
+            devices: string[];
+            /** Pages */
+            pages: string[];
+            /** Regions */
+            regions: string[];
+            /** Sources */
+            sources: string[];
+            /** Systems */
+            systems: string[];
+        };
         /** OrderDetail */
         OrderDetail: {
             /** Can Resend */
@@ -1518,6 +1581,21 @@ export interface components {
             /** Product Name */
             product_name: string;
             status: components["schemas"]["OrderStatus"];
+        };
+        /** OrdersSummary */
+        OrdersSummary: {
+            /** By Product */
+            by_product: components["schemas"]["Count"][];
+            /** Orders */
+            orders: number;
+            /** Paid */
+            paid: number;
+            /** Refunded */
+            refunded: number;
+            /** Revenue */
+            revenue: number;
+            /** Revenue By Product */
+            revenue_by_product: components["schemas"]["Count"][];
         };
         /** Period */
         Period: {
@@ -1914,6 +1992,28 @@ export interface components {
             /** Text */
             text: string;
         };
+        /**
+         * Totals
+         * @description The headline numbers, for comparing a period with the one before it.
+         */
+        Totals: {
+            /** Average Duration */
+            average_duration: number;
+            /** Bounce Rate */
+            bounce_rate: number;
+            /** Conversions */
+            conversions: number;
+            /** Downloads */
+            downloads: number;
+            /** New Visitors */
+            new_visitors: number;
+            /** Page Views */
+            page_views: number;
+            /** Sessions */
+            sessions: number;
+            /** Visitors */
+            visitors: number;
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -1961,6 +2061,12 @@ export interface operations {
             query?: {
                 days?: number;
                 end?: string | null;
+                device?: string | null;
+                browser?: string | null;
+                os?: string | null;
+                region?: string | null;
+                source?: string | null;
+                page?: string | null;
             };
             header?: never;
             path?: never;

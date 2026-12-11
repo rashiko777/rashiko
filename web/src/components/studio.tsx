@@ -125,7 +125,7 @@ export function RuleList() {
             {rules.map((r) => (
               <tr key={r.id} className="border-b border-rule/60">
                 <td className="py-2 pr-4">
-                  <Link href={`/admin/rule?id=${encodeURIComponent(r.id)}`} className="underline decoration-rule underline-offset-4 hover:decoration-turmeric">{r.name}</Link>
+                  <Link href={`/dashboard/rule?id=${encodeURIComponent(r.id)}`} className="underline decoration-rule underline-offset-4 hover:decoration-turmeric">{r.name}</Link>
                 </td>
                 <td className="py-2 pr-4 capitalize text-slate">{r.kind}</td>
                 <td className="py-2 pr-4 text-slate">{r.domains.join(", ")}</td>
@@ -229,13 +229,13 @@ export function RuleView() {
 
   if (rule === null) return <p className="text-slate">Loading the rule</p>;
   if (rule === "missing" && notice)  // a new rule's draft was just discarded, which removes the rule
-    return <p role="status"><span className="font-semibold">Draft discarded: the new rule was removed.</span> <Link href="/admin" className="underline">Back to all rules</Link></p>;
-  if (rule === "missing") return <p>This rule does not exist. <Link href="/admin" className="underline">Back to all rules</Link></p>;
+    return <p role="status"><span className="font-semibold">Draft discarded: the new rule was removed.</span> <Link href="/dashboard/rules" className="underline">Back to all rules</Link></p>;
+  if (rule === "missing") return <p>This rule does not exist. <Link href="/dashboard/rules" className="underline">Back to all rules</Link></p>;
   const fires = rule.preview.filter((p) => p.holds);
   return (
     <article className="max-w-3xl space-y-8">
       <div>
-        <Link href="/admin" className="text-slate underline underline-offset-4">All rules</Link>
+        <Link href="/dashboard/rules" className="text-slate underline underline-offset-4">All rules</Link>
         <h2 className="mt-3 font-display text-3xl font-bold">{rule.name}</h2>
         {rule.is_new && <p className="mt-1 font-semibold text-turmeric-deep">New rule: not in reports until another admin approves it.</p>}
         <p className="mt-1 text-slate">
@@ -247,7 +247,7 @@ export function RuleView() {
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h3 className="text-lg font-semibold">When it applies</h3>
           {rule.editable && rule.kind !== "period" && rule.kind !== "transit" && rule.change?.status !== "in_review" && (
-            <Link href={`/admin/rule/edit?id=${encodeURIComponent(rule.id)}`} className="text-ink underline underline-offset-4">
+            <Link href={`/dashboard/rule/edit?id=${encodeURIComponent(rule.id)}`} className="text-ink underline underline-offset-4">
               {rule.change?.rule_changed ? "Edit the proposed rule" : "Edit rule"}
             </Link>
           )}

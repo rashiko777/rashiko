@@ -211,7 +211,7 @@ export async function createSkyScene(
   // the horizon: the far half of the band is above it, the near half below
   // (in world terms, not on the dial: longitudes 180°-360° on the dial convention are the far half)
   const above = flatRing(0, R_RASHI_IN, 180, 180, track(new THREE.MeshBasicMaterial({ color: SAFFRON, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })));
-  const below = flatRing(0, R_RASHI_IN, 0, 180, track(new THREE.MeshBasicMaterial({ color: new THREE.Color("#05030a"), transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })));
+  const below = flatRing(0, R_RASHI_IN, 0, 180, track(new THREE.MeshBasicMaterial({ color: new THREE.Color("#060607"), transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })));
   world.add(above, below);
   {
     const line = new THREE.Line(
@@ -243,7 +243,7 @@ export async function createSkyScene(
   // the rashi band, nakshatra band and degree scale (on the dial, which turns with the Lagna)
   const signMaterials: THREE.MeshBasicMaterial[] = [];
   for (let i = 0; i < 12; i++) {
-    const m = track(new THREE.MeshBasicMaterial({ color: i % 2 ? new THREE.Color("#2a1d3d") : new THREE.Color("#33224a"), transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
+    const m = track(new THREE.MeshBasicMaterial({ color: i % 2 ? new THREE.Color("#29282e") : new THREE.Color("#313037"), transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
     signMaterials.push(m);
     dial.add(flatRing(R_RASHI_IN, R_RASHI_OUT, i * 30 + 0.35, 29.3, m));
     const label = textSprite(
@@ -446,8 +446,8 @@ export async function createSkyScene(
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // keep the whole band in view in a narrow box
-    camera.zoom = Math.min(1, w / h);
+    // keep the whole band, with its labels, in view: it needs a box about 1.2 times as wide as tall
+    camera.zoom = Math.min(1, w / h / 1.2);
     camera.updateProjectionMatrix();
     wake();
   };
@@ -467,7 +467,7 @@ export async function createSkyScene(
     setHighlight(english) {
       signMaterials.forEach((m, i) => {
         const lit = RASHI_EN[i] === english;
-        m.color.set(lit ? "#7a3a2a" : i % 2 ? "#2a1d3d" : "#33224a");
+        m.color.set(lit ? "#7a3a2a" : i % 2 ? "#29282e" : "#313037");
       });
       wake();
     },

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { TONE_DOT } from "@/components/horoscope";
+import { vedicName } from "@/components/my-sign";
 import { HerePicker, useHerePlace } from "@/components/here-picker";
 import { PlaceSearch } from "@/components/place-search";
 import { BodyReadout, type SkyBody } from "@/components/sky-instrument";
@@ -120,7 +121,7 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
   const today = me && vedic ? vedic.signs.find((s) => s.slug === signSlug(me.moonSign)) : undefined;
 
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-x-10 gap-y-8 px-5 pt-10 pb-28 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pb-32">
+    <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-x-10 gap-y-8 px-5 pt-10 pb-28 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:pb-32">
       <div className="max-w-xl">
         {stage === "birth" && birth ? (
           <>
@@ -153,17 +154,17 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
           <>
             <p className="text-[16px] text-gold">Namaste. {vedic ? vedic.date_label : "Today"}</p>
             <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-ivory sm:text-[3.6rem]">
-              Today for your {me.moonSign} Moon
+              {today ? today.headline : "Your day today"}
             </h1>
-            {today && (
-              <p className="mt-5 flex items-start gap-3 text-[19px] leading-relaxed text-ivory/90">
+            {today?.areas[0]?.text && (
+              <p className="mt-5 flex items-start gap-3 text-[18px] leading-relaxed text-ivory/90">
                 <span aria-hidden className={`mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full ${TONE_DOT[today.tone]}`} />
-                {today.headline}
+                {today.areas[0].text}
               </p>
             )}
-            <p className="mt-4 text-[16px] text-ivory/70">
-              {me.moonNakshatra}
-              {me.dasha ? `; ${me.dasha.mahadasha}–${me.dasha.antardasha} period until ${me.dasha.until}` : ""}.
+            <p className="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-ivory/65">
+              Read for {vedicName(me.moonSign)}, your Moon sign: the sign the Moon was in when you were born.
+              It is lit on the wheel.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link href={`/rashiphal/${signSlug(me.moonSign)}`} className={gold}>Read my day in full</Link>
@@ -172,7 +173,7 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
                 {busy ? "Turning the sky" : "Turn the sky to my birth"}
               </button>
             </div>
-            <p className="mt-5 text-[14px] text-ivory/55">Your Moon sign is lit on the wheel. Panchang for <Link href="/panchang" className="underline underline-offset-4 hover:text-gold">{placeName(me.place)}</Link>.</p>
+            <p className="mt-5 text-[14px] text-ivory/55">Sunrise and Rahu Kaal for <Link href="/panchang" className="underline underline-offset-4 hover:text-gold">{placeName(me.place)}</Link>.</p>
           </>
         ) : (
           <>
@@ -228,10 +229,11 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
         )}
       </div>
 
-      <figure ref={wheel} className="mx-auto w-full min-w-0 max-w-[40rem] scroll-mt-24">
+      <figure ref={wheel} className="mx-auto w-full min-w-0 max-w-[40rem] scroll-mt-24 lg:-mr-16 lg:-ml-6 lg:max-w-none xl:-mr-28">
         {bodies.length > 0 ? (
           <SkySphere
             className="instrument-in"
+            wide
             bodies={bodies}
             highlightSign={stage === "birth" ? birth?.moon_sign : me?.moonSign}
             selected={selected}

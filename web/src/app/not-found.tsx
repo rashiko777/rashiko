@@ -1,7 +1,12 @@
 import Link from "next/link";
 
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+
 export default function NotFound() {
   return (
+    <>
+    <SiteHeader />
+    <main className="flex-1">
     <section className="mx-auto w-full max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
       <p className="text-[15px] text-gold">Page not found</p>
       <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Nothing is at this address</h1>
@@ -30,5 +35,8 @@ export default function NotFound() {
         ))}
       </ul>
     </section>
+    </main>
+    <SiteFooter />
+    </>
   );
 }

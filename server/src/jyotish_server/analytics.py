@@ -21,14 +21,14 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Final
+from typing import Any, Final
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from jyotish_server.db import AnalyticsEvent
+from jyotish_server.db import AnalyticsEvent, Order
 
 RETENTION: Final = dt.timedelta(days=425)  # 14 months
 SITE_HOSTS: Final = frozenset({"rashiko.com", "www.rashiko.com", "localhost", "127.0.0.1"})
@@ -203,6 +203,71 @@ class Day(BaseModel):
     visitors: int
     page_views: int
     downloads: int
+    sessions: int = 0
+    conversions: int = 0
+    """Visits that ordered a report or downloaded a PDF."""
+
+
+class Filters(BaseModel):
+    """Narrow the dashboard to visits matching every given value (empty: all visits)."""
+
+    model_config = _FROZEN
+
+    device: str | None = None
+    browser: str | None = None
+    os: str | None = None
+    region: str | None = None
+    source: str | None = None
+    """Where the visit came from: a referring site, or "Direct or unknown"."""
+    page: str | None = None
+    """Visits that saw a page whose path starts with this."""
+
+    def active(self) -> bool:
+        return any(v is not None for v in self.model_dump().values())
+
+
+class Totals(BaseModel):
+    """The headline numbers, for comparing a period with the one before it."""
+
+    model_config = _FROZEN
+
+    visitors: int
+    new_visitors: int
+    sessions: int
+    """Visits (a visit without a visit ID, from a browser call the API counted, is one too)."""
+    page_views: int
+    downloads: int
+    conversions: int
+    bounce_rate: float
+    """Share of visits that saw one page and did nothing else (0..1)."""
+    average_duration: float
+    """Seconds from a visit's first event to its last, averaged over visits."""
+
+
+class OrdersSummary(BaseModel):
+    model_config = _FROZEN
+
+    orders: int
+    paid: int
+    revenue: int
+    """Paid, in paise (INR)."""
+    refunded: int
+    by_product: tuple[Count, ...]
+    revenue_by_product: tuple[Count, ...]
+    """Paise, per product."""
+
+
+class Options(BaseModel):
+    """The values each filter can take in the period (most common first)."""
+
+    model_config = _FROZEN
+
+    devices: tuple[str, ...]
+    browsers: tuple[str, ...]
+    systems: tuple[str, ...]
+    regions: tuple[str, ...]
+    sources: tuple[str, ...]
+    pages: tuple[str, ...]
 
 
 class Dashboard(BaseModel):
@@ -230,9 +295,27 @@ class Dashboard(BaseModel):
     browsers: tuple[Count, ...]
     systems: tuple[Count, ...]
     regions: tuple[Count, ...]
+    totals: Totals | None = None
+    previous: Totals | None = None
+    """The same numbers for the period of the same length just before."""
+    funnel: tuple[Count, ...] = ()
+    """Visits at each step from arriving to downloading a report."""
+    hours: tuple[int, ...] = ()
+    """Page views by hour of the day (0..23, local time)."""
+    weekdays: tuple[int, ...] = ()
+    """Page views by weekday (Monday first)."""
+    entry_pages: tuple[Count, ...] = ()
+    """The first page of each visit."""
+    languages: tuple[Count, ...] = ()
+    orders: OrdersSummary | None = None
+    options: Options | None = None
+    filtered: bool = False
 
 
 _DOWNLOADS: Final = (EventName.REPORT_DOWNLOAD.value, EventName.PREVIEW_PDF.value)
+_CONVERSIONS: Final = (EventName.ORDER.value, *_DOWNLOADS)
+_TOOLS: Final = (EventName.CHART_PREVIEW.value, EventName.MILAN.value, EventName.PANCHANG.value)
+DIRECT: Final = "Direct or unknown"
 
 
 def _top(
@@ -242,44 +325,158 @@ def _top(
     return tuple(Count(label=k, value=v) for k, v in counts.most_common(limit))
 
 
-def dashboard(db: Session, start: dt.date, end: dt.date, zone: dt.tzinfo) -> Dashboard:
-    """Everything the admin dashboard shows for the days ``start``..``end`` (inclusive, in
-    ``zone``). Counted in Python: a site of this size has at most a few hundred thousand events
-    in a period, and the queries stay simple."""
-    since = dt.datetime.combine(start, dt.time(), zone)
-    until = dt.datetime.combine(end + dt.timedelta(days=1), dt.time(), zone)
-    rows = db.execute(
-        select(
-            AnalyticsEvent.occurred_at,
-            AnalyticsEvent.name,
-            AnalyticsEvent.visitor_id,
-            AnalyticsEvent.session_id,
-            AnalyticsEvent.path,
-            AnalyticsEvent.referrer,
-            AnalyticsEvent.device,
-            AnalyticsEvent.browser,
-            AnalyticsEvent.os,
-            AnalyticsEvent.region,
-            AnalyticsEvent.detail,
-        ).where(AnalyticsEvent.occurred_at >= since, AnalyticsEvent.occurred_at < until)
-    ).all()
+def _load(db: Session, since: dt.datetime, until: dt.datetime) -> list[Any]:
+    return list(
+        db.execute(
+            select(
+                AnalyticsEvent.occurred_at,
+                AnalyticsEvent.name,
+                AnalyticsEvent.visitor_id,
+                AnalyticsEvent.session_id,
+                AnalyticsEvent.path,
+                AnalyticsEvent.referrer,
+                AnalyticsEvent.device,
+                AnalyticsEvent.browser,
+                AnalyticsEvent.os,
+                AnalyticsEvent.region,
+                AnalyticsEvent.language,
+                AnalyticsEvent.detail,
+            )
+            .where(AnalyticsEvent.occurred_at >= since, AnalyticsEvent.occurred_at < until)
+            .order_by(AnalyticsEvent.occurred_at)
+        ).all()
+    )
+
+
+@dataclass
+class _Visit:
+    """A session (or, for events without one, the visitor), with what it looked like."""
+
+    events: list[Any]
+
+    @property
+    def first(self) -> Any:
+        return self.events[0]
+
+    @property
+    def views(self) -> list[Any]:
+        return [e for e in self.events if e.name == EventName.PAGE_VIEW.value]
+
+    @property
+    def source(self) -> str:
+        view = next(iter(self.views), None)
+        return (view.referrer if view else None) or DIRECT
+
+    @property
+    def entry(self) -> str | None:
+        view = next(iter(self.views), None)
+        return view.path if view else None
+
+    def has(self, *names: str) -> bool:
+        return any(e.name in names for e in self.events)
+
+    def matches(self, f: Filters) -> bool:
+        attrs = next((e for e in self.events if e.device), self.first)
+        return (
+            (f.device is None or (attrs.device or "Unknown") == f.device)
+            and (f.browser is None or (attrs.browser or "Unknown") == f.browser)
+            and (f.os is None or (attrs.os or "Unknown") == f.os)
+            and (f.region is None or (attrs.region or "Unknown") == f.region)
+            and (f.source is None or self.source == f.source)
+            and (f.page is None or any((v.path or "").startswith(f.page) for v in self.views))
+        )
+
+
+def _visits(rows: Iterable[Any]) -> list[_Visit]:
+    grouped: dict[uuid.UUID, list[Any]] = {}
+    for r in rows:
+        grouped.setdefault(r.session_id or r.visitor_id, []).append(r)
+    return [_Visit(events) for events in grouped.values()]
+
+
+def _totals(db: Session, visits: list[_Visit], since: dt.datetime) -> Totals:
+    rows = [e for v in visits for e in v.events]
     visitors = {r.visitor_id for r in rows}
-    returning = set(
-        db.scalars(
-            select(AnalyticsEvent.visitor_id)
-            .where(AnalyticsEvent.occurred_at < since, AnalyticsEvent.visitor_id.in_(visitors))
-            .distinct()
+    returning = (
+        set(
+            db.scalars(
+                select(AnalyticsEvent.visitor_id)
+                .where(AnalyticsEvent.occurred_at < since, AnalyticsEvent.visitor_id.in_(visitors))
+                .distinct()
+            )
         )
         if visitors
-        else ()
+        else set()
     )
+    sessions = [v for v in visits if v.first.session_id is not None]
+    bounces = sum(1 for v in sessions if len(v.events) == 1)
+    durations = [(v.events[-1].occurred_at - v.first.occurred_at).total_seconds() for v in sessions]
+    return Totals(
+        visitors=len(visitors),
+        new_visitors=len(visitors - returning),
+        sessions=len(visits),
+        page_views=sum(1 for r in rows if r.name == EventName.PAGE_VIEW.value),
+        downloads=sum(1 for r in rows if r.name in _DOWNLOADS),
+        conversions=sum(1 for v in visits if v.has(*_CONVERSIONS)),
+        bounce_rate=round(bounces / len(sessions), 3) if sessions else 0.0,
+        average_duration=round(sum(durations) / len(durations), 1) if durations else 0.0,
+    )
+
+
+def _orders(db: Session, since: dt.datetime, until: dt.datetime) -> OrdersSummary:
+    rows = db.execute(
+        select(Order.product_id, Order.status, Order.amount).where(
+            Order.created_at >= since, Order.created_at < until
+        )
+    ).all()
+    paid = [r for r in rows if r.status in ("paid", "generating", "delivered")]
+    revenue: Counter[str] = Counter()
+    for r in paid:
+        revenue[r.product_id] += r.amount
+    return OrdersSummary(
+        orders=len(rows),
+        paid=len(paid),
+        revenue=sum(r.amount for r in paid),
+        refunded=sum(1 for r in rows if r.status == "refunded"),
+        by_product=_top(r.product_id for r in rows),
+        revenue_by_product=tuple(Count(label=k, value=v) for k, v in revenue.most_common()),
+    )
+
+
+def dashboard(
+    db: Session,
+    start: dt.date,
+    end: dt.date,
+    zone: dt.tzinfo,
+    filters: Filters | None = None,
+) -> Dashboard:
+    """Everything the admin dashboard shows for the days ``start``..``end`` (inclusive, in
+    ``zone``), for the visits matching ``filters``, with the same numbers for the period just
+    before. Counted in Python: a site of this size has at most a few hundred thousand events in a
+    period, and the queries stay simple."""
+    f = filters or Filters()
+    since = dt.datetime.combine(start, dt.time(), zone)
+    until = dt.datetime.combine(end + dt.timedelta(days=1), dt.time(), zone)
+    everything = _visits(_load(db, since, until))
+    visits = [v for v in everything if v.matches(f)]
+    rows = [e for v in visits for e in v.events]
+    totals = _totals(db, visits, since)
+
+    length = until - since
+    before = [v for v in _visits(_load(db, since - length, since)) if v.matches(f)]
+    previous = _totals(db, before, since - length)
+
     views = [r for r in rows if r.name == EventName.PAGE_VIEW.value]
-    sessions = {r.session_id for r in rows if r.session_id is not None}
     downloads = [r for r in rows if r.name in _DOWNLOADS]
 
     per_day: dict[dt.date, tuple[set[uuid.UUID], list[int]]] = {}
     for day in range((end - start).days + 1):
-        per_day[start + dt.timedelta(days=day)] = (set(), [0, 0])
+        per_day[start + dt.timedelta(days=day)] = (set(), [0, 0, 0, 0])
+    for v in visits:
+        date = v.first.occurred_at.astimezone(zone).date()
+        if date in per_day:
+            per_day[date][1][2] += 1
+            per_day[date][1][3] += v.has(*_CONVERSIONS)
     for r in rows:
         date = r.occurred_at.astimezone(zone).date()
         if date not in per_day:
@@ -289,27 +486,36 @@ def dashboard(db: Session, start: dt.date, end: dt.date, zone: dt.tzinfo) -> Das
         counts[0] += r.name == EventName.PAGE_VIEW.value
         counts[1] += r.name in _DOWNLOADS
 
-    # The first page of each session: where visitors came from.
-    first_view: dict[uuid.UUID, tuple[dt.datetime, str | None]] = {}
+    hours = [0] * 24
+    weekdays = [0] * 7
     for r in views:
-        key = r.session_id or r.visitor_id
-        if key not in first_view or r.occurred_at < first_view[key][0]:
-            first_view[key] = (r.occurred_at, r.referrer)
-    session_devices = {r.session_id or r.visitor_id: r for r in rows}
+        local = r.occurred_at.astimezone(zone)
+        hours[local.hour] += 1
+        weekdays[local.weekday()] += 1
+
+    def attrs(v: _Visit) -> Any:
+        return next((e for e in v.events if e.device), v.first)
 
     names = Counter(r.name for r in rows)
     return Dashboard(
         start=start,
         end=end,
-        visitors=len(visitors),
-        new_visitors=len(visitors - returning),
-        sessions=len(sessions),
+        visitors=totals.visitors,
+        new_visitors=totals.new_visitors,
+        sessions=totals.sessions,
         page_views=len(views),
-        pages_per_session=round(len(views) / len(sessions), 1) if sessions else 0.0,
+        pages_per_session=round(len(views) / totals.sessions, 1) if totals.sessions else 0.0,
         downloads=len(downloads),
         downloaders=len({r.visitor_id for r in downloads}),
         days=tuple(
-            Day(date=d, visitors=len(seen), page_views=c[0], downloads=c[1])
+            Day(
+                date=d,
+                visitors=len(seen),
+                page_views=c[0],
+                downloads=c[1],
+                sessions=c[2],
+                conversions=c[3],
+            )
             for d, (seen, c) in per_day.items()
         ),
         features=tuple(
@@ -325,9 +531,39 @@ def dashboard(db: Session, start: dt.date, end: dt.date, zone: dt.tzinfo) -> Das
             ),
         ),
         top_pages=_top((r.path for r in views), limit=15),
-        referrers=_top((ref for _, ref in first_view.values()), blank="Direct or unknown"),
-        devices=_top(r.device for r in session_devices.values()),
-        browsers=_top(r.browser for r in session_devices.values()),
-        systems=_top(r.os for r in session_devices.values()),
-        regions=_top((r.region for r in session_devices.values()), blank="Unknown"),
+        referrers=_top((v.source for v in visits if v.views), blank=DIRECT),
+        devices=_top(attrs(v).device for v in visits),
+        browsers=_top(attrs(v).browser for v in visits),
+        systems=_top(attrs(v).os for v in visits),
+        regions=_top((attrs(v).region for v in visits), blank="Unknown"),
+        totals=totals,
+        previous=previous,
+        funnel=(
+            Count(label="Visits", value=len(visits)),
+            Count(label="Used a free tool", value=sum(v.has(*_TOOLS) for v in visits)),
+            Count(
+                label="Saw their chart",
+                value=sum(v.has(EventName.CHART_PREVIEW.value) for v in visits),
+            ),
+            Count(label="Downloaded a PDF", value=sum(v.has(*_DOWNLOADS) for v in visits)),
+            Count(
+                label="Ordered a report", value=sum(v.has(EventName.ORDER.value) for v in visits)
+            ),
+        ),
+        hours=tuple(hours),
+        weekdays=tuple(weekdays),
+        entry_pages=_top((v.entry for v in visits if v.views), limit=10),
+        languages=_top((attrs(v).language for v in visits), blank="Unknown"),
+        orders=_orders(db, since, until),
+        options=Options(
+            devices=tuple(c.label for c in _top((attrs(v).device for v in everything), 20)),
+            browsers=tuple(c.label for c in _top((attrs(v).browser for v in everything), 20)),
+            systems=tuple(c.label for c in _top((attrs(v).os for v in everything), 20)),
+            regions=tuple(c.label for c in _top((attrs(v).region for v in everything), 40)),
+            sources=tuple(
+                c.label for c in _top((v.source for v in everything if v.views), 30, DIRECT)
+            ),
+            pages=tuple(c.label for c in _top((e.path for v in everything for e in v.views), 40)),
+        ),
+        filtered=f.active(),
     )

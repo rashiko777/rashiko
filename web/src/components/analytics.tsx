@@ -9,7 +9,7 @@ import { pageView } from "@/lib/analytics";
 export function Analytics() {
   const path = usePathname();
   useEffect(() => {
-    if (path && !path.startsWith("/admin")) pageView(path);
+    if (path && !path.startsWith("/admin") && !path.startsWith("/dashboard")) pageView(path);
   }, [path]);
   return null;
 }

@@ -153,7 +153,7 @@ export function QuickReading() {
       body: JSON.stringify({ rule, text }),
     });
     setSaving(false);
-    if (response.ok) return router.push(`/admin/rule?id=${encodeURIComponent(rule.id)}&saved=rule`);
+    if (response.ok) return router.push(`/dashboard/rule?id=${encodeURIComponent(rule.id)}&saved=rule`);
     const data = (await response.json().catch(() => ({}))) as { error?: { message?: string } };
     setChecked({ key: ruleKey, problems: [data.error?.message ?? "The reading could not be saved."], applies: 0, of: 0 });
   }
@@ -164,12 +164,12 @@ export function QuickReading() {
   return (
     <div className="max-w-3xl space-y-10">
       <div>
-        <Link href="/admin" className="text-slate underline underline-offset-4">All readings</Link>
+        <Link href="/dashboard/rules" className="text-slate underline underline-offset-4">All readings</Link>
         <h2 className="mt-3 font-display text-3xl font-bold">Add a reading</h2>
         <p className="mt-1 text-slate">
           Choose what the reading is about and write what it means. It is saved as a draft; another admin approves it before it
           reaches reports. For yogas and other combinations of several conditions, use the{" "}
-          <Link href="/admin/rule/new" className="underline underline-offset-4">advanced editor</Link>.
+          <Link href="/dashboard/rule/new" className="underline underline-offset-4">advanced editor</Link>.
         </p>
       </div>
 
@@ -206,7 +206,7 @@ export function QuickReading() {
         {draft?.exists && draft.id && (
           <p role="status" className="rounded-sm border border-turmeric/50 bg-turmeric/10 p-3">
             A reading for <strong>{draft.name}</strong> already exists.{" "}
-            <Link href={`/admin/rule?id=${encodeURIComponent(draft.id)}`} className="font-semibold underline underline-offset-4">Open it to edit its text</Link>.
+            <Link href={`/dashboard/rule?id=${encodeURIComponent(draft.id)}`} className="font-semibold underline underline-offset-4">Open it to edit its text</Link>.
           </p>
         )}
         {rule && <p className="text-slate">New reading: <strong className="text-ink">{rule.name}</strong></p>}

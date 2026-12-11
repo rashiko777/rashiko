@@ -90,7 +90,7 @@ export function OrderStatus() {
           order_id: checkout.gateway_order_id,
           name: "Rashiko",
           description: order?.product_name ?? "Report",
-          theme: { color: "#20162e" },
+          theme: { color: "#1f1e23" },
         });
         if (!result) {
           setMessage("Payment was not completed. You can try again whenever you are ready.");

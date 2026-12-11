@@ -8,10 +8,17 @@
 const VISITOR = "rashiko.visitor";
 const SESSION = "rashiko.visit";
 const VISIT_ENDS_AFTER_MS = 30 * 60 * 1000;
+/** Set from the dashboard's settings: this browser (the owner's own) is not counted. */
+export const NOT_COUNTED = "rashiko.not-counted";
 
 function trackingRefused(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return nav.doNotTrack === "1" || nav.globalPrivacyControl === true;
+  if (nav.doNotTrack === "1" || nav.globalPrivacyControl === true) return true;
+  try {
+    return localStorage.getItem(NOT_COUNTED) === "1";
+  } catch {
+    return false;
+  }
 }
 
 function stored(storage: Storage, key: string): string | null {

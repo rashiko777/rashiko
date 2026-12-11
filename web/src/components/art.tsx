@@ -164,7 +164,7 @@ export function Horizon({ className }: { className?: string }) {
         </filter>
       </defs>
       <path d="M-200 160 Q720 40 1640 160Z" fill="url(#limb-air)" />
-      <path d="M-200 168 Q720 72 1640 168Z" fill="#0a0812" />
+      <path d="M-200 168 Q720 72 1640 168Z" fill="#0c0b0d" />
       <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="6" filter="url(#limb-blur)" />
       <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="1.4" />
     </svg>

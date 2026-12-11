@@ -36,8 +36,8 @@ export function MoonGlobe({ sun, moon, tithi, size = 180 }: { sun: number; moon:
             <stop offset="100%" stopColor="#cfa379" />
           </radialGradient>
           <radialGradient id="moon-dark" cx="50%" cy="45%" r="60%">
-            <stop offset="0%" stopColor="#271c36" />
-            <stop offset="100%" stopColor="#100a17" />
+            <stop offset="0%" stopColor="#25242a" />
+            <stop offset="100%" stopColor="#0f0f11" />
           </radialGradient>
           <radialGradient id="moon-glow" cx="50%" cy="50%" r="50%">
             <stop offset="60%" stopColor="#ee9237" stopOpacity={0.18 * lit + 0.04} />

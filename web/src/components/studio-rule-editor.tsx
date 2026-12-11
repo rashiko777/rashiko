@@ -300,14 +300,14 @@ export function RuleEditor({ mode = "edit" }: { mode?: "edit" | "new" }) {
   }, [rule, id, isNew]);
 
   if (!email) return <p className="text-slate">Checking your sign-in</p>;
-  if (error) return <p role="alert">{error} <Link href={isNew ? "/admin" : `/admin/rule?id=${encodeURIComponent(id)}`} className="underline">Back</Link></p>;
+  if (error) return <p role="alert">{error} <Link href={isNew ? "/dashboard/rules" : `/dashboard/rule?id=${encodeURIComponent(id)}`} className="underline">Back</Link></p>;
   if (!rule) return <p className="text-slate">Loading the rule</p>;
 
   const set = (patch: Partial<RuleData>) => setRule({ ...rule, ...patch });
   const chartIds = charts.map((c) => c.chart_id);
   const notes = Object.fromEntries(charts.map((c) => [c.chart_id, c.note ? `${c.chart_id}: ${c.note}` : c.chart_id]));
 
-  const back = isNew ? "/admin" : `/admin/rule?id=${encodeURIComponent(id)}`;
+  const back = isNew ? "/dashboard/rules" : `/dashboard/rule?id=${encodeURIComponent(id)}`;
 
   async function save() {
     setSaving(true);
@@ -323,7 +323,7 @@ export function RuleEditor({ mode = "edit" }: { mode?: "edit" | "new" }) {
           body: JSON.stringify({ rule: tidy(rule!) }),
         });
     setSaving(false);
-    if (response.ok) return router.push(`/admin/rule?id=${encodeURIComponent(rule!.id)}&saved=rule`);
+    if (response.ok) return router.push(`/dashboard/rule?id=${encodeURIComponent(rule!.id)}&saved=rule`);
     const data = (await response.json().catch(() => ({}))) as { error?: { message?: string } };
     setProblems([data.error?.message ?? "The rule could not be saved."]);
   }

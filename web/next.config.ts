@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The admin pages moved under /dashboard; old bookmarks still work (sign-in stays at /admin/sign-in).
+  async redirects() {
+    return [
+      { source: "/admin", destination: "/dashboard/rules", permanent: false },
+      { source: "/admin/analytics", destination: "/dashboard", permanent: false },
+      { source: "/admin/:section(rule|orders|order|releases)/:rest*", destination: "/dashboard/:section/:rest*", permanent: false },
+    ];
+  },
   // The browser talks to /api on this site; we forward it to the API server.
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_ORIGIN}/api/:path*` }];

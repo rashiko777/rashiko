@@ -43,7 +43,7 @@ export function SignDial({ day, system }: { day: Horoscope; system: HoroscopeSys
       <div className="relative mx-auto aspect-square w-full max-w-[36rem]">
         <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" role="group" aria-label={`Today for the twelve ${system === "vedic" ? "Moon" : "Sun"} signs`}>
           <circle cx={C} cy={C} r={R_OUT + 4} fill="none" stroke="#ee9237" strokeOpacity="0.5" />
-          <circle cx={C} cy={C} r={R_IN - 8} fill="#100a17" fillOpacity="0.6" stroke="#ee9237" strokeOpacity="0.3" />
+          <circle cx={C} cy={C} r={R_IN - 8} fill="#0f0f11" fillOpacity="0.6" stroke="#ee9237" strokeOpacity="0.3" />
           {day.signs.map((s, i) => {
             const on = s.slug === slug;
             const general = s.areas[0];

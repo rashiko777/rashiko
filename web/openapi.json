@@ -790,6 +790,14 @@
             "title": "End",
             "type": "string"
           },
+          "entry_pages": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Entry Pages",
+            "type": "array"
+          },
           "features": {
             "items": {
               "$ref": "#/components/schemas/Count"
@@ -797,9 +805,58 @@
             "title": "Features",
             "type": "array"
           },
+          "filtered": {
+            "default": false,
+            "title": "Filtered",
+            "type": "boolean"
+          },
+          "funnel": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Funnel",
+            "type": "array"
+          },
+          "hours": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "languages": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
           "new_visitors": {
             "title": "New Visitors",
             "type": "integer"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Options"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orders": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrdersSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "page_views": {
             "title": "Page Views",
@@ -808,6 +865,16 @@
           "pages_per_session": {
             "title": "Pages Per Session",
             "type": "number"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Totals"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "referrers": {
             "items": {
@@ -846,9 +913,27 @@
             "title": "Top Pages",
             "type": "array"
           },
+          "totals": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Totals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "visitors": {
             "title": "Visitors",
             "type": "integer"
+          },
+          "weekdays": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Weekdays",
+            "type": "array"
           }
         },
         "required": [
@@ -876,6 +961,11 @@
       },
       "Day": {
         "properties": {
+          "conversions": {
+            "default": 0,
+            "title": "Conversions",
+            "type": "integer"
+          },
           "date": {
             "format": "date",
             "title": "Date",
@@ -887,6 +977,11 @@
           },
           "page_views": {
             "title": "Page Views",
+            "type": "integer"
+          },
+          "sessions": {
+            "default": 0,
+            "title": "Sessions",
             "type": "integer"
           },
           "visitors": {
@@ -1312,6 +1407,63 @@
         "title": "NoteIn",
         "type": "object"
       },
+      "Options": {
+        "description": "The values each filter can take in the period (most common first).",
+        "properties": {
+          "browsers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Browsers",
+            "type": "array"
+          },
+          "devices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Devices",
+            "type": "array"
+          },
+          "pages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "regions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Regions",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "systems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Systems",
+            "type": "array"
+          }
+        },
+        "required": [
+          "devices",
+          "browsers",
+          "systems",
+          "regions",
+          "sources",
+          "pages"
+        ],
+        "title": "Options",
+        "type": "object"
+      },
       "OrderDetail": {
         "properties": {
           "can_resend": {
@@ -1629,6 +1781,50 @@
           "created_at"
         ],
         "title": "OrderView",
+        "type": "object"
+      },
+      "OrdersSummary": {
+        "properties": {
+          "by_product": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "By Product",
+            "type": "array"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "paid": {
+            "title": "Paid",
+            "type": "integer"
+          },
+          "refunded": {
+            "title": "Refunded",
+            "type": "integer"
+          },
+          "revenue": {
+            "title": "Revenue",
+            "type": "integer"
+          },
+          "revenue_by_product": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Revenue By Product",
+            "type": "array"
+          }
+        },
+        "required": [
+          "orders",
+          "paid",
+          "revenue",
+          "refunded",
+          "by_product",
+          "revenue_by_product"
+        ],
+        "title": "OrdersSummary",
         "type": "object"
       },
       "Period": {
@@ -2690,6 +2886,55 @@
         "title": "TextIn",
         "type": "object"
       },
+      "Totals": {
+        "description": "The headline numbers, for comparing a period with the one before it.",
+        "properties": {
+          "average_duration": {
+            "title": "Average Duration",
+            "type": "number"
+          },
+          "bounce_rate": {
+            "title": "Bounce Rate",
+            "type": "number"
+          },
+          "conversions": {
+            "title": "Conversions",
+            "type": "integer"
+          },
+          "downloads": {
+            "title": "Downloads",
+            "type": "integer"
+          },
+          "new_visitors": {
+            "title": "New Visitors",
+            "type": "integer"
+          },
+          "page_views": {
+            "title": "Page Views",
+            "type": "integer"
+          },
+          "sessions": {
+            "title": "Sessions",
+            "type": "integer"
+          },
+          "visitors": {
+            "title": "Visitors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "visitors",
+          "new_visitors",
+          "sessions",
+          "page_views",
+          "downloads",
+          "conversions",
+          "bounce_rate",
+          "average_duration"
+        ],
+        "title": "Totals",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -2798,7 +3043,7 @@
   "paths": {
     "/api/admin/analytics": {
       "get": {
-        "description": "The dashboard: the ``days`` days up to ``end`` (default today), India time.",
+        "description": "The dashboard: the ``days`` days up to ``end`` (default today), India time, for the\nvisits matching every filter given, with the period before for comparison.",
         "operationId": "admin_analytics_api_admin_analytics_get",
         "parameters": [
           {
@@ -2828,6 +3073,108 @@
                 }
               ],
               "title": "End"
+            }
+          },
+          {
+            "in": "query",
+            "name": "device",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device"
+            }
+          },
+          {
+            "in": "query",
+            "name": "browser",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Browser"
+            }
+          },
+          {
+            "in": "query",
+            "name": "os",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Os"
+            }
+          },
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 120,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page"
             }
           }
         ],

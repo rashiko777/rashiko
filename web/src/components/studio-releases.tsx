@@ -37,7 +37,7 @@ function Changes({ release }: { release: Release }) {
           {ids.map((id, i) => (
             <span key={id}>
               {i > 0 && ", "}
-              <Link href={`/admin/rule?id=${encodeURIComponent(id)}`} className="underline decoration-rule underline-offset-4">{id}</Link>
+              <Link href={`/dashboard/rule?id=${encodeURIComponent(id)}`} className="underline decoration-rule underline-offset-4">{id}</Link>
             </span>
           ))}
         </li>
@@ -82,9 +82,7 @@ export function Releases() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <Link href="/admin" className="text-slate underline underline-offset-4">All rules</Link>
-        <h2 className="mt-3 font-display text-3xl font-bold">Releases</h2>
-        <p className="mt-1 max-w-2xl text-slate">
+        <p className="max-w-2xl text-slate">
           Each published change creates a release: the complete set of rules and texts. Exactly one is in use;
           every report records which. Switching to an earlier release undoes the changes after it.
         </p>

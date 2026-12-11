@@ -65,7 +65,7 @@ export function GunaWheel({
             }}
             className="cursor-pointer outline-none"
           >
-            <path d={arc(from, to)} fill="none" stroke={on ? "#2d1f3f" : "#20152f"} strokeWidth="48" />
+            <path d={arc(from, to)} fill="none" stroke={on ? "#2b2930" : "#1f1e23"} strokeWidth="48" />
             {k.points > 0 && (
               <path
                 d={arc(from, Math.max(filled, from + 0.5))}

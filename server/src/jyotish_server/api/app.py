@@ -646,11 +646,21 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         db: Db,
         days: Annotated[int, Query(ge=1, le=400)] = 30,
         end: dt.date | None = None,
+        device: Annotated[str | None, Query(max_length=40)] = None,
+        browser: Annotated[str | None, Query(max_length=40)] = None,
+        os: Annotated[str | None, Query(max_length=40)] = None,
+        region: Annotated[str | None, Query(max_length=60)] = None,
+        source: Annotated[str | None, Query(max_length=120)] = None,
+        page: Annotated[str | None, Query(max_length=200)] = None,
     ) -> Dashboard:
-        """The dashboard: the ``days`` days up to ``end`` (default today), India time."""
+        """The dashboard: the ``days`` days up to ``end`` (default today), India time, for the
+        visits matching every filter given, with the period before for comparison."""
         zone = load_zone("Asia/Kolkata")
         last = end or svc.clock().astimezone(zone).date()
-        return analytics.dashboard(db, last - dt.timedelta(days=days - 1), last, zone)
+        filters = analytics.Filters(
+            device=device, browser=browser, os=os, region=region, source=source, page=page
+        )
+        return analytics.dashboard(db, last - dt.timedelta(days=days - 1), last, zone, filters)
 
     @app.post("/api/admin/session")
     def admin_session(svc: Svc, db: Db, body: AdminSessionIn) -> JSONResponse:

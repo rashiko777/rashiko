@@ -41,7 +41,7 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
     <div className="mt-6 grid grid-cols-1 gap-8">
       <div className="grid grid-cols-1 gap-3">
         <DateLine day={day} />
-        <p className="text-[15px] text-slate">{day.sky.join(". ")}.</p>
+        <p className="text-[15px] text-slate">The sky today: {day.sky.join(". ")}.</p>
       </div>
       <MySign day={day} system={system} />
       <SignDial day={day} system={system} />

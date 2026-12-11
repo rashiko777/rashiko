@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { LotusMark } from "@/components/art";
 import { MainNav } from "@/components/main-nav";
+import { ThemeSwitch } from "@/components/theme";
 import { SITE } from "@/lib/site";
 
 export function Logo({ small = false }: { small?: boolean }) {
@@ -18,7 +19,7 @@ export function Logo({ small = false }: { small?: boolean }) {
 
 export function SiteHeader() {
   return (
-    <header className="on-dark sticky top-0 z-40 mb-6 border-b border-gold/25 bg-surface" style={{ viewTransitionName: "site-header" }}>
+    <header className="sticky top-0 z-40 mb-6 border-b border-border bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70" style={{ viewTransitionName: "site-header" }}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
         <Logo />
         <MainNav />
@@ -29,7 +30,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark mt-24 border-t border-gold/30 bg-surface text-ivory/75">
+    <footer className="mt-24 border-t border-border bg-muted/50 text-muted-foreground">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-md space-y-3">
           <Logo small />
@@ -42,6 +43,7 @@ export function SiteFooter() {
             <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-gold">GNU AGPL v3</a>
             ; it uses the Swiss Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
           </p>
+          <ThemeSwitch className="mt-2" />
         </div>
         <nav aria-label="Free tools and reports" className="flex flex-col gap-2.5">
           <p className="mb-1 font-display text-lg text-gold">Free tools and reports</p>

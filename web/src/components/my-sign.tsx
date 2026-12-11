@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { GLYPH, SYSTEM } from "@/components/horoscope";
+import { GLYPH, SANSKRIT, SYSTEM } from "@/components/horoscope";
 import { ToneBar } from "@/components/tone-bar";
 import { signSlug, sunSign, useMyChart, type MyChart } from "@/lib/me";
 import type { Horoscope, HoroscopeSystem } from "@/lib/server-api";
@@ -12,29 +12,58 @@ export function mySlug(me: MyChart, system: HoroscopeSystem): string {
   return signSlug(system === "vedic" ? me.moonSign : sunSign(me));
 }
 
-/** "Today for your sign", first on the page, for a visitor who saved their chart. */
+/** "Dhanu (Sagittarius)": the Vedic name first, as the rashiphal uses it. */
+export function vedicName(sign: string): string {
+  const slug = signSlug(sign);
+  return SANSKRIT[slug] ? `${SANSKRIT[slug]} (${sign})` : sign;
+}
+
+/** One line, in plain words: which of your signs this reading is for, and why there are two. */
+export function WhichSign({ me, system, className = "" }: { me: MyChart; system: HoroscopeSystem; className?: string }) {
+  return (
+    <span className={`block text-[14px] leading-relaxed text-slate ${className}`}>
+      {system === "vedic" ? (
+        <>
+          Read for <strong className="font-semibold text-ink">{vedicName(me.moonSign)}</strong>, your Moon sign: the sign the
+          Moon was in when you were born. Vedic astrology reads your day from it.{" "}
+        </>
+      ) : (
+        <>
+          Read for <strong className="font-semibold text-ink">{sunSign(me)}</strong>, your Sun sign: the sign of your birthday,
+          as in newspaper horoscopes.{" "}
+        </>
+      )}
+      <span className="text-slate/80">
+        {system === "vedic"
+          ? `Your Western Sun sign is ${sunSign(me)}; the two systems count differently, so they usually differ.`
+          : `Your Vedic Moon sign is ${vedicName(me.moonSign)}; the two systems count differently, so they usually differ.`}
+      </span>
+    </span>
+  );
+}
+
+/** "Your day", first on the page, for a visitor who saved their chart. */
 export function MySign({ day, system }: { day: Horoscope; system: HoroscopeSystem }) {
   const me = useMyChart();
   if (!me) return null;
   const sign = day.signs.find((s) => s.slug === mySlug(me, system));
   if (!sign) return null;
-  const name = system === "vedic" ? sign.name : sign.sign;
+  const overall = sign.areas[0]?.text;
   return (
-    <Link
-      href={`${SYSTEM[system].path}/${sign.slug}`}
-      className="plasma-edge group grid items-center gap-5 rounded-2xl bg-paper-deep p-5 sm:grid-cols-[auto_1fr_minmax(12rem,16rem)] sm:p-6"
-    >
+    <div className="plasma-edge grid items-start gap-5 rounded-2xl bg-paper-deep p-5 sm:grid-cols-[auto_1fr_minmax(12rem,16rem)] sm:p-6">
       <span aria-hidden className="zodiac-glyph flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-3xl text-gold">{GLYPH[sign.slug]}︎</span>
-      <span>
-        <span className="block text-[13px] text-gold">
-          {system === "vedic" ? `Your Moon sign, from your chart` : `Your Sun sign, from your birth date`}
-        </span>
-        <span className="block font-display text-[1.7rem] leading-tight font-bold text-ink">{name}: {sign.headline}</span>
-        <span className="mt-1 block text-[14px] text-slate group-hover:text-ink">Read your day in full</span>
-      </span>
-      <span className="grid gap-1.5">
+      <div className="grid gap-2">
+        <span className="text-[13px] font-medium text-turmeric-deep">Your day today</span>
+        <span className="font-display text-[1.7rem] leading-tight font-bold text-ink">{sign.headline}</span>
+        {overall && <p className="max-w-2xl text-[15px] leading-relaxed text-ink/85">{overall}</p>}
+        <WhichSign me={me} system={system} />
+        <Link href={`${SYSTEM[system].path}/${sign.slug}`} className="mt-1 w-fit font-semibold text-turmeric-deep underline-offset-4 hover:underline">
+          Read my day in full
+        </Link>
+      </div>
+      <span className="grid gap-1.5 sm:pt-7">
         {sign.areas.slice(1).map((a) => <ToneBar key={a.key} score={a.score} tone={a.tone} label={a.title} compact />)}
       </span>
-    </Link>
+    </div>
   );
 }

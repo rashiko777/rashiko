@@ -108,7 +108,7 @@ const Dial = memo(function Dial({ highlightSign, moonNak }: { highlightSign: str
       {RASHIS.map(([, english], i) => {
         const lit = highlightSign === english;
         return (
-          <path key={english} d={arc(i * 30, i * 30 + 30, 0, R_RASHI_OUT, R_RASHI_IN)} fill={lit ? "#ee9237" : i % 2 ? "#1c122a" : "#20142f"} fillOpacity={lit ? 0.28 : 1} stroke="#ee9237" strokeOpacity="0.45" strokeWidth="1.2" />
+          <path key={english} d={arc(i * 30, i * 30 + 30, 0, R_RASHI_OUT, R_RASHI_IN)} fill={lit ? "#ee9237" : i % 2 ? "#1b1a1f" : "#1e1e22"} fillOpacity={lit ? 0.28 : 1} stroke="#ee9237" strokeOpacity="0.45" strokeWidth="1.2" />
         );
       })}
       {moonNak !== null && <path d={arc((moonNak * 360) / 27, ((moonNak + 1) * 360) / 27, 0, R_RASHI_IN, R_NAK_IN)} fill="#ee9237" fillOpacity="0.22" />}
@@ -165,9 +165,9 @@ export function SkyInstrument({
     <svg viewBox="0 0 1000 1000" aria-hidden className="absolute inset-0 h-full w-full drop-shadow-[0_30px_60px_rgb(0_0_0/0.55)]">
       <defs>
         <radialGradient id="sky-face" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#231733" />
-          <stop offset="70%" stopColor="#181023" />
-          <stop offset="100%" stopColor="#100a17" />
+          <stop offset="0%" stopColor="#212126" />
+          <stop offset="70%" stopColor="#17161a" />
+          <stop offset="100%" stopColor="#0f0f11" />
         </radialGradient>
         <linearGradient id="horizon-glow" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor="#ee9237" stopOpacity="0" />
@@ -177,7 +177,7 @@ export function SkyInstrument({
 
       {/* face, and the half of the sky below the horizon, a shade darker */}
       <circle cx={C} cy={C} r={R_OUTER} fill="url(#sky-face)" />
-      <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 0 ${C + R_RASHI_IN} ${C}Z`} fill="#0a060f" opacity="0.45" />
+      <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 0 ${C + R_RASHI_IN} ${C}Z`} fill="#09090b" opacity="0.45" />
       <path d={`M${C - R_RASHI_IN} ${C} A${R_RASHI_IN} ${R_RASHI_IN} 0 0 1 ${C + R_RASHI_IN} ${C}Z`} fill="url(#horizon-glow)" />
 
       {/* The dial is drawn once, the right way up for a Lagna at 0 Aries, and turned as a whole:
@@ -243,11 +243,11 @@ export function SkyInstrument({
             >
               <line x1={x} y1={y} x2={tx} y2={ty} stroke="#ee9237" strokeOpacity={active ? 0.9 : 0.35} strokeWidth={active ? 2 : 1} />
               <circle cx={x} cy={y} r="46" fill="transparent" />
-              <circle cx={x} cy={y} r={active ? 30 : 26} fill={active ? "#ee9237" : "#100a17"} stroke="#ee9237" strokeWidth="2" className="transition-[r] duration-200" />
-              <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="24" fill={active ? "#130c1b" : "#ffcc99"}>
+              <circle cx={x} cy={y} r={active ? 30 : 26} fill={active ? "#ee9237" : "#0f0f11"} stroke="#ee9237" strokeWidth="2" className="transition-[r] duration-200" />
+              <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" className="font-deva" fontSize="24" fill={active ? "#121114" : "#ffcc99"}>
                 {GRAHA_SHORT[b.name] ?? b.name.slice(0, 2)}
               </text>
-              {b.retrograde && <circle cx={x + 22} cy={y - 22} r="6" fill="#e8356d" stroke="#100a17" strokeWidth="2" />}
+              {b.retrograde && <circle cx={x + 22} cy={y - 22} r="6" fill="#e8356d" stroke="#0f0f11" strokeWidth="2" />}
             </g>
           );
         })}

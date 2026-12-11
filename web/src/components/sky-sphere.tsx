@@ -36,6 +36,7 @@ export function SkySphere({
   onSelect,
   label,
   className = "",
+  wide = false,
 }: {
   bodies: readonly SkyBody[];
   highlightSign?: string | null;
@@ -43,6 +44,8 @@ export function SkySphere({
   onSelect: (name: string | null) => void;
   label: string;
   className?: string;
+  /** A wide stage with soft edges (the home page's hero), instead of a square. */
+  wide?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<SkyScene | null>(null);
@@ -86,9 +89,11 @@ export function SkySphere({
 
   return (
     <div className={`min-w-0 ${className}`}>
-      <div className="relative aspect-square w-full overflow-hidden">
+      <div className={wide ? "sky-stage relative aspect-[5/4] w-full" : "relative aspect-square w-full overflow-hidden"}>
         {!ready && (
-          <SkyInstrument bodies={bodies} highlightSign={highlightSign} selected={selected} onSelect={onSelect} label={label} />
+          <div className={wide ? "mx-auto aspect-square h-full max-w-full" : undefined}>
+            <SkyInstrument bodies={bodies} highlightSign={highlightSign} selected={selected} onSelect={onSelect} label={label} />
+          </div>
         )}
         <div
           ref={host}
