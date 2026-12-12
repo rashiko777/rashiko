@@ -1,4 +1,4 @@
-"""Everything the Kundli template shows, already formatted. The template only lays it out.
+"""Everything the Kundali template shows, already formatted. The template only lays it out.
 
 Keeping formatting here (not in the template) makes every value testable without rendering a PDF.
 """
@@ -83,6 +83,8 @@ class KundliContext(BaseModel):
     title: str
     name: str
     time_unsure_note: str | None
+    glance: tuple[tuple[str, str, str], ...] = ()
+    """The chart at a glance, for the report's opening page: (label, value, what it means)."""
     birth: tuple[tuple[str, str], ...]
     panchanga: tuple[tuple[str, str], ...]
     charts: tuple[ChartView, ...]
@@ -500,7 +502,52 @@ def build_kundli_context(
         disclaimer=config.disclaimer,
         footer=footer,
     )
+    context = context.model_copy(update={"glance": _glance(facts, context, known=known)})
     return context if known else _without_birth_time(context, facts, config, chart_style)
+
+
+def _glance(
+    facts: ChartFacts, context: KundliContext, *, known: bool
+) -> tuple[tuple[str, str, str], ...]:
+    """The few facts most people look for first, each with a line on what it means."""
+    table = facts.planet_table
+    moon, sun = table.planets[Graha.MOON], table.planets[Graha.SUN]
+
+    def named(r: Rashi) -> str:
+        return f"{r.sanskrit} ({r.english})"
+
+    rows: list[tuple[str, str, str]] = []
+    if known:
+        rows.append(
+            (
+                "Lagna (rising sign)",
+                named(table.lagna.rashi),
+                "How you meet the world; the first house of your chart.",
+            )
+        )
+    rows += [
+        ("Moon sign (rashi)", named(moon.rashi),
+         "Your mind and feelings; the sign your rashiphal is read for."),
+        ("Birth nakshatra", f"{facts.panchanga.nakshatra.english}, pada {moon.pada}",
+         "The Moon's star at birth; it sets your dasha periods."),
+        ("Sun sign (Vedic)", named(sun.rashi), "Your sense of self, purpose and vitality."),
+    ]  # fmt: skip
+    if context.current_dasha:
+        rows.append(
+            (
+                "Running dasha",
+                context.current_dasha,
+                "The planetary period shaping these years; see Your periods in time.",
+            )
+        )
+    if context.manglik:
+        answer, _, why = context.manglik.verdict.partition(":")
+        rows.append(("Manglik", answer.strip(), why.strip() or "The Mangal dosha check."))
+    if context.saturn:
+        rows.append(
+            ("Sade Sati", context.saturn.status, "Saturn's seven and a half years over your Moon.")
+        )
+    return tuple(rows)
 
 
 _NOT_WITHOUT_TIME = ("Lagna", "Vimshottari balance at birth", "Yogini balance at birth")

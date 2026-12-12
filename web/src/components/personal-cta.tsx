@@ -26,7 +26,7 @@ export function PersonalCta({ slug }: { slug?: string }) {
           </p>
         </div>
         <Link href={here ? "/order?product=janma-kundli" : `/rashiphal/${mine}`} className={button}>
-          {here ? "Get my Janma Kundli report" : `Today for ${me.moonSign} Moon`}
+          {here ? "Get my Detailed Horoscope" : `Today for ${me.moonSign} Moon`}
         </Link>
       </div>
     );
@@ -36,12 +36,12 @@ export function PersonalCta({ slug }: { slug?: string }) {
       <div>
         <p className="font-display text-2xl font-bold text-ivory">Not sure of your Moon sign?</p>
         <p className="mt-1 max-w-xl text-ivory/75">
-          A sign horoscope is the same for everyone with that sign. Your free chart shows your own Moon
+          A sign horoscope is the same for everyone with that sign. Your free Janma Kundali shows your own Moon
           sign, nakshatra and the dasha you are in now, in under a minute.
         </p>
       </div>
       <Link href="/preview" className={button}>
-        See my free chart
+        Generate My Free Kundali
       </Link>
     </div>
   );

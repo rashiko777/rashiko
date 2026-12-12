@@ -1,4 +1,4 @@
-"""Kundli Milan report: Ashtakoota matching of two charts (wording in ``milan.yaml``)."""
+"""Kundali Milan report: Ashtakoota matching of two charts (wording in ``milan.yaml``)."""
 
 import datetime as dt
 from functools import cache

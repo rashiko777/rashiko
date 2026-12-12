@@ -115,7 +115,7 @@ class Order(Base):
 
 class OrderSubject(Base):
     """The person the report is about: name, gender, birth details, place — one encrypted blob.
-    For a matching (Kundli Milan) the second person is a second blob with its own context."""
+    For a matching (Kundali Milan) the second person is a second blob with its own context."""
 
     __tablename__ = "order_subject"
 
@@ -242,7 +242,7 @@ class ReportFile(Base):
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     """Of the PDF before encryption (integrity check when it is read back)."""
     rule_set_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    """Interpretation rules used (None for purely factual reports such as the Kundli)."""
+    """Interpretation rules used (None for purely factual reports such as the Kundali)."""
     size: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 

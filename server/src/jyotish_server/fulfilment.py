@@ -67,10 +67,10 @@ RESEND_REPORT = "resend_report"
 CLOSED = frozenset({OrderStatus.REFUNDED, OrderStatus.CANCELLED, OrderStatus.EXPIRED})
 """Orders that get no report (or no further email)."""
 LIFE_REPORTS: dict[str, Callable[[], KundliConfig] | None] = {
-    "janma-kundli": None,  # the service's own Kundli config
+    "janma-kundli": None,  # the service's own Kundali config
     "brihat-kundli": brihat_config,
 }
-"""Reports with readings, and their Kundli pages' config (None: the service's own). The
+"""Reports with readings, and their Kundali pages' config (None: the service's own). The
 product's name is the report's title."""
 """Support sends an existing report again (the order's status does not change)."""
 

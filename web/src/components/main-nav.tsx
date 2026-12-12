@@ -20,20 +20,46 @@ interface Item {
 }
 
 const REPORTS = [
-  { label: "Janma Kundli", href: "/order?product=janma-kundli", note: "About 110 pages: every chart, dashas and readings" },
-  { label: "Brihat Kundli", href: "/order?product=brihat-kundli", note: "Over 200 pages: everything, year by year" },
+  { label: "Detailed Horoscope", href: "/order?product=janma-kundli", note: "About 110 pages: every chart, dashas and readings" },
+  { label: "Brihat Kundali", href: "/order?product=brihat-kundli", note: "Over 200 pages: everything, year by year" },
   { label: "Compare the reports", href: "/#reports", note: "What each one contains" },
 ];
 
 
+const FREE_KUNDALI = [
+  { label: "Janma Kundali", href: "/preview", note: "Your birth chart, signs and current dasha, free" },
+  { label: "Your birth sky", href: "/#birth-sky", note: "The planets the moment you were born, in 3D" },
+];
+
+// Panchang and Compatibility get menus (festivals and muhurat; marriage compatibility) as those
+// pages are built. An Insights menu (dasha, yogas, transits, divisional charts) follows likewise.
+const PANCHANG = [
+  { label: "Today's Panchang", href: "/panchang", note: "Tithi, nakshatra, sunrise and Rahu Kaal" },
+  { label: "Muhurat", href: "/muhurat", note: "Choghadiya, Hora, Abhijit and the times to avoid" },
+  { label: "Festivals", href: "/festivals", note: "This year's festival dates for your city" },
+];
+
+const COMPATIBILITY = [
+  { label: "Kundali Milan", href: "/milan", note: "Guna matching of two charts, out of 36" },
+  { label: "Manglik check", href: "/manglik", note: "Mangal dosha in one chart, with the working" },
+];
+
+const INSIGHTS = [
+  { label: "Dasha periods", href: "/insights/dasha", note: "Which planet's period you are in, and when it changes" },
+  { label: "Yogas and doshas", href: "/insights/yogas", note: "The combinations in your chart, explained" },
+  { label: "Transits", href: "/insights/transits", note: "Where the planets are today, for you" },
+  { label: "Divisional charts", href: "/insights/divisional-charts", note: "D1 to D60, each area of life in its own chart" },
+];
+
 const ITEMS: Item[] = [
-  { label: "Free chart", href: "/preview", current: (p) => p === "/preview" },
+  { label: "Free Kundali", href: "/preview", children: FREE_KUNDALI, current: (p) => p === "/preview" },
   {
     label: "Horoscope", href: "/rashiphal", horoscope: true,
     current: (p) => p.startsWith("/rashiphal") || p.startsWith("/horoscope"),
   },
-  { label: "Panchang", href: "/panchang", current: (p) => p === "/panchang" },
-  { label: "Milan", href: "/milan", current: (p) => p === "/milan" },
+  { label: "Panchang", href: "/panchang", children: PANCHANG, current: (p) => ["/panchang", "/muhurat", "/festivals"].includes(p) },
+  { label: "Compatibility", href: "/milan", children: COMPATIBILITY, current: (p) => p === "/milan" || p === "/manglik" },
+  { label: "Insights", href: "/insights/dasha", children: INSIGHTS, current: (p) => p.startsWith("/insights") },
   { label: "Reports", href: "/#reports", children: REPORTS, current: (p) => p.startsWith("/order") },
 ];
 
@@ -43,7 +69,7 @@ const link = "text-[15px] text-ivory/80 transition-colors hover:text-gold";
 export function MainNav() {
   const path = usePathname();
   const me = useMyChart();
-  const cta = me ? "My chart" : "See my free chart";
+  const cta = me ? "My Kundali" : "Generate Free Kundali";
   // With a saved chart, Horoscope goes straight to the visitor's own rashiphal.
   const items = me
     ? ITEMS.map((item) => (item.horoscope ? { ...item, href: `/rashiphal/${signSlug(me.moonSign)}` } : item))

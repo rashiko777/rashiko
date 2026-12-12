@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, Clock, Code2, Lock } from "lucide-react";
+import { BadgeCheck, BookOpen, CalendarDays, Clock, Code2, FileText, Layers, Lock } from "lucide-react";
 import { Suspense } from "react";
 
 import { BookIcon, Horizon, LayersIcon, ShieldIcon, TargetIcon } from "@/components/art";
@@ -25,8 +25,15 @@ const CHECKS = [
   ["2 minutes", "Dasha start times"],
 ] as const;
 
+const REPORT_POINTS = [
+  [BookOpen, "Detailed birth details and charts", "Your planetary blueprint at a glance"],
+  [Layers, "Divisional charts (D2 to D60)", "Each area of life in its own chart"],
+  [CalendarDays, "Planetary periods and forecasts", "Your dashas to the day, and the years ahead"],
+  [FileText, "Clear interpretations", "What each placement means, in plain language"],
+] as const;
+
 const PROMISES = [
-  [Clock, "Free chart in a minute", "No sign-up, no email"],
+  [Clock, "Free Kundali in a minute", "No sign-up, no email"],
   [BadgeCheck, "Checked, not assumed", "Matches Jagannatha Hora to the arc-second"],
   [Lock, "Private by design", "Birth details encrypted, deleted on request"],
   [Code2, "Open source", "Every calculation can be read and checked"],
@@ -127,18 +134,49 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------------------- reports */}
-      <section id="reports" className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <section id="reports" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
         <SectionTitle
           title="Reports to keep"
-          lead="Every report is calculated the same way as your free chart; each adds more charts and readings, as a PDF you download and print."
+          lead="Complete astrology reports, calculated with precision and written in plain words, as a PDF you download and print."
         />
-        <div className="mt-14">
-          <ReportBook />
+        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="max-w-xl">
+            <h3 className="font-display text-[2.2rem] leading-[1.05] font-bold sm:text-[2.7rem]">Your stars, documented for life.</h3>
+            <p className="mt-4 text-[17px] leading-relaxed text-slate">
+              More than a horoscope. A detailed, structured report that brings together your birth chart, divisional
+              charts, planetary periods and personal readings in one easy-to-read PDF.
+            </p>
+            <ul className="mt-7 grid gap-5">
+              {REPORT_POINTS.map(([Icon, title, text]) => (
+                <li key={title} className="flex items-start gap-4">
+                  <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-primary-text" strokeWidth={1.5} />
+                  <div>
+                    <p className="text-[16px] font-semibold text-foreground">{title}</p>
+                    <p className="text-[14px] leading-snug text-muted-foreground">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ReportBook captions={false} />
         </div>
-        <div className="mt-16">
-          <Suspense fallback={<p className="text-center text-slate">Loading reports</p>}>
-            <ReportTiers />
-          </Suspense>
+
+        <div className="mt-24">
+          <SectionTitle
+            id="choose"
+            title="Choose your astrology experience"
+            lead="From your first birth chart to a deeper understanding of your whole life."
+          />
+          <div className="mt-12">
+            <Suspense fallback={<p className="text-center text-slate">Loading reports</p>}>
+              <ReportTiers />
+            </Suspense>
+          </div>
+          {SITE.free && (
+            <p className="mt-8 text-center text-[13px] text-muted-foreground">
+              Reports are free while Rashiko is in beta.
+            </p>
+          )}
         </div>
       </section>
 
@@ -177,7 +215,7 @@ export default function Home() {
               [<TargetIcon key="t" size={30} />, "Accuracy you can check",
                 "Planet positions from the Swiss Ephemeris, the astronomy professional software uses, and every result compared with Jagannatha Hora."],
               [<LayersIcon key="l" size={30} />, "Detailed analysis",
-                "About 110 pages in the Janma Kundli and over 200 in the Brihat: charts, tables, dashas, yogas and readings on every area of life."],
+                "About 110 pages in the Detailed Horoscope and over 200 in the Brihat: charts, tables, dashas, yogas and readings on every area of life."],
               [<ShieldIcon key="s" size={30} />, "Private and secure",
                 SITE.free
                   ? `Birth details are encrypted before they are stored, no email or payment is asked for while we test, and everything is deleted after ${SITE.freeRetentionDays} days, or at once if you wish.`
@@ -232,7 +270,7 @@ export default function Home() {
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <Button asChild size="lg" className="h-12 rounded-full px-8 text-[16px]">
-              <Link href="/preview">See my free chart</Link>
+              <Link href="/preview">Generate Free Kundali</Link>
             </Button>
             <Link href="#reports" className="text-[16px] text-ivory/85 underline decoration-gold/50 underline-offset-[6px] hover:text-gold">
               Compare the reports

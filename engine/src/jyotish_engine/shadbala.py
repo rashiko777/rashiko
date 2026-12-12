@@ -1,6 +1,6 @@
 """Shadbala: the six sources of a planet's strength (Brihat Parashara Hora Shastra).
 
-STATUS: NOT YET VERIFIED against Jagannatha Hora. Only the Brihat Kundli shows it, and that is
+STATUS: NOT YET VERIFIED against Jagannatha Hora. Only the Brihat Kundali shows it, and that is
 not on sale until each component matches JH's Shadbala table for the reference charts
 (docs/plans/kundli-milan-and-strength.md).
 Every place where texts or programs differ is marked ``CONVENTION`` so that a mismatch found in

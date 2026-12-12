@@ -72,7 +72,7 @@ export default function TermsPage() {
 
       <h2>The service</h2>
       <p>
-        We calculate a Vedic birth chart (Janma Kundli) from the birth details you give and email
+        We calculate a Vedic birth chart (Janma Kundali) from the birth details you give and email
         it to you as a PDF, usually within a few minutes of payment.
       </p>
 

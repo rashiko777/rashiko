@@ -1,5 +1,5 @@
 """The Mangal dosha (Manglik) check: a clear yes or no with the working, near the front of every
-Kundli. It follows the definition of the ``mangal-dosha`` rule (the tests check they agree) and
+Kundali. It follows the definition of the ``mangal-dosha`` rule (the tests check they agree) and
 names the variants other traditions use, so a different answer elsewhere can be understood."""
 
 from pydantic import BaseModel, ConfigDict

@@ -1,7 +1,7 @@
-"""Shadbala pages (Brihat Kundli): the six strengths of each planet in a table, the detailed
+"""Shadbala pages (Brihat Kundali): the six strengths of each planet in a table, the detailed
 sub-components, and a reading of which planets are strong enough to deliver their results.
 
-The engine's Shadbala is not yet verified against Jagannatha Hora; the Brihat Kundli is not on
+The engine's Shadbala is not yet verified against Jagannatha Hora; the Brihat Kundali is not on
 sale until it is (see ``jyotish_engine.shadbala``)."""
 
 from pydantic import BaseModel, ConfigDict

@@ -368,9 +368,9 @@ function Funnel({ steps }: { steps: Count[] }) {
 }
 
 const PRODUCT_NAMES: Record<string, string> = {
-  "janma-kundli": "Janma Kundli",
-  "brihat-kundli": "Brihat Kundli",
-  "kundli-milan": "Kundli Milan",
+  "janma-kundli": "Detailed Horoscope",
+  "brihat-kundli": "Brihat Kundali",
+  "kundli-milan": "Kundali Milan",
   "life-report": "Life report (old)",
 };
 

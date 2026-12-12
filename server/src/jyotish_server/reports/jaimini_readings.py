@@ -1,4 +1,4 @@
-"""Jaimini readings (Brihat Kundli): each chara karaka, the Karakamsha, the Arudha Lagna with the
+"""Jaimini readings (Brihat Kundali): each chara karaka, the Karakamsha, the Arudha Lagna with the
 planets in the 11th and 12th from it, and the Upapada with the 2nd from it (``jaimini.yaml``).
 
 Rules (Jaimini Sutras): planets in the 11th from the Arudha Lagna bring gains and in the 12th

@@ -80,7 +80,18 @@ function houses(bodies: readonly SkyBody[], style: "north" | "south"): House[] {
  * focused to read its sign, lord, meaning and planets. The same houses as the report's chart
  * (whole signs from the Lagna).
  */
-export function BirthChart({ bodies, style }: { bodies: readonly SkyBody[]; style: "north" | "south" }) {
+export function BirthChart({
+  bodies,
+  style,
+  signsOnly = false,
+  name = "Birth chart",
+}: {
+  bodies: readonly SkyBody[];
+  style: "north" | "south";
+  /** A divisional chart: planets by sign only (no degrees, nakshatras or house meanings). */
+  signsOnly?: boolean;
+  name?: string;
+}) {
   const list = houses(bodies, style);
   const [active, setActive] = useState(1);
   const house = list[active - 1];
@@ -89,7 +100,7 @@ export function BirthChart({ bodies, style }: { bodies: readonly SkyBody[]; styl
   return (
     <div className="@container">
     <div className="grid items-start gap-6 @2xl:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)]">
-      <svg viewBox={`-6 -6 ${S + 12} ${S + 12}`} className="chart-reveal w-full" role="group" aria-label={`Birth chart, ${style === "north" ? "North" : "South"} Indian style. Choose a house to read it.`}>
+      <svg viewBox={`-6 -6 ${S + 12} ${S + 12}`} className="chart-reveal w-full" role="group" aria-label={`${name}, ${style === "north" ? "North" : "South"} Indian style. Choose a house to read it.`}>
         <defs>
           <filter id="chart-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="6" result="b" />
@@ -164,22 +175,24 @@ export function BirthChart({ bodies, style }: { bodies: readonly SkyBody[]; styl
       </svg>
 
       <div aria-live="polite" className="rounded-2xl border border-gold/30 bg-surface/[0.04] p-5 text-ivory">
-        <p className="text-[14px] text-gold">House {house.number}{house.number === 1 && lagna ? `, the Lagna at ${dms(lagna.degree)}` : ""}</p>
+        <p className="text-[14px] text-gold">House {house.number}{house.number === 1 && lagna && !signsOnly ? `, the Lagna at ${dms(lagna.degree)}` : house.number === 1 ? ", the Lagna" : ""}</p>
         <p className="mt-1 font-display text-[1.9rem] leading-tight font-bold">
           {RASHIS[house.sign][1]} <span className="font-deva text-[1.4rem] font-normal text-ivory/60">{RASHIS[house.sign][0]}</span>
         </p>
-        <p className="mt-2 text-[15px] text-ivory/80">{HOUSE_MEANING[house.number - 1]}.</p>
+        {!signsOnly && <p className="mt-2 text-[15px] text-ivory/80">{HOUSE_MEANING[house.number - 1]}.</p>}
         <p className="mt-1 text-[14px] text-ivory/55">Lord of the sign: {LORD[house.sign]}</p>
         <ul className="mt-4 space-y-2">
           {house.bodies.length === 0 && <li className="text-[15px] text-ivory/55">No planet here. The house is read through its lord.</li>}
           {house.bodies.map((b) => (
             <li key={b.name} className="flex items-baseline justify-between gap-3 border-t border-gold/15 pt-2 text-[15px]">
               <span className="font-semibold text-gold">{b.name}{b.retrograde ? " (R)" : ""}</span>
-              <span className="text-right text-ivory/80">{dms(b.degree)}, {b.nakshatra} {b.pada}</span>
+              {!signsOnly && <span className="text-right text-ivory/80">{dms(b.degree)}, {b.nakshatra} {b.pada}</span>}
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-[13px] text-ivory/45">Touch or tab through the houses. The full report reads every one.</p>
+        <p className="mt-5 text-[13px] text-ivory/45">
+          {signsOnly ? "Touch or tab through the houses. A divisional chart places each planet by sign only." : "Touch or tab through the houses. The full report reads every one."}
+        </p>
       </div>
     </div>
     </div>

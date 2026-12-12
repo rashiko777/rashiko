@@ -1,3 +1,4 @@
+{% from "_parts.html.j2" import cover, glance, birth_chart, saturn, tables %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +7,12 @@
 <style>{{ css | safe }}</style>
 </head>
 <body>
-{% include "_kundli_body.html.j2" %}
+<div class="footer">{{ c.footer }}</div>
+{{ cover(c, "A Vedic birth chart") }}
+{{ glance(c, None, None) }}
+{{ birth_chart(c) }}
+{{ saturn(c) }}
+{{ tables(c) }}
 {% include "_methodology.html.j2" %}
 </body>
 </html>

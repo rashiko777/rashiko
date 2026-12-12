@@ -39,17 +39,23 @@ export function PreviewForm() {
   /** The details the shown chart was made from (the form may have changed since). */
   const [shown, setShown] = useState<{ birthDate: string; birthTime: string; place: Place; style: "north" | "south" } | null>(null);
 
-  // A chart made on the home page opens here already shown (no second calculation).
+  // A chart made on the home page opens here already shown (no second calculation), with the
+  // same details in the form. Otherwise details remembered on this device fill the form.
+  const [filled, setFilled] = useState(false);
   useEffect(() => {
     const handoff = takePreview();
-    if (!handoff) return;
     void Promise.resolve().then(() => {
-      const { request: r, preview: p } = handoff;
-      setBirthDate(r.birth_date);
-      setBirthTime(r.birth_time);
-      setPlace(r.place);
-      setPreview(p);
-      setShown({ birthDate: r.birth_date, birthTime: r.birth_time, place: r.place, style: "north" });
+      if (handoff) {
+        const { request: r, preview: p } = handoff;
+        const chosen = r.chart_style === "south" ? "south" : "north";
+        setBirthDate(r.birth_date);
+        setBirthTime(r.birth_time);
+        setPlace(r.place);
+        setStyle(chosen);
+        setPreview(p);
+        setShown({ birthDate: r.birth_date, birthTime: r.birth_time, place: r.place, style: chosen });
+      }
+      setFilled(true);
     });
   }, []);
 
@@ -60,6 +66,14 @@ export function PreviewForm() {
     setPlace(me.place);
     setStyle(me.chartStyle);
   }
+
+  useEffect(() => {
+    if (filled && me && !preview && !birthDate && !birthTime && !place) {
+      void Promise.resolve().then(fillSaved);
+    }
+    // fill once, when the page opens with remembered details and an empty form
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filled, me]);
 
   function remember() {
     if (!preview || !shown) return;
@@ -74,6 +88,17 @@ export function PreviewForm() {
       lagna: preview.lagna,
       dasha: preview.dasha,
     });
+  }
+
+  function showAs(next: "north" | "south" | "sky") {
+    if (next === "sky") {
+      setView("sky");
+      return;
+    }
+    setView("chart");
+    setStyle(next);
+    if (shown) setShown({ ...shown, style: next });
+    if (me && remembered && me.chartStyle !== next) saveMyChart({ ...me, chartStyle: next });
   }
 
   const remembered = Boolean(
@@ -101,7 +126,7 @@ export function PreviewForm() {
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement("a");
       a.href = url;
-      a.download = "rashiko-free-chart.pdf";
+      a.download = "rashiko-janma-kundali.pdf";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {
@@ -140,14 +165,10 @@ export function PreviewForm() {
     <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,26rem)_1fr]">
       <form onSubmit={submit} noValidate className="grid gap-6">
         {me && !preview && (
-          <div className="rounded-lg border border-gold-soft bg-surface/70 p-4">
-            <p className="text-[15px] text-ink">
-              Your chart is remembered on this device: {me.moonSign} Moon, born {me.birthDate} in {placeName(me.place)}.
-            </p>
-            <button type="button" onClick={fillSaved} className="mt-2 font-semibold text-turmeric-deep underline underline-offset-4 hover:text-ink">
-              Fill in my details
-            </button>
-          </div>
+          <p className="rounded-lg border border-gold-soft bg-surface/70 p-4 text-[15px] text-ink">
+            Filled in from the birth details remembered on this device ({placeName(me.place)}). Change anything
+            before you generate.
+          </p>
         )}
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
@@ -178,22 +199,11 @@ export function PreviewForm() {
             </div>
           </fieldset>
         )}
-        <fieldset>
-          <legend className="label">Chart style</legend>
-          <div className="flex gap-6">
-            {([["north", "North Indian"], ["south", "South Indian"]] as const).map(([value, label]) => (
-              <label key={value} className="flex items-center gap-2">
-                <input type="radio" name="chart_style" className="accent-ink" checked={style === value} onChange={() => setStyle(value)} />
-                {label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
         {error && <p role="alert" className="text-kumkum">{error}</p>}
         <div>
           <button type="submit" disabled={busy}
             className="rounded-sm bg-gold px-6 py-3 text-lg font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
-            {busy ? "Calculating" : "Show my chart"}
+            {busy ? "Calculating" : "Generate My Janma Kundali"}
           </button>
           <p className="mt-3 text-sm text-slate">Calculated on request and not stored. No name or email needed.</p>
         </div>
@@ -204,29 +214,36 @@ export function PreviewForm() {
           <div className="on-dark night-sky relative overflow-hidden rounded-3xl p-5 text-ivory shadow-[0_40px_90px_-40px_rgb(16_26_48/0.8)] sm:p-8">
             <div className="scanline" aria-hidden />
             <h2 id="preview-heading" className="sr-only">Your chart</h2>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 xl:grid-cols-[1fr_1fr_1fr_1.7fr]">
-              {[
-                ["Lagna (ascendant)", preview.lagna],
-                ["Moon sign (rashi)", preview.moon_sign],
-                ["Birth nakshatra", preview.moon_nakshatra],
-                ["Running now", preview.dasha ? `${preview.dasha.mahadasha} mahadasha, ${preview.dasha.antardasha} antardasha until ${preview.dasha.until}` : "Not available"],
-              ].map(([term, value]) => (
+            <p className="text-[14px] text-gold">{preview.birth}, {preview.place}</p>
+            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6">
+              {([
+                ["Lagna (rising sign)", preview.lagna, null],
+                ["Moon sign (rashi)", preview.moon_sign, null],
+                ["Birth nakshatra", preview.moon_nakshatra, null],
+                preview.dasha
+                  ? ["Current Dasha", `${preview.dasha.mahadasha}–${preview.dasha.antardasha}`,
+                    `${preview.dasha.mahadasha} Mahadasha, ${preview.dasha.antardasha} Antardasha, until ${preview.dasha.until}`]
+                  : ["Current Dasha", "Not available", null],
+              ] as const).map(([term, value, note]) => (
                 <div key={term} className="border-l border-gold/40 pl-4">
                   <dt className="text-[13px] text-ivory/60">{term}</dt>
-                  <dd className="mt-0.5 font-display text-[1.35rem] leading-tight font-bold sm:text-[1.6rem]">{value}</dd>
+                  <dd className="mt-0.5 font-display text-[1.45rem] leading-tight font-bold sm:text-[1.75rem]">{value}</dd>
+                  {note && <dd className="mt-1 text-[13px] leading-snug text-ivory/65">{note}</dd>}
                 </div>
               ))}
             </dl>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-              <div role="tablist" aria-label="How to show the chart" className="inline-flex rounded-full border border-gold/30 bg-surface/50 p-1">
-                {([["chart", shown?.style === "south" ? "South Indian chart" : "North Indian chart"], ["sky", "As the sky"]] as const).map(([v, label]) => (
-                  <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}
-                    className={`rounded-full px-4 py-1.5 text-[14px] font-semibold transition ${view === v ? "bg-gold text-ink" : "text-ivory/75 hover:text-ivory"}`}>
-                    {label}
-                  </button>
-                ))}
+              <div role="tablist" aria-label="How to show the chart" className="inline-flex flex-wrap rounded-full border border-gold/30 bg-surface/50 p-1">
+                {([["north", "North Indian"], ["south", "South Indian"], ["sky", "As the sky"]] as const).map(([v, label]) => {
+                  const on = v === "sky" ? view === "sky" : view === "chart" && (shown?.style ?? "north") === v;
+                  return (
+                    <button key={v} type="button" role="tab" aria-selected={on} onClick={() => showAs(v)}
+                      className={`rounded-full px-4 py-1.5 text-[14px] font-semibold transition ${on ? "bg-gold text-ink" : "text-ivory/75 hover:text-ivory"}`}>
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
-              <p className="text-[14px] text-ivory/60">For {preview.place}.</p>
             </div>
             <div className="mt-6">
               {view === "chart" ? (
@@ -261,19 +278,19 @@ export function PreviewForm() {
                     panchang for your city and fills in the report form for you. It stays in this browser only.
                   </p>
                   <button type="button" onClick={remember} className="mt-3 rounded-sm bg-gold px-4 py-2 font-semibold text-void hover:bg-[#f7ab60]">
-                    Remember on this device
+                    Remember my birth details on this device
                   </button>
                 </>
               )}
             </div>
             <div className="rounded-2xl border-l-[3px] border-turmeric bg-surface/60 p-5">
               <p className="leading-relaxed">
-                The Janma Kundli report adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
+                The Detailed Horoscope adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
                 nakshatra and dignity, readings on every area of life, all dasha periods with dates and
                 Ashtakavarga, as a printable PDF of about 110 pages.
               </p>
               <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-sm bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
-                {SITE.free ? "Get the Janma Kundli report, free" : "Get the Janma Kundli report"}
+                {SITE.free ? "Get the Detailed Horoscope, free" : "Get the Detailed Horoscope"}
               </Link>
             </div>
           </div>

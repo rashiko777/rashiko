@@ -10,10 +10,10 @@ prefer_country: IN # place search ranks this country first among equal matches
 # prime meridian of Indian astronomy.
 sky_place: {label: Ujjain, latitude: 23.18239, longitude: 75.77643, timezone: Asia/Kolkata}
 products:
-  # Three tiers: the free preview on the site, the Janma Kundli and the Brihat Kundli (plus Kundli
-  # Milan for two people). Prices decided 2026-12-07.
+  # Three tiers: the free Janma Kundali on the site, the Detailed Horoscope and the Brihat Kundali
+  # (plus Kundali Milan for two people). Prices decided 2026-12-07.
   - id: janma-kundli
-    name: Janma Kundli
+    name: Detailed Horoscope
     description: >-
       Your birth chart read in full: your Lagna, Moon sign and nakshatra, every planet and every
       house, yogas and doshas, Manglik and Sade Sati, numerology, and every dasha period of your
@@ -22,15 +22,15 @@ products:
     report: janma-kundli
     available: true
     highlights:
-      - Your Lagna, Moon sign and nakshatra in depth
+      - Your Rashi (D1) chart and every divisional chart
+      - Your Lagna, Moon sign and nakshatra, read in depth
       - Every planet and every house, read
       - Yogas, doshas, Manglik and Sade Sati, explained calmly
-      - Every dasha period of your life, and the year ahead
-      - All the charts and tables, checked against Jagannatha Hora
+      - Every Mahadasha and Antardasha of your life, with dates
   - id: brihat-kundli
-    name: Brihat Kundli
+    name: Brihat Kundali
     description: >-
-      The complete report: everything in the Janma Kundli plus all sixteen divisional charts read,
+      The complete report: everything in the Detailed Horoscope plus all sixteen divisional charts read,
       Jaimini, Yogini dasha, your next ten years year by year, the next twelve months month by
       month, and Varshaphal (annual charts) for five years.
     amount: 99900
@@ -41,14 +41,14 @@ products:
       Beta: the annual charts (Varshaphal) and planetary strength (Shadbala) pages are still being
       checked against reference software.
     highlights:
-      - Everything in the Janma Kundli
-      - All sixteen divisional charts, drawn and read
+      - Everything in the Detailed Horoscope
+      - All divisional charts (D2 to D60), drawn and read
       - Your next ten years, year by year
       - The next twelve months, month by month
-      - Varshaphal for five years, Jaimini and Yogini dasha
+      - Varshaphal, Jaimini and Yogini dasha
     coming_note: Coming soon.
   - id: kundli-milan
-    name: Kundli Milan
+    name: Kundali Milan
     description: >-
       Marriage matching of two birth charts: all eight kootas (36 gunas) with the working, Nadi,
       Bhakoot and Mangal dosha with their classical exceptions, and both Rasi and Navamsa charts.
@@ -58,7 +58,7 @@ products:
     available: false # on sale after the koota tables are verified (docs/plans/kundli-milan-and-strength.md)
     highlights:
       - Both charts, side by side
-      - All eight kootas with the working, out of 36
-      - Nadi, Bhakoot and Mangal dosha, with classical exceptions
+      - All eight kootas with the working, out of 36 gunas
+      - Nadi, Bhakoot and Manglik, with classical exceptions
       - Explained plainly, without alarm
     coming_note: Coming soon.

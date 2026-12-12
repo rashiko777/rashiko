@@ -1,28 +1,49 @@
 {% from "_macros.html.j2" import table %}
+{% from "_parts.html.j2" import cover, opener, glance, birth_chart, saturn, tables %}
+{%- set c = l.kundli -%}
+{%- set ABOUT = {
+  "You": "Your Lagna, your Moon and your nakshatra: the core of who you are.",
+  "Your planets": "Each of the nine planets, where it stands in your chart and what it brings.",
+  "Your houses": "The twelve houses, the areas of life, each read through its sign, lord and planets.",
+  "Your life, area by area": "Work, money, relationships, health and more, gathered from the whole chart.",
+  "Your divisional charts": "The finer charts made by dividing each sign, each read for its own area of life.",
+  "Numerology": "The numbers of your birth date and your name.",
+  "More about your life": "Further combinations in your chart, grouped by the part of life they touch.",
+  "Your periods in time": "The dasha periods of your life, Sade Sati, and the years ahead.",
+  "Month by month": "The months ahead, read from the transits and your running periods.",
+  "Your annual charts": "Varshaphal: a chart for each birthday year, read for that year.",
+  "For your astrologer": "Every table the readings are built on: planets, houses, divisional charts, dashas and more.",
+} -%}
+{%- set parts = [] -%}
+{%- for ch in l.chapters if ch.group not in parts %}{% do parts.append(ch.group) %}{% endfor -%}
+{%- if l.sections %}{% do parts.append("More about your life") %}{% endif -%}
+{%- do parts.append("Your periods in time") -%}
+{%- if c.months %}{% do parts.append("Month by month") %}{% endif -%}
+{%- if c.varshaphal %}{% do parts.append("Your annual charts") %}{% endif -%}
+{%- do parts.append("For your astrologer") -%}
+{%- set contents = [] -%}
+{%- for p in parts %}{% do contents.append((p | slug, p, ABOUT.get(p, ""))) %}{% endfor -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>{{ l.title }} — {{ l.kundli.name }}</title>
+<title>{{ l.title }} — {{ c.name }}</title>
 <style>{{ css | safe }}</style>
 </head>
 <body>
-{% with c = l.kundli %}{% include "_kundli_body.html.j2" %}{% endwith %}
-
-<div class="section">
-<h2>Your chart, interpreted</h2>
-<p class="lead">{{ l.introduction }}</p>
-{% if l.young_note %}<p class="note">{{ l.young_note }}</p>{% endif %}
-</div>
+<div class="footer">{{ c.footer }}</div>
+{{ cover(c, "A Vedic birth chart reading") }}
+{{ glance(c, l.introduction, contents, l.young_note) }}
+{{ birth_chart(c) }}
 
 {% for ch in l.chapters %}
 {% if loop.first or ch.group != l.chapters[loop.index0 - 1].group %}
-<div class="part"><h1 class="part-title">{{ ch.group }}</h1></div>
+{{ opener(ch.group | slug, parts.index(ch.group) + 1, ch.group, ABOUT.get(ch.group, "")) }}
 {% endif %}
 <div class="chapter">
   <h2>{{ ch.title }}</h2>
   <p class="intro">{{ ch.intro }}</p>
-  {% if ch.svgs %}<div class="chart"><div class="drawings">{% for svg in ch.svgs %}{{ svg | safe }}{% endfor %}</div></div>{% endif %}
+  {% if ch.svgs %}<div class="chart"><div class="drawings">{% for svg in ch.svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endif %}
   {% if ch.note %}<p class="note">{{ ch.note }}</p>{% endif %}
   {% if ch.facts %}<table class="facts chapter-facts">{% for k, v in ch.facts %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>{% endif %}
   {% for p in ch.passages %}
@@ -35,7 +56,7 @@
 </div>
 {% endfor %}
 
-{% if l.sections %}<div class="part"><h1 class="part-title">More about your life</h1></div>{% endif %}
+{% if l.sections %}{{ opener("more-about-your-life", parts.index("More about your life") + 1, "More about your life", ABOUT["More about your life"]) }}{% endif %}
 {% for s in l.sections %}
 <div class="life-section">
   <h2>{{ s.title }}</h2>
@@ -50,8 +71,9 @@
 </div>
 {% endfor %}
 
+{{ opener("your-periods-in-time", parts.index("Your periods in time") + 1, "Your periods in time", ABOUT["Your periods in time"]) }}
 {% if l.kundli.dasha_readings %}
-<div class="section periods">
+<div class="periods">
 <h2>Your dasha periods</h2>
 <p class="intro">Each period brings forward the matters of the houses its planet occupies and rules in your chart, coloured by the planet's nature. Dates are for the Vimshottari dasha shown earlier.</p>
 {% for p in l.kundli.dasha_readings %}
@@ -72,41 +94,8 @@
 </div>
 {% endif %}
 
-{% with j = l.kundli.jaimini_readings %}{% if j %}
-<div class="section periods">
-<h2>Jaimini: karakas, Karakamsha and Arudhas</h2>
-<p class="intro">{{ j.intro }}</p>
-{% for heading, paras in j.readings %}<div class="passage"><h3>{{ heading }}</h3>{% for para in paras %}<p>{{ para }}</p>{% endfor %}</div>{% endfor %}
-</div>
-{% endif %}{% endwith %}
-
-{% with s = l.kundli.shadbala %}{% if s %}
-<div class="section periods">
-<h2>Planetary strength (Shadbala)</h2>
-<p class="intro">{{ s.intro }}</p>
-{{ table(s.summary, "compact") }}
-{{ table(s.details, "compact") }}
-{% for heading, text in s.readings %}<div class="passage"><h3>{{ heading }}</h3><p>{{ text }}</p></div>{% endfor %}
-</div>
-{% endif %}{% endwith %}
-
-{% with a = l.kundli.ashtakavarga_readings %}{% if a %}
-<div class="section periods">
-<h2>Your Ashtakavarga, read</h2>
-<p class="intro">{{ a.intro }}</p>
-{% for para in a.houses %}<p>{{ para }}</p>{% endfor %}
-{% for p in a.planets %}
-<div class="yogini-period">
-  <h3>{{ p.heading }}</h3>
-  {% for para in p.paragraphs %}<p>{{ para }}</p>{% endfor %}
-  {{ table(p.prastara, "compact prastara") }}
-</div>
-{% endfor %}
-</div>
-{% endif %}{% endwith %}
-
 {% if l.kundli.pratyantar_readings %}
-<div class="section periods">
+<div class="section flow periods">
 <h2>The running main period, week by week</h2>
 <p class="intro">Each sub-period divides again into nine pratyantar dashas of a few weeks to a few months. Each is read from where its planet stands in your chart and from how it gets on with the sub-period's planet.</p>
 {% for g in l.kundli.pratyantar_readings %}
@@ -124,7 +113,7 @@
 {% endif %}
 
 {% with y = l.kundli.year_ahead %}{% if y %}
-<div class="section periods">
+<div class="section flow periods">
 <h2>The year ahead</h2>
 <p class="dates">{{ y.span }}</p>
 <p class="intro">{{ y.intro }}</p>
@@ -147,8 +136,9 @@
 </div>
 {% endif %}{% endwith %}
 
+{{ saturn(c) }}
 {% with t = l.kundli.timeline %}{% if t %}
-<div class="section periods timeline">
+<div class="section flow periods timeline">
 <h2>Your timeline, year by year</h2>
 <p class="intro">{{ t.intro }}</p>
 {{ table(t.overview, "compact") }}
@@ -173,7 +163,7 @@
 {% endif %}{% endwith %}
 
 {% with y = l.kundli.yogini_readings %}{% if y %}
-<div class="section periods">
+<div class="section flow periods">
 <h2>The Yogini dasha, period by period</h2>
 <p class="intro">{{ y.intro }}</p>
 {% for p in y.periods %}
@@ -186,13 +176,13 @@
 {% endif %}{% endwith %}
 
 {% with m = l.kundli.months %}{% if m %}
-<div class="part"><h1 class="part-title">Month by month</h1></div>
-<div class="chapter">
+{{ opener("month-by-month", parts.index("Month by month") + 1, "Month by month", ABOUT["Month by month"]) }}
+<div class="chapter first">
 <h2>How the months are read</h2>
 <p class="intro">{{ m.intro }}</p>
 </div>
 {% for month in m.months %}
-<div class="chapter month">
+<div class="month">
   <h2>{{ month.title }}</h2>
   <p class="verdict">{{ month.tone }}</p>
   <p class="running-now">{{ month.running }}</p>
@@ -204,17 +194,17 @@
 {% endif %}{% endwith %}
 
 {% with v = l.kundli.varshaphal %}{% if v %}
-<div class="part"><h1 class="part-title">Varshaphal: your annual charts</h1></div>
-<div class="chapter">
+{{ opener("your-annual-charts", parts.index("Your annual charts") + 1, "Your annual charts", ABOUT["Your annual charts"]) }}
+<div class="chapter first">
 <h2>How the annual charts work</h2>
 <p class="intro">{{ v.intro }}</p>
 <p class="intro">{{ v.officials_note }}</p>
 </div>
 {% for y in v.years %}
-<div class="chapter varsha">
+<div class="varsha">
   <h2>{{ y.title }}</h2>
   <p class="dates">{{ y.dates }}</p>
-  <div class="chart"><div class="drawings">{% for svg in y.chart.svgs %}{{ svg | safe }}{% endfor %}</div></div>
+  <div class="chart"><div class="drawings">{% for svg in y.chart.svgs %}{{ svg | themed }}{% endfor %}</div></div>
   <table class="facts chapter-facts">{% for k, val in y.facts %}<tr><th>{{ k }}</th><td>{{ val }}</td></tr>{% endfor %}</table>
   {% for r in y.readings %}<div class="passage"><h3>{{ r.heading }}</h3><p>{{ r.text }}</p></div>{% endfor %}
   <h3 class="sub">The planets in the annual chart</h3>
@@ -227,10 +217,45 @@
 {% endfor %}
 {% endif %}{% endwith %}
 
+{{ opener("for-your-astrologer", parts.index("For your astrologer") + 1, "For your astrologer", ABOUT["For your astrologer"]) }}
+{{ tables(c) }}
+{% with j = l.kundli.jaimini_readings %}{% if j %}
+<div class="section flow periods">
+<h2>Jaimini: karakas, Karakamsha and Arudhas</h2>
+<p class="intro">{{ j.intro }}</p>
+{% for heading, paras in j.readings %}<div class="passage"><h3>{{ heading }}</h3>{% for para in paras %}<p>{{ para }}</p>{% endfor %}</div>{% endfor %}
+</div>
+{% endif %}{% endwith %}
+
+{% with s = l.kundli.shadbala %}{% if s %}
+<div class="section flow periods">
+<h2>Planetary strength (Shadbala)</h2>
+<p class="intro">{{ s.intro }}</p>
+{{ table(s.summary, "compact") }}
+{{ table(s.details, "compact") }}
+{% for heading, text in s.readings %}<div class="passage"><h3>{{ heading }}</h3><p>{{ text }}</p></div>{% endfor %}
+</div>
+{% endif %}{% endwith %}
+
+{% with a = l.kundli.ashtakavarga_readings %}{% if a %}
+<div class="section flow periods">
+<h2>Your Ashtakavarga, read</h2>
+<p class="intro">{{ a.intro }}</p>
+{% for para in a.houses %}<p>{{ para }}</p>{% endfor %}
+{% for p in a.planets %}
+<div class="yogini-period">
+  <h3>{{ p.heading }}</h3>
+  {% for para in p.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  {{ table(p.prastara, "compact prastara") }}
+</div>
+{% endfor %}
+</div>
+{% endif %}{% endwith %}
+
 <div class="section">
 {{ table(l.appendix, "appendix") }}
 </div>
 
-{% with c = l.kundli %}{% include "_methodology.html.j2" %}{% endwith %}
+{% include "_methodology.html.j2" %}
 </body>
 </html>

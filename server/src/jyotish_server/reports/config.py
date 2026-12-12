@@ -35,7 +35,7 @@ class KundliConfig(BaseModel):
     """Drawn smaller, several to a row."""
     key_vargas: tuple[int, ...]
     antardasha_tables: int = Field(ge=0, le=9)
-    # Brihat (complete) Kundli sections; the Janma Kundli leaves them off.
+    # Brihat (complete) Kundali sections; the Detailed Horoscope leaves them off.
     avakhada: bool = False
     """The traditional birth summary (avakhada chakra)."""
     friendships: bool = False
@@ -108,6 +108,6 @@ def kundli_config() -> KundliConfig:
 
 @cache
 def brihat_config() -> KundliConfig:
-    """The Brihat (complete) Kundli: every calculation page (``brihat_kundli.yaml``)."""
+    """The Brihat (complete) Kundali: every calculation page (``brihat_kundli.yaml``)."""
     data = yaml.safe_load((_HERE / "brihat_kundli.yaml").read_text(encoding="utf-8"))
     return KundliConfig.model_validate(data)

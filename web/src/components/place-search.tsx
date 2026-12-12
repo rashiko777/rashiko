@@ -20,6 +20,13 @@ export function PlaceSearch({ id = "place", value, onChange, invalid, describedB
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [failed, setFailed] = useState(false);
+  // A place set from outside (a chart handed over from the home page, remembered details) shows
+  // in the box too, not only in the chart.
+  const [shownId, setShownId] = useState(value?.geonames_id);
+  if (value?.geonames_id !== shownId) {
+    setShownId(value?.geonames_id);
+    if (value) setQuery(value.label);
+  }
 
   useEffect(() => {
     const q = query.trim();

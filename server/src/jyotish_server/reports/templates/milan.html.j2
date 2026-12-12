@@ -41,7 +41,7 @@
 {% for chart in p.charts %}
 <div class="vchart">
   <h3>{{ chart.title }}</h3>
-  <div class="drawings">{% for svg in chart.svgs %}{{ svg | safe }}{% endfor %}</div>
+  <div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div>
 </div>
 {% endfor %}
 </div>

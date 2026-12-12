@@ -39,6 +39,7 @@ class EventName(StrEnum):
     CHART_PREVIEW = "chart_preview"
     PREVIEW_PDF = "preview_pdf"
     MILAN = "milan"
+    INSIGHT = "insight"
     PANCHANG = "panchang"
     ORDER = "order"
     REPORT_DOWNLOAD = "report_download"
@@ -50,7 +51,8 @@ BROWSER_EVENTS: Final = frozenset({EventName.PAGE_VIEW})
 FEATURES: Final[dict[EventName, str]] = {
     EventName.CHART_PREVIEW: "Free chart (on screen)",
     EventName.PREVIEW_PDF: "Free chart (PDF download)",
-    EventName.MILAN: "Kundli milan",
+    EventName.MILAN: "Kundali milan",
+    EventName.INSIGHT: "Insights (dasha, yogas, transits, charts)",
     EventName.PANCHANG: "Panchang for a city",
     EventName.ORDER: "Report ordered",
     EventName.REPORT_DOWNLOAD: "Report downloaded",
@@ -314,7 +316,12 @@ class Dashboard(BaseModel):
 
 _DOWNLOADS: Final = (EventName.REPORT_DOWNLOAD.value, EventName.PREVIEW_PDF.value)
 _CONVERSIONS: Final = (EventName.ORDER.value, *_DOWNLOADS)
-_TOOLS: Final = (EventName.CHART_PREVIEW.value, EventName.MILAN.value, EventName.PANCHANG.value)
+_TOOLS: Final = (
+    EventName.CHART_PREVIEW.value,
+    EventName.MILAN.value,
+    EventName.PANCHANG.value,
+    EventName.INSIGHT.value,
+)
 DIRECT: Final = "Direct or unknown"
 
 

@@ -158,7 +158,16 @@ interface Graha {
 
 export async function createSkyScene(
   host: HTMLElement,
-  { onPick, fonts }: { onPick: (name: string | null, how: "hover" | "tap") => void; fonts: { deva: string; sans: string } },
+  {
+    onPick,
+    fonts,
+    zoom = 1,
+  }: {
+    onPick: (name: string | null, how: "hover" | "tap") => void;
+    fonts: { deva: string; sans: string };
+    /** How close the camera comes on a wide stage (1: the band with its labels just fits). */
+    zoom?: number;
+  },
 ): Promise<SkyScene> {
   // Devanagari labels are drawn into textures, so the font must be there first.
   await Promise.all([
@@ -529,7 +538,7 @@ export async function createSkyScene(
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the whole band, with its labels, in view: it needs a box about 1.2 times as wide as tall
-    camera.zoom = Math.min(1, w / h / 1.2);
+    camera.zoom = Math.min(zoom, (w / h / 1.2) * zoom);
     camera.updateProjectionMatrix();
     wake();
   };

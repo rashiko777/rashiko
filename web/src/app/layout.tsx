@@ -23,9 +23,9 @@ const tiro = Tiro_Devanagari_Hindi({ variable: "--font-tiro", weight: ["400"], s
 const cinzel = Cinzel({ variable: "--font-cinzel", weight: ["600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Rashiko: your Janma Kundli, calculated precisely", template: "%s | Rashiko" },
+  title: { default: "Rashiko: your Janma Kundali, calculated precisely", template: "%s | Rashiko" },
   description:
-    "Your Vedic birth chart (Janma Kundli) as a clear PDF: charts, planets, houses, dashas and " +
+    "Your Vedic birth chart (Janma Kundali) as a clear PDF: charts, planets, houses, dashas and " +
     "ashtakavarga, calculated with professional-grade astronomy.",
 };
 

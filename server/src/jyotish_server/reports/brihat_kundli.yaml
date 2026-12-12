@@ -1,7 +1,7 @@
-# Brihat Kundli (the big tier): every calculation page, all the readings, and the timeline.
+# Brihat Kundali (the big tier): every calculation page, all the readings, and the timeline.
 # Content, not code: change here.
 id: brihat-kundli
-title: Brihat Kundli
+title: Brihat Kundali
 charts:
   - {division: 1, title: "Rasi (D1)", degrees: true}
   - {division: 9, title: "Navamsa (D9)"}

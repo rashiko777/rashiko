@@ -217,7 +217,7 @@ export function OrderPage() {
         <h3 className="text-lg font-semibold">Report and emails</h3>
         {order.report ? (
           <Facts rows={[["Made", when(String(order.report.created_at))], ["Size", `${Math.round(Number(order.report.size) / 1024)} KB`],
-            ["Rules", String(order.report.rule_set_version ?? "none (Kundli)")]]} />
+            ["Rules", String(order.report.rule_set_version ?? "none (Kundali)")]]} />
         ) : <p className="text-slate">No report yet.</p>}
         {order.deliveries.map((d, i) => (
           <p key={i} className={d.status === "sent" ? "" : "text-kumkum"}>

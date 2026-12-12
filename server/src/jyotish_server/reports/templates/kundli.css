@@ -1,59 +1,153 @@
+/* Rashiko reports: warm ivory reading pages, dark cover and part pages, the website's fonts
+   (Cormorant Garamond for headings, Hind for text; embedded by render.py). */
+
 @page {
   size: A4;
-  margin: 18mm 15mm 20mm 15mm;
+  margin: 18mm 17mm 20mm 17mm;
+  background: #fffaf2;
   @bottom-left { content: element(footer); width: 75%; }
   @bottom-right {
-    content: "Page " counter(page) " of " counter(pages);
-    width: 25%; text-align: right; font-size: 8pt; color: #666;
+    content: counter(page) " / " counter(pages);
+    width: 25%; text-align: right; font-family: "Hind", sans-serif; font-size: 7.5pt; color: #8a7c6a;
   }
 }
-html { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; color: #111; }
-h1 { font-size: 22pt; margin: 0 0 2mm; color: #8a1c1c; }
-h2 { font-size: 13pt; margin: 6mm 0 2mm; border-bottom: 0.6pt solid #8a1c1c; padding-bottom: 1mm; }
-.subtitle { font-size: 12pt; margin: 0 0 6mm; }
-.note { border-left: 2pt solid #c98a00; background: #fff8e6; padding: 2mm 3mm; margin: 3mm 0; }
-.footer { position: running(footer); font-size: 8pt; color: #666; }
-table { border-collapse: collapse; width: 100%; margin-bottom: 3mm; page-break-inside: auto; }
-th, td { border: 0.4pt solid #bbb; padding: 1.2mm 1.6mm; text-align: left; vertical-align: top; }
-th { background: #f3ece4; font-weight: bold; }
+@page dark {
+  margin: 0;
+  background: #07050c;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html { font-family: "Hind", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #241b14; }
+h1, h2, h3, h4 { font-family: "Cormorant Garamond", serif; font-weight: 700; color: #1d1510; line-height: 1.15; }
+h1 { font-size: 30pt; margin: 0 0 2mm; }
+h2 { font-size: 19pt; margin: 9mm 0 3mm; page-break-after: avoid; }
+h2::after { content: ""; display: block; width: 14mm; height: 0.9pt; background: #e07a1f; margin-top: 2mm; }
+h3 { font-size: 13.5pt; margin: 4mm 0 1.5mm; page-break-after: avoid; }
+h4 { font-size: 12pt; page-break-after: avoid; }
+p { margin: 0 0 2mm; orphans: 3; widows: 3; }
+strong { font-weight: 600; }
+.subtitle { font-size: 13pt; color: #5f5548; margin: 0 0 6mm; }
+.note { border-left: 2pt solid #e07a1f; background: #fbefdc; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 0 2mm 2mm 0; }
+.footer { position: running(footer); font-size: 7.5pt; color: #8a7c6a; }
+.lead { font-size: 11.5pt; line-height: 1.65; max-width: 160mm; }
+.intro { color: #5f5548; }
+.small-note { font-size: 8pt; color: #6f6456; line-height: 1.45; max-width: 170mm; }
+.disclaimer { font-size: 8pt; color: #6f6456; margin-top: 4mm; }
+.badge { font-family: "Hind", sans-serif; font-size: 7.5pt; font-weight: 600; color: #b8430f; background: #fde6cc;
+         border-radius: 6pt; padding: 0.3mm 2mm; vertical-align: 2pt; }
+.verdict, .manglik .verdict { font-size: 12pt; font-weight: 600; margin: 1mm 0 2mm; }
+
+/* Tables: light rules, no boxes. */
+table { border-collapse: collapse; width: 100%; margin-bottom: 4mm; page-break-inside: auto; font-size: 9pt; }
+th, td { border: none; border-bottom: 0.4pt solid #ead9c2; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+thead th { font-weight: 600; color: #6f6456; border-bottom: 0.8pt solid #d9bf9c; font-size: 8.5pt; }
+tbody th { font-weight: 600; }
 tr { page-break-inside: avoid; }
-tr.highlight td { background: #fdeccf; font-weight: bold; }
-table.facts th { width: 32%; }
-table.compact { page-break-inside: avoid; }
+tr.highlight td { background: #fde6cc; font-weight: 600; }
+.tbl h3 { font-size: 12pt; }
+table.facts th { width: 34%; color: #5f5548; font-weight: 500; }
+table.compact { page-break-inside: auto; }
+.tbl > h3 { page-break-after: avoid; }
 table.compact td, table.compact th { text-align: center; padding: 1mm; }
 table.compact td:first-child, table.compact th:first-child { text-align: left; }
-.chart { page-break-inside: avoid; margin-bottom: 3mm; }
-.chart h3 { font-size: 11pt; margin: 2mm 0; }
-.chart .drawings { display: flex; gap: 8mm; }
-.chart svg { width: 74mm; height: 74mm; }
 table.planets td:nth-child(3), table.bhavas td { white-space: nowrap; }
-.two-col { display: flex; gap: 6mm; }
+table.appendix td { font-size: 8pt; }
+.two-col { display: flex; gap: 8mm; }
 .two-col > div { flex: 1; }
 .section { page-break-before: always; }
-.disclaimer { font-size: 8pt; color: #555; margin-top: 8mm; }
-/* Life Report */
-.lead { font-size: 11pt; line-height: 1.55; max-width: 160mm; }
-.life-section { margin-top: 6mm; }
-.life-section .intro { color: #555; font-style: italic; margin-bottom: 3mm; }
+.section.flow { page-break-before: auto; }
+
+/* Chart drawings */
+.chart { page-break-inside: avoid; margin-bottom: 3mm; }
+.chart h3 { font-size: 13pt; margin: 2mm 0; }
+.chart .drawings { display: flex; gap: 8mm; }
+.chart svg { width: 74mm; height: 74mm; }
+
+/* ---------------------------------------------------------------- dark pages */
+.cover, .part {
+  page: dark; page-break-before: always; page-break-after: always;
+  position: relative; height: 297mm; width: 210mm; overflow: hidden; color: #f3efe6;
+  background: #07050c;
+}
+.cover:first-child { page-break-before: auto; }
+.cover svg.ring, .part svg.ring { position: absolute; width: 150mm; height: 150mm; left: 30mm; top: 34mm; }
+.cover svg.limb, .part svg.limb { position: absolute; left: 0; bottom: 0; width: 210mm; height: 62mm; }
+.cover-text, .part-text { position: absolute; left: 22mm; right: 22mm; top: 82mm; text-align: center; }
+.cover .brand { font-family: "Hind", sans-serif; letter-spacing: 6pt; font-size: 10pt; color: #ff9a3c; margin: 0 0 8mm; }
+.cover-title { font-size: 44pt; color: #f3efe6; margin: 0; }
+.cover-kind { font-size: 11pt; color: #c9bfae; margin: 3mm 0 18mm; }
+.cover-name { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 24pt; color: #ffd2a6; margin: 0 0 3mm; }
+.cover-birth { font-size: 10pt; color: #c9bfae; line-height: 1.6; }
+.part-number { font-size: 10pt; letter-spacing: 3pt; color: #ff9a3c; margin: 0 0 4mm; }
+.part-title { font-size: 38pt; color: #f3efe6; margin: 0; }
+.part-about { font-size: 11.5pt; color: #c9bfae; max-width: 120mm; margin: 6mm auto 0; line-height: 1.6; }
+
+/* ---------------------------------------------------------------- glance and contents */
+.glance h2 { margin-top: 0; }
+table.cards { border-collapse: separate; border-spacing: 2.5mm; margin: 0 -2.5mm 1mm; width: calc(100% + 5mm); table-layout: fixed; }
+table.cards td.card { background: #fbefdc; border: none; border-radius: 2.5mm; padding: 3mm 3.5mm; vertical-align: top; }
+table.cards td.blank { border: none; }
+table.cards tr { page-break-inside: avoid; }
+.card-value.long { font-size: 12pt; }
+.card-label { font-size: 8pt; color: #8a5a2b; margin: 0; }
+.card-value { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 14.5pt; line-height: 1.15; margin: 0.5mm 0 1mm; }
+.card-note { font-size: 7.8pt; color: #6f6456; line-height: 1.35; margin: 0; }
+.glance h3 { margin-top: 6mm; }
+ol.toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+ol.toc li { border-bottom: 0.4pt solid #ead9c2; padding: 1.2mm 0; }
+ol.toc a { color: inherit; text-decoration: none; display: block; }
+/* (page numbers only resolve outside flex boxes in WeasyPrint) */
+ol.toc a::after { content: target-counter(attr(href), page); float: right; padding-left: 4mm; color: #b8430f; font-weight: 600; }
+.toc-title { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 13pt; }
+.toc-about { color: #6f6456; font-size: 8.5pt; margin-left: 3mm; padding-top: 1mm; }
+.birth { page-break-before: always; }
+.birth h2 { margin-top: 0; }
+table.charts-row { table-layout: fixed; margin-bottom: 2mm; }
+table.charts-row td.chart { border: none; padding: 0 3mm 0 0; }
+table.charts-row td.chart .drawings { display: block; }
+table.charts-row td.chart svg { width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- readings */
+.chapter { margin-top: 10mm; }
+.part + .chapter, .chapter.first { margin-top: 0; }
+.chapter > h2 { font-size: 22pt; }
+.chapter > .intro { font-size: 10.5pt; line-height: 1.6; max-width: 165mm; }
+.chapter-facts { margin: 3mm 0 5mm; }
+.chapter-facts th { width: 40mm; }
 .passage { page-break-inside: avoid; margin-bottom: 4mm; }
-.passage h3 { font-size: 11pt; margin: 0 0 1mm; }
-.passage p { margin: 0 0 1.5mm; line-height: 1.5; max-width: 165mm; }
-.badge { font-size: 7.5pt; font-weight: normal; color: #8a1c1c; border: 0.5pt solid #8a1c1c;
-         border-radius: 2pt; padding: 0 1.2mm; vertical-align: 1pt; }
-table.appendix td { font-size: 8pt; }
+.passage h3 { margin: 3mm 0 1mm; }
+.passage p { margin: 0 0 1.5mm; max-width: 165mm; }
+.chapter .passage p, .life-section .passage p { font-size: 10.5pt; line-height: 1.62; }
+.passage .placement, .period .placement { font-style: italic; color: #5f5548; }
+.life-section { margin-top: 8mm; }
+.life-section .intro { font-style: italic; margin-bottom: 3mm; }
 
 /* Divisional charts: smaller drawings, several to a row. */
 .vgrid { font-size: 0; margin-bottom: 4mm; }
 .vchart { display: inline-block; vertical-align: top; margin: 0 4mm 4mm 0; page-break-inside: avoid; font-size: 10pt; }
-.vchart h3 { font-size: 9.5pt; margin: 1mm 0; }
+.vchart h3 { font-size: 11pt; margin: 1mm 0; }
 .vchart .drawings { display: flex; gap: 3mm; }
 .vchart svg { width: 54mm; height: 54mm; }
+.vchart.small svg { width: 40mm; height: 40mm; }
 .methodology th { width: 38mm; }
+.methodology table { font-size: 8.3pt; margin-bottom: 2mm; }
+.methodology table th, .methodology table td { padding: 0.8mm 2mm; }
+.methodology h2 { margin-bottom: 2mm; }
+.methodology p { font-size: 9pt; }
+.dchart { page-break-inside: avoid; margin: 0 0 6mm; }
+.dchart h3 { font-size: 12.5pt; margin: 1mm 0 2mm; }
+.dchart-body { display: flex; gap: 6mm; align-items: flex-start; }
+.dchart .drawings { display: flex; gap: 3mm; }
+.dchart svg { width: 50mm; height: 50mm; }
+.dchart .drawings.two svg { width: 46mm; height: 46mm; }
+table.dtable { font-size: 8pt; width: auto; flex: 0 0 auto; margin: 0; }
+table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
+.dchart .convention { font-size: 8pt; color: #6f6456; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
 
-/* Kundli Milan */
-.subtitle { font-size: 13pt; margin: 0 0 4mm; }
-.score { border-left: 3px solid #C98A0B; padding: 1mm 0 1mm 4mm; margin: 4mm 0; }
-.score .total { font-size: 26pt; font-weight: bold; margin: 0; }
+/* Kundali Milan */
+.score { border-left: 3pt solid #e07a1f; padding: 1mm 0 1mm 4mm; margin: 4mm 0; }
+.score .total { font-family: "Cormorant Garamond", serif; font-size: 30pt; font-weight: 700; margin: 0; }
 .kootas td:nth-child(2) { width: 62mm; }
 .person { page-break-before: always; }
 
@@ -63,59 +157,36 @@ table.appendix td { font-size: 8pt; }
 .preview-chart { width: 82mm; padding-right: 6mm !important; }
 .preview-chart svg { width: 78mm; height: 78mm; }
 
-/* Brihat Kundli */
+/* Brihat Kundali */
 .avakhada th { width: 52mm; }
 .friendship td, .friendship th { font-size: 8pt; text-align: center; }
 .friendship td:first-child { text-align: left; }
 .dasha-tables { font-size: 0; }
 .dasha-tables .tbl { display: inline-block; width: 48%; margin: 0 2% 4mm 0; vertical-align: top;
   font-size: 9pt; page-break-inside: avoid; }
-.dasha-tables .tbl h3 { font-size: 9.5pt; }
+.dasha-tables .tbl h3 { font-size: 11pt; }
 .dasha-tables table { width: 100%; font-size: 8.5pt; }
-.vchart.small svg { width: 40mm; height: 40mm; }
 
-/* Dasha period readings */
-.period { margin-bottom: 6mm; page-break-before: always; }
-.period > h3 { font-size: 13pt; margin-bottom: 0; }
-.period .dates { color: #5A6075; margin: 0 0 1.5mm; font-size: 9.5pt; }
-.period .placement, .passage .placement { font-style: italic; }
-.subperiod { page-break-inside: avoid; border-left: 2px solid #E3E5EC; padding-left: 3mm; margin: 2.5mm 0; }
-.subperiod.running { border-left-color: #C98A0B; }
-.subperiod h4 { font-size: 10.5pt; margin: 0 0 1mm; }
-.subperiod h4 .dates { font-weight: normal; margin-left: 2mm; }
+/* Periods in time */
+.period { margin: 8mm 0 6mm; }
+.period > h3 { font-size: 17pt; margin-bottom: 0; }
+.period .dates, .dates { color: #8a5a2b; font-size: 9.5pt; }
+.period .dates { margin: 0 0 1.5mm; }
+.subperiod { page-break-inside: avoid; border-left: 1.5pt solid #ead9c2; padding-left: 3.5mm; margin: 2.5mm 0; }
+.subperiod.running { border-left-color: #e07a1f; }
+.subperiod h4 { font-size: 12pt; margin: 0 0 1mm; }
+.subperiod h4 .dates { font-family: "Hind", sans-serif; font-weight: 400; margin-left: 2mm; }
 .subperiod p { margin: 0.8mm 0; }
 .manglik { page-break-inside: avoid; }
-.verdict, .manglik .verdict { font-size: 11pt; font-weight: bold; margin: 1mm 0 2mm; }
-.small-note { font-size: 8pt; color: #555; line-height: 1.45; max-width: 170mm; }
 table.saturn td:last-child { font-size: 8pt; }
 table.saturn td:nth-child(-n+2) { white-space: nowrap; }
-.timeline .year { margin-top: 6mm; page-break-before: always; }
-.timeline .year > h3 { font-size: 13pt; margin-bottom: 0.5mm; page-break-after: avoid; }
-.timeline .year > h3 .dates { font-weight: normal; font-size: 9.5pt; color: #5A6075; margin-left: 2mm; }
-.timeline .running-now { font-size: 9pt; color: #5A6075; margin: 0 0 2mm; }
-.timeline .subperiod { page-break-inside: avoid; }
+.timeline .year { margin-top: 8mm; }
+.timeline .year > h3 { font-size: 16pt; margin-bottom: 0.5mm; }
+.timeline .year > h3 .dates, .yogini-period h3 .dates, .passage h3 .dates { font-family: "Hind", sans-serif; font-weight: 400; font-size: 9.5pt; margin-left: 2mm; }
+.running-now { font-size: 9pt; color: #6f6456; margin: 0 0 2mm; }
 .timeline .subperiod h4 .dates { margin: 0 2mm 0 0; }
-.timeline .event-saturn h4, .timeline .event-return h4 { color: #7A1F2B; }
-.timeline .score { font-size: 8.5pt; color: #5A6075; }
-
-/* Chapters of the interpreted report */
-.part { page-break-before: always; padding-top: 70mm; text-align: center; }
-.part-title { font-size: 26pt; }
-.chapter { page-break-before: always; }
-.chapter > .intro { font-size: 10.5pt; line-height: 1.6; color: #333; max-width: 165mm; }
-.chapter-facts { margin: 3mm 0 5mm; }
-.chapter-facts th { width: 40mm; }
-.chapter .passage p, .life-section .passage p { font-size: 10.5pt; line-height: 1.6; }
-.chapter .passage h3 { font-size: 12pt; margin-top: 3mm; }
+.timeline .event-saturn h4, .timeline .event-return h4 { color: #b8430f; }
+.timeline .score { font-size: 8.5pt; color: #6f6456; border: none; padding: 0; margin: 0; }
 .yogini-period { page-break-inside: avoid; margin-top: 4mm; }
-/* Divisional charts with their placements and convention: one per block, never split. */
-.dchart { page-break-inside: avoid; margin: 0 0 6mm; }
-.dchart h3 { font-size: 10.5pt; margin: 1mm 0 2mm; }
-.dchart-body { display: flex; gap: 6mm; align-items: flex-start; }
-.dchart .drawings { display: flex; gap: 3mm; }
-.dchart svg { width: 50mm; height: 50mm; }
-.dchart .drawings.two svg { width: 46mm; height: 46mm; }
-table.dtable { font-size: 8pt; border-collapse: collapse; width: auto; flex: 0 0 auto; margin: 0; }
-table.dtable th, table.dtable td { padding: 0.6mm 2mm; border-bottom: 0.2mm solid #ddd; text-align: left; }
-table.dtable thead th { color: #555; font-weight: normal; }
-.dchart .convention { font-size: 8pt; color: #555; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
+.month, .varsha { margin-top: 10mm; }
+h3.sub { font-size: 15pt; margin-top: 6mm; }

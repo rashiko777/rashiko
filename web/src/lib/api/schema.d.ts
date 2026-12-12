@@ -607,6 +607,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/festivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Festival Dates
+         * @description The year's main Hindu festivals for a place, computed from the Sun and the Moon.
+         *     ``year`` defaults to this year there.
+         */
+        get: operations["festival_dates_api_festivals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -656,6 +677,48 @@ export interface paths {
          *     yesterday to a week ahead.
          */
         get: operations["horoscope_api_horoscope__system__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/insights/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Insight
+         * @description One part of a chart from the birth details (Insights: the dasha periods, yogas and
+         *     doshas, transits now, or the divisional charts); computed on request, nothing stored.
+         */
+        post: operations["insight_api_insights__kind__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/muhurat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Muhurat Day
+         * @description The day's Choghadiya, horas, Brahma muhurta, Abhijit and the periods to avoid for a
+         *     place. ``date`` defaults to today there.
+         */
+        get: operations["muhurat_day_api_muhurat_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1250,6 +1313,16 @@ export interface components {
             /** Yoga */
             yoga: components["schemas"]["Limb"][];
         };
+        /** DashaInsight */
+        DashaInsight: {
+            /** Periods */
+            periods: components["schemas"]["PeriodReading"][];
+            /** Running */
+            running: string[];
+            subject: components["schemas"]["Subject"];
+            /** Until */
+            until: string[];
+        };
         /** Dashboard */
         Dashboard: {
             /** Browsers */
@@ -1409,6 +1482,33 @@ export interface components {
             /** Note */
             note: string;
         };
+        /** Festival */
+        Festival: {
+            /** About */
+            about: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            /** Name */
+            name: string;
+            /** Tithi */
+            tithi: string;
+        };
+        /** Festivals */
+        Festivals: {
+            /** Adhika */
+            adhika: string[];
+            /** Festivals */
+            festivals: components["schemas"]["Festival"][];
+            /** Place */
+            place: string;
+            /** Year */
+            year: number;
+        };
         /** FieldSpec */
         FieldSpec: {
             /** Default */
@@ -1490,6 +1590,28 @@ export interface components {
             /** Until */
             until: string;
         };
+        /** ManglikCheck */
+        ManglikCheck: {
+            /**
+             * Definition
+             * @default Definition used: Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house counted from the Lagna or from the Moon, unless Mars is in its own sign, its moolatrikona sign or exalted. Traditions differ: some leave out the 2nd house, some also count from Venus, and many list further cancellations, so another astrologer or website may answer differently. In marriage matching both charts are always compared; a similar placement in the partner's chart is held to balance it.
+             */
+            definition: string;
+            /** Present */
+            present: boolean;
+            /** Rows */
+            rows: [
+                string,
+                string
+            ][];
+            /** Verdict */
+            verdict: string;
+        };
+        /** ManglikInsight */
+        ManglikInsight: {
+            manglik: components["schemas"]["ManglikCheck"];
+            subject: components["schemas"]["Subject"];
+        };
         /** MilanRequest */
         MilanRequest: {
             bride: components["schemas"]["BirthIn"];
@@ -1528,6 +1650,35 @@ export interface components {
             nakshatra: string;
             /** Place */
             place: string;
+        };
+        /** Muhurat */
+        Muhurat: {
+            abhijit: components["schemas"]["Period"];
+            brahma_muhurta: components["schemas"]["Period"];
+            /** Choghadiya */
+            choghadiya: components["schemas"]["Slot"][];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            gulika: components["schemas"]["Period"];
+            /** Horas */
+            horas: components["schemas"]["Slot"][];
+            /** Place */
+            place: string;
+            rahu_kaal: components["schemas"]["Period"];
+            /** Sunrise */
+            sunrise: string;
+            /** Sunset */
+            sunset: string;
+            /** Timezone */
+            timezone: string;
+            /** Vara */
+            vara: string;
+            yamaganda: components["schemas"]["Period"];
         };
         /** NewRuleIn */
         NewRuleIn: {
@@ -1597,8 +1748,8 @@ export interface components {
         };
         /**
          * OrderRequest
-         * @description The order: the first person's details at the top level (for Kundli Milan, the groom),
-         *     plus ``partner`` for products about two people (for Kundli Milan, the bride).
+         * @description The order: the first person's details at the top level (for Kundali Milan, the groom),
+         *     plus ``partner`` for products about two people (for Kundali Milan, the bride).
          */
         OrderRequest: {
             /**
@@ -1719,6 +1870,21 @@ export interface components {
             /** Start */
             start: string;
         };
+        /** PeriodReading */
+        PeriodReading: {
+            /** Dates */
+            dates: string;
+            /** Paragraphs */
+            paragraphs: string[];
+            /** Placement */
+            placement: string;
+            /** Running */
+            running: boolean;
+            /** Subs */
+            subs: components["schemas"]["SubPeriodReading"][];
+            /** Title */
+            title: string;
+        };
         /** Person */
         Person: {
             /** Added At */
@@ -1803,6 +1969,23 @@ export interface components {
             population: number;
             /** Timezone */
             timezone: string;
+        };
+        /** PlanetNow */
+        PlanetNow: {
+            /** Favourable */
+            favourable: boolean;
+            /** From Lagna */
+            from_lagna: number;
+            /** From Moon */
+            from_moon: number;
+            /** Planet */
+            planet: string;
+            /** Retrograde */
+            retrograde: boolean;
+            /** Sign */
+            sign: string;
+            /** Text */
+            text: string;
         };
         /** PlanetRow */
         PlanetRow: {
@@ -2115,6 +2298,55 @@ export interface components {
             /** Vara */
             vara: string;
         };
+        /** Slot */
+        Slot: {
+            /** End */
+            end: string;
+            /** Name */
+            name: string;
+            /** Night */
+            night: boolean;
+            /** Planet */
+            planet: string;
+            /**
+             * Quality
+             * @enum {string}
+             */
+            quality: "good" | "neutral" | "bad";
+            /** Start */
+            start: string;
+            /** Suits */
+            suits: string;
+        };
+        /** SubPeriodReading */
+        SubPeriodReading: {
+            /** Dates */
+            dates: string;
+            /** Placement */
+            placement: string;
+            /** Running */
+            running: boolean;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+        };
+        /**
+         * Subject
+         * @description Whose chart: shown at the top of every insight.
+         */
+        Subject: {
+            /** Birth */
+            birth: string;
+            /** Lagna */
+            lagna: string;
+            /** Moon Nakshatra */
+            moon_nakshatra: string;
+            /** Moon Sign */
+            moon_sign: string;
+            /** Place */
+            place: string;
+        };
         /** TextIn */
         TextIn: {
             /** Text */
@@ -2142,6 +2374,30 @@ export interface components {
             /** Visitors */
             visitors: number;
         };
+        /** TransitReading */
+        TransitReading: {
+            /** Dates */
+            dates: string;
+            /** Running */
+            running: boolean;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /** Where */
+            where: string;
+        };
+        /** TransitsInsight */
+        TransitsInsight: {
+            /** Date */
+            date: string;
+            /** Planets */
+            planets: components["schemas"]["PlanetNow"][];
+            sade_sati: components["schemas"]["Detail"];
+            /** Slow */
+            slow: components["schemas"]["TransitReading"][];
+            subject: components["schemas"]["Subject"];
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -2154,6 +2410,23 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VargaChart */
+        VargaChart: {
+            /** Bodies */
+            bodies: components["schemas"]["SkyBody"][];
+            /** Division */
+            division: number;
+            /** Note */
+            note: string | null;
+            /** Title */
+            title: string;
+        };
+        /** VargasInsight */
+        VargasInsight: {
+            /** Charts */
+            charts: components["schemas"]["VargaChart"][];
+            subject: components["schemas"]["Subject"];
         };
         /** VersionInfo */
         VersionInfo: {
@@ -2174,6 +2447,29 @@ export interface components {
         WebhookResult: {
             /** Outcome */
             outcome: string;
+        };
+        /** YogaReading */
+        YogaReading: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "yoga" | "dosha";
+            /** Name */
+            name: string;
+            /** Paragraphs */
+            paragraphs: string[];
+            /** Source */
+            source: string;
+        };
+        /** YogasInsight */
+        YogasInsight: {
+            /** Doshas */
+            doshas: components["schemas"]["YogaReading"][];
+            manglik: components["schemas"]["ManglikCheck"];
+            subject: components["schemas"]["Subject"];
+            /** Yogas */
+            yogas: components["schemas"]["YogaReading"][];
         };
     };
     responses: never;
@@ -3231,6 +3527,38 @@ export interface operations {
             };
         };
     };
+    festival_dates_api_festivals_get: {
+        parameters: {
+            query: {
+                geonames_id: number;
+                year?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Festivals"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -3295,6 +3623,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DailyHoroscope"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    insight_api_insights__kind__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+                "x-rashiko-visitor"?: string | null;
+                "x-rashiko-session"?: string | null;
+            };
+            path: {
+                kind: "dasha" | "yogas" | "transits" | "divisional-charts" | "manglik";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashaInsight"] | components["schemas"]["YogasInsight"] | components["schemas"]["TransitsInsight"] | components["schemas"]["VargasInsight"] | components["schemas"]["ManglikInsight"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    muhurat_day_api_muhurat_get: {
+        parameters: {
+            query: {
+                geonames_id: number;
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Muhurat"];
                 };
             };
             /** @description Validation Error */

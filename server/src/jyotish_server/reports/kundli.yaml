@@ -1,7 +1,7 @@
-# Janma Kundli (the normal tier): the charts and tables, with the readings added as the Life
+# Detailed Horoscope (the normal tier): the charts and tables, with the readings added as the Life
 # Report pages. Content, not code: change here.
 id: janma-kundli
-title: Janma Kundli
+title: Detailed Horoscope
 charts:
   - {division: 1, title: "Rasi (D1)", degrees: true}
   - {division: 9, title: "Navamsa (D9)"}

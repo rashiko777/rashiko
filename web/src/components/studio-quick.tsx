@@ -234,7 +234,7 @@ export function QuickReading() {
               </div>
             </fieldset>
             <p className="text-sm text-slate md:col-span-2">
-              It appears in the Life Report and Brihat Kundli under &ldquo;{area?.title}&rdquo;, for every chart where it applies.
+              It appears in the Life Report and Brihat Kundali under &ldquo;{area?.title}&rdquo;, for every chart where it applies.
             </p>
           </section>
 

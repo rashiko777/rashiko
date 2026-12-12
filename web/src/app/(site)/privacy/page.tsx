@@ -12,10 +12,10 @@ function VisitCounting() {
     <>
       <h2>&ldquo;Remember on this device&rdquo;</h2>
       <p>
-        If you choose to remember your free chart, your date, time and place of birth and your
+        If you choose to remember your free Janma Kundali, your date, time and place of birth and your
         chart&apos;s main facts are kept in your own browser&apos;s local storage, not on our servers.
         They are sent to us only when you ask for something with them, such as a chart or a report.
-        &ldquo;Forget it&rdquo; on the free chart page, or clearing your browser&apos;s site data, removes them.
+        &ldquo;Forget it&rdquo; on the free Janma Kundali page, or clearing your browser&apos;s site data, removes them.
       </p>
 
       <h2>Your town for the panchang and the sky</h2>

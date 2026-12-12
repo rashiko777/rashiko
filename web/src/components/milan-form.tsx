@@ -171,7 +171,7 @@ export function MilanForm() {
             <p><strong className="text-ink">Mangal dosha.</strong> {score.mangal}</p>
             <p className="text-sm text-slate">
               Matching is a traditional starting point for a conversation, not a verdict; family,
-              character and choice matter more than any score. The full Kundli Milan report, with
+              character and choice matter more than any score. The full Kundali Milan report, with
               both charts and the working in a PDF, is <Link href="/#reports" className="text-ink underline underline-offset-4">coming soon</Link>.
             </p>
           </div>

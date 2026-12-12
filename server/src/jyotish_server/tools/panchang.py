@@ -75,7 +75,7 @@ class PanchangError(ValueError):
     """The date or place cannot be calculated (e.g. no sunrise near the poles)."""
 
 
-def _labeller(zone: dt.tzinfo, day: dt.date) -> Callable[[float], str]:
+def labeller(zone: dt.tzinfo, day: dt.date) -> Callable[[float], str]:
     def label(jd: float) -> str:
         local = (utc_from_julian_day(jd) + dt.timedelta(seconds=30)).astimezone(zone)
         clock = local.strftime("%H:%M")
@@ -112,6 +112,40 @@ def _period(sunrise: float, sunset: float, eighth: int, label: Callable[[float],
     return Period(start=label(sunrise + (eighth - 1) * part), end=label(sunrise + eighth * part))
 
 
+def sun_times(
+    *,
+    latitude: float,
+    longitude: float,
+    zone: dt.tzinfo,
+    day: dt.date,
+    ephemeris: Ephemeris,
+    profile: CalculationProfile,
+    previous_sunset: bool = False,
+) -> tuple[float, ...]:
+    """Sunrise, sunset and the next sunrise of the Vedic day starting on ``day`` (Julian days,
+    UT); with ``previous_sunset``, the sunset before that sunrise as well (fourth)."""
+    # Sunrise as printed panchangs give it (the Sun's top edge, with refraction); the reports use
+    # the profile's own definition (Jagannatha Hora's) for the Vedic day of a birth.
+    risen = profile.model_copy(update={"sunrise": SunriseDefinition.UPPER_LIMB_REFRACTION})
+    midnight = julian_day_ut(dt.datetime.combine(day, dt.time(0), tzinfo=zone))
+    try:
+        sunrise = ephemeris.next_sunrise(midnight, latitude, longitude, risen)
+        sunset = ephemeris.next_sunset(sunrise, latitude, longitude, risen)
+        next_sunrise = ephemeris.next_sunrise(sunrise + 0.01, latitude, longitude, risen)
+        before = (
+            (ephemeris.next_sunset(sunrise - 0.9, latitude, longitude, risen),)
+            if previous_sunset
+            else ()
+        )
+    except Exception as exc:  # e.g. polar day or night: no sunrise to count the day from
+        raise PanchangError(
+            "sunrise and sunset cannot be calculated for this place and date"
+        ) from exc
+    if next_sunrise - sunrise > 1.5 or (before and sunrise - before[0] > 1):
+        raise PanchangError("sunrise and sunset cannot be calculated for this place and date")
+    return (sunrise, sunset, next_sunrise, *before)
+
+
 def daily_panchang(
     *,
     place: str,
@@ -123,21 +157,11 @@ def daily_panchang(
     profile: CalculationProfile,
 ) -> DailyPanchang:
     zone = load_zone(timezone)
-    # Sunrise as printed panchangs give it (the Sun's top edge, with refraction); the reports use
-    # the profile's own definition (Jagannatha Hora's) for the Vedic day of a birth.
-    risen = profile.model_copy(update={"sunrise": SunriseDefinition.UPPER_LIMB_REFRACTION})
-    midnight = julian_day_ut(dt.datetime.combine(day, dt.time(0), tzinfo=zone))
-    try:
-        sunrise = ephemeris.next_sunrise(midnight, latitude, longitude, risen)
-        sunset = ephemeris.next_sunset(sunrise, latitude, longitude, risen)
-        next_sunrise = ephemeris.next_sunrise(sunrise + 0.01, latitude, longitude, risen)
-    except Exception as exc:  # e.g. polar day or night: no sunrise to count the day from
-        raise PanchangError(
-            "sunrise and sunset cannot be calculated for this place and date"
-        ) from exc
-    if next_sunrise - sunrise > 1.5:
-        raise PanchangError("sunrise and sunset cannot be calculated for this place and date")
-    label = _labeller(zone, day)
+    sunrise, sunset, next_sunrise = sun_times(
+        latitude=latitude, longitude=longitude, zone=zone, day=day,
+        ephemeris=ephemeris, profile=profile,
+    )  # fmt: skip
+    label = labeller(zone, day)
 
     def sun_moon(jd: float) -> tuple[float, float]:
         p = ephemeris.positions(jd, profile)

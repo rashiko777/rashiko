@@ -14,7 +14,7 @@ function Yours({ me }: { me: MyChart | null }) {
       <Link href="/preview" className="block rounded-lg border border-gold/30 bg-gold/[0.06] px-4 py-3 hover:border-gold/60">
         <span className="block font-semibold text-ivory">Which sign is mine?</span>
         <span className="block text-sm text-ivory/60">
-          Your free chart tells you your Moon sign and Sun sign in a minute, and this menu remembers them.
+          Your free Janma Kundali tells you your Moon sign and Sun sign in a minute, and this menu remembers them.
         </span>
       </Link>
     );

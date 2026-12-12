@@ -23,7 +23,7 @@ class Product(BaseModel):
     available: bool
     """On sale to customers."""
     people: Literal[1, 2] = 1
-    """How many people's birth details the order needs (2 for Kundli Milan)."""
+    """How many people's birth details the order needs (2 for Kundali Milan)."""
     highlights: tuple[str, ...] = ()
     """Short lines for the website's tier card."""
     coming_note: str | None = None

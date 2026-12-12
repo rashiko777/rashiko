@@ -71,10 +71,21 @@ from jyotish_server.studio.changes import StudioError
 from jyotish_server.studio.routes import blocks_router, releases_router
 from jyotish_server.studio.routes import router as studio_router
 from jyotish_server.support.routes import router as support_router
+from jyotish_server.tools.festivals import Festivals, festivals
 from jyotish_server.tools.horoscope.common import DailyHoroscope
 from jyotish_server.tools.horoscope.vedic import vedic_horoscope
 from jyotish_server.tools.horoscope.western import western_horoscope
+from jyotish_server.tools.insights import (
+    DashaInsight,
+    InsightKind,
+    ManglikInsight,
+    TransitsInsight,
+    VargasInsight,
+    YogasInsight,
+    build_insight,
+)
 from jyotish_server.tools.milan import MilanRequest, MilanScore, guna_milan
+from jyotish_server.tools.muhurat import Muhurat, muhurat
 from jyotish_server.tools.panchang import DailyPanchang, PanchangError, daily_panchang
 
 log = structlog.get_logger()
@@ -97,7 +108,7 @@ class ProductOut(BaseModel):
     beta_note: str | None = None
     """On the free site: what in this report is still being checked."""
     people: int
-    """How many people's birth details the order form asks for (2 for Kundli Milan)."""
+    """How many people's birth details the order form asks for (2 for Kundali Milan)."""
 
 
 class CheckoutConfirmation(BaseModel):
@@ -335,7 +346,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             pdf,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": 'attachment; filename="rashiko-free-chart.pdf"',
+                "Content-Disposition": 'attachment; filename="rashiko-janma-kundali.pdf"',
                 "Cache-Control": "no-store",
             },
         )
@@ -390,6 +401,53 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             profile=svc.profile,
         )
 
+    @app.get("/api/festivals", dependencies=[Depends(rate_limited("panchang"))])
+    def festival_dates(
+        svc: Svc,
+        db: Db,
+        geonames_id: Annotated[int, Query(gt=0)],
+        year: Annotated[int | None, Query(ge=1901, le=2099)] = None,
+    ) -> Festivals:
+        """The year's main Hindu festivals for a place, computed from the Sun and the Moon.
+        ``year`` defaults to this year there."""
+        place = db.get(Place, geonames_id)
+        if place is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown place")
+        return festivals(
+            year=year or svc.clock().astimezone(load_zone(place.timezone)).year,
+            place=place.label,
+            latitude=place.latitude,
+            longitude=place.longitude,
+            timezone=place.timezone,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+        )
+
+    @app.get("/api/muhurat", dependencies=[Depends(rate_limited("panchang"))])
+    def muhurat_day(
+        svc: Svc,
+        db: Db,
+        geonames_id: Annotated[int, Query(gt=0)],
+        date: dt.date | None = None,
+    ) -> Muhurat:
+        """The day's Choghadiya, horas, Brahma muhurta, Abhijit and the periods to avoid for a
+        place. ``date`` defaults to today there."""
+        place = db.get(Place, geonames_id)
+        if place is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown place")
+        day = date or svc.clock().astimezone(load_zone(place.timezone)).date()
+        if not dt.date(1900, 1, 1) <= day <= dt.date(2100, 12, 31):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
+        return muhurat(
+            place=place.label,
+            latitude=place.latitude,
+            longitude=place.longitude,
+            timezone=place.timezone,
+            day=day,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+        )
+
     @app.get("/api/horoscope/{system}")
     def horoscope(
         svc: Svc, db: Db, system: Literal["vedic", "western"], date: dt.date | None = None
@@ -422,6 +480,25 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             while len(_HOROSCOPES) > 32:
                 _HOROSCOPES.popitem(last=False)
         return _HOROSCOPES[key]
+
+    @app.post("/api/insights/{kind}", dependencies=[Depends(rate_limited("insights"))])
+    def insight(
+        svc: Svc, db: Db, kind: InsightKind, body: PreviewRequest, visit: Visit
+    ) -> DashaInsight | YogasInsight | TransitsInsight | VargasInsight | ManglikInsight:
+        """One part of a chart from the birth details (Insights: the dasha periods, yogas and
+        doshas, transits now, or the divisional charts); computed on request, nothing stored."""
+        result = build_insight(
+            db,
+            kind,
+            body,
+            ephemeris=svc.ephemeris,
+            profile=svc.profile,
+            rules=svc.rule_sets(db),
+            sky_place=svc.catalog.sky_place,
+            now=svc.clock(),
+        )
+        analytics.record(db, EventName.INSIGHT, visit, now=svc.clock(), detail=kind)
+        return result
 
     @app.post("/api/tools/milan", dependencies=[Depends(rate_limited("milan"))])
     def milan(svc: Svc, db: Db, body: MilanRequest, visit: Visit) -> MilanScore:

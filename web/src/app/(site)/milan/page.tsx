@@ -4,7 +4,7 @@ import { NextSteps } from "@/components/next-steps";
 import { MilanForm } from "@/components/milan-form";
 
 export const metadata: Metadata = {
-  title: "Guna milan: Kundli matching score",
+  title: "Guna milan: Kundali matching score",
   description:
     "Free Ashtakoota guna milan out of 36 for two birth charts, with every koota's working, " +
     "Nadi, Bhakoot and Mangal dosha.",

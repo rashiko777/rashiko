@@ -1,6 +1,7 @@
 """The free guna milan: the Ashtakoota score of two birth charts with each koota's working, Nadi and
-Bhakoot dosha with the classical exceptions, and Mangal dosha on both sides. The same calculation
-and wording as the Kundli Milan report (``reports/milan.yaml``); computed on request, not stored."""
+Bhakoot dosha with the classical exceptions, and Mangal dosha on both sides. The same
+calculation and wording as the Kundali Milan report (``reports/milan.yaml``); computed on request,
+not stored."""
 
 import datetime as dt
 from typing import Literal

@@ -18,7 +18,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ product?: string
         <h1 className="font-display text-4xl font-extrabold tracking-tight">This report is not available yet</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate">
           {products.find((p) => p.id === wanted)?.coming_note ?? "Ordering is unavailable at the moment."}{" "}
-          <Link href="/order?product=janma-kundli" className="text-ink underline underline-offset-4">Order the Janma Kundli</Link> instead.
+          <Link href="/order?product=janma-kundli" className="text-ink underline underline-offset-4">Order the Detailed Horoscope</Link> instead.
         </p>
       </>
     );

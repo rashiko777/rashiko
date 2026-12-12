@@ -2,7 +2,7 @@
 # Tables differ between sources (notably Vashya, Gana and Yoni). This variant follows the tables
 # most software uses; points tables are read BRIDE ROW x GROOM COLUMN, as printed in the sources.
 # STATUS: to be verified against the verifier's reference (Jagannatha Hora or a printed panchang
-# Guna Milan table) before Kundli Milan is sold. See docs/plans/kundli-milan.md.
+# Guna Milan table) before Kundali Milan is sold. See docs/plans/kundli-milan.md.
 variant: common-north-indian
 source:
   text: Muhurta Chintamani (vivaha prakarana); tables as reproduced by onlinejyotish.com

@@ -15,7 +15,7 @@ export default function NotFound() {
       </p>
       <ul className="mt-8 flex flex-wrap gap-3">
         {[
-          ["/preview", "See my free chart"],
+          ["/preview", "Generate Free Kundali"],
           ["/rashiphal", "Today’s rashiphal"],
           ["/panchang", "Panchang and Rahu Kaal"],
           ["/", "Home"],

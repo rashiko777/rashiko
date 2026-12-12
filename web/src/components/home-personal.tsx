@@ -10,12 +10,12 @@ export function Journey() {
   const me = useMyChart();
   const steps = [
     {
-      title: me ? "Your chart" : "See your free chart",
+      title: me ? "Your Janma Kundali" : "Your free Janma Kundali",
       text: me
         ? `${me.moonSign} Moon, ${me.lagna} Lagna, born in ${me.moonNakshatra}. Open it again any time; it is remembered on this device.`
         : "Date, time and place of birth in; your Rasi chart, Moon sign, nakshatra, name letters, Manglik and Sade Sati out. Nothing to sign up for.",
       href: "/preview",
-      action: me ? "Open my chart" : "See my free chart",
+      action: me ? "Open my Kundali" : "Generate My Free Kundali",
     },
     {
       title: "Follow your day",
@@ -26,8 +26,8 @@ export function Journey() {
       action: me ? `Today for ${me.moonSign} Moon` : "Today's rashiphal",
     },
     {
-      title: "Read your whole Kundli",
-      text: "The Janma Kundli report: about 110 pages of charts, your dashas with dates and readings on every area of life, as a PDF to keep.",
+      title: "Read your whole Kundali",
+      text: "The Detailed Horoscope: about 110 pages of charts, your dashas with dates and readings on every area of life, as a PDF to keep.",
       href: "/order?product=janma-kundli",
       action: SITE.free ? "Get the report, free" : "Get the report",
     },

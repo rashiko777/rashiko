@@ -157,7 +157,7 @@ class Matching(BaseModel):
 
 
 class MoonQualities(BaseModel):
-    """The koota qualities of one person's Moon (shown in a Kundli's birth summary)."""
+    """The koota qualities of one person's Moon (shown in a Kundali's birth summary)."""
 
     model_config = _STRICT
 

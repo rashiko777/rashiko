@@ -1,4 +1,4 @@
-"""Life Report: the Kundli plus interpretation findings, grouped by life area (Phase 4)."""
+"""Life Report: the Kundali plus interpretation findings, grouped by life area (Phase 4)."""
 
 import datetime as dt
 import re
@@ -172,8 +172,8 @@ def build_life_context(
     title: str | None = None,
     period_texts: Mapping[str, str] | None = None,
 ) -> LifeContext:
-    """The Kundli (as ``kundli_config`` lays it out) followed by the readings. The Brihat
-    Kundli is this with every calculation page (``brihat_config()``) and its own title."""
+    """The Kundali (as ``kundli_config`` lays it out) followed by the readings. The Brihat
+    Kundali is this with every calculation page (``brihat_config()``) and its own title."""
     config = life_config()
     title = title or config.title
     kundli = build_kundli_context(

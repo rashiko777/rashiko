@@ -1,6 +1,6 @@
-"""The extra calculation pages of the Brihat (complete) Kundli: birth summary (avakhada chakra),
+"""The extra calculation pages of the Brihat (complete) Kundali: birth summary (avakhada chakra),
 planetary friendships, Ashtakavarga charts, Vimshottari to the third level and Yogini dasha.
-Switched on per report in its YAML; the Janma Kundli keeps its shorter form."""
+Switched on per report in its YAML; the Detailed Horoscope keeps its shorter form."""
 
 import calendar
 import datetime as dt

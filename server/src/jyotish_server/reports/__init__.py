@@ -1,4 +1,4 @@
-"""Reports: Janma Kundli (factual) as HTML and PDF."""
+"""Reports: Detailed Horoscope (factual) as HTML and PDF."""
 
 from jyotish_server.reports.config import (
     KundliConfig,

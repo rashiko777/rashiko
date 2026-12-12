@@ -66,6 +66,7 @@ export function SkySphere({
       made = await createSkyScene(el, {
         onPick: (name) => pick.current(name),
         fonts: { deva: fontOf("font-deva"), sans: fontOf("font-sans") },
+        zoom: wide ? 1.12 : 1,
       });
       if (gone) {
         made.dispose();
@@ -79,7 +80,7 @@ export function SkySphere({
       made?.dispose();
       scene.current = null;
     };
-  }, []);
+  }, [wide]);
 
   useEffect(() => scene.current?.setBodies(shown), [shown, ready]);
   useEffect(() => scene.current?.setHighlight(highlightSign ?? null), [highlightSign, ready]);
@@ -89,7 +90,7 @@ export function SkySphere({
 
   return (
     <div className={`min-w-0 ${className}`}>
-      <div className={wide ? "sky-stage relative aspect-[5/4] w-full" : "relative aspect-square w-full overflow-hidden"}>
+      <div className={wide ? "sky-stage relative aspect-[4/3] w-full" : "relative aspect-square w-full overflow-hidden"}>
         {!ready && (
           <div className={wide ? "mx-auto aspect-square h-full max-w-full" : undefined}>
             <SkyInstrument bodies={bodies} highlightSign={highlightSign} selected={selected} onSelect={onSelect} label={label} />

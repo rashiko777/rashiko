@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Your chart</title>
+<title>Your Janma Kundali</title>
 <style>{{ css | safe }}</style>
 </head>
 <body>
 <div class="footer">{{ d.footer }}</div>
-<h1>Your chart</h1>
+<h1>Your Janma Kundali</h1>
 <p class="subtitle">{{ d.preview.birth }}, {{ d.preview.place }}</p>
 
 <table class="preview-top"><tr>
-  <td class="preview-chart">{{ d.preview.svg | safe }}</td>
+  <td class="preview-chart">{{ d.preview.svg | themed }}</td>
   <td><table class="facts">{% for k, v in d.facts_rows %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table></td>
 </tr></table>
 
@@ -24,9 +24,9 @@
   {% for para in r.paragraphs %}<p>{{ para | labelled }}</p>{% endfor %}
 </div>
 {% endfor %}
-<p class="note">The full Janma Kundli adds the Navamsa and seven divisional charts, every planet's
-degree, nakshatra and dignity, all dasha periods and Ashtakavarga; the Life Report adds readings
-for every area of life.</p>
+<p class="note">The Detailed Horoscope report adds every divisional chart, every planet's degree,
+nakshatra and dignity, readings of every planet, house and area of life, all your dasha periods
+with dates, and Ashtakavarga.</p>
 </div>
 {% endif %}
 

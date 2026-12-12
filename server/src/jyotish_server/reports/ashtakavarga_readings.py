@@ -1,4 +1,4 @@
-"""Ashtakavarga, read (Brihat Kundli): for each planet its strongest and weakest signs, what they
+"""Ashtakavarga, read (Brihat Kundali): for each planet its strongest and weakest signs, what they
 mean for its transits, its own sign's points and the full prastara table (which reference point
 gives a bindu to which sign); and the strongest and weakest houses by the Sarvashtakavarga.
 

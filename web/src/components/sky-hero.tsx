@@ -65,6 +65,21 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
   const wheel = useRef<HTMLElement>(null);
   const [request, setRequest] = useState<components["schemas"]["PreviewRequest"] | null>(null);
 
+  // The menu's "Your birth sky" (/#birth-sky): the sky turns to a remembered birth, or the birth
+  // form opens.
+  const turnRef = useRef<(saved: NonNullable<typeof me>) => void>(() => {});
+  useEffect(() => {
+    const open = () => {
+      if (window.location.hash !== "#birth-sky") return;
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (me) turnRef.current(me);
+      else setStage((now) => (now === "now" ? "ask" : now));
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [me]);
+
   const nowBodies = useMemo(() => [...(sky?.bodies ?? [])], [sky]);
   const bodies: readonly SkyBody[] = stage === "birth" && birth ? birth.bodies : nowBodies;
   const body = bodies.find((b) => b.name === selected);
@@ -80,7 +95,7 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
       birth_date: details.birthDate,
       birth_time: details.birthTime,
       geonames_id: details.place.geonames_id,
-      chart_style: "north" as const,
+      chart_style: me?.chartStyle ?? ("north" as const),
     };
     const { data, error: failure } = await api.POST("/api/preview", { body });
     setBusy(false);
@@ -98,11 +113,21 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
     setError(
       isApiError(failure)
         ? failure.error.code === "ambiguous_local_time"
-          ? "That time happened twice on that day (clocks moved back). Use the free chart page to choose which."
+          ? "That time happened twice on that day (clocks moved back). Use the free Janma Kundali page to choose which."
           : failure.error.message
         : "We could not reach Rashiko. Check your connection and try again.",
     );
   }
+
+  function turnToSaved(saved: NonNullable<typeof me>) {
+    setPlace(saved.place);
+    setBirthDate(saved.birthDate);
+    setBirthTime(saved.birthTime);
+    void turn(saved);
+  }
+  useEffect(() => {
+    turnRef.current = turnToSaved;
+  });
 
   function openFullChart() {
     if (birth && request && place) stashPreview({ request: { ...request, place }, preview: birth });
@@ -121,20 +146,20 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
   const today = me && vedic ? vedic.signs.find((s) => s.slug === signSlug(me.moonSign)) : undefined;
 
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-x-10 gap-y-8 px-5 pt-10 pb-28 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:pb-32">
+    <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-x-10 gap-y-8 px-5 pt-10 pb-28 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] lg:pb-32">
       <div className="max-w-xl">
         {stage === "birth" && birth ? (
           <>
             <p className="text-[16px] text-gold">{birth.birth}, {birth.place}</p>
             <h1 className="mt-3 font-display text-[2.7rem] leading-[1.02] font-bold text-ivory sm:text-[3.6rem]">
-              The sky the moment you were born
+              The sky at the moment you were born
             </h1>
             <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 text-ivory">
               {[
                 ["Lagna", birth.lagna],
                 ["Moon sign", birth.moon_sign],
                 ["Nakshatra", birth.moon_nakshatra],
-                ["Period now", birth.dasha ? `${birth.dasha.mahadasha}–${birth.dasha.antardasha}` : "Not available"],
+                ["Current Dasha", birth.dasha ? `${birth.dasha.mahadasha}–${birth.dasha.antardasha}` : "Not available"],
               ].map(([k, v]) => (
                 <div key={k} className="border-l border-gold/40 pl-4">
                   <dt className="text-[14px] text-ivory/60">{k}</dt>
@@ -143,11 +168,11 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
               ))}
             </dl>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <button type="button" onClick={openFullChart} className={gold}>See my whole chart, free</button>
-              {me ? null : <button type="button" onClick={remember} className={quiet}>Remember on this device</button>}
+              <button type="button" onClick={openFullChart} className={gold}>Explore My Complete Janma Kundali</button>
+              {me ? null : <button type="button" onClick={remember} className={quiet}>Remember my birth details on this device</button>}
             </div>
             <button type="button" onClick={() => { setStage("now"); setSelected(null); }} className="mt-6 text-[14px] text-ivory/55 hover:text-ivory">
-              Back to the sky now
+              Return to Today&rsquo;s Sky
             </button>
           </>
         ) : me ? (
@@ -168,8 +193,7 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link href={`/rashiphal/${signSlug(me.moonSign)}`} className={gold}>Read my day in full</Link>
-              <button type="button" disabled={busy} className={quiet}
-                onClick={() => { setPlace(me.place); setBirthDate(me.birthDate); setBirthTime(me.birthTime); void turn(me); }}>
+              <button type="button" disabled={busy} className={quiet} onClick={() => turnToSaved(me)}>
                 {busy ? "Turning the sky" : "Turn the sky to my birth"}
               </button>
             </div>
@@ -177,18 +201,20 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
           </>
         ) : (
           <>
-            <h1 className="font-display text-[2.8rem] leading-[1.02] font-bold text-balance text-ivory sm:text-[3.8rem] xl:text-[4.3rem]">
+            <h1 id="birth-sky" className="scroll-mt-28 font-display text-[2.8rem] leading-[1.02] font-bold text-balance text-ivory sm:text-[3.8rem] xl:text-[4.3rem]">
               The sky, exactly as it is.
             </h1>
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed text-ivory/80">
-              {sky
-                ? sky.place === "Ujjain"
-                  ? `This is the sky over Ujjain, the old meridian of Indian astronomy, at ${sky.local_time} today: every planet at its true degree, worked out to the arc-second. Turn it to the moment you were born.`
-                  : `This is the sky over ${sky.place} at ${sky.local_time} today: every planet at its true degree, worked out to the arc-second, and the sign rising in your east. Turn it to the moment you were born.`
-                : "Every planet at its true degree, worked out to the arc-second. Turn the sky to the moment you were born."}
+            <p className="mt-6 max-w-[34rem] text-[16px] leading-relaxed text-ivory/80 sm:text-[18px]">
+              Explore the heavens through the precision of Vedic astronomy. Discover the exact positions of the
+              planets, their zodiac signs, degrees and Nakshatras, calculated for your location and moment in time.
             </p>
-            <div className="mt-4 flex items-center gap-3 text-[14px] text-ivory/60">
+            <p className="mt-4 max-w-[34rem] text-[16px] leading-relaxed text-ivory/80 sm:text-[18px]">
+              See the sky as it appears now. Or travel back to the moment you were born and discover your unique
+              celestial blueprint.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-[14px] text-ivory/60">
               Sky over <HerePicker tone="dark" />
+              {sky && <span>at {sky.local_time} today</span>}
             </div>
             {stage === "ask" ? (
               <form
@@ -218,8 +244,7 @@ export function SkyHero({ sky: initialSky, vedic }: { sky: Sky | null; vedic: Ho
               </form>
             ) : (
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <button type="button" onClick={() => setStage("ask")} className={gold}>Turn it to my birth</button>
-                <Link href="/rashiphal" className={quiet}>Today&rsquo;s rashiphal</Link>
+                <button type="button" onClick={() => setStage("ask")} className={gold}>Explore My Birth Sky</button>
               </div>
             )}
             <p className="mt-7 text-[14px] text-ivory/55">

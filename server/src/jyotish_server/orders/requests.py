@@ -61,8 +61,8 @@ class PersonIn(BaseModel):
 
 
 class OrderRequest(PersonIn):
-    """The order: the first person's details at the top level (for Kundli Milan, the groom),
-    plus ``partner`` for products about two people (for Kundli Milan, the bride)."""
+    """The order: the first person's details at the top level (for Kundali Milan, the groom),
+    plus ``partner`` for products about two people (for Kundali Milan, the bride)."""
 
     product_id: str = Field(max_length=64)
     email: EmailStr | None = None

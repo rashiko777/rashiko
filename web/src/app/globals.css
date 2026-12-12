@@ -207,21 +207,23 @@ html {
 }
 .book-page {
   transform-origin: 50% 110%;
-  transform: translateX(calc(var(--i) * 46%)) rotateY(calc(var(--i) * -14deg)) rotateZ(calc(var(--i) * 4deg))
-    translateZ(calc((1.5 - var(--abs)) * 30px));
+  transform: translateX(calc(var(--i) * 52%)) rotateY(calc(var(--i) * -12deg)) rotateZ(calc(var(--i) * 3.5deg))
+    translateZ(calc((2 - var(--abs)) * 30px));
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 .book:hover .book-page {
-  transform: translateX(calc(var(--i) * 60%)) rotateY(calc(var(--i) * -20deg)) rotateZ(calc(var(--i) * 2deg));
+  transform: translateX(calc(var(--i) * 62%)) rotateY(calc(var(--i) * -16deg)) rotateZ(calc(var(--i) * 2deg))
+    translateZ(calc((2 - var(--abs)) * 30px));
 }
 .book .book-page:hover {
-  transform: translateX(calc(var(--i) * 60%)) translateY(-24px) translateZ(120px) rotateY(0deg);
-  z-index: 10;
+  transform: translateX(calc(var(--i) * 62%)) translateY(-24px) translateZ(120px) rotateY(0deg);
+  z-index: 10 !important;
 }
 @media (max-width: 639px) {
   .book-page,
   .book:hover .book-page {
-    transform: translateX(calc(var(--i) * 34%)) rotateY(calc(var(--i) * -12deg)) rotateZ(calc(var(--i) * 4deg));
+    transform: translateX(calc(var(--i) * 40%)) rotateY(calc(var(--i) * -10deg)) rotateZ(calc(var(--i) * 3deg))
+      translateZ(calc((2 - var(--abs)) * 30px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -498,5 +500,5 @@ html {
 
 /* The home page's sky: no box around it; it fades out at its edges into the night. */
 .sky-stage .sky-3d {
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 90%, transparent 100%);
 }

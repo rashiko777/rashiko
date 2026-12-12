@@ -785,6 +785,42 @@
         "title": "DailyPanchang",
         "type": "object"
       },
+      "DashaInsight": {
+        "properties": {
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodReading"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "running": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Running",
+            "type": "array"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "until": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Until",
+            "type": "array"
+          }
+        },
+        "required": [
+          "subject",
+          "running",
+          "until",
+          "periods"
+        ],
+        "title": "DashaInsight",
+        "type": "object"
+      },
       "Dashboard": {
         "properties": {
           "browsers": {
@@ -1174,6 +1210,74 @@
         "title": "ExampleInfo",
         "type": "object"
       },
+      "Festival": {
+        "properties": {
+          "about": {
+            "title": "About",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tithi": {
+            "title": "Tithi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "date",
+          "date_label",
+          "tithi",
+          "about"
+        ],
+        "title": "Festival",
+        "type": "object"
+      },
+      "Festivals": {
+        "properties": {
+          "adhika": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Adhika",
+            "type": "array"
+          },
+          "festivals": {
+            "items": {
+              "$ref": "#/components/schemas/Festival"
+            },
+            "title": "Festivals",
+            "type": "array"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "place",
+          "year",
+          "festivals",
+          "adhika"
+        ],
+        "title": "Festivals",
+        "type": "object"
+      },
       "FieldSpec": {
         "properties": {
           "default": {
@@ -1370,6 +1474,63 @@
         "title": "Limb",
         "type": "object"
       },
+      "ManglikCheck": {
+        "properties": {
+          "definition": {
+            "default": "Definition used: Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house counted from the Lagna or from the Moon, unless Mars is in its own sign, its moolatrikona sign or exalted. Traditions differ: some leave out the 2nd house, some also count from Venus, and many list further cancellations, so another astrologer or website may answer differently. In marriage matching both charts are always compared; a similar placement in the partner's chart is held to balance it.",
+            "title": "Definition",
+            "type": "string"
+          },
+          "present": {
+            "title": "Present",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "present",
+          "verdict",
+          "rows"
+        ],
+        "title": "ManglikCheck",
+        "type": "object"
+      },
+      "ManglikInsight": {
+        "properties": {
+          "manglik": {
+            "$ref": "#/components/schemas/ManglikCheck"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          }
+        },
+        "required": [
+          "subject",
+          "manglik"
+        ],
+        "title": "ManglikInsight",
+        "type": "object"
+      },
       "MilanRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1483,6 +1644,86 @@
           "manglik"
         ],
         "title": "MilanSide",
+        "type": "object"
+      },
+      "Muhurat": {
+        "properties": {
+          "abhijit": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "brahma_muhurta": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "choghadiya": {
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Choghadiya",
+            "type": "array"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "gulika": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "horas": {
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Horas",
+            "type": "array"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          },
+          "rahu_kaal": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "sunrise": {
+            "title": "Sunrise",
+            "type": "string"
+          },
+          "sunset": {
+            "title": "Sunset",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "vara": {
+            "title": "Vara",
+            "type": "string"
+          },
+          "yamaganda": {
+            "$ref": "#/components/schemas/Period"
+          }
+        },
+        "required": [
+          "place",
+          "date",
+          "date_label",
+          "timezone",
+          "vara",
+          "sunrise",
+          "sunset",
+          "brahma_muhurta",
+          "abhijit",
+          "rahu_kaal",
+          "yamaganda",
+          "gulika",
+          "choghadiya",
+          "horas"
+        ],
+        "title": "Muhurat",
         "type": "object"
       },
       "NewRuleIn": {
@@ -1673,7 +1914,7 @@
       },
       "OrderRequest": {
         "additionalProperties": false,
-        "description": "The order: the first person's details at the top level (for Kundli Milan, the groom),\nplus ``partner`` for products about two people (for Kundli Milan, the bride).",
+        "description": "The order: the first person's details at the top level (for Kundali Milan, the groom),\nplus ``partner`` for products about two people (for Kundali Milan, the bride).",
         "properties": {
           "accept_terms": {
             "const": true,
@@ -1963,6 +2204,50 @@
         "title": "Period",
         "type": "object"
       },
+      "PeriodReading": {
+        "properties": {
+          "dates": {
+            "title": "Dates",
+            "type": "string"
+          },
+          "paragraphs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "placement": {
+            "title": "Placement",
+            "type": "string"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          },
+          "subs": {
+            "items": {
+              "$ref": "#/components/schemas/SubPeriodReading"
+            },
+            "title": "Subs",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "dates",
+          "placement",
+          "paragraphs",
+          "running",
+          "subs"
+        ],
+        "title": "PeriodReading",
+        "type": "object"
+      },
       "Person": {
         "properties": {
           "added_at": {
@@ -2171,6 +2456,49 @@
           "population"
         ],
         "title": "PlaceResult",
+        "type": "object"
+      },
+      "PlanetNow": {
+        "properties": {
+          "favourable": {
+            "title": "Favourable",
+            "type": "boolean"
+          },
+          "from_lagna": {
+            "title": "From Lagna",
+            "type": "integer"
+          },
+          "from_moon": {
+            "title": "From Moon",
+            "type": "integer"
+          },
+          "planet": {
+            "title": "Planet",
+            "type": "string"
+          },
+          "retrograde": {
+            "title": "Retrograde",
+            "type": "boolean"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "planet",
+          "sign",
+          "retrograde",
+          "from_moon",
+          "from_lagna",
+          "favourable",
+          "text"
+        ],
+        "title": "PlanetNow",
         "type": "object"
       },
       "PlanetRow": {
@@ -3041,6 +3369,121 @@
         "title": "SkyNow",
         "type": "object"
       },
+      "Slot": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "night": {
+            "title": "Night",
+            "type": "boolean"
+          },
+          "planet": {
+            "title": "Planet",
+            "type": "string"
+          },
+          "quality": {
+            "enum": [
+              "good",
+              "neutral",
+              "bad"
+            ],
+            "title": "Quality",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          },
+          "suits": {
+            "title": "Suits",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "planet",
+          "quality",
+          "suits",
+          "start",
+          "end",
+          "night"
+        ],
+        "title": "Slot",
+        "type": "object"
+      },
+      "SubPeriodReading": {
+        "properties": {
+          "dates": {
+            "title": "Dates",
+            "type": "string"
+          },
+          "placement": {
+            "title": "Placement",
+            "type": "string"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "dates",
+          "placement",
+          "text",
+          "running"
+        ],
+        "title": "SubPeriodReading",
+        "type": "object"
+      },
+      "Subject": {
+        "description": "Whose chart: shown at the top of every insight.",
+        "properties": {
+          "birth": {
+            "title": "Birth",
+            "type": "string"
+          },
+          "lagna": {
+            "title": "Lagna",
+            "type": "string"
+          },
+          "moon_nakshatra": {
+            "title": "Moon Nakshatra",
+            "type": "string"
+          },
+          "moon_sign": {
+            "title": "Moon Sign",
+            "type": "string"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          }
+        },
+        "required": [
+          "birth",
+          "place",
+          "lagna",
+          "moon_sign",
+          "moon_nakshatra"
+        ],
+        "title": "Subject",
+        "type": "object"
+      },
       "TextIn": {
         "additionalProperties": false,
         "properties": {
@@ -3105,6 +3548,77 @@
         "title": "Totals",
         "type": "object"
       },
+      "TransitReading": {
+        "additionalProperties": false,
+        "properties": {
+          "dates": {
+            "title": "Dates",
+            "type": "string"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "where": {
+            "title": "Where",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "dates",
+          "where",
+          "text",
+          "running"
+        ],
+        "title": "TransitReading",
+        "type": "object"
+      },
+      "TransitsInsight": {
+        "properties": {
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "planets": {
+            "items": {
+              "$ref": "#/components/schemas/PlanetNow"
+            },
+            "title": "Planets",
+            "type": "array"
+          },
+          "sade_sati": {
+            "$ref": "#/components/schemas/Detail"
+          },
+          "slow": {
+            "items": {
+              "$ref": "#/components/schemas/TransitReading"
+            },
+            "title": "Slow",
+            "type": "array"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          }
+        },
+        "required": [
+          "subject",
+          "date",
+          "planets",
+          "sade_sati",
+          "slow"
+        ],
+        "title": "TransitsInsight",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -3143,6 +3657,64 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VargaChart": {
+        "properties": {
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/SkyBody"
+            },
+            "title": "Bodies",
+            "type": "array"
+          },
+          "division": {
+            "title": "Division",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "division",
+          "title",
+          "note",
+          "bodies"
+        ],
+        "title": "VargaChart",
+        "type": "object"
+      },
+      "VargasInsight": {
+        "properties": {
+          "charts": {
+            "items": {
+              "$ref": "#/components/schemas/VargaChart"
+            },
+            "title": "Charts",
+            "type": "array"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          }
+        },
+        "required": [
+          "subject",
+          "charts"
+        ],
+        "title": "VargasInsight",
         "type": "object"
       },
       "VersionInfo": {
@@ -3201,6 +3773,73 @@
           "outcome"
         ],
         "title": "WebhookResult",
+        "type": "object"
+      },
+      "YogaReading": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "yoga",
+              "dosha"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "paragraphs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "paragraphs",
+          "source"
+        ],
+        "title": "YogaReading",
+        "type": "object"
+      },
+      "YogasInsight": {
+        "properties": {
+          "doshas": {
+            "items": {
+              "$ref": "#/components/schemas/YogaReading"
+            },
+            "title": "Doshas",
+            "type": "array"
+          },
+          "manglik": {
+            "$ref": "#/components/schemas/ManglikCheck"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "yogas": {
+            "items": {
+              "$ref": "#/components/schemas/YogaReading"
+            },
+            "title": "Yogas",
+            "type": "array"
+          }
+        },
+        "required": [
+          "subject",
+          "yogas",
+          "doshas",
+          "manglik"
+        ],
+        "title": "YogasInsight",
         "type": "object"
       }
     }
@@ -4765,6 +5404,65 @@
         "summary": "Browser Event"
       }
     },
+    "/api/festivals": {
+      "get": {
+        "description": "The year's main Hindu festivals for a place, computed from the Sun and the Moon.\n``year`` defaults to this year there.",
+        "operationId": "festival_dates_api_festivals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "geonames_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Geonames Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2099,
+                  "minimum": 1901,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Festivals"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Festival Dates"
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "health_api_health_get",
@@ -4868,6 +5566,188 @@
           }
         },
         "summary": "Horoscope"
+      }
+    },
+    "/api/insights/{kind}": {
+      "post": {
+        "description": "One part of a chart from the birth details (Insights: the dasha periods, yogas and\ndoshas, transits now, or the divisional charts); computed on request, nothing stored.",
+        "operationId": "insight_api_insights__kind__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "dasha",
+                "yogas",
+                "transits",
+                "divisional-charts",
+                "manglik"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "user-agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-visitor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Visitor"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-rashiko-session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rashiko-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/DashaInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/YogasInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TransitsInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VargasInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ManglikInsight"
+                    }
+                  ],
+                  "title": "Response Insight Api Insights  Kind  Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Insight"
+      }
+    },
+    "/api/muhurat": {
+      "get": {
+        "description": "The day's Choghadiya, horas, Brahma muhurta, Abhijit and the periods to avoid for a\nplace. ``date`` defaults to today there.",
+        "operationId": "muhurat_day_api_muhurat_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "geonames_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Geonames Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Muhurat"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Muhurat Day"
       }
     },
     "/api/orders": {
