@@ -10,6 +10,8 @@ import { Switch } from "@/components/ui/switch";
 import { NOT_COUNTED } from "@/lib/analytics";
 import { ThemeSwitch } from "@/components/theme";
 
+import { PeoplePanel } from "./people";
+
 /** Dashboard preferences, kept in this browser. */
 export type DashboardSettings = { days: number; compare: boolean };
 
@@ -94,7 +96,7 @@ export function SettingsPanel() {
     <div className="grid max-w-3xl gap-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">Kept in this browser.</p>
+        <p className="text-sm text-muted-foreground">Analytics and appearance are kept in this browser.</p>
       </div>
       <Card>
         <CardHeader>
@@ -130,6 +132,7 @@ export function SettingsPanel() {
           </Row>
         </CardContent>
       </Card>
+      <PeoplePanel />
       <Card>
         <CardHeader>
           <CardTitle>Appearance</CardTitle>

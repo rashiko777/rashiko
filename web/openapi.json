@@ -1,6 +1,39 @@
 {
   "components": {
     "schemas": {
+      "AdminInviteIn": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "AdminInviteIn",
+        "type": "object"
+      },
+      "AdminMe": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "owner"
+        ],
+        "title": "AdminMe",
+        "type": "object"
+      },
       "AdminSessionIn": {
         "additionalProperties": false,
         "properties": {
@@ -14,6 +47,11 @@
             "minLength": 20,
             "title": "Token",
             "type": "string"
+          },
+          "trust": {
+            "default": false,
+            "title": "Trust",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1042,6 +1080,67 @@
         "title": "Detail",
         "type": "object"
       },
+      "Device": {
+        "properties": {
+          "current": {
+            "title": "Current",
+            "type": "boolean"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "signed_in_at": {
+            "format": "date-time",
+            "title": "Signed In At",
+            "type": "string"
+          },
+          "trusted": {
+            "title": "Trusted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "session_id",
+          "device",
+          "trusted",
+          "signed_in_at",
+          "last_seen_at",
+          "expires_at",
+          "current"
+        ],
+        "title": "Device",
+        "type": "object"
+      },
       "Domain": {
         "description": "Life areas a report is organised by.",
         "enum": [
@@ -1166,6 +1265,25 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Invite": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "expires_at"
+        ],
+        "title": "Invite",
         "type": "object"
       },
       "Kind": {
@@ -1843,6 +1961,58 @@
           "end"
         ],
         "title": "Period",
+        "type": "object"
+      },
+      "Person": {
+        "properties": {
+          "added_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added At"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            },
+            "title": "Devices",
+            "type": "array"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "owner",
+          "added_at",
+          "devices"
+        ],
+        "title": "Person",
         "type": "object"
       },
       "PersonIn": {
@@ -3226,6 +3396,39 @@
         "summary": "List Blocks"
       }
     },
+    "/api/admin/devices/{session_id}": {
+      "delete": {
+        "operationId": "admin_sign_out_device_api_admin_devices__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Sign Out Device"
+      }
+    },
     "/api/admin/examples": {
       "get": {
         "description": "The example charts rules are checked against (they live in code, ADR-0014).",
@@ -3257,11 +3460,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "title": "Response Admin Me Api Admin Me Get",
-                  "type": "object"
+                  "$ref": "#/components/schemas/AdminMe"
                 }
               }
             },
@@ -3559,6 +3758,99 @@
           }
         },
         "summary": "Retry"
+      }
+    },
+    "/api/admin/people": {
+      "get": {
+        "description": "Everyone with access and their signed-in devices (an admin who is not an owner sees\nonly themselves).",
+        "operationId": "admin_people_api_admin_people_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Person"
+                  },
+                  "title": "Response Admin People Api Admin People Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Admin People"
+      },
+      "post": {
+        "description": "Give someone access: returns a sign-in link, valid a week, for the owner to send.",
+        "operationId": "admin_invite_api_admin_people_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminInviteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invite"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Invite"
+      }
+    },
+    "/api/admin/people/{member_id}": {
+      "delete": {
+        "operationId": "admin_remove_api_admin_people__member_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "member_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Member Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Remove"
       }
     },
     "/api/admin/quick": {

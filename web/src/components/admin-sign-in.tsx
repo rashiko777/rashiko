@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
-import { parseSignInFragment } from "@/lib/admin";
+import { Button } from "@/components/ui/button";
+import { adminMe, parseSignInFragment } from "@/lib/admin";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -18,23 +19,29 @@ export function AdminSignIn() {
   const [limited, setLimited] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "signing" | "failed">("idle");
 
-  // Arriving from the emailed link: exchange it for a session, then open the Studio.
+  // A device that is already signed in (a trusted one) goes straight to the dashboard.
   useEffect(() => {
-    if (!link) return;
     let active = true;
-    void fetch("/api/admin/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ link_id: link.linkId, token: link.token }),
-    }).then((response) => {
-      if (!active) return;
-      if (response.ok) router.replace("/dashboard");
-      else setState("failed");
+    void adminMe().then((me) => {
+      if (active && me && !link) router.replace("/dashboard");
     });
     return () => {
       active = false;
     };
   }, [link, router]);
+
+  // Arriving from a sign-in or invite link: the visitor chooses how long this device stays signed in.
+  async function signInWith(trust: boolean) {
+    if (!link) return;
+    setState("signing");
+    const response = await fetch("/api/admin/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ link_id: link.linkId, token: link.token, trust }),
+    });
+    if (response.ok) router.replace("/dashboard");
+    else setState("failed");
+  }
 
   async function request(event: React.FormEvent) {
     event.preventDefault();
@@ -53,7 +60,24 @@ export function AdminSignIn() {
     setState("sent");
   }
 
-  if (link && state !== "failed") return <p className="text-slate">Signing you in</p>;
+  if (link && state !== "failed")
+    return (
+      <div className="grid max-w-lg gap-5">
+        <p className="text-[17px] text-ink">Is this your own computer or phone?</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Button size="lg" disabled={state === "signing"} onClick={() => void signInWith(true)}>
+            Yes, trust this device
+          </Button>
+          <Button size="lg" variant="outline" disabled={state === "signing"} onClick={() => void signInWith(false)}>
+            No, sign in for 12 hours
+          </Button>
+        </div>
+        <p className="text-[14px] leading-relaxed text-slate">
+          A trusted device stays signed in for 90 days. You can sign it out at any time under Settings, People and
+          devices. On a shared or public computer, choose 12 hours.
+        </p>
+      </div>
+    );
   return (
     <div className="max-w-md space-y-5">
       {state === "failed" && (

@@ -19,6 +19,7 @@ from sqlalchemy import (
     Table,
     Text,
     UniqueConstraint,
+    false,
     func,
     text,
 )
@@ -309,6 +310,24 @@ class AdminSession(Base):
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     revoked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    trusted: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=false())
+    """Signed in as a trusted device (90 days instead of 12 hours)."""
+    device: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    """Browser and system, e.g. "Chrome on macOS", to tell devices apart (no IP is kept)."""
+    last_seen_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AdminMember(Base):
+    """Someone given admin access from the dashboard (the owners are ADMIN_EMAILS, in the
+    server's settings). The address is encrypted; the blind index finds it."""
+
+    __tablename__ = "admin_members"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    email_index: Mapped[bytes] = mapped_column(LargeBinary, nullable=False, unique=True)
+    email_ct: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    added_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    removed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class RuleVersion(Base):

@@ -45,6 +45,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/devices/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Admin Sign Out Device */
+        delete: operations["admin_sign_out_device_api_admin_devices__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/examples": {
         parameters: {
             query?: never;
@@ -192,6 +209,48 @@ export interface paths {
          */
         post: operations["retry_api_admin_orders__order_id__retry_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin People
+         * @description Everyone with access and their signed-in devices (an admin who is not an owner sees
+         *     only themselves).
+         */
+        get: operations["admin_people_api_admin_people_get"];
+        put?: never;
+        /**
+         * Admin Invite
+         * @description Give someone access: returns a sign-in link, valid a week, for the owner to send.
+         */
+        post: operations["admin_invite_api_admin_people_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/people/{member_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Admin Remove */
+        delete: operations["admin_remove_api_admin_people__member_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -880,6 +939,21 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdminInviteIn */
+        AdminInviteIn: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+        };
+        /** AdminMe */
+        AdminMe: {
+            /** Email */
+            email: string;
+            /** Owner */
+            owner: boolean;
+        };
         /** AdminSessionIn */
         AdminSessionIn: {
             /**
@@ -889,6 +963,11 @@ export interface components {
             link_id: string;
             /** Token */
             token: string;
+            /**
+             * Trust
+             * @default false
+             */
+            trust: boolean;
         };
         /** AdminSignInLinkIn */
         AdminSignInLinkIn: {
@@ -1291,6 +1370,32 @@ export interface components {
             /** Value */
             value: string;
         };
+        /** Device */
+        Device: {
+            /** Current */
+            current: boolean;
+            /** Device */
+            device: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Last Seen At */
+            last_seen_at: string | null;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Signed In At
+             * Format: date-time
+             */
+            signed_in_at: string;
+            /** Trusted */
+            trusted: boolean;
+        };
         /**
          * Domain
          * @description Life areas a report is organised by.
@@ -1341,6 +1446,16 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Invite */
+        Invite: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
         };
         /**
          * Kind
@@ -1603,6 +1718,19 @@ export interface components {
             end: string;
             /** Start */
             start: string;
+        };
+        /** Person */
+        Person: {
+            /** Added At */
+            added_at: string | null;
+            /** Devices */
+            devices: components["schemas"]["Device"][];
+            /** Email */
+            email: string;
+            /** Id */
+            id: string | null;
+            /** Owner */
+            owner: boolean;
         };
         /**
          * PersonIn
@@ -2114,6 +2242,35 @@ export interface operations {
             };
         };
     };
+    admin_sign_out_device_api_admin_devices__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_examples_api_admin_examples_get: {
         parameters: {
             query?: never;
@@ -2149,9 +2306,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
+                    "application/json": components["schemas"]["AdminMe"];
                 };
             };
         };
@@ -2338,6 +2493,88 @@ export interface operations {
                         [key: string]: string;
                     };
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_people_api_admin_people_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    admin_invite_api_admin_people_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminInviteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invite"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_remove_api_admin_people__member_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

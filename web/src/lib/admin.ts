@@ -2,9 +2,9 @@
 
 export const ADMIN_WRITE = { "X-Rashiko-Admin": "1" } as const;
 
-export async function adminMe(): Promise<{ email: string } | null> {
+export async function adminMe(): Promise<{ email: string; owner: boolean } | null> {
   const response = await fetch("/api/admin/me", { cache: "no-store" });
-  return response.ok ? ((await response.json()) as { email: string }) : null;
+  return response.ok ? ((await response.json()) as { email: string; owner: boolean }) : null;
 }
 
 export function parseSignInFragment(hash: string): { linkId: string; token: string } | null {

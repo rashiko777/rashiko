@@ -19,7 +19,7 @@ from sqlalchemy import text
 
 from jyotish_engine.chrono import load_zone
 from jyotish_server import analytics
-from jyotish_server.admin_auth import COOKIE, SESSION_VALID, Admin
+from jyotish_server.admin_auth import COOKIE, Admin, Invite, Person
 from jyotish_server.analytics import Dashboard, EventName
 from jyotish_server.api.deps import (
     Db,
@@ -137,6 +137,19 @@ class AdminSessionIn(BaseModel):
 
     link_id: uuid.UUID
     token: str = Field(min_length=20, max_length=128)
+    trust: bool = False
+    """Keep this device signed in for 90 days (instead of 12 hours)."""
+
+
+class AdminInviteIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    email: EmailStr
+
+
+class AdminMe(BaseModel):
+    email: str
+    owner: bool
 
 
 ADMIN_LINK_SENT = "If this address may sign in, we have emailed a sign-in link."
@@ -663,15 +676,22 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         return analytics.dashboard(db, last - dt.timedelta(days=days - 1), last, zone, filters)
 
     @app.post("/api/admin/session")
-    def admin_session(svc: Svc, db: Db, body: AdminSessionIn) -> JSONResponse:
-        signed = svc.admin_auth.sign_in(db, body.link_id, body.token)
+    def admin_session(svc: Svc, db: Db, body: AdminSessionIn, request: Request) -> JSONResponse:
+        agent = analytics.parse_agent(request.headers.get("user-agent"))
+        signed = svc.admin_auth.sign_in(
+            db,
+            body.link_id,
+            body.token,
+            trusted=body.trust,
+            device=None if agent.bot else f"{agent.browser} on {agent.os}",
+        )
         if signed is None:
             return _error("invalid_link", "This sign-in link is invalid, used or expired.", 401)
         response = JSONResponse({"signed_in": True})
         response.set_cookie(
             COOKIE,
             signed.token,
-            max_age=int(SESSION_VALID.total_seconds()),
+            max_age=int((signed.expires_at - svc.clock()).total_seconds()),
             path="/api",
             httponly=True,
             secure=svc.settings.secure_cookies,
@@ -680,8 +700,41 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         return response
 
     @app.get("/api/admin/me")
-    def admin_me(admin: Annotated[Admin, Depends(current_admin)]) -> dict[str, str]:
-        return {"email": admin.email}
+    def admin_me(admin: Annotated[Admin, Depends(current_admin)]) -> AdminMe:
+        return AdminMe(email=admin.email, owner=admin.owner)
+
+    @app.get("/api/admin/people")
+    def admin_people(
+        svc: Svc, db: Db, admin: Annotated[Admin, Depends(current_admin)]
+    ) -> list[Person]:
+        """Everyone with access and their signed-in devices (an admin who is not an owner sees
+        only themselves)."""
+        return list(svc.admin_auth.people(db, admin))
+
+    @app.post("/api/admin/people", status_code=status.HTTP_201_CREATED)
+    def admin_invite(
+        svc: Svc, db: Db, body: AdminInviteIn, admin: Annotated[Admin, Depends(admin_write)]
+    ) -> Invite:
+        """Give someone access: returns a sign-in link, valid a week, for the owner to send."""
+        if not admin.owner:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "only an owner can add people")
+        return svc.admin_auth.invite(db, admin, str(body.email))
+
+    @app.delete("/api/admin/people/{member_id}", status_code=status.HTTP_204_NO_CONTENT)
+    def admin_remove(
+        svc: Svc, db: Db, member_id: uuid.UUID, admin: Annotated[Admin, Depends(admin_write)]
+    ) -> None:
+        if not admin.owner:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "only an owner can remove people")
+        if not svc.admin_auth.remove(db, admin, member_id):
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "no such person")
+
+    @app.delete("/api/admin/devices/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+    def admin_sign_out_device(
+        svc: Svc, db: Db, session_id: uuid.UUID, admin: Annotated[Admin, Depends(admin_write)]
+    ) -> None:
+        if not svc.admin_auth.sign_out_device(db, admin, session_id):
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "no such device")
 
     @app.post("/api/admin/sign-out")
     def admin_sign_out(
