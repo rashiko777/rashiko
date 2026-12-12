@@ -257,6 +257,18 @@ export function SkyInstrument({
 }
 
 /** The selected body's exact place, under the instrument. */
+const LIGHT_KM_S = 299_792.458;
+
+/** "384,400 km from the Earth; its light takes 1.3 seconds" (or a node's explanation). */
+export function distanceWords(body: SkyBody): string {
+  if (!body.distance_km) return "A point where the Moon's path crosses the Sun's, on the Moon's orbit; not a body.";
+  const km = body.distance_km;
+  const seconds = km / LIGHT_KM_S;
+  const light = seconds < 60 ? `${seconds.toFixed(1)} seconds` : seconds < 3600 ? `${(seconds / 60).toFixed(1)} minutes` : `${(seconds / 3600).toFixed(1)} hours`;
+  const shown = km < 10_000_000 ? `${Math.round(km).toLocaleString("en-IN")} km` : `${(km / 1_000_000).toLocaleString("en-IN", { maximumFractionDigits: 0 })} million km`;
+  return `${shown} from the Earth; its light takes ${light} to reach us.`;
+}
+
 export function BodyReadout({ body }: { body: SkyBody | undefined }) {
   if (!body) {
     return <p className="text-[15px] text-ivory/60">Touch a planet to read its exact place.</p>;
@@ -265,6 +277,9 @@ export function BodyReadout({ body }: { body: SkyBody | undefined }) {
     <p className="text-[15px] text-ivory/85" aria-live="polite">
       <span className="font-semibold text-gold">{body.name}</span>
       {body.retrograde ? " (retrograde)" : ""} at {dms(body.degree)} {body.sign}, in {body.nakshatra} pada {body.pada}
+      {(body.distance_km || body.name === "Rahu" || body.name === "Ketu") && (
+        <span className="block text-[13px] text-ivory/60">{distanceWords(body)}</span>
+      )}
     </p>
   );
 }

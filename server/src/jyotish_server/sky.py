@@ -41,11 +41,20 @@ class SkyBody(BaseModel):
     nakshatra: str
     pada: int
     retrograde: bool = False
+    latitude: float = 0.0
+    """Degrees north (+) or south (-) of the ecliptic, the Sun's path."""
+    distance_km: float | None = None
+    """From the Earth's centre, for the Sun, Moon and planets (Rahu, Ketu and the Lagna are
+    points, not bodies)."""
 
 
-def sky_bodies(facts: ChartFacts) -> tuple[SkyBody, ...]:
-    """The Lagna and the nine grahas, in the usual order."""
+KM_PER_AU = 149_597_870.7
+
+
+def sky_bodies(facts: ChartFacts, ephemeris: Ephemeris) -> tuple[SkyBody, ...]:
+    """The Lagna and the nine grahas, in the usual order, with where each body really is."""
     table = facts.planet_table
+    real = ephemeris.positions(facts.birth.jd_ut, facts.profile)
     rows = [("Lagna", table.lagna, False)] + [
         (g.value, row, row.retrograde) for g, row in table.planets.items()
     ]
@@ -58,6 +67,12 @@ def sky_bodies(facts: ChartFacts) -> tuple[SkyBody, ...]:
             nakshatra=row.nakshatra.english,
             pada=row.pada,
             retrograde=retro,
+            latitude=round(real[Graha(name)].latitude, 4) if name != "Lagna" else 0.0,
+            distance_km=(
+                round(real[Graha(name)].distance * KM_PER_AU)
+                if name not in ("Lagna", "Rahu", "Ketu")
+                else None
+            ),
         )
         for name, row, retro in rows
     )
@@ -108,5 +123,5 @@ def sky_now(
         tithi=facts.panchanga.tithi.display,
         vara=facts.panchanga.vara.english,
         svg=north_indian_svg(data, SKY_STYLE),
-        bodies=sky_bodies(facts),
+        bodies=sky_bodies(facts, ephemeris),
     )

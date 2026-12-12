@@ -1,8 +1,11 @@
 /**
  * The sky as a 3D instrument (three.js), loaded after the page shows. The zodiac lies flat as a
  * band of twelve rashis and 27 nakshatras with the Lagna (east) on the left, like the drawn wheel;
- * the far half of the band is the sky above the horizon. Each graha floats over its exact
- * longitude; grahas close together are lifted one above another.
+ * the far half of the band is the sky above the horizon. The Earth is at the centre and each
+ * graha stands where it really is: in the direction of its exact longitude, at its real distance
+ * (on a log scale: the Moon close by, Saturn near the band) and at its real height above or below
+ * the Sun's path (exaggerated three times to be seen). Rahu and Ketu, the Moon's nodes, sit on the
+ * Moon's orbit.
  *
  * Drag to turn it (on a phone, sideways: up and down still scrolls the page); it settles back
  * with the east on the left. Tap a graha to read it. It draws only while something moves.
@@ -47,6 +50,19 @@ const R_RASHI_IN = 1.0;
 const R_NAK_OUT = 0.98;
 const R_NAK_IN = 0.9;
 const R_PLANET = 0.7;
+/** Distances (km) mapped to radii on a log scale: the Moon's nearest just outside the Earth's
+ * glow, Saturn's farthest just inside the nakshatra band. */
+const R_NEAR = 0.2;
+const R_FAR = 0.84;
+const KM_NEAR = 356_000;
+const KM_FAR = 1_660_000_000;
+const PLANE_Y = 0.07; // the Sun's path through the Earth's centre
+const LAT_EXAGGERATION = 3;
+
+function radiusFor(km: number): number {
+  const t = Math.log(km / KM_NEAR) / Math.log(KM_FAR / KM_NEAR);
+  return R_NEAR + (R_FAR - R_NEAR) * Math.min(1, Math.max(0, t));
+}
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
@@ -124,18 +140,34 @@ function textSprite(
   return sprite;
 }
 
-/** Grahas within 9° of one another are lifted one above another (in 3D, instead of inner rings). */
-function lifts(bodies: readonly SkyBody[]): Map<string, number> {
+/** Where each graha stands: radius from the Earth and height off the Sun's path. Without
+ * distances (an older answer from the server) they stand together on one ring, as before. */
+function placements(bodies: readonly SkyBody[]): Map<string, { r: number; y: number }> {
+  const moon = bodies.find((b) => b.name === "Moon");
+  const moonR = moon?.distance_km ? radiusFor(moon.distance_km) : R_NEAR;
+  const out = new Map<string, { r: number; y: number }>();
   const planets = bodies.filter((b) => b.name !== "Lagna").sort((a, b) => a.longitude - b.longitude);
-  const level = new Map<string, number>();
-  const placed: { lon: number; level: number }[] = [];
+  const real = planets.some((b) => b.distance_km);
   for (const b of planets) {
-    let l = 0;
-    while (placed.some((p) => p.level === l && Math.abs(((b.longitude - p.lon + 540) % 360) - 180) < 9)) l += 1;
-    placed.push({ lon: b.longitude, level: l });
-    level.set(b.name, l);
+    if (!real) {
+      out.set(b.name, { r: R_PLANET, y: 0.12 });
+      continue;
+    }
+    const r = b.distance_km ? radiusFor(b.distance_km) : moonR;
+    const lat = b.latitude ?? 0;
+    out.set(b.name, { r, y: PLANE_Y + r * Math.tan(rad(lat * LAT_EXAGGERATION)) });
   }
-  return level;
+  // two bodies drawn almost on top of each other (e.g. Mercury beside the Sun) are lifted apart
+  const names = [...out.keys()];
+  for (let i = 0; i < names.length; i++) {
+    for (let j = 0; j < i; j++) {
+      const a = bodies.find((b) => b.name === names[i])!, b = bodies.find((x) => x.name === names[j])!;
+      const pa = out.get(a.name)!, pb = out.get(b.name)!;
+      const va = onDial(a.longitude, pa.r, pa.y), vb = onDial(b.longitude, pb.r, pb.y);
+      if (va.distanceTo(vb) < 0.1) out.set(a.name, { ...pa, y: pa.y + 0.11 });
+    }
+  }
+  return out;
 }
 
 export interface SkyScene {
@@ -193,6 +225,8 @@ export async function createSkyScene(
   const world = new THREE.Group();
   const dial = new THREE.Group();
   world.add(dial);
+  const orbits = new THREE.Group(); // a faint circle at each body's distance, redrawn with the bodies
+  dial.add(orbits);
   scene.add(world);
   const glow = glowTexture();
   const disposables: { dispose(): void }[] = [renderer, glow];
@@ -400,12 +434,23 @@ export async function createSkyScene(
     lagna = bodies.find((b) => b.name === "Lagna")?.longitude ?? 0;
     lagnaTarget.value = lagna;
     dial.rotation.y = rad(-lagna);
-    const level = lifts(bodies);
+    const where = placements(bodies);
+    for (const o of orbits.children as THREE.LineLoop[]) {
+      o.geometry.dispose();
+      (o.material as THREE.Material).dispose();
+    }
+    orbits.clear();
     for (const b of bodies) {
       if (b.name === "Lagna") continue;
       const g = graha(b.name);
-      const y = 0.12 + (level.get(b.name) ?? 0) * 0.17;
-      g.group.position.copy(onDial(b.longitude, R_PLANET, y));
+      const { r, y } = where.get(b.name) ?? { r: R_PLANET, y: 0.12 };
+      g.group.position.copy(onDial(b.longitude, r, y));
+      // a faint circle at its distance, so how far each one is can be read at a glance
+      if (b.distance_km) {
+        const orbit = circle(r, new THREE.Color(GRAHA_COLOUR[b.name] ?? "#ffffff"), 0.12);
+        orbit.position.y = PLANE_Y;
+        orbits.add(orbit);
+      }
       const foot = onDial(b.longitude, R_NAK_IN, 0);
       const positions = g.stalk.geometry.getAttribute("position") as THREE.BufferAttribute;
       positions.setXYZ(0, g.group.position.x, g.group.position.y, g.group.position.z);

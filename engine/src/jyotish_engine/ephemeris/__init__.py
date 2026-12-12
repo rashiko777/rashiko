@@ -23,6 +23,8 @@ class BodyPosition(BaseModel):
     """Ecliptic latitude in degrees."""
     speed: float
     """Daily motion in longitude, degrees/day. Negative = retrograde."""
+    distance: float = 0.0
+    """Distance from the Earth's centre in astronomical units (0 where not known)."""
 
     @property
     def retrograde(self) -> bool:

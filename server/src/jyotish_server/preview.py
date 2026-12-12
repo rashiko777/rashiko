@@ -142,7 +142,7 @@ def build_preview(
         personality=_personality(rule_set, facts),
         details=sign_details(facts, now, zone),
         svg=draw(chart_data(facts, title="Rasi (D1)"), SKY_STYLE),
-        bodies=sky_bodies(facts),
+        bodies=sky_bodies(facts, ephemeris),
     )
 
 

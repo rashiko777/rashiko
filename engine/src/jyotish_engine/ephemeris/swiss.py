@@ -151,10 +151,13 @@ class SwissEphemeris:
                 longitude=normalize_degrees(rahu.longitude + 180.0),
                 latitude=-rahu.latitude,
                 speed=rahu.speed,
+                distance=rahu.distance,
             )
         body = _NODE_BODY[profile.node_type] if graha is Graha.RAHU else _PLANET_BODY[graha]
-        lon, lat, _dist, speed, *_ = self._calc(jd_ut, body, flags, graha.value)
-        return BodyPosition(longitude=normalize_degrees(lon), latitude=lat, speed=speed)
+        lon, lat, dist, speed, *_ = self._calc(jd_ut, body, flags, graha.value)
+        return BodyPosition(
+            longitude=normalize_degrees(lon), latitude=lat, speed=speed, distance=dist
+        )
 
     def positions(self, jd_ut: float, profile: CalculationProfile) -> dict[Graha, BodyPosition]:
         with _LOCK:
@@ -176,9 +179,9 @@ class SwissEphemeris:
                 _thread_state.path = self._path
             result = {}
             for body, number in _WESTERN_BODY.items():
-                lon, lat, _dist, speed, *_ = self._calc(jd_ut, number, flags, body.value)
+                lon, lat, dist, speed, *_ = self._calc(jd_ut, number, flags, body.value)
                 result[body] = BodyPosition(
-                    longitude=normalize_degrees(lon), latitude=lat, speed=speed
+                    longitude=normalize_degrees(lon), latitude=lat, speed=speed, distance=dist
                 )
             return result
 

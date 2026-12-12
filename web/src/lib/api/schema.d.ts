@@ -2253,6 +2253,13 @@ export interface components {
         SkyBody: {
             /** Degree */
             degree: number;
+            /** Distance Km */
+            distance_km?: number | null;
+            /**
+             * Latitude
+             * @default 0
+             */
+            latitude: number;
             /** Longitude */
             longitude: number;
             /** Nakshatra */

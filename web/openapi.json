@@ -3270,6 +3270,22 @@
             "title": "Degree",
             "type": "number"
           },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
+          "latitude": {
+            "default": 0.0,
+            "title": "Latitude",
+            "type": "number"
+          },
           "longitude": {
             "title": "Longitude",
             "type": "number"
