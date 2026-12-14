@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SLUGS } from "@/components/horoscope";
+import { STAR_SLUGS } from "@/components/nakshatra-pages";
 import { SITE } from "@/lib/site";
 import { LIVE_MENU } from "@/lib/site-menu";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const kind of ["weekly", "monthly", "yearly"]) pages.add(`/rashiphal/${slug}/${kind}`);
     pages.add(`/horoscope/${slug}`);
   }
+  for (const star of STAR_SLUGS) pages.add(`/rashiphal/nakshatra/${star}`);
   for (const path of ["/privacy", "/terms", "/refunds", "/contact", "/credits"]) pages.add(path);
   return [...pages].map((path) => ({ url: at(path) }));
 }

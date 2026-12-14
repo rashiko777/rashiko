@@ -1,0 +1,35 @@
+# Tara Bala readings (docs/specs/nakshatra-predictions.md §2). Drafted from Muhurta Chintamani's
+# tara rules; to be reviewed. One reading per tara, and a softening line for the careful taras in
+# the second and third rounds.
+taras:
+  1: >-
+    The Moon is in your own birth star (Janma tara). The mind is more sensitive than usual and the
+    body tires sooner, so keep the day simple: routine work, rest and care with health. It is not a
+    day to begin something important.
+  2: >-
+    Sampat tara, the star of wealth. A good day for money matters, purchases, trade and starting
+    work you want to grow. Effort tends to bring returns.
+  3: >-
+    Vipat tara, the star of obstacles. Things may not go to plan, and travel and new ventures are
+    best put off. Move carefully, double-check details and avoid arguments.
+  4: >-
+    Kshema tara, the star of well-being. A comfortable, steady day, good for health, home and
+    family matters, and for work that needs patience.
+  5: >-
+    Pratyak tara, the star of opposition. Others may resist or delay you. Avoid confrontation and
+    important negotiations; finish what is already in hand.
+  6: >-
+    Sadhana tara, the star of achievement. Effort succeeds today: a good day to begin a task,
+    study, practise or work towards a goal.
+  7: >-
+    Naidhana tara, held to be the hardest of the nine. Avoid beginnings, risky travel and big
+    decisions; keep to routine, look after health and let the day pass quietly.
+  8: >-
+    Mitra tara, the star of a friend. Help comes easily and meetings go well: a good day for
+    partnerships, requests and social plans.
+  9: >-
+    Parama Mitra tara, the star of a great friend. Among the best days of the cycle for any good
+    beginning, for important meetings and for asking favours.
+later_rounds: >-
+  This is its {round} round, which the texts treat as milder than the first: be careful, but it
+  need not stop necessary work.

@@ -199,6 +199,69 @@
         "title": "BirthIn",
         "type": "object"
       },
+      "BirthStarDay": {
+        "properties": {
+          "later": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tara"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "later_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Later Text"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "tara": {
+            "$ref": "#/components/schemas/Tara"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "week": {
+            "items": {
+              "$ref": "#/components/schemas/WeekDay"
+            },
+            "title": "Week",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "number",
+          "tara",
+          "text",
+          "later",
+          "later_text",
+          "week"
+        ],
+        "title": "BirthStarDay",
+        "type": "object"
+      },
       "BlockSpec": {
         "properties": {
           "description": {
@@ -281,6 +344,106 @@
           "path"
         ],
         "title": "BrowserEvent",
+        "type": "object"
+      },
+      "CalendarDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "festivals": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Festivals",
+            "type": "array"
+          },
+          "marks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Marks",
+            "type": "array"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "month_amanta": {
+            "title": "Month Amanta",
+            "type": "string"
+          },
+          "moon_sign": {
+            "title": "Moon Sign",
+            "type": "string"
+          },
+          "nakshatra": {
+            "title": "Nakshatra",
+            "type": "string"
+          },
+          "nakshatra_until": {
+            "title": "Nakshatra Until",
+            "type": "string"
+          },
+          "shaka_samvat": {
+            "title": "Shaka Samvat",
+            "type": "integer"
+          },
+          "sunrise": {
+            "title": "Sunrise",
+            "type": "string"
+          },
+          "sunset": {
+            "title": "Sunset",
+            "type": "string"
+          },
+          "tithi": {
+            "title": "Tithi",
+            "type": "string"
+          },
+          "tithi_number": {
+            "title": "Tithi Number",
+            "type": "integer"
+          },
+          "tithi_until": {
+            "title": "Tithi Until",
+            "type": "string"
+          },
+          "vikram_samvat": {
+            "title": "Vikram Samvat",
+            "type": "integer"
+          },
+          "weekday": {
+            "title": "Weekday",
+            "type": "string"
+          },
+          "yoga": {
+            "title": "Yoga",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "weekday",
+          "sunrise",
+          "sunset",
+          "tithi",
+          "tithi_number",
+          "tithi_until",
+          "nakshatra",
+          "nakshatra_until",
+          "yoga",
+          "moon_sign",
+          "month",
+          "month_amanta",
+          "vikram_samvat",
+          "shaka_samvat",
+          "marks",
+          "festivals"
+        ],
+        "title": "CalendarDay",
         "type": "object"
       },
       "ChangeInfo": {
@@ -1688,6 +1851,65 @@
         "title": "MilanSide",
         "type": "object"
       },
+      "MonthCalendar": {
+        "properties": {
+          "adhika": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Adhika",
+            "type": "array"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lunar_months": {
+            "title": "Lunar Months",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "integer"
+          },
+          "place": {
+            "title": "Place",
+            "type": "string"
+          },
+          "samvat": {
+            "title": "Samvat",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "place",
+          "timezone",
+          "year",
+          "month",
+          "label",
+          "samvat",
+          "lunar_months",
+          "adhika",
+          "days"
+        ],
+        "title": "MonthCalendar",
+        "type": "object"
+      },
       "Movement": {
         "properties": {
           "date": {
@@ -1790,6 +2012,67 @@
           "horas"
         ],
         "title": "Muhurat",
+        "type": "object"
+      },
+      "NakshatraDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "date_label": {
+            "title": "Date Label",
+            "type": "string"
+          },
+          "nakshatra": {
+            "title": "Nakshatra",
+            "type": "string"
+          },
+          "next_nakshatra": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Nakshatra"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "stars": {
+            "items": {
+              "$ref": "#/components/schemas/BirthStarDay"
+            },
+            "title": "Stars",
+            "type": "array"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until"
+          }
+        },
+        "required": [
+          "date",
+          "date_label",
+          "reference",
+          "nakshatra",
+          "until",
+          "next_nakshatra",
+          "stars"
+        ],
+        "title": "NakshatraDay",
         "type": "object"
       },
       "NewRuleIn": {
@@ -4016,6 +4299,44 @@
         "title": "Subject",
         "type": "object"
       },
+      "Tara": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "round": {
+            "title": "Round",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "number",
+          "name",
+          "round",
+          "tone"
+        ],
+        "title": "Tara",
+        "type": "object"
+      },
       "TextIn": {
         "additionalProperties": false,
         "properties": {
@@ -4305,6 +4626,40 @@
           "outcome"
         ],
         "title": "WebhookResult",
+        "type": "object"
+      },
+      "WeekDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "tara": {
+            "title": "Tara",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "tara",
+          "tone"
+        ],
+        "title": "WeekDay",
         "type": "object"
       },
       "YogaReading": {
@@ -6039,6 +6394,54 @@
         "summary": "Ready"
       }
     },
+    "/api/horoscope/nakshatra": {
+      "get": {
+        "description": "The day's Tara Bala for each of the 27 birth nakshatras, with the next six days\n(docs/specs/nakshatra-predictions.md). ``date`` defaults to today in India; from\nyesterday to a week ahead. Registered before ``/api/horoscope/{system}``, which would\notherwise take \"nakshatra\" for a system.",
+        "operationId": "nakshatra_horoscope_api_horoscope_nakshatra_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NakshatraDay"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nakshatra Horoscope"
+      }
+    },
     "/api/horoscope/vedic/{kind}": {
       "get": {
         "description": "The weekly (Monday to Sunday), monthly or yearly Vedic horoscope for all twelve Moon\nsigns (docs/specs/periodic-horoscope.md): the current period, or the next with\n``offset=1``. From 1 December the year is the coming one.",
@@ -6846,6 +7249,83 @@
           }
         },
         "summary": "Panchang"
+      }
+    },
+    "/api/panchang/month": {
+      "get": {
+        "description": "A month of the Hindu calendar for a place: each day's tithi, nakshatra and yoga at\nsunrise, sunrise and sunset, the lunar month (purnimanta and amanta), the Samvat year,\nEkadashi, Purnima, Amavasya, Sankranti and festivals. Defaults to this month there.",
+        "operationId": "panchang_month_api_panchang_month_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "geonames_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Geonames Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2099,
+                  "minimum": 1901,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 12,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonthCalendar"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Panchang Month"
       }
     },
     "/api/places": {

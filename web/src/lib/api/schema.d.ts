@@ -662,6 +662,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/horoscope/nakshatra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Nakshatra Horoscope
+         * @description The day's Tara Bala for each of the 27 birth nakshatras, with the next six days
+         *     (docs/specs/nakshatra-predictions.md). ``date`` defaults to today in India; from
+         *     yesterday to a week ahead. Registered before ``/api/horoscope/{system}``, which would
+         *     otherwise take "nakshatra" for a system.
+         */
+        get: operations["nakshatra_horoscope_api_horoscope_nakshatra_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/horoscope/vedic/{kind}": {
         parameters: {
             query?: never;
@@ -855,6 +878,28 @@ export interface paths {
          *     sunset, Rahu Kaal, Yamaganda, Gulika and Abhijit. ``date`` defaults to today there.
          */
         get: operations["panchang_api_panchang_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panchang/month": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Panchang Month
+         * @description A month of the Hindu calendar for a place: each day's tithi, nakshatra and yoga at
+         *     sunrise, sunrise and sunset, the lunar month (purnimanta and amanta), the Samvat year,
+         *     Ekadashi, Purnima, Amavasya, Sankranti and festivals. Defaults to this month there.
+         */
+        get: operations["panchang_month_api_panchang_month_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1111,6 +1156,23 @@ export interface components {
             /** Geonames Id */
             geonames_id: number;
         };
+        /** BirthStarDay */
+        BirthStarDay: {
+            later: components["schemas"]["Tara"] | null;
+            /** Later Text */
+            later_text: string | null;
+            /** Name */
+            name: string;
+            /** Number */
+            number: number;
+            /** Slug */
+            slug: string;
+            tara: components["schemas"]["Tara"];
+            /** Text */
+            text: string;
+            /** Week */
+            week: components["schemas"]["WeekDay"][];
+        };
         /** BlockSpec */
         BlockSpec: {
             /** Description */
@@ -1138,6 +1200,46 @@ export interface components {
             referrer?: string | null;
             /** Region */
             region?: string | null;
+        };
+        /** CalendarDay */
+        CalendarDay: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Festivals */
+            festivals: string[];
+            /** Marks */
+            marks: string[];
+            /** Month */
+            month: string;
+            /** Month Amanta */
+            month_amanta: string;
+            /** Moon Sign */
+            moon_sign: string;
+            /** Nakshatra */
+            nakshatra: string;
+            /** Nakshatra Until */
+            nakshatra_until: string;
+            /** Shaka Samvat */
+            shaka_samvat: number;
+            /** Sunrise */
+            sunrise: string;
+            /** Sunset */
+            sunset: string;
+            /** Tithi */
+            tithi: string;
+            /** Tithi Number */
+            tithi_number: number;
+            /** Tithi Until */
+            tithi_until: string;
+            /** Vikram Samvat */
+            vikram_samvat: number;
+            /** Weekday */
+            weekday: string;
+            /** Yoga */
+            yoga: string;
         };
         /**
          * ChangeInfo
@@ -1689,6 +1791,27 @@ export interface components {
             /** Place */
             place: string;
         };
+        /** MonthCalendar */
+        MonthCalendar: {
+            /** Adhika */
+            adhika: string[];
+            /** Days */
+            days: components["schemas"]["CalendarDay"][];
+            /** Label */
+            label: string;
+            /** Lunar Months */
+            lunar_months: string;
+            /** Month */
+            month: number;
+            /** Place */
+            place: string;
+            /** Samvat */
+            samvat: string;
+            /** Timezone */
+            timezone: string;
+            /** Year */
+            year: number;
+        };
         /** Movement */
         Movement: {
             /**
@@ -1729,6 +1852,26 @@ export interface components {
             /** Vara */
             vara: string;
             yamaganda: components["schemas"]["Period"];
+        };
+        /** NakshatraDay */
+        NakshatraDay: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Date Label */
+            date_label: string;
+            /** Nakshatra */
+            nakshatra: string;
+            /** Next Nakshatra */
+            next_nakshatra: string | null;
+            /** Reference */
+            reference: string;
+            /** Stars */
+            stars: components["schemas"]["BirthStarDay"][];
+            /** Until */
+            until: string | null;
         };
         /** NewRuleIn */
         NewRuleIn: {
@@ -2603,6 +2746,22 @@ export interface components {
             /** Place */
             place: string;
         };
+        /** Tara */
+        Tara: {
+            /** Count */
+            count: number;
+            /** Name */
+            name: string;
+            /** Number */
+            number: number;
+            /** Round */
+            round: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
+        };
         /** TextIn */
         TextIn: {
             /** Text */
@@ -2703,6 +2862,23 @@ export interface components {
         WebhookResult: {
             /** Outcome */
             outcome: string;
+        };
+        /** WeekDay */
+        WeekDay: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Label */
+            label: string;
+            /** Tara */
+            tara: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
         };
         /** YogaReading */
         YogaReading: {
@@ -3859,6 +4035,37 @@ export interface operations {
             };
         };
     };
+    nakshatra_horoscope_api_horoscope_nakshatra_get: {
+        parameters: {
+            query?: {
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NakshatraDay"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     period_horoscope_api_horoscope_vedic__kind__get: {
         parameters: {
             query?: {
@@ -4228,6 +4435,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DailyPanchang"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    panchang_month_api_panchang_month_get: {
+        parameters: {
+            query: {
+                geonames_id: number;
+                year?: number | null;
+                month?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthCalendar"];
                 };
             };
             /** @description Validation Error */

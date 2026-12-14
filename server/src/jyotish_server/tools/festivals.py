@@ -158,6 +158,54 @@ def _signed(angle: float) -> float:
     return (angle + 180) % 360 - 180
 
 
+class LunarMonth(BaseModel):
+    """An amanta lunar month: new moon to new moon."""
+
+    model_config = _FROZEN
+
+    start: float
+    stop: float
+    index: int
+    """Index in ``MONTHS``."""
+    adhika: bool
+    """An extra month: the Sun changes sign not at all during it."""
+
+    @property
+    def name(self) -> str:
+        return ("Adhika " if self.adhika else "") + MONTHS[self.index]
+
+
+def lunar_months(
+    start: float, end: float, ephemeris: Ephemeris, profile: CalculationProfile
+) -> tuple[LunarMonth, ...]:
+    """The lunar months whose new moons fall between ``start`` and ``end`` (Julian days)."""
+
+    def lon(jd: float, graha: Graha) -> float:
+        return ephemeris.position(jd, graha, profile).longitude
+
+    def elongation(jd: float) -> float:
+        return _signed(lon(jd, Graha.MOON) - lon(jd, Graha.SUN))
+
+    new_moons: list[float] = []
+    jd = start
+    while jd < end:
+        if elongation(jd) < 0 <= elongation(jd + 1):
+            new_moons.append(_root(elongation, jd, jd + 1))
+        jd += 1
+    months = []
+    for first, stop in itertools.pairwise(new_moons):
+        sign = int(lon(first, Graha.SUN) // 30)
+        months.append(
+            LunarMonth(
+                start=first,
+                stop=stop,
+                index=(sign + 1) % 12,
+                adhika=int(lon(stop, Graha.SUN) // 30) == sign,
+            )
+        )
+    return tuple(months)
+
+
 def festivals(
     *,
     year: int,
@@ -179,14 +227,13 @@ def festivals(
     def local(jd: float) -> dt.date:
         return utc_from_julian_day(jd).astimezone(zone).date()
 
-    # New moons from the November before the year to the February after it.
-    jd = julian_day_ut(dt.datetime(year - 1, 11, 1, tzinfo=dt.UTC))
-    end = julian_day_ut(dt.datetime(year + 1, 2, 1, tzinfo=dt.UTC))
-    new_moons: list[float] = []
-    while jd < end:
-        if _signed(elongation(jd)) < 0 <= _signed(elongation(jd + 1)):
-            new_moons.append(_root(lambda t: _signed(elongation(t)), jd, jd + 1))
-        jd += 1
+    # Lunar months from the November before the year to the February after it.
+    months = lunar_months(
+        julian_day_ut(dt.datetime(year - 1, 11, 1, tzinfo=dt.UTC)),
+        julian_day_ut(dt.datetime(year + 1, 2, 1, tzinfo=dt.UTC)),
+        ephemeris,
+        profile,
+    )
 
     @cache
     def day_parts(day: dt.date) -> dict[Moment, tuple[float, float]]:
@@ -215,10 +262,9 @@ def festivals(
 
     found: list[Festival] = []
     adhika: list[str] = []
-    for start, stop in itertools.pairwise(new_moons):
-        sign = int(lon(start, Graha.SUN) // 30)
-        month = (sign + 1) % 12
-        if int(lon(stop, Graha.SUN) // 30) == sign:  # no sankranti: an extra month
+    for lunar in months:
+        start, stop, month = lunar.start, lunar.stop, lunar.index
+        if lunar.adhika:  # no sankranti: an extra month
             first, last = local(start), local(stop)
             if year in (first.year, last.year):
                 adhika.append(

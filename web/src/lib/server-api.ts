@@ -100,6 +100,21 @@ async function cachedPeriod(kind: PeriodKind): Promise<PeriodHoroscope | null> {
   return period;
 }
 
+export type NakshatraDay = components["schemas"]["NakshatraDay"];
+
+/** Today's Tara Bala for the 27 birth nakshatras. */
+export async function getNakshatraDay(): Promise<NakshatraDay | null> {
+  await connection();
+  return cachedNakshatraDay();
+}
+
+async function cachedNakshatraDay(): Promise<NakshatraDay | null> {
+  "use cache";
+  const day = await getJson<NakshatraDay>("/api/horoscope/nakshatra");
+  cacheFor(day);
+  return day;
+}
+
 export async function getPanchang(geonamesId: number = DEFAULT_PANCHANG_PLACE): Promise<Panchang | null> {
   await connection();
   return cachedPanchang(geonamesId);

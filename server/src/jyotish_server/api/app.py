@@ -72,7 +72,9 @@ from jyotish_server.studio.routes import blocks_router, releases_router
 from jyotish_server.studio.routes import router as studio_router
 from jyotish_server.support.routes import router as support_router
 from jyotish_server.tools.festivals import Festivals, festivals
+from jyotish_server.tools.hindu_calendar import MonthCalendar, month_calendar
 from jyotish_server.tools.horoscope.common import DailyHoroscope
+from jyotish_server.tools.horoscope.nakshatra import NakshatraDay, nakshatra_day
 from jyotish_server.tools.horoscope.periodic import (
     PeriodHoroscope,
     PeriodKind,
@@ -220,6 +222,10 @@ async def _panchang_error(_request: Request, exc: Exception) -> JSONResponse:
 
 _HOROSCOPES: OrderedDict[tuple[str, dt.date, str], DailyHoroscope] = OrderedDict()
 """Each day's horoscope per system and rule release, worked out once (recent days are kept)."""
+_STARS: OrderedDict[dt.date, NakshatraDay] = OrderedDict()
+"""Each day's nakshatra predictions, worked out once (recent days are kept)."""
+_MONTHS: OrderedDict[tuple[int, int, int], MonthCalendar] = OrderedDict()
+"""Each place's month of the Hindu calendar, worked out once (recent ones are kept)."""
 _PERIODS: OrderedDict[tuple[str, dt.date, str], PeriodHoroscope] = OrderedDict()
 """Each week's, month's and year's horoscope per rule release, worked out once."""
 
@@ -411,6 +417,37 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             profile=svc.profile,
         )
 
+    @app.get("/api/panchang/month", dependencies=[Depends(rate_limited("panchang"))])
+    def panchang_month(
+        svc: Svc,
+        db: Db,
+        geonames_id: Annotated[int, Query(gt=0)],
+        year: Annotated[int | None, Query(ge=1901, le=2099)] = None,
+        month: Annotated[int | None, Query(ge=1, le=12)] = None,
+    ) -> MonthCalendar:
+        """A month of the Hindu calendar for a place: each day's tithi, nakshatra and yoga at
+        sunrise, sunrise and sunset, the lunar month (purnimanta and amanta), the Samvat year,
+        Ekadashi, Purnima, Amavasya, Sankranti and festivals. Defaults to this month there."""
+        place = db.get(Place, geonames_id)
+        if place is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown place")
+        today = svc.clock().astimezone(load_zone(place.timezone)).date()
+        key = (geonames_id, year or today.year, month or today.month)
+        if key not in _MONTHS:
+            _MONTHS[key] = month_calendar(
+                year=key[1],
+                month=key[2],
+                place=place.label,
+                latitude=place.latitude,
+                longitude=place.longitude,
+                timezone=place.timezone,
+                ephemeris=svc.ephemeris,
+                profile=svc.profile,
+            )
+            while len(_MONTHS) > 64:
+                _MONTHS.popitem(last=False)
+        return _MONTHS[key]
+
     @app.get("/api/festivals", dependencies=[Depends(rate_limited("panchang"))])
     def festival_dates(
         svc: Svc,
@@ -457,6 +494,25 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             ephemeris=svc.ephemeris,
             profile=svc.profile,
         )
+
+    @app.get("/api/horoscope/nakshatra")
+    def nakshatra_horoscope(svc: Svc, date: dt.date | None = None) -> NakshatraDay:
+        """The day's Tara Bala for each of the 27 birth nakshatras, with the next six days
+        (docs/specs/nakshatra-predictions.md). ``date`` defaults to today in India; from
+        yesterday to a week ahead. Registered before ``/api/horoscope/{system}``, which would
+        otherwise take "nakshatra" for a system."""
+        sky = svc.catalog.sky_place
+        today = svc.clock().astimezone(load_zone(sky.timezone)).date()
+        day = date or today
+        if not today - dt.timedelta(days=1) <= day <= today + dt.timedelta(days=7):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "date out of range")
+        if day not in _STARS:
+            _STARS[day] = nakshatra_day(
+                day, place=sky, ephemeris=svc.ephemeris, profile=svc.profile
+            )
+            while len(_STARS) > 16:
+                _STARS.popitem(last=False)
+        return _STARS[day]
 
     @app.get("/api/horoscope/{system}")
     def horoscope(
