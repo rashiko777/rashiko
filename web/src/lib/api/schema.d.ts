@@ -2379,14 +2379,22 @@ export interface components {
             currency: string;
             /** Description */
             description: string;
+            /** Group */
+            group: string;
             /** Highlights */
             highlights: string[];
             /** Id */
             id: string;
+            /** List Amount */
+            list_amount: number | null;
             /** Name */
             name: string;
+            /** Offer Amount */
+            offer_amount: number;
             /** Orderable */
             orderable: boolean;
+            /** Pages */
+            pages: string | null;
             /** People */
             people: number;
         };

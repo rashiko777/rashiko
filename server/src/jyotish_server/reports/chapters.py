@@ -62,6 +62,10 @@ class Chapter(BaseModel):
     """The part of the report it belongs to (e.g. "Your planets"), shown once before its first."""
     svgs: tuple[str, ...] = ()
     """A chart drawn at the top of the chapter (the divisional chart it reads)."""
+    key: str = ""
+    """What it reads, for reports that keep only some chapters: "lagna", "moon-sign",
+    "nakshatra", "panchanga", "yogas", "doshas", "planet-Sun", "house-10", "varga-10",
+    "area-career" (``life_areas.yaml``), "numerology"."""
 
 
 class ChapterTexts(BaseModel):
@@ -189,6 +193,7 @@ def panchanga_chapter(p: Panchanga) -> "Chapter":
             ("Yoga", p.yoga.yoga.english),
             ("Karana", p.karana.value),
         ),
+        key="panchanga",
         passages=tuple(
             Passage(heading=h, kind=Kind.PLACEMENT, label=None, paragraphs=paras)
             for h, paras in parts
@@ -338,6 +343,7 @@ def planet_chapters(
                 facts=tuple(_planet_facts(facts, view, g, lagna_known)),
                 passages=(*map(passage, found), *extra),
                 group="Your planets",
+                key=f"planet-{g.value}",
             )
         )
     return chapters
@@ -382,6 +388,7 @@ def house_chapters(
                 ),
                 note=notes.get(h),
                 group="Your houses",
+                key=f"house-{h}",
             )
         )
     return chapters
@@ -400,6 +407,11 @@ def build_chapters(
     lagna = facts.planet_table.lagna.rashi
     moon = facts.planet_table.planets[Graha.MOON]
     chapters: list[Chapter] = []
+    keys = {
+        "Your Lagna": "lagna",
+        "Your Moon sign": "moon-sign",
+        "Your birth nakshatra": "nakshatra",
+    }
     front = (
         (
             "Your Lagna",
@@ -431,7 +443,11 @@ def build_chapters(
         if found or extra:
             chapters.append(
                 Chapter(
-                    title=title, intro=intro, passages=(*map(passage, found), *extra), group="You"
+                    title=title,
+                    intro=intro,
+                    passages=(*map(passage, found), *extra),
+                    group="You",
+                    key=keys[title],
                 )
             )
     chapters.append(panchanga_chapter(facts.panchanga))
@@ -459,7 +475,13 @@ def build_chapters(
             del pool.left[f.rule_id]
         if found:
             chapters.append(
-                Chapter(title=title, intro=intro, passages=tuple(map(passage, found)), group="You")
+                Chapter(
+                    title=title,
+                    intro=intro,
+                    passages=tuple(map(passage, found)),
+                    group="You",
+                    key="yogas" if kind is Kind.YOGA else "doshas",
+                )
             )
     chapters += planet_chapters(facts, view, pool, lagna_known)
     if lagna_known:
@@ -520,6 +542,7 @@ def varga_chapters(
                 ),
                 group="Your divisional charts",
                 svgs=svgs.get(d, ()),
+                key=f"varga-{d}",
             )
         )
     return chapters

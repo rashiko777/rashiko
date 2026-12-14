@@ -32,11 +32,22 @@ class Product(BaseModel):
     """On the free site (FREE_ORDERS=true), offered even though it is not on sale yet."""
     beta_note: str | None = None
     """On the free site: what is still being checked (shown on the website)."""
+    list_amount: int | None = Field(default=None, gt=0)
+    """The usual price, shown struck through beside ``amount`` (the offer)."""
+    offer_amount: int | None = None
+    """On the free site (``free()``): the price it will have, shown beside "free for now"."""
+    group: Literal["main", "focused"] = "main"
+    """Where the reports page lists it: the main tiers (also on the home page), the reports on
+    one part of life."""
+    pages: str | None = None
+    """Its length, e.g. "About 40 pages"."""
 
     @model_validator(mode="after")
     def _sellable_has_report(self) -> "Product":
         if self.available and self.report is None:
             raise ValueError(f"{self.id}: a product on sale needs a report")
+        if self.list_amount is not None and self.list_amount <= self.amount:
+            raise ValueError(f"{self.id}: the usual price must be above the offer")
         return self
 
 
@@ -81,6 +92,7 @@ class Catalog(BaseModel):
             p.model_copy(
                 update={
                     "amount": 0,
+                    "offer_amount": p.amount,
                     "available": p.report is not None and (p.available or p.free_release),
                 }
             )

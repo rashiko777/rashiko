@@ -3324,6 +3324,10 @@
             "title": "Description",
             "type": "string"
           },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
           "highlights": {
             "items": {
               "type": "string"
@@ -3335,13 +3339,39 @@
             "title": "Id",
             "type": "string"
           },
+          "list_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "List Amount"
+          },
           "name": {
             "title": "Name",
             "type": "string"
           },
+          "offer_amount": {
+            "title": "Offer Amount",
+            "type": "integer"
+          },
           "orderable": {
             "title": "Orderable",
             "type": "boolean"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
           },
           "people": {
             "title": "People",
@@ -3358,7 +3388,11 @@
           "orderable",
           "highlights",
           "coming_note",
-          "people"
+          "people",
+          "list_amount",
+          "offer_amount",
+          "group",
+          "pages"
         ],
         "title": "ProductOut",
         "type": "object"

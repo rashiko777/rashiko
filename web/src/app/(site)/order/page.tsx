@@ -26,7 +26,7 @@ async function Form({ searchParams }: { searchParams: Promise<{ product?: string
   }
   return (
     <>
-      <Breadcrumbs className="mb-5" trail={[{ label: "Reports", href: "/#reports" }, { label: product.name }]} />
+      <Breadcrumbs className="mb-5" trail={[{ label: "Reports", href: "/reports" }, { label: product.name }]} />
       <h1 className="font-display text-4xl font-extrabold tracking-tight">Order your {product.name}</h1>
       {!product.available && (
         <p className="mt-3 font-semibold text-turmeric-deep">Not on sale yet: orderable here for testing only.</p>

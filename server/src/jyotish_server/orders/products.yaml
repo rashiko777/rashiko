@@ -19,6 +19,8 @@ products:
       house, yogas and doshas, Manglik and Sade Sati, numerology, and every dasha period of your
       life, with all the calculations.
     amount: 49900
+    list_amount: 99900
+    pages: About 110 pages
     report: janma-kundli
     available: true
     highlights:
@@ -34,6 +36,8 @@ products:
       Jaimini, Yogini dasha, your next ten years year by year, the next twelve months month by
       month, and Varshaphal (annual charts) for five years.
     amount: 99900
+    list_amount: 199900
+    pages: About 200 pages
     report: brihat-kundli
     available: false # on sale once Varshaphal and Shadbala are verified against JH
     free_release: true # offered on the free site meanwhile, with the note below
@@ -61,4 +65,120 @@ products:
       - All eight kootas with the working, out of 36 gunas
       - Nadi, Bhakoot and Manglik, with classical exceptions
       - Explained plainly, without alarm
+    coming_note: Coming soon.
+  # The Comprehensive Vedic Horoscope (the menu sheet's reports, 2026-12-14): the Brihat Kundali
+  # with ten annual charts, every dasha level, ten years of transits and remedies from BPHS.
+  - id: comprehensive-horoscope
+    name: Comprehensive Vedic Horoscope
+    description: >-
+      The fullest report: everything in the Brihat Kundali, with an annual chart for each of the
+      next ten years, every level of the dashas, the transits of Jupiter, Saturn, Rahu and Ketu
+      for ten years, and classical remedies for the planets that need support in your chart.
+    amount: 120000
+    list_amount: 210000
+    pages: About 245 pages
+    report: comprehensive-horoscope
+    available: false
+    free_release: true
+    beta_note: >-
+      Beta: the remedies are being reviewed by a traditional astrologer, and the annual charts (Varshaphal) and Shadbala pages are still being checked against reference software.
+    highlights:
+      - Everything in the Brihat Kundali, every area of life read
+      - Ten annual charts (Varshaphal), and every level of the dashas
+      - Jupiter, Saturn, Rahu and Ketu in transit for ten years
+      - Classical remedies (BPHS) for the planets that need support
+    coming_note: Coming soon.
+  # Reports on one part of life (focused_reports.yaml). Prices set 2026-12-14 below the big
+  # reports and in line with the market (₹500-1000 for a focused report).
+  - id: career-report
+    name: Career and Business Report
+    description: >-
+      Your chart read for work: the houses of career, service, business and gains, the planets
+      that signify them, the Dasamsa (D10), and the dasha periods and years that bring your
+      career forward.
+    amount: 69900
+    list_amount: 149900
+    pages: About 65 pages
+    report: career-report
+    group: focused
+    available: false
+    free_release: true
+    highlights:
+      - The 10th, 6th, 7th, 2nd and 11th houses read
+      - Sun, Saturn, Mercury, Mars and Jupiter in your chart
+      - The Dasamsa (D10), the chart of career
+      - The dashas and next ten years for your work
+    coming_note: Coming soon.
+  - id: marriage-report
+    name: Marriage and Relationship Report
+    description: >-
+      Your chart read for marriage and relationships: the 7th house and its partners, Venus and
+      Jupiter, the Navamsa (D9) and Saptamsa (D7), the Manglik check with its exceptions, and the
+      periods that bring marriage and family forward.
+    amount: 69900
+    list_amount: 149900
+    pages: About 65 pages
+    report: marriage-report
+    group: focused
+    available: false
+    free_release: true
+    highlights:
+      - The 7th, 2nd, 4th, 5th, 8th and 12th houses read
+      - Venus, Jupiter, Mars and the Moon in your chart
+      - The Navamsa (D9) and Saptamsa (D7)
+      - Manglik check, and the timing of marriage
+    coming_note: Coming soon.
+  - id: wealth-report
+    name: Wealth and Finance Report
+    description: >-
+      Your chart read for money: the houses of savings, income, fortune and property, Jupiter and
+      Venus, the Dhana yogas, the Hora (D2) and Chaturthamsa (D4), and the periods of gain.
+    amount: 69900
+    list_amount: 149900
+    pages: About 65 pages
+    report: wealth-report
+    group: focused
+    available: false
+    free_release: true
+    highlights:
+      - The 2nd, 11th, 5th, 9th, 4th and 8th houses read
+      - Jupiter, Venus and Mercury, and the Dhana yogas
+      - The Hora (D2) and Chaturthamsa (D4)
+      - The dashas and years of gain
+    coming_note: Coming soon.
+  - id: dasha-report
+    name: Dasha and Life Predictions
+    description: >-
+      Your life read through time: every Vimshottari main period and sub-period from now, the
+      finer periods of the running one, Yogini dasha, Sade Sati, the next twelve months and the
+      next twenty years, with each area of life and the periods that bring it forward.
+    amount: 69900
+    list_amount: 149900
+    pages: About 95 pages
+    report: dasha-report
+    group: focused
+    available: false
+    free_release: true
+    highlights:
+      - Every dasha and antardasha from now, read
+      - Pratyantar periods of the running dasha
+      - Yogini dasha, Sade Sati and the slow transits
+      - Month by month for a year, year by year for twenty
+    coming_note: Coming soon.
+  - id: divisional-charts-report
+    name: Divisional Charts Report
+    description: >-
+      Every divisional chart from the Hora (D2) to the Shashtiamsa (D60), drawn and read: what
+      each is read for, its Lagna and every planet in it.
+    amount: 49900
+    list_amount: 99900
+    pages: About 55 pages
+    report: divisional-charts-report
+    group: focused
+    available: false
+    free_release: true
+    highlights:
+      - All divisional charts, D2 to D60, drawn
+      - Each one's Lagna and every planet read
+      - What each chart is consulted for
     coming_note: Coming soon.

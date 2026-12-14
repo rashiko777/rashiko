@@ -1,0 +1,98 @@
+# Classical remedies (upaya) for each planet: DRAFT, written 2026-12-14 for the family's
+# astrologer to review before it is relied on. Sources, in order: Brihat Parashara Hora Shastra
+# (BPHS: the planets' deities, ch. 3; the Graha Shanti chapter's worship, mantras and gifts; the
+# relief named in the dasha chapters), then Phaladeepika and Saravali. No Lal Kitab.
+# Content, not code: change the wording here.
+intro: >-
+  Classical texts do not stop at describing a difficult placement: they name ways to soften it,
+  called upaya. Brihat Parashara Hora Shastra prescribes, for a planet that is weak or troubling,
+  the worship of its presiding deity, the recitation of its mantra, gifts (dana) of the things it
+  signifies, and observances on its weekday; the dasha chapters add relief for each period. The
+  remedies below are given for the planets that most need support in your chart, with the reason
+  for each. They are traditional practices for those who wish to follow them. None requires
+  spending much, none replaces medical, legal or financial advice, and a gemstone, if you
+  consider one, should be chosen only after a careful reading by an astrologer you trust.
+reasons:
+  debilitated: "{planet} is debilitated in your chart, its weakest dignity."
+  enemy: "{planet} stands in the sign of a great enemy."
+  combust: "{planet} is combust: too close to the Sun to give its results freely."
+  dusthana: "{planet} sits in the {house} house, one of the three difficult houses (6th, 8th and 12th)."
+  maha: "{planet} rules your running main period (mahadasha), until {until}."
+  antar: "{planet} rules your running sub-period (antardasha), until {until}."
+  sade_sati: "Saturn's Sade Sati is running for you, until {until}."
+planets:
+  Sun:
+    deity: Agni, the fire (BPHS); in common practice the Sun himself, as Surya Narayana
+    day: Sunday
+    mantra: "Om Suryaya Namah; or the Vedic mantra of the Sun, \"Om Aakrishnena Rajasa...\""
+    worship: >-
+      Offer water (arghya) to the rising Sun, and recite the Aditya Hridaya, the hymn to the Sun,
+      on Sundays.
+    gifts: Wheat, jaggery, copper and red or saffron cloth, given on a Sunday.
+    conduct: Respect for your father and for those in authority; keeping your word.
+  Moon:
+    deity: Varuna, the waters (BPHS); in common practice Goddess Parvati or Durga
+    day: Monday
+    mantra: "Om Somaya Namah; or the Vedic mantra of the Moon, \"Om Imam Deva...\""
+    worship: >-
+      Worship of Shiva or of the Goddess on Mondays; BPHS names the worship of Durga for relief in
+      the Moon's difficult periods.
+    gifts: Rice, milk, curd, silver and white cloth, given on a Monday.
+    conduct: Care for your mother; regular sleep, and calm before decisions.
+  Mars:
+    deity: Subrahmanya (Kartikeya, Skanda), BPHS
+    day: Tuesday
+    mantra: "Om Angarakaya Namah; or the Vedic mantra of Mars, \"Om Agnirmurdha...\""
+    worship: >-
+      Worship of Subrahmanya or Hanuman on Tuesdays; recitation of the Hanuman Chalisa is the
+      common practice.
+    gifts: Red lentils (masoor), jaggery, copper and red cloth, given on a Tuesday.
+    conduct: Patience in disputes; help to brothers and sisters; regular exercise for the energy Mars brings.
+  Mercury:
+    deity: Maha Vishnu (BPHS)
+    day: Wednesday
+    mantra: "Om Budhaya Namah; or the Vedic mantra of Mercury, \"Om Udbudhyasva...\""
+    worship: Recitation of the Vishnu Sahasranama, which BPHS names for relief in Mercury's periods.
+    gifts: Green gram (moong), green cloth and books or stationery for students, given on a Wednesday.
+    conduct: Truthful speech and writing; study; kindness to maternal relatives.
+  Jupiter:
+    deity: Indra (BPHS); in common practice Brihaspati and Lord Shiva or Vishnu
+    day: Thursday
+    mantra: "Om Brihaspataye Namah; or the Vedic mantra of Jupiter, \"Om Brihaspate Ati...\""
+    worship: >-
+      Worship of Shiva (BPHS names the Shiva Sahasranama for Jupiter's difficult periods) or of
+      Vishnu on Thursdays.
+    gifts: Turmeric, chana dal, ghee, yellow cloth and books, given on a Thursday.
+    conduct: Respect for teachers and elders; keeping promises; helping children's education.
+  Venus:
+    deity: Shachi (Indrani), BPHS; in common practice Goddess Lakshmi
+    day: Friday
+    mantra: "Om Shukraya Namah; or the Vedic mantra of Venus, \"Om Annat Parisruto...\""
+    worship: >-
+      Worship of Lakshmi or of the Goddess on Fridays; BPHS names the worship of Durga or Lakshmi
+      for relief in Venus's periods.
+    gifts: Rice, sugar, ghee, curd, white cloth and fragrance, given on a Friday.
+    conduct: Respect and fairness towards your spouse and towards women; moderation in comforts.
+  Saturn:
+    deity: Brahma (Prajapati), BPHS; in common practice Shani Deva and Hanuman
+    day: Saturday
+    mantra: "Om Shanaischaraya Namah; or the Vedic mantra of Saturn, \"Om Shanno Devi...\""
+    worship: >-
+      BPHS names the Mrityunjaya japa (the mantra to Shiva as conqueror of death) for relief in
+      Saturn's periods; worship of Hanuman on Saturdays is the common practice.
+    gifts: Black sesame, mustard oil, iron, black cloth, blankets and footwear for those who need them, given on a Saturday.
+    conduct: Service to the elderly, the poor and those who labour; patience, discipline and honesty in work.
+  Rahu:
+    deity: Durga (common practice; BPHS names her worship for Rahu's periods)
+    day: Saturday
+    mantra: "Om Rahave Namah; or the Vedic mantra of Rahu, \"Om Kaya Nashchitra...\""
+    worship: Worship of Durga, and the Durga Saptashati, which BPHS names for relief in Rahu's periods.
+    gifts: Black gram (urad), sesame, a blanket and dark blue or black cloth, given on a Saturday.
+    conduct: Avoiding shortcuts, intoxicants and deception; clarity about what you truly want.
+  Ketu:
+    deity: Ganesha (common practice; BPHS names the Mrityunjaya japa for Ketu's periods)
+    day: Tuesday
+    mantra: "Om Ketave Namah; or the Vedic mantra of Ketu, \"Om Ketum Krinvan...\""
+    worship: Worship of Ganesha; the Mrityunjaya japa for relief in Ketu's periods (BPHS).
+    gifts: A multicoloured blanket, sesame and food for dogs and for those in need, given on a Tuesday.
+    conduct: Spiritual practice, meditation and simplicity; letting go of what is finished.

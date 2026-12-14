@@ -119,6 +119,13 @@ class ProductOut(BaseModel):
     """On the free site: what in this report is still being checked."""
     people: int
     """How many people's birth details the order form asks for (2 for Kundali Milan)."""
+    list_amount: int | None
+    """The usual price, shown struck through."""
+    offer_amount: int
+    """The offer price; on the free site the price it will have (``amount`` is then 0)."""
+    group: str
+    """main (the tiers, also on the home page) or focused (one part of life)."""
+    pages: str | None
 
 
 class CheckoutConfirmation(BaseModel):
@@ -320,6 +327,10 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
                 coming_note=p.coming_note,
                 beta_note=p.beta_note if svc.settings.free_orders else None,
                 people=p.people,
+                list_amount=p.list_amount,
+                offer_amount=p.offer_amount or p.amount,
+                group=p.group,
+                pages=p.pages,
             )
             for p in catalog.products
         ]

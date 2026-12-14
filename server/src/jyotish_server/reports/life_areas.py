@@ -41,6 +41,8 @@ FOCUS_YEARS = 20
 class Area(BaseModel):
     model_config = _FROZEN
 
+    key: str
+    """e.g. "career": its chapter's key is "area-career"."""
     title: str
     houses: tuple[int, ...]
     karakas: tuple[Graha, ...]
@@ -253,6 +255,7 @@ def life_area_chapters(facts: ChartFacts, zone: dt.tzinfo, now: dt.datetime) -> 
                 facts=tuple(rows),
                 passages=tuple(passages),
                 group="Your life, area by area",
+                key=f"area-{area.key}",
             )
         )
     return chapters

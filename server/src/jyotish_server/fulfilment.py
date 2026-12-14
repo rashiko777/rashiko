@@ -53,6 +53,7 @@ from jyotish_server.reports import (
     build_kundli_context,
     build_life_context,
     build_milan_context,
+    focused_configs,
     render_kundli_html,
     render_life_html,
     render_milan_html,
@@ -141,7 +142,7 @@ class Fulfilment:
             self.ephemeris,
             as_of=now,
             with_transits=True,
-            varshaphal_years=5,
+            varshaphal_years=10,  # the most any report shows (the Comprehensive)
         )
         session.merge(
             ChartSnapshot(
@@ -180,7 +181,10 @@ class Fulfilment:
                     generated_at=now,
                 )
             )
-        elif product is not None and product.report in LIFE_REPORTS:
+        elif product is not None and (
+            product.report in LIFE_REPORTS or product.report in focused_configs()
+        ):
+            focus = focused_configs().get(product.report or "")
             active = self.rule_sets(session)  # the active release: Studio edits included
             findings = find(
                 active,
@@ -188,17 +192,18 @@ class Fulfilment:
                 lagna_known=not subject_for_report.time_unknown,
             )
             rule_set_version = findings.rule_set_version
-            config = LIFE_REPORTS[product.report]
+            config = LIFE_REPORTS.get(product.report or "")
             html = render_life_html(
                 build_life_context(
                     facts,
                     subject_for_report,
                     findings,
-                    config() if config else self.kundli,
+                    focus.kundli_config() if focus else config() if config else self.kundli,
                     chart_style=style,
                     generated_at=now,
                     title=product.name,
                     period_texts=active.texts,
+                    focus=focus,
                 )
             )
         else:

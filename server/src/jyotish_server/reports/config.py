@@ -1,12 +1,15 @@
 """Report definitions loaded from YAML next to this module (content, not code)."""
 
+import datetime as dt
 from functools import cache
 from pathlib import Path
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-from jyotish_engine.domain import VARGA_DIVISIONS
+from jyotish_engine.domain import VARGA_DIVISIONS, Graha
+from jyotish_interpret.rules import Domain
 
 _HERE = Path(__file__).parent
 _STRICT = ConfigDict(extra="forbid", frozen=True)
@@ -111,3 +114,41 @@ def brihat_config() -> KundliConfig:
     """The Brihat (complete) Kundali: every calculation page (``brihat_kundli.yaml``)."""
     data = yaml.safe_load((_HERE / "brihat_kundli.yaml").read_text(encoding="utf-8"))
     return KundliConfig.model_validate(data)
+
+
+class FocusConfig(BaseModel):
+    """A report on part of life (career, marriage, wealth...): a lighter Kundali, then only the
+    chapters and life-area readings that speak to it (``focused_reports.yaml``)."""
+
+    model_config = _STRICT
+
+    id: str
+    """The product's ``report``."""
+    base: Literal["janma-kundli", "brihat-kundli"]
+    """The Kundali pages it starts from."""
+    kundli: dict[str, Any] = {}
+    """Changes to the base's settings (``KundliConfig`` fields), e.g. fewer charts."""
+    chapters: tuple[str, ...] | None
+    """The chapter keys kept (``Chapter.key``), in the report's usual order; None for all."""
+    domains: tuple[Domain, ...] | None
+    """The life-area readings kept (the rest of the findings); None for all."""
+    introduction: str
+    transits: tuple[Graha, ...] = ()
+    """Slow planets whose transit is read stay by stay (Jupiter, Saturn; Rahu brings Ketu)."""
+    transit_years: float = 2.0
+    """From the report's date, for this long..."""
+    transit_until: dt.date | None = None
+    """...or until this date."""
+    remedies: bool = False
+    """Classical remedies for the planets the chart shows need support (``remedies.yaml``)."""
+
+    def kundli_config(self) -> KundliConfig:
+        base = kundli_config() if self.base == "janma-kundli" else brihat_config()
+        return KundliConfig.model_validate({**base.model_dump(), **self.kundli, "id": self.id})
+
+
+@cache
+def focused_configs() -> dict[str, FocusConfig]:
+    data = yaml.safe_load((_HERE / "focused_reports.yaml").read_text(encoding="utf-8"))
+    configs = [FocusConfig.model_validate(item) for item in data["reports"]]
+    return {c.id: c for c in configs}

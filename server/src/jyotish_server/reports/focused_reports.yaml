@@ -1,0 +1,160 @@
+# Reports on one part of life: a lighter Kundali (the base's pages with the changes under
+# ``kundli``), then only the chapters (by key, see Chapter.key) and life-area readings for it.
+# Content, not code: change here. The product's name is the report's title (products.yaml).
+reports:
+  - id: career-report
+    base: janma-kundli
+    kundli:
+      charts:
+        - {division: 1, title: "Rasi (D1)", degrees: true}
+        - {division: 9, title: "Navamsa (D9)"}
+        - {division: 10, title: "Dasamsa (D10): career"}
+      divisional_charts: []
+      key_vargas: [9, 10]
+      varshaphal_years: 0
+      manglik: false
+      timeline_years: 10
+      transit_years: 5
+    chapters: [lagna, moon-sign, nakshatra, yogas, planet-Sun, planet-Saturn, planet-Mercury,
+               planet-Mars, planet-Jupiter, house-10, house-6, house-7, house-2, house-11,
+               area-career, area-wealth, area-education, varga-10]
+    domains: [career, education]
+    introduction: >-
+      Your chart read for work: the 10th house of career and status, the 6th of service and
+      competition, the 7th of business and partners, the 2nd and 11th of earnings and gains, the
+      planets that signify them, and the Dasamsa (D10), the divisional chart of career. The
+      dasha periods and the year-by-year timeline then show when these promises are most active.
+      Read them as tendencies: effort, choices and circumstances shape how they unfold.
+
+  - id: marriage-report
+    base: janma-kundli
+    kundli:
+      charts:
+        - {division: 1, title: "Rasi (D1)", degrees: true}
+        - {division: 9, title: "Navamsa (D9): marriage"}
+        - {division: 7, title: "Saptamsa (D7): children"}
+        - {division: 1, reference: Moon, title: "Chandra Lagna"}
+      divisional_charts: []
+      key_vargas: [7, 9]
+      varshaphal_years: 0
+      manglik: true
+      timeline_years: 10
+      transit_years: 5
+    chapters: [lagna, moon-sign, nakshatra, yogas, doshas, planet-Venus, planet-Jupiter,
+               planet-Mars, planet-Moon, house-7, house-2, house-4, house-5, house-8, house-12,
+               area-marriage, area-children, area-home, varga-9, varga-7]
+    domains: [relationships, family]
+    introduction: >-
+      Your chart read for marriage and relationships: the 7th house of partnership, the 2nd of
+      family, the 4th of home, the 5th of love and children, the 8th of the marriage's continuity
+      and the 12th of intimacy; Venus, Jupiter and Mars; the Navamsa (D9), the chart of marriage,
+      and the Saptamsa (D7) of children; and the Manglik check with its classical exceptions. The
+      dasha periods and timeline show when these matters come forward. A single chart describes
+      tendencies; for matching two people, use Kundali Milan.
+
+  - id: wealth-report
+    base: janma-kundli
+    kundli:
+      charts:
+        - {division: 1, title: "Rasi (D1)", degrees: true}
+        - {division: 9, title: "Navamsa (D9)"}
+        - {division: 2, title: "Hora (D2): wealth"}
+        - {division: 4, title: "Chaturthamsa (D4): property"}
+      divisional_charts: []
+      key_vargas: [2, 4, 9]
+      varshaphal_years: 0
+      manglik: false
+      timeline_years: 10
+      transit_years: 5
+    chapters: [lagna, moon-sign, nakshatra, yogas, planet-Jupiter, planet-Venus,
+               planet-Mercury, planet-Moon, planet-Saturn, house-2, house-11, house-5, house-9,
+               house-4, house-8, area-wealth, area-home, area-career, varga-2, varga-4]
+    domains: [wealth, career]
+    introduction: >-
+      Your chart read for money: the 2nd house of savings and family wealth, the 11th of income
+      and gains, the 5th and 9th of fortune and investments, the 4th of property and the 8th of
+      inheritance and sudden gains or losses; Jupiter and Venus, the givers of wealth; the Dhana
+      yogas; and the Hora (D2) and Chaturthamsa (D4). The dashas and timeline show the periods
+      when these promises are most active. This is traditional guidance, not financial advice.
+
+  - id: dasha-report
+    base: brihat-kundli
+    kundli:
+      charts:
+        - {division: 1, title: "Rasi (D1)", degrees: true}
+        - {division: 9, title: "Navamsa (D9)"}
+        - {division: 1, reference: Moon, title: "Chandra Lagna"}
+      divisional_charts: []
+      key_vargas: [9]
+      varshaphal_years: 0
+      jaimini: false
+      jaimini_readings: false
+      shadbala: false
+      ashtakavarga_readings: false
+      avakhada: false
+      friendships: false
+      manglik: false
+    chapters: [lagna, moon-sign, nakshatra, yogas, doshas, area-career, area-wealth,
+               area-marriage, area-children, area-education, area-health, area-home,
+               area-fortune]
+    domains: []
+    introduction: >-
+      Your life read through time. Vimshottari dasha, the main timing system of Parashari
+      astrology, divides life into periods ruled by the nine planets, each with its sub-periods;
+      a period brings forward what its planet signifies and rules in your chart. This report
+      reads every main period and sub-period from now, the finer pratyantar periods of the
+      running one, the Yogini dasha as a second view, Saturn's Sade Sati and dhaiya, the slow
+      planets' transits, the next twelve months month by month and the next twenty years year by
+      year, after a reading of each area of life with the periods that bring it forward.
+
+  - id: divisional-charts-report
+    base: brihat-kundli
+    kundli:
+      antardasha_tables: 1
+      all_antardashas: false
+      pratyantar_mahadashas: 0
+      dasha_readings: false
+      pratyantar_readings: false
+      yogini_tables: 0
+      yogini_readings: false
+      months: 0
+      varshaphal_years: 0
+      timeline_years: 0
+      transit_years: 0
+      jaimini: false
+      jaimini_readings: false
+      shadbala: false
+      ashtakavarga_readings: false
+      sade_sati: false
+      manglik: false
+    chapters: [lagna, moon-sign, varga-2, varga-3, varga-4, varga-5, varga-6, varga-7,
+               varga-8, varga-9, varga-10, varga-11, varga-12, varga-16, varga-20, varga-24,
+               varga-27, varga-30, varga-40, varga-45, varga-60]
+    domains: []
+    introduction: >-
+      The divisional charts (vargas) divide each sign into finer parts, and each division is
+      read for one area of life: the Navamsa (D9) for marriage and inner strength, the Dasamsa
+      (D10) for career, the Saptamsa (D7) for children, and so on to the Shashtiamsa (D60). This
+      report draws every one of them and reads, for each, its Lagna and every planet in it.
+
+  # The fullest report (the menu's "Comprehensive Vedic Horoscope"): the Brihat Kundali with
+  # every chapter and reading, the slow planets' transits for ten years, and remedies for the
+  # planets that need support (remedies.yaml, from BPHS).
+  - id: comprehensive-horoscope
+    base: brihat-kundli
+    kundli:
+      pratyantar_mahadashas: 9 # the third-level periods of every main period from now
+      yogini_tables: 9
+      varshaphal_years: 10 # an annual chart for each of the next ten years
+    chapters: null
+    domains: null
+    transits: [Jupiter, Saturn, Rahu]
+    transit_years: 10
+    remedies: true
+    introduction: >-
+      This is the fullest reading of your chart: every calculation of the Brihat Kundali, then
+      your Lagna, Moon and nakshatra, each planet and house, every divisional chart and each area
+      of life read in turn, with the dasha periods, the next twenty years, the transits of
+      Jupiter, Saturn, Rahu and Ketu for the next ten years, and, at the end, the classical
+      remedies for the planets that most need support in your chart. Read the predictions as
+      tendencies: effort, choices and circumstances shape how they unfold.

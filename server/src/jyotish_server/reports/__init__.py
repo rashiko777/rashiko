@@ -3,6 +3,7 @@
 from jyotish_server.reports.config import (
     KundliConfig,
     brihat_config,
+    focused_configs,
     kundli_config,
 )
 from jyotish_server.reports.context import (
@@ -34,6 +35,7 @@ __all__ = [
     "build_kundli_context",
     "build_life_context",
     "build_milan_context",
+    "focused_configs",
     "kundli_config",
     "life_config",
     "render_kundli_html",

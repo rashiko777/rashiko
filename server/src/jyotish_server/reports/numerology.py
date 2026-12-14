@@ -99,4 +99,5 @@ def numerology_chapter(name: str, born: dt.date) -> Chapter:
         facts=tuple(facts),
         passages=tuple(passages),
         group="Numerology",
+        key="numerology",
     )

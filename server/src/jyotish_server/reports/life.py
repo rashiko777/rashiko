@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 
 from jyotish_engine.domain import Graha
 from jyotish_engine.facts import LAGNA, ChartFacts
+from jyotish_interpret.chart import ChartView
 from jyotish_interpret.findings import Finding, Findings
 from jyotish_interpret.rules import Domain, Kind
 from jyotish_server.reports.chapters import (
@@ -22,7 +23,7 @@ from jyotish_server.reports.chapters import (
 )
 from jyotish_server.reports.chart_readings import chart_readings
 from jyotish_server.reports.citations import public_citation
-from jyotish_server.reports.config import KundliConfig
+from jyotish_server.reports.config import FocusConfig, KundliConfig
 from jyotish_server.reports.context import (
     ChartStyleChoice,
     KundliContext,
@@ -33,6 +34,11 @@ from jyotish_server.reports.context import (
 from jyotish_server.reports.life_areas import area_texts, life_area_chapters
 from jyotish_server.reports.numerology import numerology_chapter
 from jyotish_server.reports.tables import Row, Table
+from jyotish_server.reports.transit_report import (
+    remedies_chapter,
+    remedy_reasons,
+    transit_chapter,
+)
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
 _HOUSE_ID = re.compile(r"^([a-z]+)-in-house-(\d+)$")
@@ -161,6 +167,30 @@ def interpretation_scope(division: int) -> str:
     return f"Interpretation: read in this report, in {' and in '.join(where)}."
 
 
+def _focused(
+    chapters: list[Chapter],
+    facts: ChartFacts,
+    focus: FocusConfig,
+    now: dt.datetime,
+    texts: Mapping[str, str] | None,
+    subject: ReportSubject,
+) -> list[Chapter]:
+    """The chapters a focused report keeps, then its transit chapters and remedies."""
+    kept = [c for c in chapters if focus.chapters is None or c.key in focus.chapters]
+    zone = _display_zone(facts)
+    lagna_known = not subject.time_unknown
+    start = now.astimezone(zone).date()
+    end = focus.transit_until or start + dt.timedelta(days=round(focus.transit_years * 365.25))
+    kept += [
+        transit_chapter(facts, g, start, end, zone, texts=texts, lagna_known=lagna_known)
+        for g in focus.transits
+    ]
+    if focus.remedies:
+        view = ChartView.from_facts(facts)
+        kept.append(remedies_chapter(remedy_reasons(facts, view, now, zone, lagna_known)))
+    return kept
+
+
 def build_life_context(
     facts: ChartFacts,
     subject: ReportSubject,
@@ -171,6 +201,7 @@ def build_life_context(
     generated_at: dt.datetime,
     title: str | None = None,
     period_texts: Mapping[str, str] | None = None,
+    focus: FocusConfig | None = None,
 ) -> LifeContext:
     """The Kundali (as ``kundli_config`` lays it out) followed by the readings. The Brihat
     Kundali is this with every calculation page (``brihat_config()``) and its own title."""
@@ -213,9 +244,20 @@ def build_life_context(
         }
         chapters += varga_chapters(facts, sorted(svgs), svgs)  # only divisions with readings
     chapters.append(numerology_chapter(subject.name, facts.input.local_date))
+    if focus is not None:  # a report on part of life: only its chapters and readings
+        chapters = _focused(chapters, facts, focus, generated_at, period_texts, subject)
+        config = config.model_copy(
+            update={
+                "sections": tuple(
+                    s for s in config.sections if focus.domains is None or s.domain in focus.domains
+                ),
+                "introduction": focus.introduction,
+            }
+        )
     by_domain: dict[Domain, list[Finding]] = {s.domain: [] for s in config.sections}
     for finding in rest:
-        by_domain[finding.effect.domains[0]].append(finding)
+        if finding.effect.domains[0] in by_domain:
+            by_domain[finding.effect.domains[0]].append(finding)
     specs = list(config.sections)
     if young:
         first = [s for d in young.first for s in specs if s.domain == d]
@@ -231,12 +273,16 @@ def build_life_context(
         for spec in specs
         if by_domain[spec.domain]
     )
+    # A focused report cites only the readings it prints.
+    shown = {p.heading for c in chapters for p in c.passages}
+    shown |= {p.heading for s in sections for p in s.passages}
     appendix = Table(
         title="Sources",
         header=("Reading", "Classical source"),
         rows=tuple(
             Row(cells=(f.name, public_citation(f.source)))
             for f in sorted(findings.findings, key=_order)
+            if focus is None or f.name in shown
         ),
     )
     return LifeContext(

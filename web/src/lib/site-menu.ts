@@ -26,7 +26,7 @@ export const MENU: MenuSection[] = [
   {
     label: "Free Kundali",
     href: "/preview",
-    paths: ["/preview", "/kundli", "/manglik", "/insights/yogas"],
+    paths: ["/preview", "/kundli", "/manglik", "/insights/yogas", "/insights/dasha", "/insights/divisional-charts"],
     items: [
       { label: "Generate Free Kundli", href: "/preview", note: "Create your Janma Kundali", words: "kundli birth chart janam kundali" },
       { label: "North Indian Chart", href: "/kundli/north-indian-chart", note: "View North Indian birth chart", words: "diamond chart kundli" },
@@ -37,6 +37,8 @@ export const MENU: MenuSection[] = [
       { label: "Manglik Dosha", href: "/manglik", note: "Check Manglik status", words: "manglik mangal dosha kuja mars" },
       { label: "Sade Sati Calculator", href: "/kundli/sade-sati", note: "Check Saturn's Sade Sati", words: "sade sati shani saturn dhaiya panoti" },
       { label: "Yogas & Doshas", href: "/insights/yogas", note: "The combinations in your chart, explained", words: "yoga raja dhana dosha kaal sarp" },
+      { label: "Your Dasha Periods", href: "/insights/dasha", note: "Your Mahadasha and Antardasha, free", words: "dasha mahadasha antardasha vimshottari" },
+      { label: "Your Divisional Charts", href: "/insights/divisional-charts", note: "D2 to D60 charts, free", words: "varga navamsa d9 d10" },
     ],
   },
   {
@@ -88,17 +90,17 @@ export const MENU: MenuSection[] = [
   },
   {
     label: "Reports",
-    href: "/#reports",
-    paths: ["/order", "/insights/dasha", "/insights/divisional-charts"],
+    href: "/reports",
+    paths: ["/reports", "/order"],
     items: [
-      { label: "Janma Kundali", href: "/order?product=janma-kundli", note: "Complete D1 birth chart", words: "report pdf detailed horoscope" },
-      { label: "Comprehensive Vedic Horoscope", href: "/order?product=comprehensive", note: "Detailed life analysis", soon: true },
-      { label: "Brihat Kundali", href: "/order?product=brihat-kundli", note: "Extended divisional chart analysis", words: "report pdf varshaphal" },
-      { label: "Career & Business Report", href: "/order?product=career", note: "Career and professional insights", soon: true },
-      { label: "Marriage & Relationship Report", href: "/order?product=marriage", note: "Marriage and relationship analysis", soon: true },
-      { label: "Wealth & Finance Report", href: "/order?product=wealth", note: "Financial astrology", soon: true },
-      { label: "Dasha & Life Predictions", href: "/insights/dasha", note: "Planetary periods and predictions", words: "dasha mahadasha antardasha vimshottari" },
-      { label: "Divisional Charts", href: "/insights/divisional-charts", note: "D2 to D60 chart analysis", words: "varga navamsa d9 d10" },
+      { label: "Janma Kundali", href: "/reports/janma-kundli", note: "Complete D1 birth chart", words: "report pdf detailed horoscope" },
+      { label: "Comprehensive Vedic Horoscope", href: "/reports/comprehensive-horoscope", note: "Detailed life analysis", words: "report pdf full complete remedies upaya" },
+      { label: "Brihat Kundali", href: "/reports/brihat-kundli", note: "Extended divisional chart analysis", words: "report pdf varshaphal" },
+      { label: "Career & Business Report", href: "/reports/career-report", note: "Career and professional insights", words: "report job profession d10" },
+      { label: "Marriage & Relationship Report", href: "/reports/marriage-report", note: "Marriage and relationship analysis", words: "report love spouse d9 manglik" },
+      { label: "Wealth & Finance Report", href: "/reports/wealth-report", note: "Financial astrology", words: "report money dhana d2" },
+      { label: "Dasha & Life Predictions", href: "/reports/dasha-report", note: "Planetary periods and predictions", words: "report dasha mahadasha antardasha vimshottari" },
+      { label: "Divisional Charts", href: "/reports/divisional-charts-report", note: "D2 to D60 chart analysis", words: "report varga navamsa d9 d10" },
     ],
   },
   {

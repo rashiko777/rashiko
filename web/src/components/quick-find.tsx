@@ -24,7 +24,7 @@ const PAGES: Entry[] = [
   ...LIVE_MENU.flatMap((section) =>
     section.items.map((item) => ({ title: item.label, hint: item.note, href: item.href, words: `${section.label} ${item.words ?? ""}` })),
   ),
-  { title: "Compare the reports", hint: "What each one contains", href: "/#reports", words: "price pricing report" },
+  { title: "Compare the reports", hint: "What each one contains", href: "/reports", words: "price pricing report" },
   { title: "Delete my data", hint: "Erase an order and its report", href: "/delete-my-data", words: "privacy erase remove" },
   { title: "Privacy policy", hint: "How your details are handled", href: "/privacy" },
   { title: "Contact", hint: "Write to us", href: "/contact", words: "help support email" },

@@ -13,6 +13,8 @@ interface Tier {
   icon: LucideIcon;
   /** The price, or the state ("Free during beta", "Coming soon"), shown as a pill. */
   price: string;
+  /** The usual and offer prices ("₹999", "₹499"): the first struck through. */
+  prices: [string | null, string] | null;
   intro: string | null;
   lines: string[];
   action: { href: string; label: string; quiet?: boolean } | null;
@@ -31,6 +33,7 @@ const FREE_KUNDALI: Tier = {
   name: "Janma Kundali",
   icon: Sparkles,
   price: "Free",
+  prices: null,
   intro: "Your personalised Vedic birth chart, created using your exact birth details.",
   lines: [
     "Your detailed Rashi (D1) birth chart",
@@ -51,7 +54,8 @@ function toTier(p: Product): Tier {
     id: p.id,
     name: p.name,
     icon: ICONS[p.id] ?? ScrollText,
-    price: soon ? "Coming soon" : p.amount === 0 ? "Free during beta" : formatPrice(p.amount, p.currency),
+    price: soon ? "Coming soon" : p.amount === 0 ? "Free for now" : p.list_amount != null ? "Offer price" : "Price",
+    prices: [p.list_amount != null ? formatPrice(p.list_amount, p.currency) : null, formatPrice(p.offer_amount, p.currency)],
     intro: null,
     lines: p.highlights,
     action: p.orderable
@@ -70,7 +74,9 @@ function toTier(p: Product): Tier {
  * The Detailed Horoscope is the one we recommend for most people (the whole chart, read area by
  * area). */
 export function Tiers({ products }: { products: Product[] }) {
-  const tiers = [FREE_KUNDALI, ...products.map(toTier)];
+  // The three tiers built first; the rest are on the reports page.
+  const shown = products.filter((p) => ["janma-kundli", "brihat-kundli", "kundli-milan"].includes(p.id));
+  const tiers = [FREE_KUNDALI, ...shown.map(toTier)];
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {tiers.map((t) => {
@@ -102,6 +108,12 @@ export function Tiers({ products }: { products: Product[] }) {
             >
               {t.price}
             </p>
+            {t.prices && (
+              <p className="mt-3 flex items-baseline gap-2.5">
+                {t.prices[0] && <s className={cn("text-[15px]", featured ? "text-ivory/55" : "text-muted-foreground")}>{t.prices[0]}</s>}
+                <span className="font-display text-[1.5rem] leading-none font-bold">{t.prices[1]}</span>
+              </p>
+            )}
             {t.intro && <p className="mt-4 text-[15px] leading-snug">{t.intro}</p>}
             <ul className={cn("mt-5 flex-1 space-y-2.5 text-[15px] leading-snug", featured ? "text-ivory/85" : "text-muted-foreground")}>
               {t.lines.map((line) => (

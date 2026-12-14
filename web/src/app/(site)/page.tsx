@@ -174,9 +174,14 @@ export default function Home() {
           </div>
           {SITE.free && (
             <p className="mt-8 text-center text-[13px] text-muted-foreground">
-              Reports are free while Rashiko is in beta.
+              Reports are free while Rashiko is in beta: the prices show what each will cost later.
             </p>
           )}
+          <p className="mt-6 text-center">
+            <Link href="/reports" className="text-[16px] font-semibold text-primary-text underline-offset-4 hover:underline">
+              See all the reports: career, marriage, wealth, dasha and divisional charts
+            </Link>
+          </p>
         </div>
       </section>
 
