@@ -11,7 +11,17 @@ export function Logo({ small = false }: { small?: boolean }) {
       <LotusMark size={small ? 30 : 38} className="h-[30px] w-[30px] text-gold sm:h-auto sm:w-auto" />
       {/* in the header on a phone: the name only, so the menu button keeps its place */}
       <span className={`flex flex-col leading-none ${small ? "" : "max-[359px]:hidden"}`}>
-        <span className={`font-logo text-ivory ${small ? "text-xl tracking-[0.08em]" : "text-[1.15rem] tracking-[0.04em] sm:text-[1.6rem] sm:tracking-[0.08em]"}`}>RASHIKO</span>
+        <span className={`flex gap-1 sm:flex-row sm:items-center sm:gap-2 ${small ? "flex-row items-center" : "flex-col items-start"}`}>
+          <span className={`font-logo text-ivory ${small ? "text-xl tracking-[0.08em]" : "text-[1.15rem] tracking-[0.04em] sm:text-[1.6rem] sm:tracking-[0.08em]"}`}>RASHIKO</span>
+          {SITE.free && (
+            <span
+              className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px font-sans text-[0.55rem] leading-[1.3] font-semibold tracking-normal text-primary-text sm:text-[0.66rem]"
+              title="Rashiko is in beta: free while we check every report"
+            >
+              Beta
+            </span>
+          )}
+        </span>
         <span className={`mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90 ${small ? "" : "hidden sm:block"}`}>VEDIC ASTROLOGY</span>
       </span>
     </Link>

@@ -26,6 +26,11 @@ RUN uv sync --locked --no-dev
 # The pinned, checksum-verified Swiss Ephemeris files are part of the image.
 RUN .venv/bin/python scripts/fetch_ephemeris.py /app/.ephe
 
+# DB-IP's City Lite database (CC BY 4.0), for the approximate city in the analytics. Refreshed
+# when the month changes (deploy/update.sh passes it); a failed download only means no cities.
+ARG GEOIP_MONTH=""
+RUN .venv/bin/python scripts/fetch_geoip.py /app/geo "$GEOIP_MONTH"
+
 # ---------------------------------------------------------------- run
 FROM python:3.12-slim-bookworm
 # Libraries WeasyPrint needs for the PDF reports, and the reports' font (same as CI).
@@ -39,6 +44,7 @@ COPY --from=build --chown=rashiko /app /app
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     JYOTISH_EPHE_PATH=/app/.ephe \
+    GEOIP_PATH=/app/geo/dbip-city-lite.mmdb \
     BLOB_DIR=/data/blobs \
     LOG_FORMAT=json
 USER rashiko

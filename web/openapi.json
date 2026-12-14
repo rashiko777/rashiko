@@ -785,6 +785,39 @@
         "title": "Choice",
         "type": "object"
       },
+      "City": {
+        "properties": {
+          "latitude": {
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "title": "Longitude",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "visitors": {
+            "title": "Visitors",
+            "type": "integer"
+          },
+          "visits": {
+            "title": "Visits",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "latitude",
+          "longitude",
+          "visitors",
+          "visits"
+        ],
+        "title": "City",
+        "type": "object"
+      },
       "Count": {
         "properties": {
           "label": {
@@ -801,6 +834,34 @@
           "value"
         ],
         "title": "Count",
+        "type": "object"
+      },
+      "Country": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "visitors": {
+            "title": "Visitors",
+            "type": "integer"
+          },
+          "visits": {
+            "title": "Visits",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "visitors",
+          "visits"
+        ],
+        "title": "Country",
         "type": "object"
       },
       "CreatedOrder": {
@@ -1033,6 +1094,22 @@
               "$ref": "#/components/schemas/Count"
             },
             "title": "Browsers",
+            "type": "array"
+          },
+          "cities": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/City"
+            },
+            "title": "Cities",
+            "type": "array"
+          },
+          "countries": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "title": "Countries",
             "type": "array"
           },
           "days": {
@@ -2123,6 +2200,22 @@
               "type": "string"
             },
             "title": "Browsers",
+            "type": "array"
+          },
+          "cities": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Cities",
+            "type": "array"
+          },
+          "countries": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Countries",
             "type": "array"
           },
           "devices": {
@@ -4871,6 +4964,40 @@
                 }
               ],
               "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country"
+            }
+          },
+          {
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 140,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
             }
           },
           {

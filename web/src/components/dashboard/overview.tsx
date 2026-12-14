@@ -18,6 +18,7 @@ import type { components } from "@/lib/api/schema";
 import { cn } from "@/lib/utils";
 
 import { useDashboardSettings } from "./settings";
+import { WorldMap } from "./world-map";
 
 type Dashboard = components["schemas"]["Dashboard"];
 type Totals = components["schemas"]["Totals"];
@@ -35,6 +36,8 @@ const FILTERS = [
   { key: "device", label: "Device", option: "devices" },
   { key: "browser", label: "Browser", option: "browsers" },
   { key: "os", label: "System", option: "systems" },
+  { key: "country", label: "Country", option: "countries" },
+  { key: "city", label: "City", option: "cities" },
   { key: "region", label: "Region", option: "regions" },
   { key: "source", label: "Source", option: "sources" },
   { key: "page", label: "Page", option: "pages" },
@@ -189,6 +192,36 @@ export function Overview() {
           <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
             <Revenue board={board} />
             <Timing hours={board.hours ?? []} weekdays={board.weekdays ?? []} />
+          </div>
+          <div className="grid gap-4 md:gap-6 xl:grid-cols-3">
+            <Card className="xl:col-span-2">
+              <CardHeader>
+                <CardTitle>Where visitors are</CardTitle>
+                <CardDescription>Approximate city and country (from the IP address, which is not kept). Click a country or city to filter.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <WorldMap
+                  countries={board.countries ?? []}
+                  cities={board.cities ?? []}
+                  onPick={(name) => update({ country: name })}
+                  onPickCity={(name) => update({ city: name })}
+                />
+              </CardContent>
+            </Card>
+            <div className="grid gap-4 md:gap-6">
+              <Breakdown
+                title="Countries"
+                description="Visitors"
+                rows={(board.countries ?? []).slice(0, 8).map((c) => ({ label: c.name, value: c.visitors }))}
+                onPick={(v) => update({ country: v })}
+              />
+              <Breakdown
+                title="Cities"
+                description="Visitors"
+                rows={(board.cities ?? []).slice(0, 8).map((c) => ({ label: c.name, value: c.visitors }))}
+                onPick={(v) => update({ city: v })}
+              />
+            </div>
           </div>
           <div className="grid gap-4 md:gap-6 lg:grid-cols-2 xl:grid-cols-3">
             <Breakdown title="Pages" description="Most viewed" rows={board.top_pages} onPick={(v) => update({ page: v })} />

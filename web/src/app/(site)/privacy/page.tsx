@@ -35,8 +35,9 @@ function VisitCounting() {
       </p>
       <ul>
         <li>Your browser keeps a random number that identifies the browser, not you. It is stored in the browser&apos;s local storage, not in a cookie. Clearing your browser&apos;s site data removes it.</li>
-        <li>With each page you open, we record the page&apos;s address (without anything after <code>?</code> or <code>#</code>, so never your report&apos;s link), the site you came from, the kind of device and browser, your time zone and language, and which free tools or reports were used or downloaded.</li>
-        <li>We do not record your IP address, and visit counts are never linked to your name, birth details, report or email address.</li>
+        <li>With each page you open, we record the page&apos;s address (without anything after <code>?</code> or <code>#</code>, so never your report&apos;s link), the site you came from, the kind of device and browser, your time zone and language, your approximate city and country, and which free tools or reports were used or downloaded.</li>
+        <li>The approximate city and country come from your IP address (the internet address your connection uses). We look it up in a location database kept on our own server, DB-IP&apos;s free City Lite database, so your address is not sent to anyone. Only the city, the country and the city&apos;s position on the map are kept; the IP address itself is not stored with the visit. The city is often only the nearest large city, or your internet provider&apos;s.</li>
+        <li>Visit counts are never linked to your name, birth details, report or email address.</li>
         <li>If your browser is set to ask sites not to track you (Do Not Track or Global Privacy Control), nothing is counted.</li>
         <li>Visit counts are kept 14 months, then deleted automatically.</li>
       </ul>
@@ -46,7 +47,7 @@ function VisitCounting() {
 
 function FreePrivacy() {
   return (
-    <Prose title="Privacy policy" updated={SITE.freeUpdated}>
+    <Prose title="Privacy policy" updated={SITE.privacyUpdated}>
       <p>
         This policy explains what {SITE.brand} collects, why, how it is protected and how it is
         deleted. {SITE.brand} is free while it is in beta.
@@ -100,7 +101,7 @@ function FreePrivacy() {
 export default function PrivacyPage() {
   if (SITE.free) return <FreePrivacy />;
   return (
-    <Prose title="Privacy policy" updated={SITE.lastUpdated}>
+    <Prose title="Privacy policy" updated={SITE.privacyUpdated}>
       <p>
         This policy explains what {SITE.brand} collects, why, how it is protected and how you can
         have it deleted. {SITE.brand} is operated by {SITE.legalName}, {SITE.address}.

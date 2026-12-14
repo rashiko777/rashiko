@@ -12,6 +12,9 @@ Our own, in our own database, read only in the admin dashboard; nothing goes to 
 - Paths are stored without query or fragment, with IDs replaced by ``:id``, so an order's
   private link can never be recorded.
 - Events are kept 14 months (as Google Analytics' longest setting), then deleted.
+- The approximate city and country come from the IP address, looked up in a database on our own
+  server (``geoip``); the address itself is never stored. Without that database, the country is
+  read from the browser's time zone (``Asia/Kolkata`` is India).
 """
 
 import datetime as dt
@@ -21,6 +24,8 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cache
+from pathlib import Path
 from typing import Any, Final
 from urllib.parse import urlsplit
 
@@ -29,6 +34,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from jyotish_server.db import AnalyticsEvent, Order
+from jyotish_server.geoip import GeoPlace
 
 RETENTION: Final = dt.timedelta(days=425)  # 14 months
 SITE_HOSTS: Final = frozenset({"rashiko.com", "www.rashiko.com", "localhost", "127.0.0.1"})
@@ -148,6 +154,8 @@ class Visit:
     user_agent: str | None
     region: str | None = None
     language: str | None = None
+    place: GeoPlace | None = None
+    """The approximate city and country, from the IP address (not kept)."""
 
 
 def record(
@@ -178,6 +186,10 @@ def record(
             region=(visit.region or None) and visit.region[:40],
             language=(visit.language or None) and visit.language[:10],
             detail=detail[:60] if detail else None,
+            city=visit.place.city if visit.place else None,
+            country_code=visit.place.country_code if visit.place else None,
+            latitude=visit.place.latitude if visit.place else None,
+            longitude=visit.place.longitude if visit.place else None,
         )
     )
 
@@ -210,6 +222,68 @@ class Day(BaseModel):
     """Visits that ordered a report or downloaded a PDF."""
 
 
+# Old names browsers still report, which zone.tab (current names only) does not list.
+_ALIASES: Final = {
+    "Asia/Calcutta": "IN", "Asia/Katmandu": "NP", "Asia/Saigon": "VN", "Asia/Rangoon": "MM",
+    "Asia/Dacca": "BD", "Asia/Thimbu": "BT", "Europe/Kiev": "UA", "America/Buenos_Aires": "AR",
+    "Australia/ACT": "AU", "Australia/NSW": "AU", "Canada/Eastern": "CA", "US/Eastern": "US",
+    "US/Central": "US", "US/Mountain": "US", "US/Pacific": "US", "GB": "GB", "Asia/Istanbul": "TR",
+}  # fmt: skip
+
+
+# The usual English names where the IANA table's differ.
+_NAMES: Final = {
+    "GB": "United Kingdom", "KR": "South Korea", "KP": "North Korea", "CD": "DR Congo",
+    "CG": "Congo", "MM": "Myanmar", "SZ": "Eswatini", "WS": "Samoa", "AS": "American Samoa",
+}  # fmt: skip
+
+
+@cache
+def _zone_countries() -> tuple[dict[str, str], dict[str, str]]:
+    """Time zone -> ISO country code, and code -> country name, from the IANA tables that ship
+    with the ``tzdata`` package."""
+    import tzdata
+
+    folder = Path(tzdata.__file__).parent / "zoneinfo"
+
+    def rows(name: str) -> list[list[str]]:
+        text = (folder / name).read_text(encoding="utf-8")
+        return [line.split("\t") for line in text.splitlines() if line and line[0] != "#"]
+
+    zones = {r[2]: r[0] for r in rows("zone.tab")} | _ALIASES
+    names = {r[0]: r[1] for r in rows("iso3166.tab")} | _NAMES
+    return zones, names
+
+
+def country_of(zone: str | None) -> tuple[str, str] | None:
+    """The country (ISO code and name) of a browser time zone, if it belongs to one."""
+    zones, names = _zone_countries()
+    code = zones.get(zone or "")
+    return (code, names.get(code, code)) if code else None
+
+
+def place_country(attrs: Any) -> tuple[str, str] | None:
+    """A visit's country: from its IP address when known, else from the browser's time zone."""
+    code = getattr(attrs, "country_code", None)
+    if code:
+        return code, _zone_countries()[1].get(code, code)
+    return country_of(attrs.region)
+
+
+def place_city(attrs: Any) -> str | None:
+    """A visit's city, as "Pune, India" (from the IP address; None if not known)."""
+    city = getattr(attrs, "city", None)
+    if not city:
+        return None
+    country = place_country(attrs)
+    return f"{city}, {country[1]}" if country else city
+
+
+def country_name(attrs: Any) -> str:
+    found = place_country(attrs)
+    return found[1] if found else "Unknown"
+
+
 class Filters(BaseModel):
     """Narrow the dashboard to visits matching every given value (empty: all visits)."""
 
@@ -219,6 +293,10 @@ class Filters(BaseModel):
     browser: str | None = None
     os: str | None = None
     region: str | None = None
+    country: str | None = None
+    """A country's name, as the dashboard shows it."""
+    city: str | None = None
+    """A city, as the dashboard shows it ("Pune, India")."""
     source: str | None = None
     """Where the visit came from: a referring site, or "Direct or unknown"."""
     page: str | None = None
@@ -268,8 +346,31 @@ class Options(BaseModel):
     browsers: tuple[str, ...]
     systems: tuple[str, ...]
     regions: tuple[str, ...]
+    countries: tuple[str, ...] = ()
+    cities: tuple[str, ...] = ()
     sources: tuple[str, ...]
     pages: tuple[str, ...]
+
+
+class Country(BaseModel):
+    model_config = _FROZEN
+
+    code: str
+    """ISO 3166 alpha-2, e.g. "IN"."""
+    name: str
+    visitors: int
+    visits: int
+
+
+class City(BaseModel):
+    model_config = _FROZEN
+
+    name: str
+    """ "Pune, India"."""
+    latitude: float
+    longitude: float
+    visitors: int
+    visits: int
 
 
 class Dashboard(BaseModel):
@@ -309,6 +410,11 @@ class Dashboard(BaseModel):
     entry_pages: tuple[Count, ...] = ()
     """The first page of each visit."""
     languages: tuple[Count, ...] = ()
+    countries: tuple[Country, ...] = ()
+    """Every country seen (from the IP address, else the browser's time zone), most visitors
+    first; visits with neither are left out."""
+    cities: tuple[City, ...] = ()
+    """Every city seen (from the IP address), most visitors first."""
     orders: OrdersSummary | None = None
     options: Options | None = None
     filtered: bool = False
@@ -347,6 +453,10 @@ def _load(db: Session, since: dt.datetime, until: dt.datetime) -> list[Any]:
                 AnalyticsEvent.os,
                 AnalyticsEvent.region,
                 AnalyticsEvent.language,
+                AnalyticsEvent.city,
+                AnalyticsEvent.country_code,
+                AnalyticsEvent.latitude,
+                AnalyticsEvent.longitude,
                 AnalyticsEvent.detail,
             )
             .where(AnalyticsEvent.occurred_at >= since, AnalyticsEvent.occurred_at < until)
@@ -389,6 +499,8 @@ class _Visit:
             and (f.browser is None or (attrs.browser or "Unknown") == f.browser)
             and (f.os is None or (attrs.os or "Unknown") == f.os)
             and (f.region is None or (attrs.region or "Unknown") == f.region)
+            and (f.country is None or country_name(attrs) == f.country)
+            and (f.city is None or (place_city(attrs) or "Unknown") == f.city)
             and (f.source is None or self.source == f.source)
             and (f.page is None or any((v.path or "").startswith(f.page) for v in self.views))
         )
@@ -447,6 +559,54 @@ def _orders(db: Session, since: dt.datetime, until: dt.datetime) -> OrdersSummar
         refunded=sum(1 for r in rows if r.status == "refunded"),
         by_product=_top(r.product_id for r in rows),
         revenue_by_product=tuple(Count(label=k, value=v) for k, v in revenue.most_common()),
+    )
+
+
+def _countries(visits: Iterable[tuple["_Visit", Any]]) -> tuple[Country, ...]:
+    people: dict[tuple[str, str], set[uuid.UUID]] = {}
+    sessions: Counter[tuple[str, str]] = Counter()
+    for visit, attrs in visits:
+        found = place_country(attrs)
+        if found is None:
+            continue
+        people.setdefault(found, set()).add(visit.first.visitor_id)
+        sessions[found] += 1
+    return tuple(
+        sorted(
+            (
+                Country(code=code, name=name, visitors=len(seen), visits=sessions[(code, name)])
+                for (code, name), seen in people.items()
+            ),
+            key=lambda c: (-c.visitors, -c.visits, c.name),
+        )
+    )
+
+
+def _cities(visits: Iterable[tuple["_Visit", Any]]) -> tuple[City, ...]:
+    people: dict[str, set[uuid.UUID]] = {}
+    sessions: Counter[str] = Counter()
+    where: dict[str, tuple[float, float]] = {}
+    for visit, attrs in visits:
+        name = place_city(attrs)
+        if name is None or attrs.latitude is None or attrs.longitude is None:
+            continue
+        people.setdefault(name, set()).add(visit.first.visitor_id)
+        sessions[name] += 1
+        where.setdefault(name, (attrs.latitude, attrs.longitude))
+    return tuple(
+        sorted(
+            (
+                City(
+                    name=name,
+                    latitude=where[name][0],
+                    longitude=where[name][1],
+                    visitors=len(seen),
+                    visits=sessions[name],
+                )
+                for name, seen in people.items()
+            ),
+            key=lambda c: (-c.visitors, -c.visits, c.name),
+        )
     )
 
 
@@ -561,12 +721,18 @@ def dashboard(
         weekdays=tuple(weekdays),
         entry_pages=_top((v.entry for v in visits if v.views), limit=10),
         languages=_top((attrs(v).language for v in visits), blank="Unknown"),
+        countries=_countries((v, attrs(v)) for v in visits),
+        cities=_cities((v, attrs(v)) for v in visits),
         orders=_orders(db, since, until),
         options=Options(
             devices=tuple(c.label for c in _top((attrs(v).device for v in everything), 20)),
             browsers=tuple(c.label for c in _top((attrs(v).browser for v in everything), 20)),
             systems=tuple(c.label for c in _top((attrs(v).os for v in everything), 20)),
             regions=tuple(c.label for c in _top((attrs(v).region for v in everything), 40)),
+            countries=tuple(
+                c.label for c in _top((country_name(attrs(v)) for v in everything), 60)
+            ),
+            cities=tuple(c.label for c in _top((place_city(attrs(v)) for v in everything), 60)),
             sources=tuple(
                 c.label for c in _top((v.source for v in everything if v.views), 30, DIRECT)
             ),

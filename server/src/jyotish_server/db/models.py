@@ -428,3 +428,9 @@ class AnalyticsEvent(Base):
     region: Mapped[str | None] = mapped_column(String(40))
     language: Mapped[str | None] = mapped_column(String(10))
     detail: Mapped[str | None] = mapped_column(String(60))
+    city: Mapped[str | None] = mapped_column(String(80))
+    """Approximate, from the IP address (which is not kept); see ``geoip``."""
+    country_code: Mapped[str | None] = mapped_column(String(2))
+    latitude: Mapped[float | None]
+    """Of the city, to a tenth of a degree."""
+    longitude: Mapped[float | None]

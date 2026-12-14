@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import text
 
 from jyotish_engine.chrono import load_zone
-from jyotish_server import analytics
+from jyotish_server import analytics, geoip
 from jyotish_server.admin_auth import COOKIE, Admin, Invite, Person
 from jyotish_server.analytics import Dashboard, EventName
 from jyotish_server.api.deps import (
@@ -264,15 +264,22 @@ class BrowserEvent(BaseModel):
 
 
 def visit_of(
+    svc: Svc,
+    request: Request,
     user_agent: Annotated[str | None, Header()] = None,
     x_rashiko_visitor: Annotated[str | None, Header(max_length=64)] = None,
     x_rashiko_session: Annotated[str | None, Header(max_length=64)] = None,
 ) -> analytics.Visit:
-    """Who is asking, as far as analytics goes: the browser's random IDs, if it sent them."""
+    """Who is asking, as far as analytics goes: the browser's random IDs, if it sent them, and
+    the approximate city of the address the request came from (the address is not kept)."""
+    visitor = analytics.parse_id(x_rashiko_visitor)
     return analytics.Visit(
-        visitor=analytics.parse_id(x_rashiko_visitor),
+        visitor=visitor,
         session=analytics.parse_id(x_rashiko_session),
         user_agent=user_agent,
+        place=geoip.locate(request.client.host if request.client else None, svc.settings.geoip_path)
+        if visitor is not None  # tracking refused: not even looked up
+        else None,
     )
 
 
@@ -851,6 +858,8 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         browser: Annotated[str | None, Query(max_length=40)] = None,
         os: Annotated[str | None, Query(max_length=40)] = None,
         region: Annotated[str | None, Query(max_length=60)] = None,
+        country: Annotated[str | None, Query(max_length=60)] = None,
+        city: Annotated[str | None, Query(max_length=140)] = None,
         source: Annotated[str | None, Query(max_length=120)] = None,
         page: Annotated[str | None, Query(max_length=200)] = None,
     ) -> Dashboard:
@@ -859,7 +868,14 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         zone = load_zone("Asia/Kolkata")
         last = end or svc.clock().astimezone(zone).date()
         filters = analytics.Filters(
-            device=device, browser=browser, os=os, region=region, source=source, page=page
+            device=device,
+            browser=browser,
+            os=os,
+            region=region,
+            country=country,
+            city=city,
+            source=source,
+            page=page,
         )
         return analytics.dashboard(db, last - dt.timedelta(days=days - 1), last, zone, filters)
 

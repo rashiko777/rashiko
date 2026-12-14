@@ -1374,12 +1374,36 @@ export interface components {
             /** Options */
             options: (string | number)[];
         };
+        /** City */
+        City: {
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /** Name */
+            name: string;
+            /** Visitors */
+            visitors: number;
+            /** Visits */
+            visits: number;
+        };
         /** Count */
         Count: {
             /** Label */
             label: string;
             /** Value */
             value: number;
+        };
+        /** Country */
+        Country: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Visitors */
+            visitors: number;
+            /** Visits */
+            visits: number;
         };
         /** CreatedOrder */
         CreatedOrder: {
@@ -1467,6 +1491,16 @@ export interface components {
         Dashboard: {
             /** Browsers */
             browsers: components["schemas"]["Count"][];
+            /**
+             * Cities
+             * @default []
+             */
+            cities: components["schemas"]["City"][];
+            /**
+             * Countries
+             * @default []
+             */
+            countries: components["schemas"]["Country"][];
             /** Days */
             days: components["schemas"]["Day"][];
             /** Devices */
@@ -1894,6 +1928,16 @@ export interface components {
         Options: {
             /** Browsers */
             browsers: string[];
+            /**
+             * Cities
+             * @default []
+             */
+            cities: string[];
+            /**
+             * Countries
+             * @default []
+             */
+            countries: string[];
             /** Devices */
             devices: string[];
             /** Pages */
@@ -2929,6 +2973,8 @@ export interface operations {
                 browser?: string | null;
                 os?: string | null;
                 region?: string | null;
+                country?: string | null;
+                city?: string | null;
                 source?: string | null;
                 page?: string | null;
             };

@@ -60,6 +60,9 @@ class Settings(DatabaseSettings):
     jyotish_ephe_path: Path = Path(".ephe")
     """Pinned Swiss Ephemeris files (`make ephe`). Never use SE_EPHE_PATH (see .env.example)."""
     blob_dir: Path = Path("var/blobs")
+    geoip_path: Path | None = None
+    """DB-IP's City Lite database (``scripts/fetch_geoip.py``), for the approximate city of each
+    visit in the analytics; unset (development, tests): no cities."""
     """Where encrypted report files are stored (BLOB_BACKEND=files)."""
     blob_backend: Literal["files", "db"] = "files"
     """files (a disk that persists) or db (in Postgres: hosts whose disks are wiped on restart)."""

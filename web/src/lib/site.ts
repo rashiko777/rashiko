@@ -22,4 +22,6 @@ export const SITE = {
   expiredRetentionDays: 7,
   lastUpdated: "11 December 2026",
   freeUpdated: "11 December 2026",
+  /** The privacy policy changed on its own (the approximate city in visit counts). */
+  privacyUpdated: "14 December 2026",
 } as const;

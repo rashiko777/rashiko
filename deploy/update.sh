@@ -9,7 +9,7 @@ COMPOSE=(docker compose -f deploy/compose.yaml)
 
 git pull --ff-only
 echo "Building the new version"
-"${COMPOSE[@]}" build
+GEOIP_MONTH=$(date -u +%Y-%m) "${COMPOSE[@]}" build  # a new month: a fresh city database
 echo "Starting it (database migrations run first)"
 "${COMPOSE[@]}" up -d --wait
 "${COMPOSE[@]}" exec -T api python scripts/import_rules.py || {
