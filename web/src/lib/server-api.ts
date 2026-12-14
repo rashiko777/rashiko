@@ -64,18 +64,40 @@ export type Panchang = components["schemas"]["DailyPanchang"];
 /** Ujjain (see DEFAULT_PLACE in lib/here.ts): until the visitor chooses their own town. */
 export const DEFAULT_PANCHANG_PLACE = 1253914;
 
-/** Today's horoscope for all twelve signs. The API works each day out once; a new day shows
- * within minutes of midnight in India. */
-export async function getHoroscope(system: HoroscopeSystem): Promise<Horoscope | null> {
+/** Today's (or tomorrow's) horoscope for all twelve signs. The API works each day out once; a
+ * new day shows within minutes of midnight in India. */
+export async function getHoroscope(system: HoroscopeSystem, when: "today" | "tomorrow" = "today"): Promise<Horoscope | null> {
   await connection();
-  return cachedHoroscope(system);
+  // tomorrow in India, where the horoscope's day is counted (from the API's place, Ujjain)
+  const date =
+    when === "tomorrow"
+      ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(Date.now() + 86_400_000))
+      : undefined;
+  return cachedHoroscope(system, date);
 }
 
-async function cachedHoroscope(system: HoroscopeSystem): Promise<Horoscope | null> {
+async function cachedHoroscope(system: HoroscopeSystem, date?: string): Promise<Horoscope | null> {
   "use cache";
-  const day = await getJson<Horoscope>(`/api/horoscope/${system}`);
+  const day = await getJson<Horoscope>(`/api/horoscope/${system}${date ? `?date=${date}` : ""}`);
   cacheFor(day);
   return day;
+}
+
+export type PeriodHoroscope = components["schemas"]["PeriodHoroscope"];
+export type PeriodSign = components["schemas"]["PeriodSign"];
+export type PeriodKind = PeriodHoroscope["kind"];
+
+/** This week's, month's or year's Vedic horoscope (the API works out which period is current). */
+export async function getPeriodHoroscope(kind: PeriodKind): Promise<PeriodHoroscope | null> {
+  await connection();
+  return cachedPeriod(kind);
+}
+
+async function cachedPeriod(kind: PeriodKind): Promise<PeriodHoroscope | null> {
+  "use cache";
+  const period = await getJson<PeriodHoroscope>(`/api/horoscope/vedic/${kind}`);
+  cacheFor(period);
+  return period;
 }
 
 export async function getPanchang(geonamesId: number = DEFAULT_PANCHANG_PLACE): Promise<Panchang | null> {

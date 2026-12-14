@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { GLYPH, SANSKRIT, SYSTEM } from "@/components/horoscope";
+import { GLYPH, SANSKRIT, horoscopeHref, type HoroscopeDay } from "@/components/horoscope";
 import { ToneBar } from "@/components/tone-bar";
 import { signSlug, sunSign, useMyChart, type MyChart } from "@/lib/me";
 import type { Horoscope, HoroscopeSystem } from "@/lib/server-api";
@@ -43,7 +43,7 @@ export function WhichSign({ me, system, className = "" }: { me: MyChart; system:
 }
 
 /** "Your day", first on the page, for a visitor who saved their chart. */
-export function MySign({ day, system }: { day: Horoscope; system: HoroscopeSystem }) {
+export function MySign({ day, system, when = "today" }: { day: Horoscope; system: HoroscopeSystem; when?: HoroscopeDay }) {
   const me = useMyChart();
   if (!me) return null;
   const sign = day.signs.find((s) => s.slug === mySlug(me, system));
@@ -53,11 +53,11 @@ export function MySign({ day, system }: { day: Horoscope; system: HoroscopeSyste
     <div className="plasma-edge grid items-start gap-5 rounded-2xl bg-paper-deep p-5 sm:grid-cols-[auto_1fr_minmax(12rem,16rem)] sm:p-6">
       <span aria-hidden className="zodiac-glyph flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-3xl text-gold">{GLYPH[sign.slug]}︎</span>
       <div className="grid gap-2">
-        <span className="text-[13px] font-medium text-turmeric-deep">Your day today</span>
+        <span className="text-[13px] font-medium text-turmeric-deep">Your day {when}</span>
         <span className="font-display text-[1.7rem] leading-tight font-bold text-ink">{sign.headline}</span>
         {overall && <p className="max-w-2xl text-[15px] leading-relaxed text-ink/85">{overall}</p>}
         <WhichSign me={me} system={system} />
-        <Link href={`${SYSTEM[system].path}/${sign.slug}`} className="mt-1 w-fit font-semibold text-turmeric-deep underline-offset-4 hover:underline">
+        <Link href={horoscopeHref(system, when, sign.slug)} className="mt-1 w-fit font-semibold text-turmeric-deep underline-offset-4 hover:underline">
           Read my day in full
         </Link>
       </div>

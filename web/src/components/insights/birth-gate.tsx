@@ -8,7 +8,7 @@ import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 import { placeName, useMyChart } from "@/lib/me";
 
-export type InsightKind = "dasha" | "yogas" | "transits" | "divisional-charts" | "manglik";
+export type InsightKind = "dasha" | "yogas" | "transits" | "divisional-charts" | "manglik" | "chart" | "sade-sati";
 export type Subject = components["schemas"]["Subject"];
 export type Insight = {
   dasha: components["schemas"]["DashaInsight"];
@@ -16,6 +16,8 @@ export type Insight = {
   transits: components["schemas"]["TransitsInsight"];
   "divisional-charts": components["schemas"]["VargasInsight"];
   manglik: components["schemas"]["ManglikInsight"];
+  chart: components["schemas"]["ChartInsight"];
+  "sade-sati": components["schemas"]["SadeSatiInsight"];
 };
 
 interface Details {

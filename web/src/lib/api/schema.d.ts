@@ -662,6 +662,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/horoscope/vedic/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Period Horoscope
+         * @description The weekly (Monday to Sunday), monthly or yearly Vedic horoscope for all twelve Moon
+         *     signs (docs/specs/periodic-horoscope.md): the current period, or the next with
+         *     ``offset=1``. From 1 December the year is the coming one.
+         */
+        get: operations["period_horoscope_api_horoscope_vedic__kind__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/horoscope/{system}": {
         parameters: {
             query?: never;
@@ -1149,6 +1171,22 @@ export interface components {
             updated_at: string;
             /** Version */
             version: number;
+        };
+        /**
+         * ChartInsight
+         * @description The birth chart itself: the planets' positions, the signs and the nakshatra, with the
+         *     personality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages).
+         */
+        ChartInsight: {
+            /** Bodies */
+            bodies: components["schemas"]["SkyBody"][];
+            /** Details */
+            details: components["schemas"]["Detail"][];
+            /** Personality */
+            personality: components["schemas"]["Reading"][];
+            subject: components["schemas"]["Subject"];
+            /** Sun Sign */
+            sun_sign: string;
         };
         /** ChartPreview */
         ChartPreview: {
@@ -1651,6 +1689,18 @@ export interface components {
             /** Place */
             place: string;
         };
+        /** Movement */
+        Movement: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
+        };
         /** Muhurat */
         Muhurat: {
             abhijit: components["schemas"]["Period"];
@@ -1870,6 +1920,84 @@ export interface components {
             /** Start */
             start: string;
         };
+        /** PeriodArea */
+        PeriodArea: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "general" | "career" | "finance" | "relationships" | "health";
+            /** Score */
+            score: number;
+            /** Title */
+            title: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
+            /** Why */
+            why: string[];
+        };
+        /** PeriodDay */
+        PeriodDay: {
+            /** Chandrashtama */
+            chandrashtama: boolean;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Label */
+            label: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
+        };
+        /** PeriodHoroscope */
+        PeriodHoroscope: {
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "weekly" | "monthly" | "yearly";
+            /** Label */
+            label: string;
+            /** Reference */
+            reference: string;
+            /** Signs */
+            signs: components["schemas"]["PeriodSign"][];
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * System
+             * @default vedic
+             * @constant
+             */
+            system: "vedic";
+        };
+        /** PeriodMonth */
+        PeriodMonth: {
+            /** Label */
+            label: string;
+            /** Month */
+            month: number;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
+        };
         /** PeriodReading */
         PeriodReading: {
             /** Dates */
@@ -1884,6 +2012,48 @@ export interface components {
             subs: components["schemas"]["SubPeriodReading"][];
             /** Title */
             title: string;
+        };
+        /** PeriodSign */
+        PeriodSign: {
+            /** Areas */
+            areas: components["schemas"]["PeriodArea"][];
+            /**
+             * Days
+             * @default []
+             */
+            days: components["schemas"]["PeriodDay"][];
+            /** Headline */
+            headline: string;
+            /** Intro */
+            intro: string[];
+            /**
+             * Months
+             * @default []
+             */
+            months: components["schemas"]["PeriodMonth"][];
+            /** Movements */
+            movements: components["schemas"]["Movement"][];
+            /** Name */
+            name: string;
+            /**
+             * Saturn
+             * @default []
+             */
+            saturn: string[];
+            /** Sign */
+            sign: string;
+            /**
+             * Slow
+             * @default []
+             */
+            slow: components["schemas"]["SlowStay"][];
+            /** Slug */
+            slug: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "favourable" | "mixed" | "careful";
         };
         /** Person */
         Person: {
@@ -2126,6 +2296,12 @@ export interface components {
             heading: string;
             /** Paragraphs */
             paragraphs: string[];
+            /**
+             * Topic
+             * @default
+             * @enum {string}
+             */
+            topic: "lagna" | "moon-sign" | "moon-nakshatra" | "";
         };
         /** ReleaseInfo */
         ReleaseInfo: {
@@ -2209,6 +2385,61 @@ export interface components {
             status: string;
             /** Version */
             version: number;
+        };
+        /**
+         * SadeSatiInsight
+         * @description Every Sade Sati and dhaiya of a life (a century from birth), from the Moon sign.
+         */
+        SadeSatiInsight: {
+            now: components["schemas"]["Detail"];
+            /** Periods */
+            periods: components["schemas"]["SaturnSpell"][];
+            /** Signs */
+            signs: [
+                string,
+                string,
+                string
+            ];
+            subject: components["schemas"]["Subject"];
+        };
+        /** SaturnSpell */
+        SaturnSpell: {
+            /** Age From */
+            age_from: number;
+            /** Age To */
+            age_to: number;
+            /** End */
+            end: string;
+            /** End Year */
+            end_year: number;
+            /** Kind */
+            kind: string;
+            /** Start */
+            start: string;
+            /** Start Year */
+            start_year: number;
+            /** Stays */
+            stays: components["schemas"]["SaturnStay"][];
+            /**
+             * When
+             * @enum {string}
+             */
+            when: "past" | "now" | "future";
+        };
+        /** SaturnStay */
+        SaturnStay: {
+            /** End */
+            end: string;
+            /** House From Moon */
+            house_from_moon: number;
+            /** Phase */
+            phase: string;
+            /** Retrograde Return */
+            retrograde_return: boolean;
+            /** Sign */
+            sign: string;
+            /** Start */
+            start: string;
         };
         /** SignHoroscope */
         SignHoroscope: {
@@ -2324,6 +2555,24 @@ export interface components {
             start: string;
             /** Suits */
             suits: string;
+        };
+        /**
+         * SlowStay
+         * @description A slow planet's stay in one sign within the year, with its reading.
+         */
+        SlowStay: {
+            /** End */
+            end: string;
+            /** House */
+            house: number;
+            /** Planet */
+            planet: string;
+            /** Sign */
+            sign: string;
+            /** Start */
+            start: string;
+            /** Text */
+            text: string;
         };
         /** SubPeriodReading */
         SubPeriodReading: {
@@ -3610,6 +3859,39 @@ export interface operations {
             };
         };
     };
+    period_horoscope_api_horoscope_vedic__kind__get: {
+        parameters: {
+            query?: {
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                kind: "weekly" | "monthly" | "yearly";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PeriodHoroscope"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     horoscope_api_horoscope__system__get: {
         parameters: {
             query?: {
@@ -3652,7 +3934,7 @@ export interface operations {
                 "x-rashiko-session"?: string | null;
             };
             path: {
-                kind: "dasha" | "yogas" | "transits" | "divisional-charts" | "manglik";
+                kind: "dasha" | "yogas" | "transits" | "divisional-charts" | "manglik" | "chart" | "sade-sati";
             };
             cookie?: never;
         };
@@ -3668,7 +3950,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DashaInsight"] | components["schemas"]["YogasInsight"] | components["schemas"]["TransitsInsight"] | components["schemas"]["VargasInsight"] | components["schemas"]["ManglikInsight"];
+                    "application/json": components["schemas"]["DashaInsight"] | components["schemas"]["YogasInsight"] | components["schemas"]["TransitsInsight"] | components["schemas"]["VargasInsight"] | components["schemas"]["ManglikInsight"] | components["schemas"]["ChartInsight"] | components["schemas"]["SadeSatiInsight"];
                 };
             };
             /** @description Validation Error */

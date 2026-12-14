@@ -95,7 +95,7 @@ def _limbs(
         probe = jd
         while value(probe + STEP_DAYS) == current:
             probe += STEP_DAYS
-            if probe - start > 3:
+            if probe - jd > 3:  # from this limb's own start: the Moon holds a sign ~2.5 days
                 raise PanchangError("no change found within three days")
         lo, hi = probe, probe + STEP_DAYS
         while hi - lo > PRECISION_DAYS:

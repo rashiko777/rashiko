@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { GLYPH } from "@/components/horoscope";
 import { RASHIS } from "@/components/sky-instrument";
 import { signSlug, useMyChart } from "@/lib/me";
+import { LIVE_MENU } from "@/lib/site-menu";
 
 interface Entry {
   title: string;
@@ -18,22 +19,12 @@ interface Entry {
 
 const SANSKRIT = ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanu", "Makara", "Kumbha", "Meena"];
 
+/** Every page in the menu, then a few that are not in it. */
 const PAGES: Entry[] = [
-  { title: "Free Janma Kundali", hint: "Your birth chart, signs and dasha", href: "/preview", words: "kundli birth chart janam kundali lagna nakshatra moon sign" },
-  { title: "Today's rashiphal", hint: "Vedic, by Moon sign", href: "/rashiphal", words: "horoscope daily today" },
-  { title: "Western horoscope", hint: "By Sun sign", href: "/horoscope", words: "zodiac daily sun sign" },
-  { title: "Panchang and Rahu Kaal", hint: "Tithi, nakshatra, sunrise, muhurta", href: "/panchang", words: "rahu kaal muhurat sunrise sunset tithi yamaganda gulika abhijit" },
-  { title: "Kundali Milan", hint: "Guna matching for marriage", href: "/milan", words: "match matching marriage guna koota compatibility" },
-  { title: "Muhurat", hint: "Choghadiya, Hora, Abhijit, Brahma muhurta", href: "/muhurat", words: "muhurat muhurta choghadiya chogadiya hora auspicious time shubh labh amrit" },
-  { title: "Festivals", hint: "This year's dates for your city", href: "/festivals", words: "festival diwali holi rakhi raksha bandhan janmashtami navratri dussehra ganesh chaturthi shivaratri karwa chauth calendar" },
-  { title: "Manglik check", hint: "Mangal dosha in your chart", href: "/manglik", words: "manglik mangal dosha kuja mars marriage" },
-  { title: "Your dasha periods", hint: "Mahadasha and antardasha", href: "/insights/dasha", words: "dasha mahadasha antardasha vimshottari period" },
-  { title: "Yogas and doshas", hint: "In your chart", href: "/insights/yogas", words: "yoga raja dhana dosha kaal sarp" },
-  { title: "Your transits", hint: "Gochara today, Sade Sati", href: "/insights/transits", words: "transit gochar gochara saturn jupiter sade sati" },
-  { title: "Divisional charts", hint: "D1 to D60, Navamsa", href: "/insights/divisional-charts", words: "varga navamsa d9 d10 dasamsa divisional" },
-  { title: "Detailed Horoscope report", hint: "About 110 pages", href: "/order?product=janma-kundli", words: "report pdf buy order" },
-  { title: "Brihat Kundali report", hint: "Over 200 pages", href: "/order?product=brihat-kundli", words: "report pdf buy order varshaphal" },
-  { title: "Compare the reports", hint: "What each one contains", href: "/#reports", words: "price pricing" },
+  ...LIVE_MENU.flatMap((section) =>
+    section.items.map((item) => ({ title: item.label, hint: item.note, href: item.href, words: `${section.label} ${item.words ?? ""}` })),
+  ),
+  { title: "Compare the reports", hint: "What each one contains", href: "/#reports", words: "price pricing report" },
   { title: "Delete my data", hint: "Erase an order and its report", href: "/delete-my-data", words: "privacy erase remove" },
   { title: "Privacy policy", hint: "How your details are handled", href: "/privacy" },
   { title: "Contact", hint: "Write to us", href: "/contact", words: "help support email" },
@@ -117,7 +108,7 @@ export function QuickFind() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Find on Rashiko"
-        className="flex h-11 items-center gap-2 rounded-md border border-gold/30 px-3 text-[14px] text-ivory/70 transition hover:border-gold/70 hover:text-ivory"
+        className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-gold/30 px-2.5 sm:px-3 text-[14px] text-ivory/70 transition hover:border-gold/70 hover:text-ivory"
       >
         <svg aria-hidden viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8">
           <circle cx="8.5" cy="8.5" r="5.5" />

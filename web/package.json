@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "api:types": "cd .. && uv run python scripts/export_openapi.py web/openapi.json && cd web && openapi-typescript openapi.json -o src/lib/api/schema.d.ts",
+    "api:types": "cd .. && uv run python scripts/export_openapi.py web/openapi.json && uv run python scripts/export_reference.py web/src/lib/reference.json && cd web && openapi-typescript openapi.json -o src/lib/api/schema.d.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

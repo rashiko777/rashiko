@@ -43,9 +43,9 @@ export const SYSTEM: Record<HoroscopeSystem, { path: string; title: string; shor
 };
 
 export const TONE_BADGE: Record<string, string> = {
-  favourable: "bg-[#5fc985]/15 text-[#9be7b4]",
+  favourable: "bg-[#5fc985]/15 text-[#22764a] dark:text-[#9be7b4]",
   mixed: "bg-gold/15 text-turmeric-deep",
-  careful: "bg-kumkum/15 text-[#ff9db4]",
+  careful: "bg-kumkum/15 text-[#b3204c] dark:text-[#ff9db4]",
 };
 
 export const TONE_DOT: Record<string, string> = {
@@ -54,7 +54,7 @@ export const TONE_DOT: Record<string, string> = {
   careful: "bg-[#f0507a]",
 };
 
-const TONE_WORD: Record<string, string> = { favourable: "Favourable", mixed: "Mixed", careful: "Go gently" };
+export const TONE_WORD: Record<string, string> = { favourable: "Favourable", mixed: "Mixed", careful: "Go gently" };
 
 export const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
@@ -109,14 +109,46 @@ export function DateLine({ day }: { day: Horoscope }) {
   );
 }
 
+/** Which day a horoscope page is for: each has its own address (/rashiphal/aries/tomorrow). */
+export type HoroscopeDay = "today" | "tomorrow";
+/** A day, or (Vedic only) a week, month or year: docs/specs/periodic-horoscope.md. */
+export type HoroscopeWhen = HoroscopeDay | "weekly" | "monthly" | "yearly";
+const WHEN_WORD: Record<HoroscopeWhen, string> = { today: "Today", tomorrow: "Tomorrow", weekly: "Week", monthly: "Month", yearly: "Year" };
+
+/** The address of a system's page for a day, all signs or one. */
+export function horoscopeHref(system: HoroscopeSystem, when: HoroscopeWhen = "today", slug?: string): string {
+  // the Western horoscope is daily only
+  const at = system === "western" && when !== "tomorrow" ? "today" : when;
+  return `${SYSTEM[system].path}${slug ? `/${slug}` : ""}${at === "today" ? "" : `/${at}`}`;
+}
+
+/** Today or tomorrow (and for the Vedic horoscope the week, month and year), for the same sign. */
+export function DaySwitch({ system, when, slug }: { system: HoroscopeSystem; when: HoroscopeWhen; slug?: string }) {
+  const options: readonly HoroscopeWhen[] = system === "vedic" ? ["today", "tomorrow", "weekly", "monthly", "yearly"] : ["today", "tomorrow"];
+  return (
+    <nav aria-label="Period" className="inline-flex max-w-full overflow-x-auto rounded-lg border border-gold-soft bg-surface/70 p-1">
+      {options.map((d) => (
+        <Link
+          key={d}
+          href={horoscopeHref(system, d, slug)}
+          aria-current={d === when ? "page" : undefined}
+          className={`shrink-0 rounded-md px-2.5 py-2 text-[13px] font-semibold sm:px-4 sm:text-sm ${d === when ? "bg-surface text-ivory" : "text-ink hover:bg-paper-deep"}`}
+        >
+          {WHEN_WORD[d]}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 /** Switch between the two systems' pages (they are different methods, not two labels). */
-export function SystemSwitch({ system, slug }: { system: HoroscopeSystem; slug?: string }) {
+export function SystemSwitch({ system, slug, when = "today" }: { system: HoroscopeSystem; slug?: string; when?: HoroscopeWhen }) {
   return (
     <nav aria-label="Horoscope system" className="inline-flex rounded-lg border border-gold-soft bg-surface/70 p-1">
       {(["vedic", "western"] as const).map((s) => (
         <Link
           key={s}
-          href={slug ? `${SYSTEM[s].path}/${slug}` : SYSTEM[s].path}
+          href={horoscopeHref(s, when, slug)}
           aria-current={s === system ? "page" : undefined}
           className={`rounded-md px-4 py-2 text-sm font-semibold ${s === system ? "bg-surface text-ivory" : "text-ink hover:bg-paper-deep"}`}
         >
@@ -227,13 +259,13 @@ export function SignDetail({ day, sign, system }: { day: Horoscope; sign: SignHo
   );
 }
 
-export function SignNav({ day, system, current }: { day: Horoscope; system: HoroscopeSystem; current?: string }) {
+export function SignNav({ day, system, current, when = "today" }: { day: Horoscope; system: HoroscopeSystem; current?: string; when?: HoroscopeDay }) {
   return (
     <nav aria-label="All signs" className="flex flex-wrap gap-2">
       {day.signs.map((s) => (
         <Link
           key={s.slug}
-          href={`${SYSTEM[system].path}/${s.slug}`}
+          href={horoscopeHref(system, when, s.slug)}
           aria-current={s.slug === current ? "page" : undefined}
           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ${s.slug === current ? "border-ink bg-surface text-ivory" : "border-gold-soft bg-surface/70 text-ink hover:border-gold"}`}
         >

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import {
   DateLine,
+  DaySwitch,
   Glyph,
   MethodNote,
   SignDetail,
@@ -14,7 +16,9 @@ import {
   SYSTEM,
   SystemSwitch,
   TONE_BADGE,
+  horoscopeHref,
   signLabel,
+  type HoroscopeDay,
 } from "@/components/horoscope";
 import { NextSteps } from "@/components/next-steps";
 import { PersonalCta } from "@/components/personal-cta";
@@ -32,19 +36,22 @@ function SkyPlaceholder() {
   );
 }
 
-const UNAVAILABLE = "Today’s horoscope is unavailable at the moment. Please try again shortly.";
+const UNAVAILABLE = "The horoscope is unavailable at the moment. Please try again shortly.";
 
-async function Overview({ system }: { system: HoroscopeSystem }) {
-  const day = await getHoroscope(system);
+const TRAIL_ROOT = { vedic: { label: "Horoscope", href: "/rashiphal" }, western: { label: "Western horoscope", href: "/horoscope" } };
+const DAY_WORD: Record<HoroscopeDay, string> = { today: "Today", tomorrow: "Tomorrow" };
+
+async function Overview({ system, when }: { system: HoroscopeSystem; when: HoroscopeDay }) {
+  const day = await getHoroscope(system, when);
   if (!day) return <p className="mt-6 text-slate">{UNAVAILABLE}</p>;
   return (
     <div className="mt-6 grid grid-cols-1 gap-8">
       <div className="grid grid-cols-1 gap-3">
         <DateLine day={day} />
-        <p className="text-[15px] text-slate">The sky today: {day.sky.join(". ")}.</p>
+        <p className="text-[15px] text-slate">The sky {when}: {day.sky.join(". ")}.</p>
       </div>
-      <MySign day={day} system={system} />
-      <SignDial day={day} system={system} />
+      <MySign day={day} system={system} when={when} />
+      <SignDial day={day} system={system} when={when} />
       <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {day.signs.map((s) => (
           <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-surface/75 p-5">
@@ -64,7 +71,7 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
                 <li key={a.key}>{a.title}: <span className="font-semibold text-ink">{a.tone === "careful" ? "go gently" : a.tone}</span></li>
               ))}
             </ul>
-            <Link href={`${SYSTEM[system].path}/${s.slug}`} className="mt-3 inline-block font-semibold text-turmeric-deep hover:text-ink">
+            <Link href={horoscopeHref(system, when, s.slug)} className="mt-3 inline-block font-semibold text-turmeric-deep hover:text-ink">
               {signLabel(s, system)}: career, finance, relationships and health
             </Link>
           </li>
@@ -74,16 +81,24 @@ async function Overview({ system }: { system: HoroscopeSystem }) {
   );
 }
 
-export function HoroscopeOverviewPage({ system }: { system: HoroscopeSystem }) {
+export function HoroscopeOverviewPage({ system, when = "today" }: { system: HoroscopeSystem; when?: HoroscopeDay }) {
+  const root = TRAIL_ROOT[system];
   return (
     <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-8 pb-16 sm:px-8">
       <div>
+        <Breadcrumbs className="mb-4" trail={when === "today" ? [{ label: root.label }] : [root, { label: DAY_WORD[when] }]} />
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{SYSTEM[system].title}</h1>
-          <SystemSwitch system={system} />
+          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            {SYSTEM[system].title}
+            <span className="block text-lg font-normal tracking-normal text-slate">{DAY_WORD[when]}, for all twelve signs</span>
+          </h1>
+          <div className="flex flex-wrap gap-2">
+            <DaySwitch system={system} when={when} />
+            <SystemSwitch system={system} when={when} />
+          </div>
         </div>
         <Suspense fallback={<SkyPlaceholder />}>
-          <Overview system={system} />
+          <Overview system={system} when={when} />
         </Suspense>
       </div>
       <PersonalCta />
@@ -93,8 +108,8 @@ export function HoroscopeOverviewPage({ system }: { system: HoroscopeSystem }) {
   );
 }
 
-async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string }) {
-  const day = await getHoroscope(system);
+async function Sign({ system, slug, when }: { system: HoroscopeSystem; slug: string; when: HoroscopeDay }) {
+  const day = await getHoroscope(system, when);
   if (!day) return <p className="mt-6 text-slate">{UNAVAILABLE}</p>;
   const sign = day.signs.find((s) => s.slug === slug);
   if (!sign) notFound();
@@ -106,18 +121,21 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
           <span>
             {system === "vedic" ? `${sign.name} rashiphal` : `${sign.sign} horoscope`}
             <span className="block text-lg font-normal tracking-normal text-slate">
-              {system === "vedic" ? `${sign.sign} Moon sign, today` : `${sign.dates}, today`}
+              {system === "vedic" ? `${sign.sign} Moon sign, ${when}` : `${sign.dates}, ${when}`}
             </span>
           </span>
         </h1>
-        <SystemSwitch system={system} slug={slug} />
+        <div className="flex flex-wrap gap-2">
+          <DaySwitch system={system} when={when} slug={slug} />
+          <SystemSwitch system={system} slug={slug} when={when} />
+        </div>
       </div>
       <div className="mt-8">
         <SignDetail day={day} sign={sign} system={system} />
       </div>
       <div className="mt-12 grid grid-cols-1 gap-4">
         <h2 className="font-display text-xl font-bold">Other signs</h2>
-        <SignNav day={day} system={system} current={slug} />
+        <SignNav day={day} system={system} current={slug} when={when} />
       </div>
     </>
   );
@@ -125,11 +143,11 @@ async function Sign({ system, slug }: { system: HoroscopeSystem; slug: string })
 
 /** A sign's page. The address is read inside a Suspense boundary, so navigating here shows the
  * page's frame at once and streams the sign in (no blocking on the URL). */
-export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; slug: Promise<string> }) {
+export function HoroscopeSignPage({ system, slug, when = "today" }: { system: HoroscopeSystem; slug: Promise<string>; when?: HoroscopeDay }) {
   return (
     <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-8 pb-16 sm:px-8">
       <Suspense fallback={<SkyPlaceholder />}>
-        <SignBody system={system} slug={slug} />
+        <SignBody system={system} slug={slug} when={when} />
       </Suspense>
       <MethodNote system={system} />
       <NextSteps from="today" />
@@ -137,16 +155,23 @@ export function HoroscopeSignPage({ system, slug }: { system: HoroscopeSystem; s
   );
 }
 
-async function SignBody({ system, slug: slugPromise }: { system: HoroscopeSystem; slug: Promise<string> }) {
+async function SignBody({ system, slug: slugPromise, when }: { system: HoroscopeSystem; slug: Promise<string>; when: HoroscopeDay }) {
   const slug = await slugPromise;
   if (!(SLUGS as readonly string[]).includes(slug)) notFound();
+  const root = TRAIL_ROOT[system];
+  const name = system === "vedic" ? `${SANSKRIT[slug]} (${NAME(slug)})` : NAME(slug);
   return (
     <>
       <div>
-        <p className="mb-4 text-sm text-slate">
-          <Link href={SYSTEM[system].path} className="hover:text-ink hover:underline">{SYSTEM[system].title}</Link>
-        </p>
-        <Sign system={system} slug={slug} />
+        <Breadcrumbs
+          className="mb-4"
+          trail={
+            when === "today"
+              ? [root, { label: name }]
+              : [root, { label: DAY_WORD[when], href: horoscopeHref(system, when) }, { label: name }]
+          }
+        />
+        <Sign system={system} slug={slug} when={when} />
       </div>
       <PersonalCta slug={system === "vedic" ? slug : undefined} />
     </>
@@ -155,18 +180,32 @@ async function SignBody({ system, slug: slugPromise }: { system: HoroscopeSystem
 
 const NAME = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1);
 
-export function signMetadata(system: HoroscopeSystem, slug: string): Metadata {
+export function signMetadata(system: HoroscopeSystem, slug: string, when: HoroscopeDay = "today"): Metadata {
   // Metadata is worked out before the page streams, so an unknown sign is a real 404 here.
   if (!(SLUGS as readonly string[]).includes(slug)) notFound();
-  return system === "vedic"
-    ? {
-        title: `${SANSKRIT[slug] ?? NAME(slug)} (${NAME(slug)}) rashiphal today`,
-        description: `Today's Vedic rashiphal for ${SANSKRIT[slug]} (${NAME(slug)}) Moon sign: general outlook, career, finance, relationships and health, from the day's actual transits.`,
-      }
-    : {
-        title: `${NAME(slug)} horoscope today`,
-        description: `Today's Western horoscope for ${NAME(slug)}: general outlook, career, finance, relationships and health, from the tropical zodiac and the day's aspects.`,
-      };
+  const Day = DAY_WORD[when];
+  return {
+    ...(system === "vedic"
+      ? {
+          title: `${SANSKRIT[slug] ?? NAME(slug)} (${NAME(slug)}) rashiphal ${when}`,
+          description: `${Day}'s Vedic rashiphal for ${SANSKRIT[slug]} (${NAME(slug)}) Moon sign: general outlook, career, finance, relationships and health, from the day's actual transits.`,
+        }
+      : {
+          title: `${NAME(slug)} horoscope ${when}`,
+          description: `${Day}'s Western horoscope for ${NAME(slug)}: general outlook, career, finance, relationships and health, from the tropical zodiac and the day's aspects.`,
+        }),
+    alternates: { canonical: horoscopeHref(system, when, slug) },
+  };
+}
+
+/** The all-signs page's title and description, for a day. */
+export function overviewMetadata(system: HoroscopeSystem, when: HoroscopeDay): Metadata {
+  const what = system === "vedic" ? "rashiphal for all 12 Moon signs (rashis)" : "horoscope for all 12 Sun signs";
+  return {
+    title: `${DAY_WORD[when]}'s ${system === "vedic" ? "Vedic" : "Western"} ${what}`,
+    description: `${DAY_WORD[when]}'s ${system === "vedic" ? "Vedic" : "Western"} ${what}: the outlook for career, finance, relationships and health, from where the planets actually are.`,
+    alternates: { canonical: horoscopeHref(system, when) },
+  };
 }
 
 export const signParams = () => SLUGS.map((sign) => ({ sign }));

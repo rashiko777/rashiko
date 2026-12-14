@@ -73,12 +73,20 @@ from jyotish_server.studio.routes import router as studio_router
 from jyotish_server.support.routes import router as support_router
 from jyotish_server.tools.festivals import Festivals, festivals
 from jyotish_server.tools.horoscope.common import DailyHoroscope
+from jyotish_server.tools.horoscope.periodic import (
+    PeriodHoroscope,
+    PeriodKind,
+    period_span,
+    periodic_horoscope,
+)
 from jyotish_server.tools.horoscope.vedic import vedic_horoscope
 from jyotish_server.tools.horoscope.western import western_horoscope
 from jyotish_server.tools.insights import (
+    ChartInsight,
     DashaInsight,
     InsightKind,
     ManglikInsight,
+    SadeSatiInsight,
     TransitsInsight,
     VargasInsight,
     YogasInsight,
@@ -212,6 +220,8 @@ async def _panchang_error(_request: Request, exc: Exception) -> JSONResponse:
 
 _HOROSCOPES: OrderedDict[tuple[str, dt.date, str], DailyHoroscope] = OrderedDict()
 """Each day's horoscope per system and rule release, worked out once (recent days are kept)."""
+_PERIODS: OrderedDict[tuple[str, dt.date, str], PeriodHoroscope] = OrderedDict()
+"""Each week's, month's and year's horoscope per rule release, worked out once."""
 
 
 async def _signature_error(_request: Request, _exc: Exception) -> JSONResponse:
@@ -481,10 +491,44 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
                 _HOROSCOPES.popitem(last=False)
         return _HOROSCOPES[key]
 
+    @app.get("/api/horoscope/vedic/{kind}")
+    def period_horoscope(
+        svc: Svc, db: Db, kind: PeriodKind, offset: Annotated[int, Query(ge=0, le=1)] = 0
+    ) -> PeriodHoroscope:
+        """The weekly (Monday to Sunday), monthly or yearly Vedic horoscope for all twelve Moon
+        signs (docs/specs/periodic-horoscope.md): the current period, or the next with
+        ``offset=1``. From 1 December the year is the coming one."""
+        sky = svc.catalog.sky_place
+        today = svc.clock().astimezone(load_zone(sky.timezone)).date()
+        start, end = period_span(kind, today, offset)
+        rules = svc.rule_sets(db)
+        key = (kind, start, rules.version)
+        if key not in _PERIODS:
+            _PERIODS[key] = periodic_horoscope(
+                kind,
+                start,
+                end,
+                place=sky,
+                ephemeris=svc.ephemeris,
+                profile=svc.profile,
+                texts=rules.texts,
+            )
+            while len(_PERIODS) > 12:
+                _PERIODS.popitem(last=False)
+        return _PERIODS[key]
+
     @app.post("/api/insights/{kind}", dependencies=[Depends(rate_limited("insights"))])
     def insight(
         svc: Svc, db: Db, kind: InsightKind, body: PreviewRequest, visit: Visit
-    ) -> DashaInsight | YogasInsight | TransitsInsight | VargasInsight | ManglikInsight:
+    ) -> (
+        DashaInsight
+        | YogasInsight
+        | TransitsInsight
+        | VargasInsight
+        | ManglikInsight
+        | ChartInsight
+        | SadeSatiInsight
+    ):
         """One part of a chart from the birth details (Insights: the dasha periods, yogas and
         doshas, transits now, or the divisional charts); computed on request, nothing stored."""
         result = build_insight(

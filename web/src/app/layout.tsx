@@ -5,6 +5,7 @@ import { Analytics } from "@/components/analytics";
 
 import { ThemeProvider } from "@/components/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -23,6 +24,7 @@ const tiro = Tiro_Devanagari_Hindi({ variable: "--font-tiro", weight: ["400"], s
 const cinzel = Cinzel({ variable: "--font-cinzel", weight: ["600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: { default: "Rashiko: your Janma Kundali, calculated precisely", template: "%s | Rashiko" },
   description:
     "Your Vedic birth chart (Janma Kundali) as a clear PDF: charts, planets, houses, dashas and " +

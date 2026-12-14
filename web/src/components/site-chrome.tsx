@@ -7,11 +7,12 @@ import { SITE } from "@/lib/site";
 
 export function Logo({ small = false }: { small?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5 text-ivory" aria-label="Rashiko home">
-      <LotusMark size={small ? 30 : 38} className="text-gold" />
-      <span className="flex flex-col leading-none">
-        <span className={`font-logo tracking-[0.08em] text-ivory ${small ? "text-xl" : "text-[1.6rem]"}`}>RASHIKO</span>
-        <span className="mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90">VEDIC ASTROLOGY</span>
+    <Link href="/" className="group flex shrink-0 items-center gap-2 text-ivory sm:gap-2.5" aria-label="Rashiko home">
+      <LotusMark size={small ? 30 : 38} className="h-[30px] w-[30px] text-gold sm:h-auto sm:w-auto" />
+      {/* in the header on a phone: the name only, so the menu button keeps its place */}
+      <span className={`flex flex-col leading-none ${small ? "" : "max-[359px]:hidden"}`}>
+        <span className={`font-logo text-ivory ${small ? "text-xl tracking-[0.08em]" : "text-[1.15rem] tracking-[0.04em] sm:text-[1.6rem] sm:tracking-[0.08em]"}`}>RASHIKO</span>
+        <span className={`mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90 ${small ? "" : "hidden sm:block"}`}>VEDIC ASTROLOGY</span>
       </span>
     </Link>
   );
@@ -20,7 +21,7 @@ export function Logo({ small = false }: { small?: boolean }) {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 mb-6 border-b border-border bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70" style={{ viewTransitionName: "site-header" }}>
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-8 sm:py-3.5">
         <Logo />
         <MainNav />
       </div>

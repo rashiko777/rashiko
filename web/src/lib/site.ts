@@ -4,6 +4,8 @@
  */
 export const SITE = {
   brand: "Rashiko",
+  /** The public address: canonical links, the sitemap and breadcrumbs for search engines. */
+  url: "https://rashiko.com",
   /** The free, non-commercial site: no payment, no email, reports downloaded on the site. Set at
    * build time (NEXT_PUBLIC_FREE_SITE=true) together with the server's FREE_ORDERS=true. */
   free: process.env.NEXT_PUBLIC_FREE_SITE === "true",

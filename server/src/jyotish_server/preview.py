@@ -68,6 +68,8 @@ class Reading(BaseModel):
 
     heading: str
     paragraphs: tuple[str, ...]
+    topic: Literal["lagna", "moon-sign", "moon-nakshatra", ""] = ""
+    """Which reading it is: the Lagna's, the Moon sign's or the birth nakshatra's."""
 
 
 class ChartPreview(BaseModel):
@@ -91,17 +93,21 @@ class ChartPreview(BaseModel):
     """The Lagna and grahas at birth, for drawing the chart on the website."""
 
 
-PERSONALITY = ("lagna-", "moon-sign-", "moon-nakshatra-")
+PERSONALITY: tuple[tuple[str, Literal["lagna", "moon-sign", "moon-nakshatra"]], ...] = (
+    ("lagna-", "lagna"),
+    ("moon-sign-", "moon-sign"),
+    ("moon-nakshatra-", "moon-nakshatra"),
+)
 """The rules a personality reading is drawn from, in reading order."""
 
 
-def _personality(rule_set: RuleSet, facts: ChartFacts) -> tuple[Reading, ...]:
+def personality_readings(rule_set: RuleSet, facts: ChartFacts) -> tuple[Reading, ...]:
     found = find(rule_set, RuleChart.from_facts(facts)).findings
     readings = []
-    for prefix in PERSONALITY:
+    for prefix, topic in PERSONALITY:
         for finding in (f for f in found if f.rule_id.startswith(prefix)):
             text = passage(finding)
-            readings.append(Reading(heading=text.heading, paragraphs=text.paragraphs))
+            readings.append(Reading(heading=text.heading, paragraphs=text.paragraphs, topic=topic))
     return tuple(readings)
 
 
@@ -139,7 +145,7 @@ def build_preview(
         moon_nakshatra=f"{moon.nakshatra.english}, pada {moon.pada}",
         sun_sign=planets[Graha.SUN].rashi.english,
         dasha=dasha,
-        personality=_personality(rule_set, facts),
+        personality=personality_readings(rule_set, facts),
         details=sign_details(facts, now, zone),
         svg=draw(chart_data(facts, title="Rasi (D1)"), SKY_STYLE),
         bodies=sky_bodies(facts, ephemeris),

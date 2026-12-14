@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { GLYPH, SYSTEM } from "@/components/horoscope";
+import { GLYPH, horoscopeHref, type HoroscopeDay } from "@/components/horoscope";
 import { TONE_COLOUR, ToneBar } from "@/components/tone-bar";
 import { signSlug, sunSign, useMyChart } from "@/lib/me";
 import type { Horoscope, HoroscopeSystem, SignHoroscope } from "@/lib/server-api";
@@ -30,7 +30,7 @@ function segment(i: number, gap = 1.2): string {
  * The twelve signs' day as a wheel, coloured by tone. Choosing a sign shows its day in the middle,
  * with a link to read it in full. Starts on the visitor's own Moon sign if they saved their chart.
  */
-export function SignDial({ day, system }: { day: Horoscope; system: HoroscopeSystem }) {
+export function SignDial({ day, system, when = "today" }: { day: Horoscope; system: HoroscopeSystem; when?: HoroscopeDay }) {
   const me = useMyChart();
   const mine = me ? signSlug(system === "vedic" ? me.moonSign : sunSign(me)) : null;
   const [picked, setPicked] = useState<string | null>(null);
@@ -41,7 +41,7 @@ export function SignDial({ day, system }: { day: Horoscope; system: HoroscopeSys
   return (
     <div className="on-dark night-sky relative overflow-hidden rounded-3xl px-4 py-8 text-ivory sm:px-8">
       <div className="relative mx-auto aspect-square w-full max-w-[36rem]">
-        <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" role="group" aria-label={`Today for the twelve ${system === "vedic" ? "Moon" : "Sun"} signs`}>
+        <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" role="group" aria-label={`${when === "today" ? "Today" : "Tomorrow"} for the twelve ${system === "vedic" ? "Moon" : "Sun"} signs`}>
           <circle cx={C} cy={C} r={R_OUT + 4} fill="none" stroke="#ee9237" strokeOpacity="0.5" />
           <circle cx={C} cy={C} r={R_IN - 8} fill="#0f0f11" fillOpacity="0.6" stroke="#ee9237" strokeOpacity="0.3" />
           {day.signs.map((s, i) => {
@@ -97,7 +97,7 @@ export function SignDial({ day, system }: { day: Horoscope; system: HoroscopeSys
               <ToneBar key={a.key} score={a.score} tone={a.tone} label={a.title} dark compact />
             ))}
           </div>
-          <Link href={`${SYSTEM[system].path}/${sign.slug}`} className="mt-3 rounded-full bg-gold px-4 py-1.5 text-[13px] font-semibold text-void hover:bg-[#f7ab60] sm:text-[14px]">
+          <Link href={horoscopeHref(system, when, sign.slug)} className="mt-3 rounded-full bg-gold px-4 py-1.5 text-[13px] font-semibold text-void hover:bg-[#f7ab60] sm:text-[14px]">
             Read {name(sign)} in full
           </Link>
         </div>

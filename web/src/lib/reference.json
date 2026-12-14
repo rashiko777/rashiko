@@ -1,0 +1,620 @@
+{
+ "kootas": [
+  {
+   "name": "Varna",
+   "maximum": 1,
+   "about": "Temperament and outlook, from the nature (varna) of each Moon sign."
+  },
+  {
+   "name": "Vashya",
+   "maximum": 2,
+   "about": "Mutual attraction and the ease of influencing each other."
+  },
+  {
+   "name": "Tara",
+   "maximum": 3,
+   "about": "Wellbeing and good fortune, from counting one birth star to the other."
+  },
+  {
+   "name": "Yoni",
+   "maximum": 4,
+   "about": "Instinctive nature and physical compatibility, from each nakshatra's animal."
+  },
+  {
+   "name": "Graha Maitri",
+   "maximum": 5,
+   "about": "Mental affinity and friendship, from the lords of the two Moon signs."
+  },
+  {
+   "name": "Gana",
+   "maximum": 6,
+   "about": "Disposition (divine, human or fierce), from each nakshatra's gana."
+  },
+  {
+   "name": "Bhakoot",
+   "maximum": 7,
+   "about": "Emotional harmony, family welfare and prosperity, from the distance between the signs."
+  },
+  {
+   "name": "Nadi",
+   "maximum": 8,
+   "about": "Health and progeny, from each nakshatra's nadi; the koota with the most weight."
+  }
+ ],
+ "milan_bands": [
+  {
+   "from": 0.0,
+   "label": "Below the traditional minimum",
+   "text": "Tradition looks for at least 18 of 36. A lower score is a reason to look at the whole charts with an astrologer, not a conclusion on its own."
+  },
+  {
+   "from": 18.0,
+   "label": "Acceptable",
+   "text": "Within the range tradition accepts for marriage (18 to 24 of 36)."
+  },
+  {
+   "from": 25.0,
+   "label": "Good",
+   "text": "A good match by the traditional count (25 to 32 of 36)."
+  },
+  {
+   "from": 33.0,
+   "label": "Excellent",
+   "text": "An excellent match by the traditional count (33 to 36 of 36)."
+  }
+ ],
+ "nadi_dosha": "Both Moons are in the same nadi, so Nadi gives 0 of 8. Tradition treats this as the most important single point to look at; it is also one of the most common results, and classical texts name several situations in which it does not apply.",
+ "bhakoot_dosha": "The two Moon signs are 2 and 12, 5 and 9, or 6 and 8 signs apart, so Bhakoot gives 0 of 7. Classical texts name situations in which this is set aside, chiefly when the two signs share a lord or their lords are friends.",
+ "nakshatras": [
+  {
+   "number": 1,
+   "name": "Ashwini",
+   "from": 0.0,
+   "lord": "Ketu",
+   "deity": "the Ashwini Kumaras, the divine physicians",
+   "symbol": "a horse's head",
+   "nature": "swift (kshipra)",
+   "gana": "Deva",
+   "nadi": "Adi",
+   "yoni": "Horse"
+  },
+  {
+   "number": 2,
+   "name": "Bharani",
+   "from": 13.3333,
+   "lord": "Venus",
+   "deity": "Yama, the lord of dharma and of endings",
+   "symbol": "the womb",
+   "nature": "fierce (ugra)",
+   "gana": "Manushya",
+   "nadi": "Madhya",
+   "yoni": "Elephant"
+  },
+  {
+   "number": 3,
+   "name": "Krittika",
+   "from": 26.6667,
+   "lord": "Sun",
+   "deity": "Agni, the god of fire",
+   "symbol": "a razor or a flame",
+   "nature": "mixed (mishra)",
+   "gana": "Rakshasa",
+   "nadi": "Antya",
+   "yoni": "Sheep"
+  },
+  {
+   "number": 4,
+   "name": "Rohini",
+   "from": 40.0,
+   "lord": "Moon",
+   "deity": "Prajapati (Brahma), the creator",
+   "symbol": "an ox cart or chariot",
+   "nature": "fixed (dhruva)",
+   "gana": "Manushya",
+   "nadi": "Antya",
+   "yoni": "Serpent"
+  },
+  {
+   "number": 5,
+   "name": "Mrigashira",
+   "from": 53.3333,
+   "lord": "Mars",
+   "deity": "Soma, the Moon god",
+   "symbol": "a deer's head",
+   "nature": "soft (mridu)",
+   "gana": "Deva",
+   "nadi": "Madhya",
+   "yoni": "Serpent"
+  },
+  {
+   "number": 6,
+   "name": "Ardra",
+   "from": 66.6667,
+   "lord": "Rahu",
+   "deity": "Rudra, the storm form of Shiva",
+   "symbol": "a teardrop",
+   "nature": "sharp (tikshna)",
+   "gana": "Manushya",
+   "nadi": "Adi",
+   "yoni": "Dog"
+  },
+  {
+   "number": 7,
+   "name": "Punarvasu",
+   "from": 80.0,
+   "lord": "Jupiter",
+   "deity": "Aditi, the mother of the gods",
+   "symbol": "a quiver of arrows",
+   "nature": "movable (chara)",
+   "gana": "Deva",
+   "nadi": "Adi",
+   "yoni": "Cat"
+  },
+  {
+   "number": 8,
+   "name": "Pushya",
+   "from": 93.3333,
+   "lord": "Saturn",
+   "deity": "Brihaspati, the teacher of the gods",
+   "symbol": "a cow's udder",
+   "nature": "swift (kshipra)",
+   "gana": "Deva",
+   "nadi": "Madhya",
+   "yoni": "Sheep"
+  },
+  {
+   "number": 9,
+   "name": "Ashlesha",
+   "from": 106.6667,
+   "lord": "Mercury",
+   "deity": "the Nagas, the serpent deities",
+   "symbol": "a coiled serpent",
+   "nature": "sharp (tikshna)",
+   "gana": "Rakshasa",
+   "nadi": "Antya",
+   "yoni": "Cat"
+  },
+  {
+   "number": 10,
+   "name": "Magha",
+   "from": 120.0,
+   "lord": "Ketu",
+   "deity": "the Pitris, the ancestors",
+   "symbol": "a royal throne",
+   "nature": "fierce (ugra)",
+   "gana": "Rakshasa",
+   "nadi": "Antya",
+   "yoni": "Rat"
+  },
+  {
+   "number": 11,
+   "name": "Purva Phalguni",
+   "from": 133.3333,
+   "lord": "Venus",
+   "deity": "Bhaga, the god of delight and good fortune",
+   "symbol": "the front legs of a bed",
+   "nature": "fierce (ugra)",
+   "gana": "Manushya",
+   "nadi": "Madhya",
+   "yoni": "Rat"
+  },
+  {
+   "number": 12,
+   "name": "Uttara Phalguni",
+   "from": 146.6667,
+   "lord": "Sun",
+   "deity": "Aryaman, the god of friendship and contracts",
+   "symbol": "the back legs of a bed",
+   "nature": "fixed (dhruva)",
+   "gana": "Manushya",
+   "nadi": "Adi",
+   "yoni": "Cow"
+  },
+  {
+   "number": 13,
+   "name": "Hasta",
+   "from": 160.0,
+   "lord": "Moon",
+   "deity": "Savitr, the creative power of the Sun",
+   "symbol": "an open hand",
+   "nature": "swift (kshipra)",
+   "gana": "Deva",
+   "nadi": "Adi",
+   "yoni": "Buffalo"
+  },
+  {
+   "number": 14,
+   "name": "Chitra",
+   "from": 173.3333,
+   "lord": "Mars",
+   "deity": "Tvashtr (Vishvakarma), the celestial architect",
+   "symbol": "a bright jewel",
+   "nature": "soft (mridu)",
+   "gana": "Rakshasa",
+   "nadi": "Madhya",
+   "yoni": "Tiger"
+  },
+  {
+   "number": 15,
+   "name": "Swati",
+   "from": 186.6667,
+   "lord": "Rahu",
+   "deity": "Vayu, the god of wind",
+   "symbol": "a young shoot swaying in the wind",
+   "nature": "movable (chara)",
+   "gana": "Deva",
+   "nadi": "Antya",
+   "yoni": "Buffalo"
+  },
+  {
+   "number": 16,
+   "name": "Vishakha",
+   "from": 200.0,
+   "lord": "Jupiter",
+   "deity": "Indra and Agni together",
+   "symbol": "a triumphal arch",
+   "nature": "mixed (mishra)",
+   "gana": "Rakshasa",
+   "nadi": "Antya",
+   "yoni": "Tiger"
+  },
+  {
+   "number": 17,
+   "name": "Anuradha",
+   "from": 213.3333,
+   "lord": "Saturn",
+   "deity": "Mitra, the god of friendship",
+   "symbol": "a lotus",
+   "nature": "soft (mridu)",
+   "gana": "Deva",
+   "nadi": "Madhya",
+   "yoni": "Deer"
+  },
+  {
+   "number": 18,
+   "name": "Jyeshtha",
+   "from": 226.6667,
+   "lord": "Mercury",
+   "deity": "Indra, the king of the gods",
+   "symbol": "an earring or umbrella",
+   "nature": "sharp (tikshna)",
+   "gana": "Rakshasa",
+   "nadi": "Adi",
+   "yoni": "Deer"
+  },
+  {
+   "number": 19,
+   "name": "Mula",
+   "from": 240.0,
+   "lord": "Ketu",
+   "deity": "Nirriti, the goddess of dissolution",
+   "symbol": "a bunch of roots",
+   "nature": "sharp (tikshna)",
+   "gana": "Rakshasa",
+   "nadi": "Adi",
+   "yoni": "Dog"
+  },
+  {
+   "number": 20,
+   "name": "Purva Ashadha",
+   "from": 253.3333,
+   "lord": "Venus",
+   "deity": "Apas, the waters",
+   "symbol": "a fan or winnowing basket",
+   "nature": "fierce (ugra)",
+   "gana": "Manushya",
+   "nadi": "Madhya",
+   "yoni": "Monkey"
+  },
+  {
+   "number": 21,
+   "name": "Uttara Ashadha",
+   "from": 266.6667,
+   "lord": "Sun",
+   "deity": "the Vishvedevas, the universal gods",
+   "symbol": "an elephant's tusk",
+   "nature": "fixed (dhruva)",
+   "gana": "Manushya",
+   "nadi": "Antya",
+   "yoni": "Mongoose"
+  },
+  {
+   "number": 22,
+   "name": "Shravana",
+   "from": 280.0,
+   "lord": "Moon",
+   "deity": "Vishnu, the preserver",
+   "symbol": "an ear, or three footprints",
+   "nature": "movable (chara)",
+   "gana": "Deva",
+   "nadi": "Antya",
+   "yoni": "Monkey"
+  },
+  {
+   "number": 23,
+   "name": "Dhanishta",
+   "from": 293.3333,
+   "lord": "Mars",
+   "deity": "the eight Vasus, gods of abundance",
+   "symbol": "a drum",
+   "nature": "movable (chara)",
+   "gana": "Rakshasa",
+   "nadi": "Madhya",
+   "yoni": "Lion"
+  },
+  {
+   "number": 24,
+   "name": "Shatabhisha",
+   "from": 306.6667,
+   "lord": "Rahu",
+   "deity": "Varuna, the god of the cosmic waters",
+   "symbol": "an empty circle",
+   "nature": "movable (chara)",
+   "gana": "Rakshasa",
+   "nadi": "Adi",
+   "yoni": "Horse"
+  },
+  {
+   "number": 25,
+   "name": "Purva Bhadrapada",
+   "from": 320.0,
+   "lord": "Jupiter",
+   "deity": "Aja Ekapada, the one-footed goat, a form of Rudra",
+   "symbol": "the front of a funeral cot, or a sword",
+   "nature": "fierce (ugra)",
+   "gana": "Manushya",
+   "nadi": "Adi",
+   "yoni": "Lion"
+  },
+  {
+   "number": 26,
+   "name": "Uttara Bhadrapada",
+   "from": 333.3333,
+   "lord": "Saturn",
+   "deity": "Ahir Budhnya, the serpent of the deep",
+   "symbol": "the back of a funeral cot, or twins",
+   "nature": "fixed (dhruva)",
+   "gana": "Manushya",
+   "nadi": "Madhya",
+   "yoni": "Cow"
+  },
+  {
+   "number": 27,
+   "name": "Revati",
+   "from": 346.6667,
+   "lord": "Mercury",
+   "deity": "Pushan, the protector of travellers",
+   "symbol": "a fish, or a drum",
+   "nature": "soft (mridu)",
+   "gana": "Deva",
+   "nadi": "Antya",
+   "yoni": "Elephant"
+  }
+ ],
+ "tithis": [
+  {
+   "number": 1,
+   "paksha": "Shukla",
+   "name": "Pratipada",
+   "group": "Nanda"
+  },
+  {
+   "number": 2,
+   "paksha": "Shukla",
+   "name": "Dwitiya",
+   "group": "Bhadra"
+  },
+  {
+   "number": 3,
+   "paksha": "Shukla",
+   "name": "Tritiya",
+   "group": "Jaya"
+  },
+  {
+   "number": 4,
+   "paksha": "Shukla",
+   "name": "Chaturthi",
+   "group": "Rikta"
+  },
+  {
+   "number": 5,
+   "paksha": "Shukla",
+   "name": "Panchami",
+   "group": "Purna"
+  },
+  {
+   "number": 6,
+   "paksha": "Shukla",
+   "name": "Shashthi",
+   "group": "Nanda"
+  },
+  {
+   "number": 7,
+   "paksha": "Shukla",
+   "name": "Saptami",
+   "group": "Bhadra"
+  },
+  {
+   "number": 8,
+   "paksha": "Shukla",
+   "name": "Ashtami",
+   "group": "Jaya"
+  },
+  {
+   "number": 9,
+   "paksha": "Shukla",
+   "name": "Navami",
+   "group": "Rikta"
+  },
+  {
+   "number": 10,
+   "paksha": "Shukla",
+   "name": "Dashami",
+   "group": "Purna"
+  },
+  {
+   "number": 11,
+   "paksha": "Shukla",
+   "name": "Ekadashi",
+   "group": "Nanda"
+  },
+  {
+   "number": 12,
+   "paksha": "Shukla",
+   "name": "Dwadashi",
+   "group": "Bhadra"
+  },
+  {
+   "number": 13,
+   "paksha": "Shukla",
+   "name": "Trayodashi",
+   "group": "Jaya"
+  },
+  {
+   "number": 14,
+   "paksha": "Shukla",
+   "name": "Chaturdashi",
+   "group": "Rikta"
+  },
+  {
+   "number": 15,
+   "paksha": "Shukla",
+   "name": "Purnima",
+   "group": "Purna"
+  },
+  {
+   "number": 16,
+   "paksha": "Krishna",
+   "name": "Pratipada",
+   "group": "Nanda"
+  },
+  {
+   "number": 17,
+   "paksha": "Krishna",
+   "name": "Dwitiya",
+   "group": "Bhadra"
+  },
+  {
+   "number": 18,
+   "paksha": "Krishna",
+   "name": "Tritiya",
+   "group": "Jaya"
+  },
+  {
+   "number": 19,
+   "paksha": "Krishna",
+   "name": "Chaturthi",
+   "group": "Rikta"
+  },
+  {
+   "number": 20,
+   "paksha": "Krishna",
+   "name": "Panchami",
+   "group": "Purna"
+  },
+  {
+   "number": 21,
+   "paksha": "Krishna",
+   "name": "Shashthi",
+   "group": "Nanda"
+  },
+  {
+   "number": 22,
+   "paksha": "Krishna",
+   "name": "Saptami",
+   "group": "Bhadra"
+  },
+  {
+   "number": 23,
+   "paksha": "Krishna",
+   "name": "Ashtami",
+   "group": "Jaya"
+  },
+  {
+   "number": 24,
+   "paksha": "Krishna",
+   "name": "Navami",
+   "group": "Rikta"
+  },
+  {
+   "number": 25,
+   "paksha": "Krishna",
+   "name": "Dashami",
+   "group": "Purna"
+  },
+  {
+   "number": 26,
+   "paksha": "Krishna",
+   "name": "Ekadashi",
+   "group": "Nanda"
+  },
+  {
+   "number": 27,
+   "paksha": "Krishna",
+   "name": "Dwadashi",
+   "group": "Bhadra"
+  },
+  {
+   "number": 28,
+   "paksha": "Krishna",
+   "name": "Trayodashi",
+   "group": "Jaya"
+  },
+  {
+   "number": 29,
+   "paksha": "Krishna",
+   "name": "Chaturdashi",
+   "group": "Rikta"
+  },
+  {
+   "number": 30,
+   "paksha": "Krishna",
+   "name": "Amavasya",
+   "group": "Purna"
+  }
+ ],
+ "daytime_eighths": [
+  {
+   "weekday": "Sunday",
+   "rahu_kaal": 8,
+   "yamaganda": 5,
+   "gulika": 7
+  },
+  {
+   "weekday": "Monday",
+   "rahu_kaal": 2,
+   "yamaganda": 4,
+   "gulika": 6
+  },
+  {
+   "weekday": "Tuesday",
+   "rahu_kaal": 7,
+   "yamaganda": 3,
+   "gulika": 5
+  },
+  {
+   "weekday": "Wednesday",
+   "rahu_kaal": 5,
+   "yamaganda": 2,
+   "gulika": 4
+  },
+  {
+   "weekday": "Thursday",
+   "rahu_kaal": 6,
+   "yamaganda": 1,
+   "gulika": 3
+  },
+  {
+   "weekday": "Friday",
+   "rahu_kaal": 4,
+   "yamaganda": 7,
+   "gulika": 2
+  },
+  {
+   "weekday": "Saturday",
+   "rahu_kaal": 3,
+   "yamaganda": 6,
+   "gulika": 1
+  }
+ ]
+}

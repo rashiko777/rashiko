@@ -45,7 +45,53 @@ function Person({ role, value, onChange }: { role: "groom" | "bride"; value: Bir
 
 
 /** The free guna milan: two births in, the Ashtakoota score with its working out. Not stored. */
-export function MilanForm() {
+export type MilanFocus = "nadi" | "bhakoot" | "manglik";
+
+/** One part of the match, large, at the top of the result (the Nadi, Bhakoot and Manglik pages). */
+function Focus({ score, focus }: { score: Score; focus: MilanFocus }) {
+  if (focus === "manglik") {
+    const side = (who: string, manglik: boolean) => (
+      <div className="border-l border-gold/40 pl-4">
+        <dt className="text-[13px] text-ivory/60">{who}</dt>
+        <dd className="font-display text-[1.8rem] leading-tight font-bold">{manglik ? "Manglik" : "Not Manglik"}</dd>
+      </div>
+    );
+    return (
+      <div className="on-dark night-sky grid gap-5 rounded-2xl p-6 text-ivory">
+        <dl className="grid gap-6 sm:grid-cols-2">
+          {side("Boy", score.groom.manglik)}
+          {side("Girl", score.bride.manglik)}
+        </dl>
+        <p className="max-w-3xl text-ivory/80">{score.mangal}</p>
+      </div>
+    );
+  }
+  const name = focus === "nadi" ? "Nadi" : "Bhakoot";
+  const k = score.kootas.find((x) => x.name === name);
+  if (!k) return null;
+  const dosha = k.points === 0;
+  const note = score.doshas.find((d) => d.toLowerCase().includes(name.toLowerCase()));
+  return (
+    <div className="on-dark night-sky grid gap-4 rounded-2xl p-6 text-ivory">
+      <p className="text-[13px] text-ivory/60">{name} dosha</p>
+      <p className={`font-display text-[2rem] leading-tight font-bold ${dosha ? "text-[#f29bb1]" : "text-gold"}`}>
+        {dosha ? `Present: ${name} gives 0 of ${k.maximum}` : `Not present: ${points(k.points)} of ${k.maximum}`}
+      </p>
+      <p className="text-ivory/75">Boy: {k.groom}. Girl: {k.bride}.</p>
+      {note && <p className="max-w-3xl text-ivory/80">{note}</p>}
+      {dosha && score.exceptions.length > 0 && (
+        <div className="max-w-3xl text-ivory/80">
+          <p>{score.exceptions_intro}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {score.exceptions.map((e) => <li key={e}>{e}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function MilanForm({ focus }: { focus?: MilanFocus } = {}) {
   const [groom, setGroom] = useState<Birth>(EMPTY);
   const [bride, setBride] = useState<Birth>(EMPTY);
   const [busy, setBusy] = useState(false);
@@ -97,6 +143,7 @@ export function MilanForm() {
 
       {score && (
         <section aria-labelledby="score-heading" aria-live="polite" className="grid gap-8">
+          {focus && <Focus score={score} focus={focus} />}
           <div className="on-dark night-sky relative grid items-center gap-8 overflow-hidden rounded-3xl p-6 text-ivory sm:p-10 md:grid-cols-[minmax(0,22rem)_1fr]">
             <div className="scanline" aria-hidden />
             <div className="mx-auto w-full">

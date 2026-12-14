@@ -355,6 +355,48 @@
         "title": "ChangeInfo",
         "type": "object"
       },
+      "ChartInsight": {
+        "description": "The birth chart itself: the planets' positions, the signs and the nakshatra, with the\npersonality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages).",
+        "properties": {
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/SkyBody"
+            },
+            "title": "Bodies",
+            "type": "array"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/Detail"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "personality": {
+            "items": {
+              "$ref": "#/components/schemas/Reading"
+            },
+            "title": "Personality",
+            "type": "array"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          },
+          "sun_sign": {
+            "title": "Sun Sign",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "sun_sign",
+          "bodies",
+          "details",
+          "personality"
+        ],
+        "title": "ChartInsight",
+        "type": "object"
+      },
       "ChartPreview": {
         "properties": {
           "birth": {
@@ -1646,6 +1688,30 @@
         "title": "MilanSide",
         "type": "object"
       },
+      "Movement": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "text"
+        ],
+        "title": "Movement",
+        "type": "object"
+      },
       "Muhurat": {
         "properties": {
           "abhijit": {
@@ -2204,6 +2270,170 @@
         "title": "Period",
         "type": "object"
       },
+      "PeriodArea": {
+        "properties": {
+          "key": {
+            "enum": [
+              "general",
+              "career",
+              "finance",
+              "relationships",
+              "health"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "tone",
+          "score",
+          "why"
+        ],
+        "title": "PeriodArea",
+        "type": "object"
+      },
+      "PeriodDay": {
+        "properties": {
+          "chandrashtama": {
+            "title": "Chandrashtama",
+            "type": "boolean"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "tone",
+          "chandrashtama"
+        ],
+        "title": "PeriodDay",
+        "type": "object"
+      },
+      "PeriodHoroscope": {
+        "properties": {
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "weekly",
+              "monthly",
+              "yearly"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "signs": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodSign"
+            },
+            "title": "Signs",
+            "type": "array"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "system": {
+            "const": "vedic",
+            "default": "vedic",
+            "title": "System",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "start",
+          "end",
+          "label",
+          "reference",
+          "signs"
+        ],
+        "title": "PeriodHoroscope",
+        "type": "object"
+      },
+      "PeriodMonth": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "integer"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "label",
+          "tone"
+        ],
+        "title": "PeriodMonth",
+        "type": "object"
+      },
       "PeriodReading": {
         "properties": {
           "dates": {
@@ -2246,6 +2476,100 @@
           "subs"
         ],
         "title": "PeriodReading",
+        "type": "object"
+      },
+      "PeriodSign": {
+        "properties": {
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodArea"
+            },
+            "title": "Areas",
+            "type": "array"
+          },
+          "days": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PeriodDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "intro": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Intro",
+            "type": "array"
+          },
+          "months": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PeriodMonth"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "movements": {
+            "items": {
+              "$ref": "#/components/schemas/Movement"
+            },
+            "title": "Movements",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "saturn": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Saturn",
+            "type": "array"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "slow": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SlowStay"
+            },
+            "title": "Slow",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "favourable",
+              "mixed",
+              "careful"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "sign",
+          "name",
+          "headline",
+          "tone",
+          "intro",
+          "areas",
+          "movements"
+        ],
+        "title": "PeriodSign",
         "type": "object"
       },
       "Person": {
@@ -2918,6 +3242,17 @@
             },
             "title": "Paragraphs",
             "type": "array"
+          },
+          "topic": {
+            "default": "",
+            "enum": [
+              "lagna",
+              "moon-sign",
+              "moon-nakshatra",
+              ""
+            ],
+            "title": "Topic",
+            "type": "string"
           }
         },
         "required": [
@@ -3166,6 +3501,148 @@
           "status"
         ],
         "title": "RuleSummary",
+        "type": "object"
+      },
+      "SadeSatiInsight": {
+        "description": "Every Sade Sati and dhaiya of a life (a century from birth), from the Moon sign.",
+        "properties": {
+          "now": {
+            "$ref": "#/components/schemas/Detail"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/SaturnSpell"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "signs": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Signs",
+            "type": "array"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/Subject"
+          }
+        },
+        "required": [
+          "subject",
+          "now",
+          "signs",
+          "periods"
+        ],
+        "title": "SadeSatiInsight",
+        "type": "object"
+      },
+      "SaturnSpell": {
+        "properties": {
+          "age_from": {
+            "title": "Age From",
+            "type": "integer"
+          },
+          "age_to": {
+            "title": "Age To",
+            "type": "integer"
+          },
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "end_year": {
+            "title": "End Year",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          },
+          "start_year": {
+            "title": "Start Year",
+            "type": "integer"
+          },
+          "stays": {
+            "items": {
+              "$ref": "#/components/schemas/SaturnStay"
+            },
+            "title": "Stays",
+            "type": "array"
+          },
+          "when": {
+            "enum": [
+              "past",
+              "now",
+              "future"
+            ],
+            "title": "When",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "start",
+          "end",
+          "start_year",
+          "end_year",
+          "age_from",
+          "age_to",
+          "when",
+          "stays"
+        ],
+        "title": "SaturnSpell",
+        "type": "object"
+      },
+      "SaturnStay": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "house_from_moon": {
+            "title": "House From Moon",
+            "type": "integer"
+          },
+          "phase": {
+            "title": "Phase",
+            "type": "string"
+          },
+          "retrograde_return": {
+            "title": "Retrograde Return",
+            "type": "boolean"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phase",
+          "sign",
+          "house_from_moon",
+          "start",
+          "end",
+          "retrograde_return"
+        ],
+        "title": "SaturnStay",
         "type": "object"
       },
       "SignHoroscope": {
@@ -3431,6 +3908,45 @@
           "night"
         ],
         "title": "Slot",
+        "type": "object"
+      },
+      "SlowStay": {
+        "description": "A slow planet's stay in one sign within the year, with its reading.",
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "house": {
+            "title": "House",
+            "type": "integer"
+          },
+          "planet": {
+            "title": "Planet",
+            "type": "string"
+          },
+          "sign": {
+            "title": "Sign",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "planet",
+          "sign",
+          "house",
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "SlowStay",
         "type": "object"
       },
       "SubPeriodReading": {
@@ -5523,6 +6039,63 @@
         "summary": "Ready"
       }
     },
+    "/api/horoscope/vedic/{kind}": {
+      "get": {
+        "description": "The weekly (Monday to Sunday), monthly or yearly Vedic horoscope for all twelve Moon\nsigns (docs/specs/periodic-horoscope.md): the current period, or the next with\n``offset=1``. From 1 December the year is the coming one.",
+        "operationId": "period_horoscope_api_horoscope_vedic__kind__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "weekly",
+                "monthly",
+                "yearly"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodHoroscope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Period Horoscope"
+      }
+    },
     "/api/horoscope/{system}": {
       "get": {
         "description": "The daily horoscope for all twelve signs: ``vedic`` (Moon sign, sidereal, Chandra\ngochara) or ``western`` (Sun sign, tropical, solar houses and aspects); two separate\nmethods (docs/specs/daily-horoscope.md). ``date`` defaults to today in India; from\nyesterday to a week ahead.",
@@ -5599,7 +6172,9 @@
                 "yogas",
                 "transits",
                 "divisional-charts",
-                "manglik"
+                "manglik",
+                "chart",
+                "sade-sati"
               ],
               "title": "Kind",
               "type": "string"
@@ -5686,6 +6261,12 @@
                     },
                     {
                       "$ref": "#/components/schemas/ManglikInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ChartInsight"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SadeSatiInsight"
                     }
                   ],
                   "title": "Response Insight Api Insights  Kind  Post"

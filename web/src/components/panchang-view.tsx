@@ -26,9 +26,50 @@ function Limbs({ items }: { items: Limb[] }) {
   );
 }
 
+export type PanchangFocus = "tithi" | "nakshatra" | "rahu-kaal" | "sunrise-sunset";
+
+const span = (a: string, b: string) => {
+  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const d = (m(b) - m(a) + 1440) % 1440;
+  return `${Math.floor(d / 60)} h ${d % 60} min`;
+};
+
+/** One part of the day, large, above the full panchang (the Tithi, Nakshatra, Rahu Kaal and
+ * Sunrise pages). */
+function Focus({ day, focus }: { day: Panchang; focus: PanchangFocus }) {
+  const big = "font-display text-[2rem] leading-tight font-bold text-gold sm:text-[2.4rem]";
+  const rows: [string, string, string?][] =
+    focus === "tithi"
+      ? day.tithi.map((l, i) => [i === 0 ? "Tithi at sunrise" : "Then", l.name, `until ${l.until}`])
+      : focus === "nakshatra"
+        ? day.nakshatra.map((l, i) => [i === 0 ? "Nakshatra at sunrise" : "Then", l.name, `until ${l.until}`])
+        : focus === "rahu-kaal"
+          ? [
+              ["Rahu Kaal", `${day.rahu_kaal.start} to ${day.rahu_kaal.end}`, `${day.vara}: the time to avoid starting new things`],
+              ["Yamaganda", `${day.yamaganda.start} to ${day.yamaganda.end}`],
+              ["Gulika Kaal", `${day.gulika.start} to ${day.gulika.end}`],
+            ]
+          : [
+              ["Sunrise", day.sunrise],
+              ["Sunset", day.sunset],
+              ["Length of the day", span(day.sunrise, day.sunset), "from sunrise to sunset"],
+            ];
+  return (
+    <dl className="on-dark night-sky mt-6 grid gap-6 rounded-2xl p-6 text-ivory sm:grid-cols-3">
+      {rows.map(([term, value, note], i) => (
+        <div key={`${term}-${i}`} className="border-l border-gold/40 pl-4">
+          <dt className="text-[13px] text-ivory/60">{term}</dt>
+          <dd className={i === 0 ? big : "font-display text-2xl font-bold text-ivory"}>{value}</dd>
+          {note && <dd className="text-[14px] text-ivory/70">{note}</dd>}
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** The day's panchang: for the visitor's town (Ujjain until they choose); any city and date on
- * request. */
-export function PanchangView({ initial }: { initial: Panchang | null }) {
+ * request. With ``focus``, one part of it first, large. */
+export function PanchangView({ initial, focus }: { initial: Panchang | null; focus?: PanchangFocus }) {
   const me = useMyChart();
   const here = useHere();
   const loadedHere = useRef(false);
@@ -113,6 +154,7 @@ export function PanchangView({ initial }: { initial: Panchang | null }) {
         <section aria-live="polite" className="mt-10">
           <h2 className="font-display text-3xl font-bold">{day.date_label}</h2>
           <p className="mt-1 text-slate">{day.place}. Times are local ({day.timezone}).</p>
+          {focus && <Focus day={day} focus={focus} />}
 
           <div className="mt-8 rounded-xl border border-gold-soft bg-surface/70 px-4 pt-6 pb-4 sm:px-10">
             <DayArc day={day} today={day.date === initial?.date} />

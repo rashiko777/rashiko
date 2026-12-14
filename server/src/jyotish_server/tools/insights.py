@@ -1,5 +1,6 @@
 """Insights: one part of a person's chart at a time, on the website, from the birth details
-alone (the menu's Dasha, Yogas, Transits and Divisional charts). The same calculations and
+alone (the menu's Dasha, Yogas, Transits and Divisional charts, and the Free Kundali's chart
+pages and Sade Sati calculator). The same calculations and
 readings as the reports; computed on request and returned, nothing stored."""
 
 import datetime as dt
@@ -8,12 +9,12 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 
-from jyotish_engine.chrono import load_zone
+from jyotish_engine.chrono import load_zone, utc_from_julian_day
 from jyotish_engine.domain import Graha, Rashi
 from jyotish_engine.ephemeris import Ephemeris
 from jyotish_engine.facts import ChartFacts, build_chart_facts
 from jyotish_engine.profile import CalculationProfile
-from jyotish_engine.transits import house_from
+from jyotish_engine.transits import PHASE_OF_HOUSE, Phase, house_from
 from jyotish_interpret.chart import ChartView
 from jyotish_interpret.findings import find
 from jyotish_interpret.periods import TRANSIT_PLANETS, transit_text
@@ -22,7 +23,7 @@ from jyotish_server.db import Place
 from jyotish_server.orders import OrderError
 from jyotish_server.orders.catalog import SkyPlace
 from jyotish_server.orders.service import check_birth
-from jyotish_server.preview import PreviewRequest
+from jyotish_server.preview import PreviewRequest, Reading, personality_readings
 from jyotish_server.reports import format as fmt
 from jyotish_server.reports.chapters import passage
 from jyotish_server.reports.citations import public_citation
@@ -30,13 +31,15 @@ from jyotish_server.reports.config import kundli_config
 from jyotish_server.reports.dasha_readings import PeriodReading, dasha_readings
 from jyotish_server.reports.manglik import ManglikCheck, manglik_check
 from jyotish_server.reports.timing import TransitReading, year_ahead
-from jyotish_server.sky import SkyBody, sky_now
+from jyotish_server.sky import SkyBody, sky_bodies, sky_now
 from jyotish_server.tools.horoscope.vedic import GOOD_HOUSES, vedic_texts
-from jyotish_server.tools.signs import Detail, sade_sati
+from jyotish_server.tools.signs import Detail, sade_sati, sign_details
 
 _FROZEN = ConfigDict(frozen=True)
 
-InsightKind = Literal["dasha", "yogas", "transits", "divisional-charts", "manglik"]
+InsightKind = Literal[
+    "dasha", "yogas", "transits", "divisional-charts", "manglik", "chart", "sade-sati"
+]
 
 
 class Subject(BaseModel):
@@ -130,6 +133,119 @@ class VargasInsight(BaseModel):
 
     subject: Subject
     charts: tuple[VargaChart, ...]
+
+
+class ChartInsight(BaseModel):
+    """The birth chart itself: the planets' positions, the signs and the nakshatra, with the
+    personality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages)."""
+
+    model_config = _FROZEN
+
+    subject: Subject
+    sun_sign: str
+    bodies: tuple[SkyBody, ...]
+    details: tuple[Detail, ...]
+    personality: tuple[Reading, ...]
+
+
+class SaturnStay(BaseModel):
+    model_config = _FROZEN
+
+    phase: str
+    """"Rising", "Peak", "Setting" (Sade Sati), or "Whole period" (a dhaiya)."""
+    sign: str
+    house_from_moon: int
+    start: str
+    end: str
+    retrograde_return: bool
+    """Saturn came back into this sign moving backwards."""
+
+
+class SaturnSpell(BaseModel):
+    model_config = _FROZEN
+
+    kind: str
+    """"Sade Sati", "Kantaka Shani" or "Ashtama Shani"."""
+    start: str
+    end: str
+    start_year: int
+    end_year: int
+    age_from: int
+    age_to: int
+    when: Literal["past", "now", "future"]
+    stays: tuple[SaturnStay, ...]
+
+
+class SadeSatiInsight(BaseModel):
+    """Every Sade Sati and dhaiya of a life (a century from birth), from the Moon sign."""
+
+    model_config = _FROZEN
+
+    subject: Subject
+    now: Detail
+    signs: tuple[str, str, str]
+    """The 12th, 1st and 2nd signs from the Moon: Saturn in these makes the Sade Sati."""
+    periods: tuple[SaturnSpell, ...]
+
+
+_PHASE_WORD = {Phase.RISING: "Rising", Phase.PEAK: "Peak", Phase.SETTING: "Setting"}
+
+
+def sade_sati_insight(
+    facts: ChartFacts, subject: Subject, zone: dt.tzinfo, now: dt.datetime
+) -> SadeSatiInsight:
+    transits = facts.transits
+    if transits is None:
+        raise ValueError("Sade Sati needs the chart's transits (with_transits=True)")
+    born = facts.input.local_date
+    moon = facts.planet_table.planets[Graha.MOON].rashi
+
+    def local(jd: float) -> dt.date:
+        return utc_from_julian_day(jd).astimezone(zone).date()
+
+    def age(day: dt.date) -> int:
+        return day.year - born.year - ((day.month, day.day) < (born.month, born.day))
+
+    today = now.astimezone(zone).date()
+    periods = []
+    for p in transits.saturn_periods:
+        start, end = local(p.start_jd), local(p.end_jd)
+        when: Literal["past", "now", "future"] = (
+            "past" if end <= today else "now" if start <= today else "future"
+        )
+        stays = tuple(
+            SaturnStay(
+                phase=_PHASE_WORD.get(s.phase, "Whole period"),
+                sign=s.span.sign.english,
+                house_from_moon=s.house_from_moon,
+                start=fmt.date(local(s.span.start_jd)),
+                end=fmt.date(local(s.span.end_jd)),
+                retrograde_return=s.span.retrograde_entry,
+            )
+            for s in p.phases
+        )
+        periods.append(
+            SaturnSpell(
+                kind=p.kind.value,
+                start=fmt.date(start),
+                end=fmt.date(end),
+                start_year=start.year,
+                end_year=end.year,
+                age_from=max(0, age(start)),
+                age_to=age(end),
+                when=when,
+                stays=stays,
+            )
+        )
+    houses = sorted(PHASE_OF_HOUSE, key=lambda h: (h != 12, h))
+    signs = tuple(Rashi((int(moon) + h - 1) % 12).english for h in houses)
+    assert len(signs) == 3
+    return SadeSatiInsight(
+        subject=subject,
+        now=sade_sati(facts, now, zone),
+        signs=(signs[0], signs[1], signs[2]),
+        periods=tuple(periods),
+    )
 
 
 def _facts(
@@ -279,7 +395,15 @@ def build_insight(
     rules: RuleSet,
     sky_place: SkyPlace,
     now: dt.datetime,
-) -> DashaInsight | YogasInsight | TransitsInsight | VargasInsight | ManglikInsight:
+) -> (
+    DashaInsight
+    | YogasInsight
+    | TransitsInsight
+    | VargasInsight
+    | ManglikInsight
+    | ChartInsight
+    | SadeSatiInsight
+):
     facts, place = _facts(session, request, ephemeris=ephemeris, profile=profile, now=now)
     subject = _subject(facts, request, place)
     zone = load_zone(place.timezone)
@@ -287,6 +411,16 @@ def build_insight(
         return dasha_insight(facts, subject, zone, rules)
     if kind == "yogas":
         return yogas_insight(facts, subject, rules)
+    if kind == "chart":
+        return ChartInsight(
+            subject=subject,
+            sun_sign=facts.planet_table.planets[Graha.SUN].rashi.english,
+            bodies=sky_bodies(facts, ephemeris),
+            details=sign_details(facts, now, zone),
+            personality=personality_readings(rules, facts),
+        )
+    if kind == "sade-sati":
+        return sade_sati_insight(facts, subject, zone, now)
     if kind == "manglik":
         return ManglikInsight(subject=subject, manglik=manglik_check(ChartView.from_facts(facts)))
     if kind == "transits":
