@@ -9,3 +9,6 @@ balances your sense of duty.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Avoid overwork;
 rest matters.
+
+In the old books: Phaladeepika gives energy, boldness and wide fame, with obstacles in the way of
+good work.

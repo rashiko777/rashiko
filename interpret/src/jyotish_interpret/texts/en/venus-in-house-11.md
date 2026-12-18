@@ -10,3 +10,5 @@ your goals.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Social joy
 supports your wellbeing.
+
+In the old books: Phaladeepika gives riches, comforts and the company you enjoy.

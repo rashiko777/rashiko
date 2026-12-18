@@ -9,3 +9,6 @@ respect for both families make married life smoother.
 
 Mind and mood: Financial teamwork with a partner reassures you. Talking openly about spending
 prevents silent worry.
+
+In the old books: Parashara gives wealth through your partner, with a habit of putting things off
+and a warning against affairs.

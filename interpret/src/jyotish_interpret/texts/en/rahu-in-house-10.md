@@ -9,3 +9,6 @@ your closest relationships.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Stress
 management supports your health.
+
+In the old books: Phaladeepika gives fame and fearlessness, busy with other people's work, and
+few children.

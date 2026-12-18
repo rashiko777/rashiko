@@ -29,8 +29,8 @@ reports:
     main_houses: [10]
     good_times: [career]
     parts:
-      - title: Your career
-        about: How the chart supports your work, the yogas for it, and the Dasamsa (D10).
+      - title: Your career in detail
+        about: For those who want the reasoning. The 10th house, the yogas and the career chart (D10).
         chapters: [area-career, yogas, house-10, lagna, varga-10]
       - title: The planets behind your work
         about: The ruler of your 10th house, and the Sun, Saturn, Mercury and Mars.
@@ -46,7 +46,7 @@ reports:
       lagna: Your Lagna shows the way you go about your work and the fields that suit you.
       yogas: >-
         The yogas in your chart that speak for career and position. Each gives its results most in the
-        periods of the planets that form it; "Good times" shows when those come.
+        periods of the planets that form it; Part 1 shows when those come.
       house-10: >-
         The 10th house is the highest point of the chart: your profession, your standing and what you are
         known for.
@@ -58,10 +58,9 @@ reports:
       planet-Mercury: Mercury stands for skill, speech, trade, accounts and technology.
       planet-Mars: Mars stands for drive, engineering, command and the nerve to compete.
     introduction: >-
-      Your chart read for work only: the 10th house and its ruler, the planets that stand for a career,
-      the yogas that raise it, and the Dasamsa (D10), the divisional chart of career. "Good times" then
-      weighs every period of the next fifteen years for your work, with the reasons. Read it as
-      tendencies: effort, choices and circumstances shape how they unfold.
+      Read Part 1 first: it answers in plain words how strong your career is, what kind of work suits
+      you, what can hold you back, and when the good times are. The other parts show the reasoning behind
+      it, for you or your family's astrologer. A chart shows tendencies; your effort and choices decide.
 
   - id: marriage-report
     base: janma-kundli
@@ -79,8 +78,8 @@ reports:
     main_houses: [7]
     good_times: [marriage]
     parts:
-      - title: Your marriage and relationships
-        about: How the chart supports partnership, the Manglik question, and the Navamsa (D9).
+      - title: Your marriage in detail
+        about: For those who want the reasoning. The 7th house, Manglik and the marriage chart (D9).
         chapters: [area-marriage, house-7, yogas, doshas, lagna, moon-sign, varga-9]
       - title: The planets behind your relationships
         about: The ruler of your 7th house, and Venus, Jupiter, the Moon and Mars.
@@ -107,10 +106,9 @@ reports:
       planet-Moon: The Moon stands for tenderness and emotional understanding between two people.
       planet-Mars: Mars stands for passion and for how you handle disagreement.
     introduction: >-
-      Your chart read for marriage and relationships only: the 7th house and its ruler, Venus, Jupiter and
-      Mars, the Manglik check with its classical exceptions, and the Navamsa (D9), the chart of marriage.
-      "Good times" then weighs every period of the next fifteen years for marriage, with the reasons. A
-      single chart describes tendencies; for matching two people, use Kundli Milan.
+      Read Part 1 first: it answers in plain words how marriage looks in your chart, whether it leans
+      early or late, what to take care of, and when the good times are. The other parts show the
+      reasoning behind it. To match two people, use Kundli Milan. A chart shows tendencies, not fate.
 
   - id: wealth-report
     base: janma-kundli
@@ -127,8 +125,8 @@ reports:
     main_houses: [2, 11]
     good_times: [wealth]
     parts:
-      - title: Your wealth
-        about: How the chart supports money, the Dhana yogas, and the Hora (D2).
+      - title: Your money in detail
+        about: For those who want the reasoning. The 2nd and 11th houses, yogas and the money chart (D2).
         chapters: [area-wealth, yogas, house-2, house-11, varga-2]
       - title: The planets behind your wealth
         about: The rulers of your 2nd and 11th houses, and Jupiter and Venus.
@@ -144,7 +142,7 @@ reports:
         gains), with Jupiter and Venus as the planets of prosperity; the Hora (D2) refines it.
       yogas: >-
         The yogas in your chart that speak for wealth, the Dhana yogas among them. Each gives its results
-        most in the periods of the planets that form it; "Good times" shows when those come.
+        most in the periods of the planets that form it; Part 1 shows when those come.
       house-2: The 2nd house is what you keep; savings, family resources and the value you put on things.
       house-11: The 11th house is what comes in; income, gains and the fulfilment of aims.
       house-9: Here the 9th house is read for fortune, the luck that comes without being chased.
@@ -153,10 +151,9 @@ reports:
       planet-Venus: Venus stands for comfort, luxury and income from art, beauty and people.
       planet-Mercury: Mercury stands for trade, accounts and the care money needs.
     introduction: >-
-      Your chart read for money only: the 2nd house of savings and the 11th of income and their rulers,
-      Jupiter and Venus, the Dhana yogas, and the Hora (D2), the divisional chart of wealth. "Good times"
-      then weighs every period of the next fifteen years for money, with the reasons. This is traditional
-      guidance, not financial advice.
+      Read Part 1 first: it answers in plain words how money comes to you, whether it stays, what to
+      watch, and when the good times are. The other parts show the reasoning behind it. This is
+      traditional guidance, not financial advice.
 
   - id: dasha-report
     base: brihat-kundli
@@ -176,9 +173,7 @@ reports:
       friendships: false
       manglik: false
     good_times: [career, marriage, wealth]
-    chapters: [yogas, area-career, area-wealth, area-marriage,
-               area-children, area-education, area-health, area-home,
-               area-fortune]
+    chapters: [yogas]
     domains: []
     introduction: >-
       Your life read through time. Vimshottari dasha, the main timing system of Parashari
@@ -187,7 +182,7 @@ reports:
       reads every main period and sub-period from now, the finer pratyantar periods of the
       running one, the Yogini dasha as a second view, Saturn's Sade Sati and dhaiya, the slow
       planets' transits, the next twelve months month by month and the next twenty years year by
-      year, after a reading of each area of life with the periods that bring it forward.
+      year. Start with Parts 1 and 2: they answer in plain words how each part of your life looks and when.
 
   - id: divisional-charts-report
     base: brihat-kundli
@@ -235,6 +230,7 @@ reports:
     transit_years: 10
     remedies: true
     introduction: >-
+      Start with Parts 1 and 2: they answer in plain words how each part of your life looks, and when.
       This is the fullest reading of your chart: every calculation of the Brihat Kundli, then
       your Lagna, Moon and nakshatra, each planet and house, every divisional chart and each area
       of life read in turn, with the dasha periods, the next twenty years, the transits of

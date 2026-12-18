@@ -9,3 +9,6 @@ Relationships: You may carry responsibility for siblings; patience strengthens t
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath. Stamina
 grows with regular activity.
+
+In the old books: Phaladeepika gives great intelligence, generosity and happiness with your
+partner, with some idleness and low spirits.

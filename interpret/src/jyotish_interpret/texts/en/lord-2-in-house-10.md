@@ -8,3 +8,6 @@ Relationships: Family may be involved in your work or proud of your achievements
 home balances a busy career.
 
 Mind and mood: Achievement brings satisfaction. Remember that rest is productive too.
+
+In the old books: Parashara gives honour, learning and wealth, with less happiness through
+children.

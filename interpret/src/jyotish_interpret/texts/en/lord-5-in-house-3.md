@@ -9,3 +9,6 @@ shared interests.
 
 Mind and mood: Expressing yourself creatively keeps you happy. Writing down your ideas helps you
 think clearly.
+
+In the old books: Parashara gives love for brothers and sisters, with gossip, a tight hand on
+money and an eye mainly on your own work.

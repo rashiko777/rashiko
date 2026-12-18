@@ -9,3 +9,5 @@ Relationships: You attract attention; honesty about your intentions builds trust
 
 Health and energy: Classical texts link the 1st house with the head and general constitution.
 Restlessness can affect health; grounding routines help.
+
+In the old books: Phaladeepika gives wealth and strength, with illness in the head or face.

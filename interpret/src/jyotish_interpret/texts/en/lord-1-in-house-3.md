@@ -9,3 +9,6 @@ through doing things for people, and partners appreciate your energy.
 
 Health and energy: An active temperament that likes movement; the arms, shoulders and breath are
 linked with this house. Pace yourself so drive does not turn into restlessness.
+
+In the old books: Parashara gives the courage of a lion, every kind of wealth, honour,
+intelligence and happiness.

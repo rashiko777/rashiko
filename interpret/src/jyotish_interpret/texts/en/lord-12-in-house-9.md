@@ -8,3 +8,6 @@ Relationships: Your father may be devout, or distance may separate you for a tim
 partner who shares your interest in faith and travel.
 
 Mind and mood: Pilgrimage, study of scripture and quiet reflection bring you deep peace.
+
+In the old books: Parashara gives too little respect for elders, quarrels even with friends, and
+an eye on your own ends.

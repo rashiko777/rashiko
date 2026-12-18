@@ -4,7 +4,7 @@ name: Sun-Sun period
 kind: period
 source:
   text: Brihat Parashara Hora Shastra
-  chapter: "Effects of the Vimshottari dashas and antardashas (chapter number to be verified)"
+  chapter: "Effects of the antardashas in the dasha of the Sun (chapter 52)"
   note: Read in the report with where the period's lords stand and which houses they rule.
 when:
   block: always

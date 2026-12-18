@@ -9,3 +9,6 @@ and values.
 
 Mind and mood: Faith and learning bring you deep contentment. A wise outlook helps you through
 challenges.
+
+In the old books: Parashara gives children of high position, books written, and fame that makes
+you shine in your family.

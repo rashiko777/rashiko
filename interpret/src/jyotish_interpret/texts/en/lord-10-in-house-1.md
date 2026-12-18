@@ -9,3 +9,6 @@ you out of work brings balance. Respect is central to how you love.
 
 Mind and mood: Having a goal gives you energy. Learn to value rest as part of achievement rather
 than a break from it.
+
+In the old books: Parashara gives learning, fame and a gift for poetry, illness in childhood, and
+wealth that grows with age.

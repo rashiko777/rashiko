@@ -9,3 +9,6 @@ Relationships: You have influential friends and a wide circle; loyalty to old fr
 strong.
 
 Health and energy: Your health is usually good; a balanced social life supports your wellbeing.
+
+In the old books: Phaladeepika gives great wealth, a long life, high position and freedom from
+sorrow.

@@ -62,10 +62,11 @@ VEDHA: Final[dict[Graha, dict[int, int]]] = {
     Graha.MARS: {3: 12, 6: 9, 11: 5},
     Graha.MERCURY: {2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12},
     Graha.JUPITER: {2: 12, 5: 4, 7: 3, 9: 10, 11: 8},
-    Graha.VENUS: {1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3},
+    Graha.VENUS: {1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 3, 12: 6},
     Graha.SATURN: {3: 12, 6: 9, 11: 5},
 }
-"""Narasimha Rao, table 63: favourable house → its vedha (obstruction) house (spec §3.3)."""
+"""Phaladeepika 26: favourable house → its vedha (obstruction) house (spec §3.3). Muhurta Chintamani
+4.1-3 agrees; the textbook's table 63 has Venus 11/6 and 12/3 instead."""
 
 NO_VEDHA_BETWEEN: Final = (
     frozenset({Graha.SUN, Graha.SATURN}),

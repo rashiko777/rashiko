@@ -9,3 +9,6 @@ speak your mind, so gentleness helps.
 
 Mind and mood: Expressing yourself freely keeps you content. Writing or speaking about your feelings
 helps you process them.
+
+In the old books: Parashara gives little taste for courage or effort, and an eye on what others
+own.

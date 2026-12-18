@@ -9,3 +9,6 @@ busy social calendar.
 
 Mind and mood: Doing things with your partner and friends brings you joy. Shared aims bring you
 closer still.
+
+In the old books: Parashara gives steady gains through your partner's family, generosity and
+virtue, with your partner leading.

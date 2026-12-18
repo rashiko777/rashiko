@@ -9,3 +9,6 @@ those close to you.
 
 Health and energy: Physical strength and a fighting spirit are indicated. Avoid strain by balancing
 work with rest.
+
+In the old books: Parashara gives wealth, with distance from brothers and sisters and from the
+mother's brother.

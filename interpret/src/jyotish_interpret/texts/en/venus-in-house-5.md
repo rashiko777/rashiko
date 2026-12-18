@@ -9,3 +9,6 @@ Celebrating small moments keeps love fresh.
 
 Health and energy: Classical texts link the 5th house with the stomach. Enjoyment supports health;
 moderation keeps it balanced.
+
+In the old books: Phaladeepika gives great wealth, wisdom, children and the power to protect
+others.

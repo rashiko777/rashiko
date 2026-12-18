@@ -10,3 +10,5 @@ sacrifice and steady presence rather than display.
 
 Health and energy: Deep sleep and solitude restore you. A regular practice of rest, such as
 meditation or slow walks, protects your energy.
+
+In the old books: Parashara gives money spent on bad deeds. It warns of weak vitality too.

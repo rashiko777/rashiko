@@ -9,3 +9,6 @@ remember you as a dependable friend.
 
 Mind and mood: Many of your ambitions come within reach as the years pass. Sharing your plenty keeps
 you cheerful.
+
+In the old books: Parashara gives gain in everything you undertake, with learning and happiness
+growing day by day.

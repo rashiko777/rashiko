@@ -9,3 +9,5 @@ Relationships: You are passionate in romance and protective of children; patienc
 
 Health and energy: Classical texts link the 5th house with the stomach. Avoid stress and acidity;
 exercise and play help release tension.
+
+In the old books: Phaladeepika gives worry over children, ups and downs, and a restless mind.

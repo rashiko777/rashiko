@@ -9,3 +9,6 @@ conversation prevents household disagreements from lingering.
 
 Health and energy: Stress at home can show up in the body, so a peaceful routine matters. Simple
 food and regular sleep keep you resilient.
+
+In the old books: Parashara gives less happiness through the mother, a temper, and a will to act
+alone.

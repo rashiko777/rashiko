@@ -10,3 +10,6 @@ relationships.
 
 Health and energy: Your resistance is good, though digestion and overwork need attention. Regular
 routines and rest keep you strong.
+
+In the old books: Phaladeepika praises this place: fame, good qualities, wealth and victory over
+rivals.

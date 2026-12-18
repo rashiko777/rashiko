@@ -9,3 +9,5 @@ generous.
 
 Health and energy: Classical texts link the second house with the face and throat; care of the
 voice and diet helps.
+
+In the old books: Phaladeepika gives a poet's gift and riches of many kinds.

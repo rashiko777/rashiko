@@ -9,3 +9,6 @@ marriage. Respect and shared growth keep it so.
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Harmony in
 partnership supports your wellbeing.
+
+In the old books: Phaladeepika gives a good partner and children, a friendly nature, and more
+generosity than your father showed.

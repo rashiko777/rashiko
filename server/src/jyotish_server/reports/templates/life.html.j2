@@ -1,35 +1,68 @@
 {% from "_macros.html.j2" import table %}
-{% from "_parts.html.j2" import running, cover, opener, glance, birth_chart, saturn, tables, dasha_bars, good_times %}
+{% from "_parts.html.j2" import running, cover, opener, glance, birth_chart, saturn, tables, dasha_bars, story, plain_story, scores %}
 {%- set c = l.kundli -%}
 {%- set ABOUT = {
   "You": "Your Lagna, your Moon and your nakshatra: the core of who you are.",
-  "Your planets": "Each of the nine planets, where it stands in your chart and what it brings.",
-  "Your houses": "The twelve houses, the areas of life, each read through its sign, lord and planets.",
-  "Your life, area by area": "Work, money, relationships, health and more, gathered from the whole chart.",
-  "Your divisional charts": "The finer charts made by dividing each sign, each read for its own area of life.",
+  "Your planets": "The reasons behind the reading, planet by planet.",
+  "Your houses": "The twelve parts of life, with the score of each and what it means for you.",
+  "Health, studies, children, home and luck": "The other parts of your life, told the same way.",
+  "Your divisional charts": "The finer charts, for those who like detail. You can skip this part.",
   "Numerology": "The numbers of your birth date and your name.",
   "More about your life": "Further combinations in your chart, grouped by the part of life they touch.",
-  "Your periods in time": "The dasha periods of your life, Sade Sati, and the years ahead.",
+  "Your periods in time": "Where you are now, what comes next, and Sade Sati.",
   "Month by month": "The months ahead, read from the transits and your running periods.",
   "Your annual charts": "Varshaphal: a chart for each birthday year, read for that year.",
-  "For your astrologer": "Every table the readings are built on: planets, houses, divisional charts, dashas and more.",
-  "Good times ahead": "When the dashas, yogas and transits favour career, marriage and money, and why.",
+  "For your astrologer": "Every table the readings are built on.",
 } -%}
 {%- do ABOUT.update(l.abouts) -%}
 {%- set focused = l.abouts | length > 0 -%}
-{%- set TIMES = "Good times ahead" -%}
+{%- set TIMES = l.stories[0].title if l.stories | length == 1 else "Career, marriage and money" -%}
 {%- set has_periods = c.dasha_readings or c.year_ahead or c.timeline or c.saturn or c.yogini_readings or c.pratyantar_readings -%}
-{%- if focused %}{% do ABOUT.update({TIMES: "Every period of the next fifteen years, weighed for this part of your life, with the reasons.", "For your astrologer": "The tables this reading is built on: the planets and the dashas."}) %}{% endif -%}
+{%- do ABOUT.update({TIMES: "The short answers: how strong, what helps, what slows you, and when."}) -%}
+{%- if focused %}{% do ABOUT.update({"For your astrologer": "The tables this reading is built on: the planets and the dashas."}) %}{% endif -%}
+{#- The story first, then when, then the reasons; a report on one part of life keeps its own order. -#}
+{%- set OTHERS = "Health, studies, children, home and luck" -%}
+{%- set BEHIND = [] if focused else ["Your planets", "Your houses", "Numerology", "Remedies"] -%}
+{%- set LAST = [] if focused else ["Your divisional charts"] -%}
+{%- set groups = l.chapters | map(attribute="group") | unique | list -%}
+{%- set front = groups | reject("in", BEHIND + LAST) | list -%}
+{%- set behind = groups | select("in", BEHIND) | list -%}
+{%- set latest = groups | select("in", LAST) | list -%}
 {%- set parts = [] -%}
-{%- for ch in l.chapters if ch.group not in parts %}{% do parts.append(ch.group) %}{% endfor -%}
-{%- if l.sections %}{% do parts.append("More about your life") %}{% endif -%}
 {%- if l.good_times %}{% do parts.append(TIMES) %}{% endif -%}
+{%- if l.other_stories %}{% do parts.append(OTHERS) %}{% endif -%}
+{%- do parts.extend(front) -%}
+{%- if l.sections %}{% do parts.append("More about your life") %}{% endif -%}
 {%- if has_periods %}{% do parts.append("Your periods in time") %}{% endif -%}
 {%- if c.months %}{% do parts.append("Month by month") %}{% endif -%}
+{%- do parts.extend(behind) -%}
 {%- if c.varshaphal %}{% do parts.append("Your annual charts") %}{% endif -%}
+{%- do parts.extend(latest) -%}
 {%- do parts.append("For your astrologer") -%}
 {%- set contents = [] -%}
 {%- for p in parts %}{% do contents.append((p | slug, p, ABOUT.get(p, ""))) %}{% endfor -%}
+{% macro chapters_of(names) -%}
+{% for name in names %}
+{{ opener(name | slug, parts.index(name) + 1, name, ABOUT.get(name, "")) }}
+{% if name == "Your houses" and l.house_scores %}{{ scores(l.house_scores) }}{% endif %}
+{% for ch in l.chapters if ch.group == name %}
+<div class="chapter">
+  <h2>{{ ch.title }}</h2>
+  <p class="intro">{{ ch.intro }}</p>
+  {% if ch.svgs %}<div class="chart"><div class="drawings">{% for svg in ch.svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endif %}
+  {% if ch.note %}<p class="note">{{ ch.note }}</p>{% endif %}
+  {% for p in ch.passages %}
+  <div class="passage">
+    <h3>{{ p.heading }}{% if p.label %} <span class="badge">{{ p.label }}</span>{% endif %}</h3>
+    {% if p.placement %}<p class="placement">{{ p.placement }}</p>{% endif %}
+    {% for para in p.paragraphs %}<p>{{ para | labelled }}</p>{% endfor %}
+  </div>
+  {% endfor %}
+  {% if ch.facts %}<p class="facts-title">Where this comes from</p><table class="facts chapter-facts">{% for k, v in ch.facts %}<tr><th>{{ k }}</th><td>{{ v | pill }}</td></tr>{% endfor %}</table>{% endif %}
+</div>
+{% endfor %}
+{% endfor %}
+{%- endmacro %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -43,25 +76,17 @@
 {{ glance(c, l.introduction, contents, l.young_note) }}
 {{ birth_chart(c) }}
 
-{% for ch in l.chapters %}
-{% if loop.first or ch.group != l.chapters[loop.index0 - 1].group %}
-{{ opener(ch.group | slug, parts.index(ch.group) + 1, ch.group, ABOUT.get(ch.group, "")) }}
+{% if l.good_times %}
+{{ opener(TIMES | slug, 1, TIMES, ABOUT[TIMES]) }}
+{% for t in l.good_times %}{{ story(l.stories[loop.index0], t, l.good_times_intro if loop.first else "", loop.last) }}{% endfor %}
 {% endif %}
-<div class="chapter">
-  <h2>{{ ch.title }}</h2>
-  <p class="intro">{{ ch.intro }}</p>
-  {% if ch.svgs %}<div class="chart"><div class="drawings">{% for svg in ch.svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endif %}
-  {% if ch.note %}<p class="note">{{ ch.note }}</p>{% endif %}
-  {% if ch.facts %}<table class="facts chapter-facts">{% for k, v in ch.facts %}<tr><th>{{ k }}</th><td>{{ v | pill }}</td></tr>{% endfor %}</table>{% endif %}
-  {% for p in ch.passages %}
-  <div class="passage">
-    <h3>{{ p.heading }}{% if p.label %} <span class="badge">{{ p.label }}</span>{% endif %}</h3>
-    {% if p.placement %}<p class="placement">{{ p.placement }}</p>{% endif %}
-    {% for para in p.paragraphs %}<p>{{ para | labelled }}</p>{% endfor %}
-  </div>
-  {% endfor %}
-</div>
-{% endfor %}
+
+{% if l.other_stories %}
+{{ opener(OTHERS | slug, parts.index(OTHERS) + 1, OTHERS, ABOUT[OTHERS]) }}
+{% for s in l.other_stories %}{{ plain_story(s) }}{% endfor %}
+{% endif %}
+
+{{ chapters_of(front) }}
 
 {% if l.sections %}{{ opener("more-about-your-life", parts.index("More about your life") + 1, "More about your life", ABOUT["More about your life"]) }}{% endif %}
 {% for s in l.sections %}
@@ -78,27 +103,28 @@
 </div>
 {% endfor %}
 
-{% if l.good_times %}
-{{ opener(TIMES | slug, parts.index(TIMES) + 1, TIMES, ABOUT[TIMES]) }}
-{% for t in l.good_times %}{{ good_times(t, l.good_times_intro if loop.first else "") }}{% endfor %}
-{% endif %}
 {% if has_periods %}{{ opener("your-periods-in-time", parts.index("Your periods in time") + 1, "Your periods in time", ABOUT["Your periods in time"]) }}{% endif %}
 {% if l.kundli.dasha_readings %}
 <div class="periods">
 <h2>Your dasha periods</h2>
-<p class="intro">Each period brings forward the matters of the houses its planet occupies and rules in your chart, coloured by the planet's nature. Dates are for the Vimshottari dasha shown earlier.</p>
+<p class="intro">Your life runs in chapters, each ruled by a planet (a mahadasha), and each chapter in shorter sections (antardashas). We begin with the chapter that you are in now, then those to come. The years behind you are at the end, so that you can compare them with what happened.</p>
+<p class="intro">Each shorter section has two parts. “For you” is judged from your own chart, the way Brihat Parashara Hora Shastra does it (chapters 52 to 60): where the section's planet stands from your rising sign and from the main period's planet, and which planets are with it. “In general” is what the two planets bring to anyone; where the two differ, go by the first.</p>
 {{ dasha_bars(c.dasha_bars) }}
-{% for p in l.kundli.dasha_readings %}
+{% for p in (l.kundli.dasha_readings | rejectattr("past") | list) + (l.kundli.dasha_readings | selectattr("past") | list) %}
+{% if p.past and (loop.first or not loop.previtem.past) %}<h2>The years behind you</h2>{% endif %}
 <div class="period{% if p.running %} running{% endif %}">
   <h3>{{ p.title }}{% if p.running %} <span class="badge">Running now</span>{% endif %}</h3>
   <p class="dates">{{ p.dates }}</p>
-  <p class="placement">{{ p.placement }}</p>
   {% for para in p.paragraphs %}<p>{{ para | labelled }}</p>{% endfor %}
+  {% if p.unfolds %}<p><b>When it shows:</b> {{ p.unfolds }}</p>{% endif %}
+  <p class="because">Why: {{ p.placement }}</p>
   {% for s in p.subs %}
   <div class="subperiod{% if s.running %} running{% endif %}">
     <h4>{{ s.title }} <span class="dates">{{ s.dates }}</span>{% if s.running %} <span class="badge">Now</span>{% endif %}</h4>
-    <p class="placement">{{ s.placement }}</p>
-    <p>{{ s.text }}</p>
+    <p><b>For you: {{ s.outlook | lower }}.</b> {{ s.judged }}</p>
+    <p><b>In general:</b> {{ s.text }}</p>
+    {% if s.care %}<p>{{ s.care }}</p>{% endif %}
+    <p class="because">Why: {{ s.placement }}</p>
   </div>
   {% endfor %}
 </div>
@@ -205,6 +231,8 @@
 {% endfor %}
 {% endif %}{% endwith %}
 
+{{ chapters_of(behind) }}
+
 {% with v = l.kundli.varshaphal %}{% if v %}
 {{ opener("your-annual-charts", parts.index("Your annual charts") + 1, "Your annual charts", ABOUT["Your annual charts"]) }}
 <div class="chapter first">
@@ -228,6 +256,8 @@
 </div>
 {% endfor %}
 {% endif %}{% endwith %}
+
+{{ chapters_of(latest) }}
 
 {{ opener("for-your-astrologer", parts.index("For your astrologer") + 1, "For your astrologer", ABOUT["For your astrologer"]) }}
 {{ tables(c) }}

@@ -10,3 +10,6 @@ respect bridges the gap. You are dependable in a crisis.
 
 Mind and mood: Helping others gives you a sense of purpose. Your faith deepens through the
 challenges you face.
+
+In the old books: Parashara gives little prosperity, little from the mother's family, and trouble
+from rivals.

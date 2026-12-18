@@ -10,3 +10,6 @@ to you strengthens these bonds.
 
 Health and energy: Your stamina is good. Classical texts link the third house with the arms and
 shoulders; active hobbies keep you fit.
+
+In the old books: Phaladeepika gives strength, courage, wealth and an open hand, with some
+distance from brothers and sisters.

@@ -9,3 +9,6 @@ culture. Romance has a homely, affectionate quality.
 
 Mind and mood: A creative, contented mind is indicated. Learning something new at home brightens
 your days.
+
+In the old books: Parashara gives happiness, popularity, devotion, virtue and wealth you earn
+yourself.

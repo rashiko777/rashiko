@@ -9,3 +9,6 @@ real feeling, and you tend to love with warmth and generosity.
 
 Mind and mood: Learning and creative play lift your spirits. A cheerful, inventive outlook is one of
 your strengths.
+
+In the old books: Parashara gives honour and the favour of people in power, with a temper and
+only moderate happiness through children.

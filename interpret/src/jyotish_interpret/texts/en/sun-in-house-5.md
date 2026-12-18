@@ -10,3 +10,6 @@ than command.
 
 Health and energy: Classical texts link the fifth house with the stomach and heart; avoiding
 stress and irregular meals protects your health.
+
+In the old books: Phaladeepika gives intelligence and travel in wild country, with less ease over
+money and children.

@@ -9,3 +9,6 @@ Talking openly at home keeps everyone close.
 
 Mind and mood: Accepting change helps you find peace at home. A simple, orderly space supports a
 calm mind.
+
+In the old books: Parashara gives less from the mother, house and land, and friendships that
+break.

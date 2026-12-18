@@ -9,3 +9,5 @@ you. Kind words matter to you, both given and received.
 
 Mind and mood: Contentment rises when your finances feel settled. Remember that your worth is more
 than what you hold, and worry eases.
+
+In the old books: Parashara gives gains, learning, happiness, good qualities, faith and honour.

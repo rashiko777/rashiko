@@ -8,3 +8,5 @@ Relationships: Your family and friends support each other, and you often help th
 People enjoy your company and conversation.
 
 Mind and mood: A sense of abundance gives you confidence. Sharing your good fortune increases it.
+
+In the old books: Parashara gives every kind of wealth, steady hard work, honour and fame.

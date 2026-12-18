@@ -9,3 +9,6 @@ relationship. You like a partner who values domestic life as much as you do.
 
 Mind and mood: A contented nature is indicated. When unsettled, returning to familiar people and
 places quickly restores your calm.
+
+In the old books: Parashara gives learning, virtue, ornaments, land, vehicles and happiness
+through the mother.

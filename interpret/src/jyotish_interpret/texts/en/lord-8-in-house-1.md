@@ -9,3 +9,5 @@ your nature better than sudden openness.
 
 Health and energy: The classical view is that this placement asks you to guard your health. Routine
 check-ups and a cautious attitude to physical risk serve you well.
+
+In the old books: Parashara gives less physical ease, injuries, and doubt about religion.

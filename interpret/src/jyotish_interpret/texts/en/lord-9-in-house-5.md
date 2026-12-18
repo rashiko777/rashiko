@@ -10,3 +10,6 @@ shared ideals and a partner you can learn from.
 
 Mind and mood: Faith and learning keep your spirits high. You often see meaning in events that
 puzzle others.
+
+In the old books: Parashara gives children, prosperity, devotion to elders, courage, generosity
+and learning.

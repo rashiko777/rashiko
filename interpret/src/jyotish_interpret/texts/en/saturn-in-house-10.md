@@ -10,3 +10,6 @@ meaningful.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Avoid overwork;
 rest is part of lasting success.
+
+In the old books: Phaladeepika gives the post of a king or minister, courage, riches and fame,
+and success in farming.

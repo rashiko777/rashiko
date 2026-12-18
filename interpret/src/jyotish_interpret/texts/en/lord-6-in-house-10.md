@@ -10,3 +10,6 @@ duty, and set time together, keep the balance.
 
 Health and energy: Work pressure is the main strain on your health. Breaks during the day and a
 clear end to the working evening protect you.
+
+In the old books: Parashara gives a name in your family, a gift for speaking and happiness in
+another country, with differences with the father.

@@ -9,3 +9,6 @@ wide circle of friends around it.
 
 Mind and mood: Social life with your partner lifts your spirits. Your hopes in relationships tend to
 be fulfilled.
+
+In the old books: Parashara gives wealth through your partner, and daughters, with less happiness
+through sons.

@@ -9,3 +9,6 @@ Relationships: A brother or sister may settle far away. You keep the connection 
 messages and visits.
 
 Mind and mood: Journeys refresh you, and keeping a journal helps you make sense of your experiences.
+
+In the old books: Parashara gives less happiness through brothers and sisters, and a habit of
+keeping to yourself.

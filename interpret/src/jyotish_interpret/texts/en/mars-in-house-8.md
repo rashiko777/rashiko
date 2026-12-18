@@ -9,3 +9,6 @@ intensity into closeness.
 
 Health and energy: Take sensible precautions with vehicles, tools and sport, and act early on
 sudden symptoms; regular check-ups help.
+
+In the old books: Phaladeepika gives shortage of money, criticism from others and care needed
+with the body.

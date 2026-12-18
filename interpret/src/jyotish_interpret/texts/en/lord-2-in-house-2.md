@@ -9,3 +9,5 @@ person relatives turn to.
 
 Mind and mood: Stability brings calm. Not everything needs to be stored up; sharing some of what you
 have can bring its own joy.
+
+In the old books: Parashara gives wealth and pride, with fewer joys through children.

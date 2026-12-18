@@ -9,3 +9,6 @@ Relationships: You may be drawn to unconventional partners; shared values keep t
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Harmony in
 partnership supports your health.
+
+In the old books: Phaladeepika gives separation from the one you love, money lost through
+affairs, and wilful choices.

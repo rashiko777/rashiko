@@ -9,3 +9,6 @@ important.
 
 Mind and mood: Depth of thought is a gift; balance it with lighter pursuits. Meditation helps calm
 an active mind.
+
+In the old books: Parashara gives less happiness through children, coughs and lung trouble, and a
+temper.

@@ -9,3 +9,6 @@ care for you.
 
 Health and energy: Restful sleep and quiet time away from crowds restore your energy more than
 anything else. Treat them as part of your health routine.
+
+In the old books: Parashara gives money spent on bad habits, and hostility towards learned
+people.

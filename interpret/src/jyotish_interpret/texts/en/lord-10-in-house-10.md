@@ -8,3 +8,6 @@ Relationships: Your career may take much of your time; letting a partner share i
 you close. Mutual respect is central.
 
 Mind and mood: Achievement gives you confidence. Remember that your worth is not only in your work.
+
+In the old books: Parashara gives skill in every kind of work, happiness, courage, truthfulness
+and devotion to elders.

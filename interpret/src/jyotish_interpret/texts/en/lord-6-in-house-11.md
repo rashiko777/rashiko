@@ -9,3 +9,6 @@ straightforward with friends about money keeps the circle happy.
 
 Mind and mood: You enjoy a challenge and feel satisfied when effort turns into gain. Celebrate wins
 before moving to the next contest.
+
+In the old books: Parashara gives wealth gained through rivals, virtue, adventure and honour,
+with less happiness through children.

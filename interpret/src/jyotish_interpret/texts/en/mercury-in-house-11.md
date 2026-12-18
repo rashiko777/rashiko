@@ -10,3 +10,6 @@ ideas and connections.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Social
 activity keeps your mind healthy.
+
+In the old books: Phaladeepika gives long life, truthfulness, great wealth, happiness and people
+who serve you.

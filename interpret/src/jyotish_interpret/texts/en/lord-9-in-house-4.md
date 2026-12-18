@@ -10,3 +10,6 @@ values and room for study or worship.
 
 Mind and mood: Inner peace comes easily in a settled home. Tradition, family rituals and quiet
 reading bring calm.
+
+In the old books: Parashara gives houses, vehicles, happiness, every kind of wealth and devotion
+to the mother.

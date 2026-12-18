@@ -8,3 +8,6 @@ gradually.
 Relationships: Home life may carry duties; making it a place of rest as well matters.
 
 Health and energy: Classical texts link the fourth house with the chest; warmth and calm help.
+
+In the old books: Phaladeepika gives a lack of ease from home, vehicles and the mother, and poor
+health in the early years.

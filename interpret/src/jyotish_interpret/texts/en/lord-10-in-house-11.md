@@ -10,3 +10,6 @@ with your work.
 
 Mind and mood: Reaching your goals brings satisfaction. Share your success with those who helped
 you.
+
+In the old books: Parashara gives wealth, happiness, children, virtue, truthfulness and constant
+good spirits.

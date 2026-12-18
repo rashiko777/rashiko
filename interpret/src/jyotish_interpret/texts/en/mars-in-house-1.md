@@ -10,3 +10,6 @@ spirit suits you.
 
 Health and energy: Your energy is high; channel it through exercise. Classical texts advise care
 with injuries, heat and haste.
+
+In the old books: Phaladeepika gives daring and a hard edge, with a risk of injury. Take care
+with speed, tools and temper.

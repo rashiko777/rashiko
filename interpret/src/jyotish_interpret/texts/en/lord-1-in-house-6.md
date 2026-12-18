@@ -9,3 +9,6 @@ Practical help is often how you show care.
 
 Health and energy: Classical texts ask for attention to health with this placement. Steady habits,
 good food and timely check-ups keep your energy dependable.
+
+In the old books: Parashara gives less physical ease, and trouble from rivals, when a harsh
+planet is involved and no kind one helps.

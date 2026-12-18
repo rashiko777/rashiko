@@ -9,3 +9,6 @@ meet you there.
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Balance
 independence and closeness for wellbeing.
+
+In the old books: Phaladeepika gives disrespect, strain or separation in marriage, poor company
+and trouble with the bowels.

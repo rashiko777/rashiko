@@ -8,3 +8,5 @@ Relationships: Your children may be raised in a warm home environment. You value
 in love.
 
 Mind and mood: A peaceful home nourishes your mind. Reading and learning at home bring you joy.
+
+In the old books: Parashara gives happiness, wealth, intelligence and the mother's love.

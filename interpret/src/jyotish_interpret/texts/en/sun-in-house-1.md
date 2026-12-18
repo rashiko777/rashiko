@@ -10,3 +10,6 @@ your independence, and whom you equally respect, suits you.
 
 Health and energy: Your vitality is usually strong. Classical texts link the Sun with the head and
 eyes; managing heat, anger and overwork protects your energy.
+
+In the old books: Phaladeepika gives courage, pride and a quick temper, a lean and tall build,
+and little taste for routine work. It asks for care with the eyes.

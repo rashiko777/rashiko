@@ -9,3 +9,6 @@ your inner world.
 
 Health and energy: Classical texts link the 8th house with longevity and the reproductive organs.
 Regular check-ups are wise.
+
+In the old books: Phaladeepika gives separation from dear friends, quarrels, injury and
+disappointment in undertakings.

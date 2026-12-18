@@ -20,7 +20,7 @@ products:
       life, with all the calculations.
     amount: 49900
     list_amount: 99900
-    pages: About 140 pages
+    pages: About 150 pages
     report: janma-kundli
     available: true
     highlights:
@@ -37,7 +37,7 @@ products:
       month, and Varshaphal (annual charts) for five years.
     amount: 99900
     list_amount: 199900
-    pages: About 225 pages
+    pages: About 230 pages
     report: brihat-kundli
     available: false # on sale once Varshaphal and Shadbala are verified against JH
     free_release: true # offered on the free site meanwhile, with the note below
@@ -82,7 +82,7 @@ products:
       for ten years, and classical remedies for the planets that need support in your chart.
     amount: 120000
     list_amount: 210000
-    pages: About 275 pages
+    pages: About 285 pages
     report: comprehensive-horoscope
     available: false
     free_release: true
@@ -104,15 +104,15 @@ products:
       the next fifteen years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 25 pages
+    pages: About 30 pages
     report: career-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 10th house and its ruler, service and gains
-      - Sun, Saturn, Mercury and Mars, read for work
-      - Raja and other yogas for career, and the Dasamsa (D10)
+      - Plain answers first, then the reasoning
+      - How strong your career is, and what that means
+      - The work that suits you, and what can hold you back
       - Good times for your career, for the next fifteen years
     coming_note: Coming soon.
   - id: marriage-report
@@ -123,15 +123,15 @@ products:
       marriage over the next fifteen years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 25 pages
+    pages: About 30 pages
     report: marriage-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 7th house and its ruler, romance and family
-      - Venus, Jupiter, the Moon and Mars, read for love
-      - Manglik check, and the Navamsa (D9)
+      - Plain answers first, then the reasoning
+      - How strong marriage is in your chart, and what that means
+      - Will it be early or late, and why; Manglik check
       - Good times for marriage, for the next fifteen years
     coming_note: Coming soon.
   - id: wealth-report
@@ -142,15 +142,15 @@ products:
       years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 25 pages
+    pages: About 30 pages
     report: wealth-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 2nd and 11th houses and their rulers
-      - Jupiter, Venus and Mercury, read for money
-      - Dhana yogas, and the Hora (D2)
+      - Plain answers first, then the reasoning
+      - How strong your savings and income are
+      - What helps your money, and what to watch
       - Good times for money, for the next fifteen years
     coming_note: Coming soon.
   - id: dasha-report
@@ -161,7 +161,7 @@ products:
       next twenty years, with each area of life and the periods that bring it forward.
     amount: 69900
     list_amount: 149900
-    pages: About 100 pages
+    pages: About 110 pages
     report: dasha-report
     group: focused
     available: false

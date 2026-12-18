@@ -9,3 +9,6 @@ contact keeps those ties alive.
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath. Your
 stamina is good, and regular activity keeps it that way.
+
+In the old books: Phaladeepika gives long life, strength, wealth, fame and happiness with your
+partner, with sorrow over a brother or sister.

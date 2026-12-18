@@ -8,3 +8,6 @@ Relationships: Differences of belief with elders are possible; respect eases the
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Travel refreshes
 you; avoid exhaustion.
+
+In the old books: Phaladeepika gives leadership of your clan, village or city, with contrary
+speech and a temptation to bend the rules.

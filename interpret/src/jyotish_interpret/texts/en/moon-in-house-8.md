@@ -9,3 +9,5 @@ Relationships: You feel deeply and need emotional security; trust grows slowly b
 
 Health and energy: Emotional stress affects your health; rest, routine and talking things through
 help.
+
+In the old books: Phaladeepika gives illness. Health needs steady attention here.

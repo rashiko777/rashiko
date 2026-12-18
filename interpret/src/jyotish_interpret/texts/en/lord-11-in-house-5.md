@@ -9,3 +9,6 @@ or at creative or social gatherings.
 
 Mind and mood: Seeing your ideas succeed gives you a lasting lift, and your children may realise the
 hopes you hold for them.
+
+In the old books: Parashara gives happy, educated and virtuous children, and faith and happiness
+for you.

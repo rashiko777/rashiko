@@ -2191,6 +2191,11 @@ export interface components {
             dates: string;
             /** Paragraphs */
             paragraphs: string[];
+            /**
+             * Past
+             * @default false
+             */
+            past: boolean;
             /** Placement */
             placement: string;
             /** Running */
@@ -2199,6 +2204,8 @@ export interface components {
             subs: components["schemas"]["SubPeriodReading"][];
             /** Title */
             title: string;
+            /** Unfolds */
+            unfolds: string;
         };
         /** PeriodSign */
         PeriodSign: {
@@ -2771,8 +2778,17 @@ export interface components {
         };
         /** SubPeriodReading */
         SubPeriodReading: {
+            /** Care */
+            care: string;
             /** Dates */
             dates: string;
+            /** Judged */
+            judged: string;
+            /**
+             * Outlook
+             * @enum {string}
+             */
+            outlook: "Mostly good" | "Mixed" | "Take it steady";
             /** Placement */
             placement: string;
             /** Running */

@@ -16,8 +16,10 @@ from jyotish_interpret.findings import Finding, Findings
 from jyotish_interpret.rules import Domain, Kind
 from jyotish_server.reports.chapters import (
     Chapter,
+    HouseScore,
     Passage,
     build_chapters,
+    house_scores,
     passage,
     varga_chapters,
 )
@@ -33,8 +35,9 @@ from jyotish_server.reports.context import (
 )
 from jyotish_server.reports.focus import focus_chapters, focus_kundli
 from jyotish_server.reports.good_times import GoodTimes, good_times, good_times_texts
-from jyotish_server.reports.life_areas import area_texts, life_area_chapters
+from jyotish_server.reports.life_areas import life_area_chapters
 from jyotish_server.reports.numerology import numerology_chapter
+from jyotish_server.reports.story import OTHER_AREAS, Story, tell, tell_area
 from jyotish_server.reports.tables import Row, Table
 from jyotish_server.reports.transit_report import (
     remedies_chapter,
@@ -116,6 +119,12 @@ class LifeContext(BaseModel):
     good_times: tuple[GoodTimes, ...] = ()
     """The favourable periods ahead, by part of life."""
     good_times_intro: str = ""
+    stories: tuple[Story, ...] = ()
+    """The plain answer for each part of life in ``good_times``, in the same order."""
+    other_stories: tuple[Story, ...] = ()
+    """Health, studies, children, home and luck, told the same way, for the whole-life reports."""
+    house_scores: tuple[HouseScore, ...] = ()
+    """The twelve houses' points, at the head of the houses part."""
     abouts: dict[str, str] = {}
     """What each part of a focused report holds, by its title."""
 
@@ -160,12 +169,9 @@ def _age_words(age: int) -> str:
 
 def interpretation_scope(division: int) -> str:
     """Whether and where the readings interpret divisional chart D``division``."""
-    areas = [f"“{a.title}”" for a in area_texts().areas if a.varga == division]
     where = []
     if division in chart_readings().vargas:
         where.append("its own chapter under “Your divisional charts”")
-    if areas:
-        where.append(f"the life area{'s' if len(areas) > 1 else ''} {' and '.join(areas)}")
     if not where:
         return (
             "Interpretation: none. Rashiko has no interpretation method for this chart yet; "
@@ -292,11 +298,17 @@ def build_life_context(
             }
         )
     times = _times(facts, findings, focus, generated_at, known=not subject.time_unknown)
+    stories = tuple(tell(facts, findings.findings, t) for t in times)
+    others: tuple[Story, ...] = ()
+    if stories and not (focus is not None and focus.parts):  # told plainly instead of weighed
+        zone = _display_zone(facts)
+        others = tuple(
+            tell_area(facts, findings.findings, k, zone, generated_at) for k in OTHER_AREAS
+        )
+        chapters = [c for c in chapters if not c.key.startswith("area-")]
     if focus is not None and focus.parts:
         rest = []  # what no chapter took is about the rest of life
-        kundli = focus_kundli(
-            kundli, facts, times, None if subject.time_unknown else focus.main_houses[0]
-        )
+        kundli = focus_kundli(kundli, times, stories)
     by_domain: dict[Domain, list[Finding]] = {s.domain: [] for s in config.sections}
     for finding in rest:
         if finding.effect.domains[0] in by_domain:
@@ -339,5 +351,8 @@ def build_life_context(
         rule_set_version=findings.rule_set_version,
         good_times=times,
         good_times_intro=good_times_texts().intro if times else "",
+        stories=stories,
+        other_stories=others,
+        house_scores=house_scores(facts) if any(c.key == "house-1" for c in chapters) else (),
         abouts={p.title: p.about for p in focus.parts} if focus else {},
     )

@@ -10,3 +10,6 @@ keeps relationships warm.
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Your energy is
 generally good, and travel and outdoor activity suit you.
+
+In the old books: Phaladeepika gives the favour of people in power, but dislike from others, and
+worry or distance over the father.

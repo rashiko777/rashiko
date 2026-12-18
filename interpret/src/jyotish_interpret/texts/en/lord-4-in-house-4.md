@@ -9,3 +9,6 @@ household where family and friends feel at ease.
 
 Mind and mood: Emotional security is one of your strengths. You tend to recover peace of mind
 quickly after upsets.
+
+In the old books: Parashara gives a minister's post, wealth, skill, honour, learning and
+happiness with your partner.

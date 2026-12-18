@@ -9,3 +9,6 @@ important goals.
 
 Mind and mood: Gratitude for your good fortune keeps you content. Your faith and your hopes
 reinforce each other.
+
+In the old books: Parashara gives good fortune, skill, truthfulness, honour from the state and
+wealth.

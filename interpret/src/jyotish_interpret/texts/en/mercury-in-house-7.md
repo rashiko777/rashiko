@@ -10,3 +10,6 @@ relationships.
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Shared
 interests and conversation support your wellbeing.
+
+In the old books: Phaladeepika gives learning, good dress, greatness and a partner from a wealthy
+family.

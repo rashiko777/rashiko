@@ -10,3 +10,6 @@ siblings keeps family ties warm.
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath. High
 energy; channel it through activity.
+
+In the old books: Phaladeepika gives pride, a strong will, long life and wealth, with trouble
+between you and your brothers and sisters.

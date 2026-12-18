@@ -9,3 +9,6 @@ your circle keeps friendships strong.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Your
 health and energy are usually good, and sport supports both.
+
+In the old books: Phaladeepika gives wealth, happiness, courage, good character and freedom from
+sorrow.

@@ -1,17 +1,33 @@
-"""Good times for a part of life (``good_times.yaml``): every Vimshottari antardasha ahead weighed
-for career, marriage or wealth, with the reasons.
+"""Good times for a part of life (``good_times.yaml``): the years ahead cut wherever the
+dasha, Jupiter or Saturn changes, each stretch weighed for career, marriage or wealth, with the
+reasons.
 
-The weighing is a transparent tally of classical factors; each one that counts is listed:
+The weighing is a transparent tally; each factor that counts is listed in plain words.
 
+Dashas (BPHS: a period gives what its lord rules, occupies, aspects and forms):
 - the antardasha lord (full weight) and the mahadasha lord (half): rules or occupies the area's
   main house 2, a supporting house 1; aspects the main house 1; is its significator (karaka) 1;
   forms a positive yoga for the area (or a Raja yoga or the like with the main house's lord) 1.5;
   exalted or in its own sign 0.5; debilitated, combust or in the 6th, 8th or 12th -0.5 each (the
   6th counts as a supporting house for career);
+- the planets the old books name for the event itself, 1: for marriage, the lord of the sign or
+  Navamsha sign where the 7th lord stands, and a planet together with the 7th lord (Jataka Parijata
+  14.28-29); for wealth, a planet together with the 11th lord (15.72);
 - the antardasha lord counted from the mahadasha lord: an angle or trine 0.5; the 6th, 8th or 12th
-  -0.5;
-- Jupiter's stays in the main house or aspecting it, for 60 days or more: 1;
-- Saturn over the Moon (Sade Sati's peak) or in the 8th from it for most of the period: -0.5.
+  -0.5.
+
+Transits counted from the Moon (Phaladeepika 26.2-7, 18-23 and 31-32):
+- Jupiter in the 2nd, 5th, 7th, 9th or 11th: 1.5; elsewhere -0.5. Jupiter in the area's main house
+  or aspecting it: 1;
+- for marriage, Jupiter in a trine to the sign or Navamsha sign of the 7th lord: 0.5
+  (Phaladeepika 10.14);
+- Saturn in the 3rd, 6th or 11th: 1; in the 4th or 8th (the dhaiya): -1.5; in the 1st (the peak of
+  Sade Sati): -1.5; in the 12th or 2nd (its other phases): -1; in the 5th, 7th, 9th or 10th: -0.5;
+- a planet in a hard place does no harm in its own or exaltation sign (26.31), and one in a good
+  place gives nothing in its sign of debilitation (26.32). The same verse also names an enemy's
+  sign; that is left out, for the reviewer to decide;
+- Jupiter or Saturn in a hard place does no harm in a sign where it has 5 or more of its 8
+  Ashtakavarga points (26.41 and BPHS 72.30-31; "5 or more" is ours, after Saravali 54.2).
 
 Rahu and Ketu rule no sign: they act for the lord of the sign they stand in.
 """
@@ -20,6 +36,7 @@ import datetime as dt
 import re
 from collections.abc import Iterable
 from functools import cache
+from itertools import pairwise
 from pathlib import Path
 from typing import Literal
 
@@ -28,8 +45,8 @@ from pydantic import BaseModel, ConfigDict
 
 from jyotish_engine.aspects import graha_aspected_signs
 from jyotish_engine.chrono import julian_day_ut, utc_from_julian_day
-from jyotish_engine.dignity import Dignity, sign_lord
-from jyotish_engine.domain import Graha
+from jyotish_engine.dignity import Dignity, debilitation_sign, sign_lord
+from jyotish_engine.domain import Graha, Rashi
 from jyotish_engine.facts import ChartFacts
 from jyotish_engine.transits import SignSpan, house_from
 from jyotish_engine.vimshottari import DashaPeriod
@@ -40,9 +57,8 @@ from jyotish_server.reports import format as fmt
 from jyotish_server.reports.chapters import ordinal, the
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
-Grade = Literal["strong", "good", "quiet"]
+Grade = Literal["strong", "good", "small", "quiet"]
 YEAR = 365.25
-JUPITER_DAYS = 60
 _LORD_YOGAS = (
     "raja-kendra-trikona",
     "dhana-yoga",
@@ -53,7 +69,15 @@ _LORD_YOGAS = (
     "hamsa",
 )
 """Yogas that lift whatever their planets rule: they also count for an area whose lord is in one."""
-MONTHS_SHOWN = 3
+PEAK_DAYS = 30
+SHORTEST_DAYS = 14
+"""A shorter stretch is joined to the one before it."""
+GOOD_POINTS = 5
+JUPITER_GOOD = (2, 5, 7, 9, 11)
+SATURN_GOOD = (3, 6, 11)
+TRINE = (1, 5, 9)
+DETAILED = 6
+"""How many of the coming windows are told in full."""
 _ANGLE_OR_TRINE = (1, 4, 5, 7, 9, 10)
 _DUSTHANA = (6, 8, 12)
 _HIGH = {Dignity.EXALTED: "exalted", Dignity.OWN: "in its own sign",
@@ -66,6 +90,7 @@ class _Use(BaseModel):
 
     strong: str
     good: str
+    small: str
 
 
 class _Least(BaseModel):
@@ -75,6 +100,7 @@ class _Least(BaseModel):
 
     strong: float
     good: float
+    small: float
 
 
 class TimedArea(BaseModel):
@@ -110,36 +136,45 @@ def good_times_texts() -> _Texts:
 
 
 class GoodPeriod(BaseModel):
-    """One antardasha, weighed."""
+    """One stretch of time, weighed."""
 
     model_config = _FROZEN
 
     title: str
     dates: str
+    start: dt.date
+    end: dt.date
     grade: Grade
     label: str
     score: float
+    best_part: str | None
+    """The dates of its strongest stretch, when that is not all of it."""
+    sky: tuple[str, ...]
+    """Why now: what Jupiter and Saturn are doing, in plain words."""
     reasons: tuple[str, ...]
+    """What the dasha lords bring."""
     cautions: tuple[str, ...]
     use: str | None
-    jupiter: str | None
-    """When Jupiter supports the area within the period."""
-    months: tuple[str, ...]
-    """The shorter periods (pratyantardashas) that stand out."""
     running: bool
 
 
 class GoodTimes(BaseModel):
-    """The periods ahead for one part of life."""
+    """The windows ahead for one part of life."""
 
     model_config = _FROZEN
 
     key: str
     title: str
-    headline: str
+    headline: tuple[str, ...]
+    """The answer first: now, next, best."""
+    short: str
+    """One sentence for the opening page."""
     yogas: tuple[tuple[str, str], ...]
     """(the yoga, the planets whose periods bring it forward)"""
     periods: tuple[GoodPeriod, ...]
+    """Every stretch of the years ahead, in order."""
+    windows: tuple[GoodPeriod, ...]
+    """The next few that are not quiet, told in full."""
     years: int
     quiet_note: str
     young_note: str | None
@@ -177,7 +212,29 @@ class _Weigher:
                 or (f.rule_id in _LORD_YOGAS and main_lords & set(yoga_planets(f)))
             )
         ]
+        self.named = self._named()
         self._cache: dict[Graha, tuple[float, list[str], list[str]]] = {}
+
+    def _named(self) -> dict[Graha, str]:
+        """The planets Jataka Parijata names for the event itself, and why."""
+        house = {"marriage": 7, "wealth": 11}.get(self.area.key)
+        if house is None:
+            return {}
+        view, lord = self.view, self.view.lord_of_house(house)
+        sign = view.bodies[lord].sign
+        why = {
+            g: f"stands together with {the(lord)}, which rules your {ordinal(house)} house"
+            for g in view.bodies
+            if g is not lord and view.bodies[g].sign is sign
+        }
+        if house == 7:
+            for place, where in ((sign, "sign"), (view.varga_sign(lord, 9), "Navamsha sign")):
+                if (host := sign_lord(place)) is not lord:
+                    why.setdefault(
+                        host,
+                        f"rules the {where} that holds {the(lord)}, the planet of your marriage",
+                    )
+        return why
 
     def lord(self, g: Graha) -> tuple[float, list[str], list[str]]:
         """What a period's lord brings to the area: (points, reasons, cautions)."""
@@ -209,10 +266,13 @@ class _Weigher:
         seen = [h for h in area.main if h != house and view.aspects(g, view.sign_of_house(h))]
         if seen:
             score += 1
-            why.append(f"{name} aspects your {_listed(map(ordinal, seen))} house")
+            why.append(f"{name} looks at (aspects) your {_listed(map(ordinal, seen))} house")
         if g in area.karakas:
             score += 1
-            why.append(f"{name} is a natural significator of {area.noun}")
+            why.append(f"{name} stands for {area.noun} in every chart")
+        if g in self.named:
+            score += 1
+            why.append(f"{name} {self.named[g]}; the old books look to its periods for {area.noun}")
         if formed := [n for n, planets in self.yogas if g in planets]:
             score += 1.5
             why.append(f"{name} helps form {_listed(formed)}, which its periods bring forward")
@@ -224,10 +284,10 @@ class _Weigher:
             why.append(f"{name} is strong, {_HIGH[dignity]}")
         elif dignity is Dignity.DEBILITATED:
             score -= 0.5
-            care.append(f"{name} is debilitated, so results take more effort")
+            care.append(f"{name} is at its weakest (debilitated), so results take more effort")
         if self.facts.combust.get(g):
             score -= 0.5
-            care.append(f"{name} is combust, too close to the Sun to act freely")
+            care.append(f"{name} is too close to the Sun (combust) to act freely")
         if house in _DUSTHANA and house not in area.support:
             score -= 0.5
             care.append(f"{name} stands in the {ordinal(house)} house, so expect some delay")
@@ -249,47 +309,178 @@ class _Weigher:
         return 0.0, None, None
 
 
-def _overlap(a: float, b: float, span: SignSpan) -> float:
-    return min(b, span.end_jd) - max(a, span.start_jd)
+def _span_at(spans: Iterable[SignSpan], jd: float) -> SignSpan | None:
+    return next((s for s in spans if s.contains(jd)), None)
 
 
-def _merged(stays: list[tuple[float, float]]) -> list[tuple[float, float]]:
-    out: list[tuple[float, float]] = []
-    for lo, hi in sorted(stays):
-        if out and lo - out[-1][1] < 1:
-            out[-1] = (out[-1][0], max(hi, out[-1][1]))
+def _harmless(g: Graha, sign: Rashi) -> bool:
+    """In its own or exaltation sign a planet in a hard place does no harm (Phaladeepika 26.31)."""
+    return sign_lord(sign) is g or (debilitation_sign(g) + 6) % 12 == sign
+
+
+def _points(weigher: _Weigher, g: Graha, sign: Rashi) -> int:
+    """The planet's own Ashtakavarga points in a sign, of 8."""
+    table = weigher.facts.ashtakavarga
+    return table.bav[g][int(sign)] if table else 0
+
+
+def _marriage_trine(weigher: _Weigher, sign: Rashi) -> bool:
+    """Jupiter in a trine to the sign or Navamsha sign of the 7th lord (Phaladeepika 10.14)."""
+    lord = weigher.view.lord_of_house(7)
+    places = (weigher.view.bodies[lord].sign, weigher.view.varga_sign(lord, 9))
+    return any(house_from(sign, place) in TRINE for place in places)
+
+
+def _sky(weigher: _Weigher, jd: float) -> tuple[float, list[str], list[str], bool]:
+    """Jupiter and Saturn on a day: (points, what supports, what slows, whether Jupiter helps)."""
+    transits, view, area = weigher.facts.transits, weigher.view, weigher.area
+    if transits is None:
+        return 0.0, [], [], False
+    score, good, bad, helped = 0.0, [], [], False
+    if jupiter := _span_at(transits.spans[Graha.JUPITER], jd):
+        house = house_from(jupiter.sign, transits.moon_sign)
+        sees = {jupiter.sign, *graha_aspected_signs(Graha.JUPITER, jupiter.sign)}
+        touched = [h for h in area.main if view.sign_of_house(h) in sees]
+        if house in JUPITER_GOOD and debilitation_sign(Graha.JUPITER) is not jupiter.sign:
+            score, helped = score + 1.5, True
+            good.append(
+                f"Jupiter, the planet of good fortune, is in {jupiter.sign.english}, "
+                f"{ordinal(house)} from your Moon, where it supports you"
+            )
+        elif (
+            house not in JUPITER_GOOD
+            and not _harmless(Graha.JUPITER, jupiter.sign)
+            and _points(weigher, Graha.JUPITER, jupiter.sign) < GOOD_POINTS
+        ):
+            score -= 0.5
+        if touched:
+            score, helped = score + 1, True
+            good.append(
+                f"Jupiter blesses your {_listed(map(ordinal, touched))} house, the house of "
+                f"{area.noun}"
+            )
+        if area.key == "marriage" and _marriage_trine(weigher, jupiter.sign):
+            score, helped = score + 0.5, True
+            good.append(
+                "Jupiter stands in harmony with the planet that rules your marriage, a time "
+                "the old books name for weddings"
+            )
+    if saturn := _span_at(transits.spans[Graha.SATURN], jd):
+        house = house_from(saturn.sign, transits.moon_sign)
+        if house in SATURN_GOOD:
+            if debilitation_sign(Graha.SATURN) is not saturn.sign:
+                score += 1
+                good.append(
+                    f"Saturn is {ordinal(house)} from your Moon, where it rewards steady work"
+                )
+        elif _harmless(Graha.SATURN, saturn.sign):
+            if house in (12, 1, 2, 4, 8):
+                name = "Shani dhaiya" if house in (4, 8) else "Sade Sati"
+                good.append(
+                    f"{name} is running, but Saturn is strong in {saturn.sign.english}, where the "
+                    "old books say it does no harm"
+                )
+        elif (points := _points(weigher, Graha.SATURN, saturn.sign)) >= GOOD_POINTS:
+            if house in (12, 1, 2, 4, 8):
+                name = "Shani dhaiya" if house in (4, 8) else "Sade Sati"
+                good.append(
+                    f"{name} is running, but Saturn has {points} of its 8 points in "
+                    f"{saturn.sign.english} in your chart, and the old books say that it does "
+                    "good in such a sign"
+                )
+        elif house in (4, 8):
+            score -= 1.5
+            bad.append("Shani dhaiya is running, so things move slowly and need a second try")
+        elif house == 1:
+            score -= 1.5
+            bad.append("Sade Sati is at its peak, so go steadily and avoid haste")
+        elif house in (12, 2):
+            score -= 1
+            bad.append("Sade Sati is running, so expect more work for the same result")
         else:
-            out.append((lo, hi))
-    return out
+            score -= 0.5
+            bad.append(
+                f"Saturn is {ordinal(house)} from your Moon, where results come a little slower"
+            )
+    return score, good, bad, helped
 
 
-def _jupiter(weigher: _Weigher, lo: float, hi: float) -> list[tuple[float, float]]:
-    """Jupiter's stays within a period that touch the area's main house (by place or aspect)."""
-    transits, view = weigher.facts.transits, weigher.view
-    if transits is None:
-        return []
-    main = {view.sign_of_house(h) for h in weigher.area.main}
-    stays = [
-        (max(lo, s.start_jd), min(hi, s.end_jd))
-        for s in transits.spans[Graha.JUPITER]
-        if _overlap(lo, hi, s) > 0 and main & {s.sign, *graha_aspected_signs(Graha.JUPITER, s.sign)}
-    ]
-    return [(a, b) for a, b in _merged(stays) if b - a >= JUPITER_DAYS]
+class _Stretch(BaseModel):
+    model_config = ConfigDict(frozen=True, arbitrary_types_allowed=True)
+
+    lo: float
+    hi: float
+    antar: DashaPeriod
+    grade: Grade
+    score: float
+    sky: tuple[str, ...]
+    reasons: tuple[str, ...]
+    cautions: tuple[str, ...]
+    slow: tuple[str, ...]
+    """Saturn's part of the cautions."""
 
 
-def _saturn(facts: ChartFacts, lo: float, hi: float) -> str | None:
-    transits = facts.transits
-    if transits is None:
+def _cuts(facts: ChartFacts, start: float, end: float) -> list[float]:
+    """Where the dasha, Jupiter or Saturn changes, without slivers."""
+    marks = [a.start_jd for a in facts.vimshottari.antardashas]
+    if facts.transits is not None:
+        marks += [
+            s.start_jd for g in (Graha.JUPITER, Graha.SATURN) for s in facts.transits.spans[g]
+        ]
+    cuts = [start]
+    for jd in sorted(m for m in marks if start < m < end):
+        if jd - cuts[-1] >= SHORTEST_DAYS:
+            cuts.append(jd)
+    return [*cuts, end]
+
+
+def _stretch(weigher: _Weigher, lo: float, hi: float) -> _Stretch | None:
+    area, middle = weigher.area, (lo + hi) / 2
+    antar = next(
+        (a for a in weigher.facts.vimshottari.antardashas if a.start_jd <= middle < a.end_jd), None
+    )
+    if antar is None:
         return None
-    for house, what in ((1, "at the peak of Sade Sati"), (8, "8th from your Moon")):
-        days = sum(
-            max(0.0, _overlap(lo, hi, s))
-            for s in transits.spans[Graha.SATURN]
-            if house_from(s.sign, transits.moon_sign) == house
-        )
-        if days > (hi - lo) / 2:
-            return f"Saturn is {what} for most of it: go steadily and avoid haste"
-    return None
+    maha = antar.path[0]
+    score, why, care = weigher.lord(antar.lord)
+    reasons, cautions = list(why), list(care)
+    if maha is not antar.lord:
+        points, maha_why, maha_care = weigher.lord(maha)
+        score += points / 2
+        reasons += maha_why
+        cautions += maha_care
+    linked = bool(reasons)
+    if linked:
+        points, good, bad = weigher.together(maha, antar.lord)
+        score += points
+        reasons += [good] if good else []
+        cautions += [bad] if bad else []
+    points, sky, slow, helped = _sky(weigher, middle)
+    score += points
+    least = area.grades
+    grade: Grade = "quiet"
+    if linked and score >= least.strong:
+        grade = "strong"
+    elif linked and score >= least.good:
+        grade = "good"
+    elif linked and helped and score >= least.small:
+        grade = "small"
+    return _Stretch(
+        lo=lo, hi=hi, antar=antar, grade=grade, score=score, sky=tuple(sky),
+        slow=tuple(slow),
+        reasons=tuple(dict.fromkeys(reasons)), cautions=tuple(dict.fromkeys([*slow, *cautions])),
+    )  # fmt: skip
+
+
+def _joined(stretches: list[_Stretch]) -> list[list[_Stretch]]:
+    """Neighbours that are open (any grade but quiet) are one window; so are quiet neighbours."""
+    out: list[list[_Stretch]] = []
+    for s in stretches:
+        if out and (out[-1][-1].grade == "quiet") == (s.grade == "quiet"):
+            out[-1].append(s)
+        else:
+            out.append([s])
+    return out
 
 
 def good_times(
@@ -300,93 +491,62 @@ def good_times(
     now: dt.datetime,
     years: int = 15,
 ) -> GoodTimes:
-    """The periods of the next ``years`` for one area. Needs the birth time (for the houses)."""
+    """The windows of the next ``years`` for one area. Needs the birth time (for the houses)."""
     texts = good_times_texts()
     area = next(a for a in texts.areas if a.key == key)
-    view = ChartView.from_facts(facts)
-    weigher = _Weigher(facts, view, area, findings)
+    weigher = _Weigher(facts, ChartView.from_facts(facts), area, findings)
     today = julian_day_ut(now)
     of_age = facts.birth.jd_ut + area.from_age * YEAR
     start = max(today, of_age)
     end = start + years * YEAR
 
-    def day(jd: float) -> str:
-        return fmt.date(utc_from_julian_day(jd).astimezone(zone).date())
+    def day(jd: float) -> dt.date:
+        return utc_from_julian_day(jd).astimezone(zone).date()
 
-    def months(antar: DashaPeriod, lo: float, hi: float) -> tuple[str, ...]:
-        support = _jupiter(weigher, lo, hi)
-        ranked = []
-        for p in facts.vimshottari.pratyantardashas:
-            a, b = max(p.start_jd, lo), min(p.end_jd, hi)
-            if p.path[:2] != antar.path or b - a < 7:
-                continue
-            points, why, _care = weigher.lord(p.lord)
-            if any(x < b and y > a for x, y in support):
-                points += 1
-            if points >= 2 and why:
-                ranked.append((-points, a, f"{day(a)} to {day(b)} ({p.lord.value})"))
-        best = sorted(ranked)[:MONTHS_SHOWN]
-        return tuple(text for _points, _a, text in sorted(best, key=lambda m: m[1]))
-
+    cuts = _cuts(facts, start, end)
+    stretches = [s for a, b in pairwise(cuts) if (s := _stretch(weigher, a, b)) is not None]
     periods = []
-    for antar in facts.vimshottari.antardashas:
-        lo, hi = max(antar.start_jd, start), min(antar.end_jd, end)
-        if hi - lo < 15:
-            continue
-        maha = antar.path[0]
-        score, why, care = weigher.lord(antar.lord)
-        reasons, cautions = list(why), list(care)
-        if maha is not antar.lord:
-            points, maha_why, maha_care = weigher.lord(maha)
-            score += points / 2
-            reasons += maha_why
-            cautions += maha_care
-        points, good, bad = weigher.together(maha, antar.lord)
-        linked = bool(reasons)
-        if linked:
-            score += points
-            reasons += [good] if good else []
-            cautions += [bad] if bad else []
-        stays = _jupiter(weigher, lo, hi)
-        if stays:
-            score += 1
-        if saturn := _saturn(facts, lo, hi):
-            score -= 0.5
-            cautions.append(saturn)
-        grade: Grade = (
-            "strong" if linked and score >= area.grades.strong
-            else "good" if linked and score >= area.grades.good
-            else "quiet"
-        )  # fmt: skip
-        touched = _listed(map(ordinal, area.main))
+    for group in _joined(stretches):
+        # A peak of a few days is not a time to plan by, unless it is all there is.
+        long = [s for s in group if s.hi - s.lo >= PEAK_DAYS] or group
+        best = max(long, key=lambda s: s.score)
+        lo, hi = group[0].lo, group[-1].hi
+        lords = dict.fromkeys(
+            f"{s.antar.path[0].value} mahadasha, {s.antar.lord.value} antardasha" for s in group
+        )
+        later: dict[str, str] = {}  # each of Saturn's cautions once, from when it starts
+        for s in group:
+            for c in s.slow:
+                if c not in best.slow:
+                    later.setdefault(c, f"{c} (from {fmt.date(day(s.lo))})")
+        part = f"{fmt.date(day(best.lo))} to {fmt.date(day(best.hi))}"
         periods.append(
             GoodPeriod(
-                title=f"{maha.value} mahadasha, {antar.lord.value} antardasha",
-                dates=f"{day(lo)} to {day(hi)}",
-                grade=grade,
-                label=texts.grades[grade],
-                score=score,
-                reasons=tuple(dict.fromkeys(reasons)),
-                cautions=tuple(dict.fromkeys(cautions)),
-                use=getattr(area.use, grade) if grade != "quiet" else None,
-                jupiter=(
-                    f"Jupiter in transit supports your {touched} "
-                    f"house{'s' if len(area.main) > 1 else ''} "
-                    + _listed(f"from {day(a)} to {day(b)}" for a, b in stays)
-                )
-                if stays
-                else None,
-                months=months(antar, lo, hi) if grade != "quiet" else (),
-                running=antar.start_jd <= today < antar.end_jd,
+                title="; then ".join(lords),
+                dates=f"{fmt.date(day(lo))} to {fmt.date(day(hi))}",
+                start=day(lo),
+                end=day(hi),
+                grade=best.grade,
+                label=texts.grades[best.grade],
+                score=best.score,
+                best_part=part if len(group) > 1 and best.grade != "quiet" else None,
+                sky=best.sky,
+                reasons=best.reasons,
+                cautions=(*best.cautions, *(later.values() if best.grade != "quiet" else ())),
+                use=None if best.grade == "quiet" else getattr(area.use, best.grade),
+                running=lo <= today < hi,
             )
         )
+    headline = _headline(periods, area)
     return GoodTimes(
         key=area.key,
         title=area.title,
-        headline=_headline(periods, area),
+        headline=headline,
+        short=headline[0] if len(headline) == 1 else headline[1],
         yogas=tuple((name, _listed(g.value for g in planets)) for name, planets in weigher.yogas
                     if planets),
         periods=tuple(periods),
+        windows=tuple(p for p in periods if p.grade != "quiet")[:DETAILED],
         years=years,
         quiet_note=texts.quiet_note,
         young_note=texts.young_note.format(age=area.from_age) if of_age > today else None,
@@ -394,20 +554,33 @@ def good_times(
     )  # fmt: skip
 
 
-def _headline(periods: list[GoodPeriod], area: TimedArea) -> str:
-    """The answer first: the best period, and whether now is a good time."""
-    if not periods:
-        return "No period falls in these years."
-    best = max(periods, key=lambda p: p.score)
+_SAID = {
+    "strong": "is an especially good time",
+    "good": "is a good time",
+    "small": "there is a small opening",
+}
+
+
+def _headline(periods: list[GoodPeriod], area: TimedArea) -> tuple[str, ...]:
+    """The answer first: how it is now, when it next opens, and the best stretch of these years."""
+    lines = []
     now = next((p for p in periods if p.running), None)
-    if best.grade == "quiet":
-        return (
-            f"No period of these years stands out for {area.noun}; progress comes through steady "
-            f"effort. The most supportive is {best.dates} ({best.title})."
+    ahead = [p for p in periods if not p.running]
+    if now is not None:
+        until = fmt.date(now.end)
+        lines.append(
+            f"Right now is a quieter time for {area.noun}, until {until}."
+            if now.grade == "quiet"
+            else f"Right now {_SAID[now.grade]} for {area.noun}, until {until}."
         )
-    if best.running:
-        return f"The best of these periods for {area.noun} is running now: {best.dates}."
-    text = f"The best of these periods for {area.noun} is {best.dates} ({best.title})."
-    if now is not None and now.grade != "quiet":
-        text += f" The period running now is {now.label.lower()} too."
-    return text
+    opening = next((p for p in ahead if p.grade != "quiet"), None)
+    if opening is not None:
+        part = f", strongest from {opening.best_part}" if opening.best_part else ""
+        lines.append(f"The next window is {opening.dates}{part}.")
+    best = max((p for p in ahead if p.grade in ("strong", "good")), key=lambda p: p.score,
+               default=None)  # fmt: skip
+    if best is not None and best is not opening:
+        lines.append(f"The strongest time of these years is {best.best_part or best.dates}.")
+    if opening is None:
+        lines.append("After that no window stands out; progress comes through steady effort.")
+    return tuple(lines)

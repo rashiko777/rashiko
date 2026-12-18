@@ -9,3 +9,6 @@ going through regular contact.
 
 Health and energy: Take care in physical activities and while travelling. Protecting your arms,
 shoulders and breathing is worth attention.
+
+In the old books: Parashara gives less happiness through brothers and sisters, idleness, and
+little help from others.

@@ -9,3 +9,6 @@ are shared keeps the partnership strong.
 
 Mind and mood: You enjoy working alongside others. Shared successes are especially satisfying for
 you.
+
+In the old books: Parashara gives happiness through your partner, intelligence, virtue, fine
+speech and truthfulness.

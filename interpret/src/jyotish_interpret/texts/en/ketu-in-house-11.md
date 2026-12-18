@@ -8,3 +8,6 @@ Time together matters more to you than social occasions.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Simple
 routines keep you well.
+
+In the old books: Phaladeepika gives savings, good qualities, enjoyment and success in what you
+set out to get.

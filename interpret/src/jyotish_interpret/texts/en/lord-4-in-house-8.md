@@ -9,3 +9,5 @@ mother's wellbeing may call for your attention.
 
 Mind and mood: Inner peace grows through acceptance of change. Quiet reflection and a simple home
 help you feel secure.
+
+In the old books: Parashara gives less comfort at home and less happiness through the parents.

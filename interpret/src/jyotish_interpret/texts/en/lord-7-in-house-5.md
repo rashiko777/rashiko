@@ -9,3 +9,6 @@ affectionate. Children often strengthen the bond between you.
 
 Mind and mood: Love brightens your outlook. Keep a sense of play in the relationship even after
 years together.
+
+In the old books: Parashara gives honour, every virtue, steady good spirits and every kind of
+wealth.

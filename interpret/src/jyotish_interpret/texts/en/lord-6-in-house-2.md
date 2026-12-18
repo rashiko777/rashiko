@@ -9,3 +9,6 @@ heated moments, and written agreements, protect family bonds.
 
 Health and energy: The mouth, teeth and digestion are associated with this pairing. Eating at
 regular hours and avoiding excess keep you comfortable.
+
+In the old books: Parashara gives adventure, fame in the family, life in another country,
+happiness and skilful speech.

@@ -10,3 +10,6 @@ understand it; patience bridges the gap.
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Spiritual practice
 supports your health.
+
+In the old books: Phaladeepika gives little help from luck or the father, shortage of money and a
+habit of criticising good people.

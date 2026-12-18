@@ -9,3 +9,5 @@ Relationships: You may feel emotionally private; trusted closeness helps you ope
 
 Health and energy: Classical texts link the twelfth house with sleep; rest, meditation and quiet
 time restore you.
+
+In the old books: Phaladeepika gives sorrow, idleness and being misunderstood by others.

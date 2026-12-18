@@ -3,15 +3,15 @@
 # its strength, from the yogas it forms, and from how the two lords stand to one another) and the
 # classical gochara (transits counted from the Moon). DRAFT: to be reviewed by the jyotishi.
 intro: >-
-  A promise in the chart ripens in the periods of the planets that make it. Every mahadasha and
-  antardasha ahead is weighed here by the same rules: do its lords rule, occupy or aspect the houses
-  of this part of life; do they form a yoga for it, such as a Raja yoga or a Dhana yoga; are they
-  strong; and do they work well together. Then the slow planets are added: the stays of Jupiter that
-  support it, and Saturn's testing ones. Read a good period as a favourable wind, not a guarantee, and
-  a quieter one as time to prepare, not as bad luck.
+  Two clocks decide when something happens. The first is your dasha: the planet that rules this chapter
+  of your life. The second is the sky today: above all Jupiter, which opens doors, and Saturn, which
+  makes us wait. When both agree, the time is good. The dates below follow the rules of Brihat Parashara
+  Hora Shastra and Jataka Parijata (dashas) and Phaladeepika chapter 26 (Jupiter and Saturn counted from your Moon). A good
+  window is a favourable wind, not a guarantee, and a quieter time is for preparing, not for worry.
 grades:
   strong: Especially favourable
   good: Favourable
+  small: A small opening
   quiet: Quieter
 areas:
   - key: career
@@ -21,11 +21,12 @@ areas:
     support: [6, 11]
     karakas: [Sun, Saturn, Mercury]
     domain: career
-    grades: {strong: 6, good: 4} # the least a period needs (good_times.py says how it is weighed)
+    grades: {strong: 7, good: 4.75, small: 3} # the least a period needs (good_times.py says how it is weighed)
     from_age: 18
     use:
       strong: Use it for the big moves; a promotion, a new post, starting or growing a business, work that puts your name forward.
       good: A good time to apply, to ask, to take on responsibility and to finish what will be noticed.
+      small: A modest opening in a slower time. Send applications, meet people and follow up quickly; do not wait for the perfect moment.
   - key: marriage
     title: Good times for marriage and relationships
     noun: marriage
@@ -33,11 +34,12 @@ areas:
     support: [2, 11]
     karakas: [Venus, Jupiter]
     domain: relationships
-    grades: {strong: 5, good: 3}
+    grades: {strong: 7, good: 4.75, small: 2.75}
     from_age: 21
     use:
       strong: If you are looking to marry, this is a time to meet families and decide. If you are married, it favours closeness, celebrations and shared plans.
       good: A good time for introductions, for commitment, and for mending or deepening a relationship.
+      small: A modest opening in a slower time. Good for meeting someone or for a family talk; leave the final decision for a stronger window if you can.
   - key: wealth
     title: Good times for money and wealth
     noun: wealth
@@ -45,11 +47,12 @@ areas:
     support: [5, 9]
     karakas: [Jupiter, Venus]
     domain: wealth
-    grades: {strong: 6.5, good: 4.5}
+    grades: {strong: 8, good: 5.5, small: 3.5}
     from_age: 18
     use:
       strong: Income and savings have their best support in this period. Build reserves, ask for what your work is worth, and put long plans in place.
       good: A good time to add a source of income, to save steadily and to settle debts.
+      small: A modest opening in a slower time. Good for a small step, such as clearing one debt or asking for a payment that is due.
 quiet_note: >-
   In the quieter periods this part of life is not the main theme. Steady effort still counts, and what
   you prepare then is what the favourable periods carry forward.

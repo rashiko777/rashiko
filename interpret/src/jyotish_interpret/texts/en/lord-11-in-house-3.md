@@ -10,3 +10,6 @@ Your talkative, friendly nature keeps your social circle wide.
 
 Mind and mood: You are happiest with something on the go. A shared project with friends lifts you
 out of a low mood.
+
+In the old books: Parashara gives skill in every kind of work, wealth and happiness through
+brothers and sisters, with gout at times.

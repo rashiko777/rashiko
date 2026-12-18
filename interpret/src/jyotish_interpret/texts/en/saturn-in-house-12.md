@@ -9,3 +9,6 @@ times.
 
 Health and energy: Classical texts link the 12th house with the feet, sleep and rest. Classical
 texts link the twelfth house with sleep; enough rest matters.
+
+In the old books: Phaladeepika gives shortage of money, trouble from rivals and care needed with
+the body.

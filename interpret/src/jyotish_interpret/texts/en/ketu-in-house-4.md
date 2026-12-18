@@ -9,3 +9,6 @@ your independence.
 
 Health and energy: Classical texts link the 4th house with the chest and heart. Peaceful
 surroundings support you.
+
+In the old books: Phaladeepika gives less from land, vehicles and the mother, and a life away
+from your native place.

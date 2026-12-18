@@ -9,3 +9,6 @@ lively in relationships.
 
 Health and energy: Good physical energy and a love of activity are linked with this placement.
 Channel it into exercise rather than impatience.
+
+In the old books: Parashara gives wealth you make yourself, courage and intelligence, even
+without much schooling.

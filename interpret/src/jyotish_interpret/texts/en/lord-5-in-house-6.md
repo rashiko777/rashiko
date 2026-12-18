@@ -9,3 +9,6 @@ are best met with calm discussion.
 
 Mind and mood: Worry can arise easily; channel it into practical action. Learning to let go of small
 troubles brings peace.
+
+In the old books: Parashara gives difference or distance with children, or a child who is
+adopted.

@@ -9,3 +9,6 @@ with your circle and give freely.
 
 Mind and mood: Giving brings you joy. Planning your spending keeps generosity from turning into
 worry.
+
+In the old books: Parashara gives money always spent on good deeds, love of pleasure, and
+friendship with people from other lands.

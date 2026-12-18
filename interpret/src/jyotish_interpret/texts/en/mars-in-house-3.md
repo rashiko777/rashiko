@@ -10,3 +10,6 @@ peace.
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath. Your
 stamina is strong, and active pursuits keep you well.
+
+In the old books: Phaladeepika gives good qualities, wealth, courage and happiness; nobody
+defeats you easily. Brothers and sisters are the weak point.

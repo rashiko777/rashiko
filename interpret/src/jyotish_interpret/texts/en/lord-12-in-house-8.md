@@ -9,3 +9,5 @@ those close to you through hard times.
 
 Health and energy: Rest and good sleep are especially important for you. Time in quiet places
 restores your strength.
+
+In the old books: Parashara gives constant gains, kind speech and every good quality.

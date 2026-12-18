@@ -9,3 +9,5 @@ sense of values. Learning from each other is part of the relationship.
 
 Mind and mood: Feeling aligned with your partner on what matters gives you peace. Journeys together
 renew the bond.
+
+In the old books: Parashara gives happiness after marriage, virtue and fame.

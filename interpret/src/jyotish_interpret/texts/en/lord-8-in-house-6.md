@@ -10,3 +10,6 @@ those close to you appreciate.
 
 Health and energy: Good recovery from illness is indicated. Regular routines and check-ups keep you
 strong.
+
+In the old books: Parashara gives victory over rivals, with illness, and dangers from water and
+snakes in childhood.

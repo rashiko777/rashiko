@@ -10,3 +10,6 @@ matters are possible. Patience keeps the household harmonious.
 
 Health and energy: A peaceful home is your best medicine. The fourth house relates to the chest
 and heart; calm routines support you.
+
+In the old books: Phaladeepika gives service to the state, but less ease at home, and family
+property that is easily spent.

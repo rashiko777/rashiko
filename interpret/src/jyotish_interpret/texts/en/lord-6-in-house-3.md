@@ -9,3 +9,6 @@ both of you mature. You stand up firmly for the people you care about.
 
 Health and energy: Stamina and quick reactions are strong points. Warm up properly and do not ignore
 strains in the arms and shoulders.
+
+In the old books: Parashara gives a temper, less courage, and differences with brothers and
+sisters.

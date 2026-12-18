@@ -8,3 +8,6 @@ Relationships: Work may take you away from home at times; staying in touch keeps
 close. A partner who understands your calling supports you.
 
 Mind and mood: Quiet, focused work suits you. Time away from crowds restores your energy.
+
+In the old books: Parashara gives money spent through the state, fear of rivals, and worry in
+spite of skill.

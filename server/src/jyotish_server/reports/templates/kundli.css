@@ -210,11 +210,35 @@ table.dtable { font-size: 8pt; width: auto; flex: 0 0 auto; margin: 0; }
 table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
 .dchart .convention { font-size: 8pt; color: #6b5344; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
 
-/* Good times */
-.good-times { page-break-before: always; }
-.part + .good-times { page-break-before: auto; }
-.good-times > h2 { margin-top: 0; font-size: 24pt; }
-.answer { background: #fdebd3; border-radius: 2.5mm; padding: 3mm 4.5mm; font-size: 12pt; font-weight: 500; }
+/* The plain story and its good times */
+.story { page-break-before: always; }
+.story.flow { page-break-before: auto; margin-top: 12mm; }
+.story h2, .story h3 { page-break-after: avoid; }
+.part + .story { page-break-before: auto; margin-top: 0; }
+.story.times { page-break-before: auto; margin-top: 9mm; }
+.story > h2 { margin-top: 0; font-size: 24pt; }
+.story p, .story li { font-size: 11pt; }
+.answer { background: #fdebd3; border-radius: 2.5mm; padding: 3mm 5mm; margin-bottom: 4mm; }
+.story .answer p { font-size: 12.5pt; margin: 0 0 2mm; }
+.answer h3 { margin-top: 0; }
+.score-box { page-break-inside: avoid; margin-bottom: 3mm; }
+.score-title { margin: 0 0 1.5mm; }
+.score-scale { position: relative; height: 6mm; border-radius: 3mm; background: linear-gradient(to right, #f3c9b5 33.3%, #fbe3b0 33.3%, #fbe3b0 50%, #bfdcb8 50%); }
+.score-scale .zone { position: absolute; top: 1.2mm; text-align: center; font-size: 8pt; color: #4a3527; }
+.score-scale .low { left: 0; width: 33.3%; }
+.score-scale .middle { left: 33.3%; width: 16.7%; }
+.score-scale .high { left: 50%; width: 50%; }
+.score-scale .mark { position: absolute; top: -1.2mm; width: 1.4mm; height: 8.4mm; margin-left: -0.7mm; border-radius: 0.7mm; background: #150a08; }
+.score-ticks { position: relative; height: 4.5mm; }
+.score-ticks span { position: absolute; width: 8mm; margin-left: -4mm; text-align: center; font-size: 7.5pt; color: #6b5344; }
+.point { page-break-inside: avoid; margin: 0 0 2.5mm; padding-left: 3.5mm; border-left: 0.8mm solid #e8b44a; }
+.point p { margin: 0; }
+.story p.because, .period p.because, .story .because { font-size: 8.5pt; color: #6b5344; margin-top: 0.5mm; }
+.when { list-style: none; padding: 0; margin: 0 0 2mm; }
+.when li { margin-bottom: 1.5mm; }
+.scores td { vertical-align: top; }
+.scores tr { page-break-inside: avoid; }
+.facts-title { margin: 3mm 0 0; font-size: 9pt; color: #6b5344; }
 table.periods-table td:first-child { white-space: nowrap; }
 .pill.plain { color: #6b5344; background: #f3e6cf; }
 

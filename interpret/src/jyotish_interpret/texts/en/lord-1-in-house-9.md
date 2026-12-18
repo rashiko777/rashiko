@@ -10,3 +10,6 @@ guiding figure. A partner who shares your values matters to you.
 
 Mind and mood: Faith, study and a sense of purpose give you calm. You recover from setbacks by
 seeing the larger picture.
+
+In the old books: Parashara gives good fortune, popularity, devotion, skill, fine speech, and a
+partner, children and wealth.

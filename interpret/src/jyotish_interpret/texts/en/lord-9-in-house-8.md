@@ -10,3 +10,5 @@ partner who respects your inner life suits you.
 
 Mind and mood: Inner practice gives you resilience. Faith tends to grow stronger after it has been
 tested.
+
+In the old books: Parashara gives little prosperity, and no happiness through an elder brother.

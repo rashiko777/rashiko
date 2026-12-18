@@ -9,3 +9,6 @@ shares your spiritual interests.
 
 Mind and mood: Meditation, pilgrimage and quiet reflection bring you peace. Letting go of what is
 not essential frees your mind.
+
+In the old books: Parashara gives loss of fortune, and money always spent on good causes and on
+guests.

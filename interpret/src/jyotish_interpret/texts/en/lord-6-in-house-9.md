@@ -9,3 +9,6 @@ the relationship. You value a partner with a strong sense of duty.
 
 Mind and mood: Serving a cause bigger than yourself gives you calm. Your beliefs tend to mature
 through experience.
+
+In the old books: Parashara gives a trade in wood or stone, and work whose fortunes go up and
+down.

@@ -273,34 +273,103 @@ where Rashiko has an interpretation method for it; the others are here for refer
 <div class="closing">{{ lotus() }}<p class="hi">आपका दिन शुभ हो</p><p class="small-note" style="max-width: none">Wishing you a good day. rashiko.com</p></div>
 {%- endmacro %}
 
-{#- The favourable periods ahead for one part of life, weighed, with the reasons. -#}
-{% macro good_times(t, intro) -%}
-{%- set PILL = {"strong": "good", "good": "mixed", "quiet": "plain"} -%}
-<section class="good-times" id="good-times-{{ t.key }}">
-<h2>{{ t.title }}</h2>
-{% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
-<p class="answer">{{ t.headline }}</p>
-{% if t.young_note %}<p class="note">{{ t.young_note }}</p>{% endif %}
-{% if t.yogas %}
-<h3>Yogas at work, and whose periods bring them forward</h3>
-<table class="facts">{% for name, planets in t.yogas %}<tr><th>{{ name }}</th><td>{{ planets }}</td></tr>{% endfor %}</table>
+{#- One part of life in plain words: the answer, the score, what helps and slows, when, and what
+    to do. The small line under each point is the reason, with its book. -#}
+{% macro points(title, items) -%}
+{% if items %}
+<h3>{{ title }}</h3>
+{% for p in items %}<div class="point"><p>{{ p.text }}</p><p class="because">Why: {{ p.because }}.</p></div>
+{% endfor %}
 {% endif %}
-<h3>{% if t.young_note %}{{ t.years }} years{% else %}The next {{ t.years }} years{% endif %} at a glance</h3>
-<table class="periods-table"><thead><tr><th>Dates</th><th>Mahadasha and antardasha</th><th>For this part of life</th></tr></thead><tbody>
-{% for p in t.periods %}<tr{% if p.running %} class="highlight"{% endif %}><td>{{ p.dates }}</td><td>{{ p.title }}{% if p.running %} (now){% endif %}</td><td><span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span></td></tr>
-{% endfor %}</tbody></table>
-<p>{{ t.quiet_note }}</p>
-<p class="small-note">{{ t.not_advice }}</p>
-{% for p in t.periods if p.grade != "quiet" %}
-<div class="passage card">
-  <h3>{{ p.dates }} <span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span>{% if p.running %} <span class="badge">Running now</span>{% endif %}</h3>
-  <p class="dates">{{ p.title }}</p>
-  <p>{{ p.use }}</p>
-  <p><strong>Why</strong></p>
-  <ul>{% for r in p.reasons %}<li>{{ r }}.</li>{% endfor %}{% if p.jupiter %}<li>{{ p.jupiter }}.</li>{% endif %}</ul>
-  {% if p.months %}<p><strong>Best months within it:</strong> {{ p.months | join("; ") }}.</p>{% endif %}
-  {% if p.cautions %}<p><strong>Keep in mind:</strong> {{ p.cautions | join("; ") }}.</p>{% endif %}
+{%- endmacro %}
+
+{#- The answer, the score, the person, and what helps and slows. -#}
+{% macro told(s, note, explain) -%}
+<section class="story{% if not explain %} flow{% endif %}" id="story-{{ s.key }}">
+<h2>{{ s.title }}</h2>
+<div class="answer"><h3>The short answer</h3>{% for a in s.answer %}<p>{{ a }}</p>{% endfor %}</div>
+{% if note %}<p class="note">{{ note }}</p>{% endif %}
+
+<h3>How strong is it?</h3>
+{% for m in s.meters %}
+<div class="score-box">
+  <p class="score-title">Your house of {{ m.thing }}: <strong>{{ m.points }} points</strong></p>
+  <div class="score-scale"><span class="zone low">weak</span><span class="zone middle">average</span><span class="zone high">strong</span><span class="mark" style="left: {{ m.position }}%"></span></div>
+  <div class="score-ticks"><span style="left: 33.3%">25</span><span style="left: 50%">30</span></div>
+  <p>{{ m.verdict }} {{ m.meaning }}</p>
 </div>
 {% endfor %}
+{% if explain %}<p class="small-note">{{ s.how_points }}</p>{% endif %}
+
+{% if s.nature %}<h3>{{ s.nature_title }}</h3>{% for p in s.nature %}<p>{{ p }}</p>{% endfor %}{% endif %}
+{{ points("What helps you", s.helps) }}
+{{ points("What can hold you back", s.slows) }}
+{% if not s.slows %}<h3>What can hold you back</h3><p>Nothing in this part of your chart stands against you. Timing matters more than obstacles do.</p>{% endif %}
+{% if s.sources %}
+<h3>{{ s.sources.title }}</h3>
+<p>{{ s.sources.intro }}</p>
+{% for p in s.sources.points %}<div class="point"><p>{{ p.text }}</p><p class="because">Why: {{ p.because }}.</p></div>
+{% endfor %}
+{% endif %}
+{% if s.timing %}
+<h3>{{ s.timing.title }}</h3>
+<p>{{ s.timing.answer }}</p>
+{% if s.timing.signs %}<ul>{% for x in s.timing.signs %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{%- endmacro %}
+
+{#- A part of life without good times of its own: when its planets have their years instead. -#}
+{% macro plain_story(s, note=None) -%}
+{{ told(s, note or s.note, false) }}
+<h3>When this part of life is busiest</h3>
+<p>{{ s.when_text[0] }}</p>
+{% if s.when %}<ul class="when">{% for dates, why in s.when %}<li><strong>{{ dates }}</strong> <span class="because">{{ why }}.</span></li>{% endfor %}</ul>
+<p>{{ s.when_text[1] }}</p>{% endif %}
+<h3>What you can do</h3>
+<ul>{% for d in s.do %}<li>{{ d }}</li>{% endfor %}</ul>
+</section>
+{%- endmacro %}
+
+{#- The twelve houses' points in one table. -#}
+{% macro scores(rows) -%}
+<div class="chapter first">
+<h2>Your twelve houses at a glance</h2>
+<p class="intro">The chart has twelve houses, one for each part of life, and each has a score. An average house has 28 points; 30 or more is strong and under 25 is weak (Brihat Parashara Hora Shastra, chapter 72). The houses of troubles, the 6th, 8th and 12th, are read the other way round: there, fewer points are better.</p>
+<table class="periods-table scores"><thead><tr><th>House</th><th>It stands for</th><th>Points</th><th></th><th>What it means for you</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.house }}</td><td>{{ r.about }}</td><td><strong>{{ r.points }}</strong></td><td><span class="pill {{ "plain" if r.good is none else "good" if r.good else "mixed" }}">{{ r.verdict }}</span></td><td>{{ r.meaning }}</td></tr>
+{% endfor %}</tbody></table>
+</div>
+{%- endmacro %}
+
+{% macro story(s, t, intro, last) -%}
+{%- set PILL = {"strong": "good", "good": "mixed", "small": "plain", "quiet": "plain"} -%}
+{{ told(s, t.young_note, true) }}
+</section>
+<section class="story times">
+<h2>{{ t.title }}</h2>
+{% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
+{% for p in t.windows %}
+<div class="passage card">
+  <h3>{{ p.dates }} <span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span>{% if p.running %} <span class="badge">Now</span>{% endif %}</h3>
+  {% if p.best_part %}<p><strong>Best part:</strong> {{ p.best_part }}.</p>{% endif %}
+  <p>{{ p.use }}</p>
+  {% if p.sky %}<p><strong>Why now:</strong> {{ p.sky | join(". ") }}.</p>{% endif %}
+  {% if p.cautions %}<p><strong>Keep in mind:</strong> {{ p.cautions | join(". ") }}.</p>{% endif %}
+  <p class="because">Dasha: {{ p.title }}. {{ p.reasons | join(". ") }}.</p>
+</div>
+{% else %}<p>No window stands out in these years; steady effort matters more than timing.</p>
+{% endfor %}
+<h3>{% if t.young_note %}{{ t.years }} years{% else %}The next {{ t.years }} years{% endif %} at a glance</h3>
+<table class="periods-table"><thead><tr><th>Dates</th><th>How it looks</th><th>Best part</th></tr></thead><tbody>
+{% for p in t.periods %}<tr{% if p.running %} class="highlight"{% endif %}><td>{{ p.dates }}{% if p.running %} (now){% endif %}</td><td><span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span></td><td>{{ p.best_part or "" }}</td></tr>
+{% endfor %}</tbody></table>
+<p>{{ t.quiet_note }}</p>
+<h3>What you can do</h3>
+<ul>{% for d in s.do %}<li>{{ d }}</li>{% endfor %}</ul>
+<p class="small-note">{{ t.not_advice }}</p>
+{% if last %}
+<h3>Words used in this report</h3>
+<table class="facts words">{% for word, meaning in s.words %}<tr><th>{{ word }}</th><td>{{ meaning }}</td></tr>{% endfor %}</table>
+{% endif %}
 </section>
 {%- endmacro %}

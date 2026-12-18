@@ -9,3 +9,6 @@ Relationships: You have many friends, especially women, and a warm social life.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. A good
 social life supports your wellbeing; time alone balances it.
+
+In the old books: Phaladeepika gives a noble mind, long life, riches, children and people who
+serve you.

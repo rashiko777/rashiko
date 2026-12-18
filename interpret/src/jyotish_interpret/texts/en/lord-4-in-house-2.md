@@ -9,3 +9,6 @@ mother may support you materially or with good counsel.
 
 Mind and mood: Security at home and in your savings gives you peace. Sharing comforts with relatives
 deepens your sense of belonging.
+
+In the old books: Parashara gives pleasures, every kind of wealth, family life and honour, with a
+cunning streak.

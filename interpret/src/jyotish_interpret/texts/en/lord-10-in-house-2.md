@@ -9,3 +9,6 @@ stressful, keeps family life warm.
 
 Mind and mood: Financial security from your work reassures you. A clear budget turns earning into
 lasting peace of mind.
+
+In the old books: Parashara gives wealth, virtue, honour from the state, generosity and happiness
+through the father.

@@ -9,3 +9,5 @@ Relationships: Your words are wise and your family values strong.
 
 Health and energy: Classical texts link the 2nd house with the face, eyes and mouth. Moderation in
 eating supports your health.
+
+In the old books: Phaladeepika gives eloquence, wealth, learning, good food and a pleasant face.

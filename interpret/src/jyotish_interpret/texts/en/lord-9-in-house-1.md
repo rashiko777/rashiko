@@ -10,3 +10,6 @@ in you. The influence of your father or a guide shapes your character.
 
 Mind and mood: An optimistic temperament is indicated. Even after setbacks you tend to regain faith
 in the road ahead.
+
+In the old books: Parashara gives good fortune, honour from the state and the public, virtue and
+learning.

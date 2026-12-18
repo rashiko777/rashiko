@@ -9,3 +9,5 @@ Relationships: You value a partner who shares your intellectual and spiritual in
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Learning and
 travel keep your mind and spirits fresh.
+
+In the old books: Phaladeepika gives learning, wealth, good conduct, faith and fine speech.

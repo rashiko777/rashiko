@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Protocol
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup, escape
 
-from jyotish_server.reports.chapters import LABELS
+from jyotish_server.reports.chapters import LABELS, OLD_BOOKS
 from jyotish_server.reports.context import KundliContext
 from jyotish_server.reports.life import LifeContext
 from jyotish_server.reports.milan import MilanContext
@@ -57,13 +57,14 @@ HINDI = {
     "You": "आप",
     "Your planets": "आपके ग्रह",
     "Your houses": "आपके भाव",
+    "Health, studies, children, home and luck": "स्वास्थ्य, शिक्षा, संतान, घर और भाग्य",
     "Your life, area by area": "जीवन के क्षेत्र",
     "Your divisional charts": "आपकी वर्ग कुंडलियाँ",
     "Your transits": "आपके गोचर",
-    "Good times ahead": "आने वाला शुभ समय",
-    "Your career": "आपका करियर",
-    "Your marriage and relationships": "विवाह और संबंध",
-    "Your wealth": "आपका धन",
+    "Your career, in plain words": "आपका करियर",
+    "Your marriage, in plain words": "आपका विवाह",
+    "Your money, in plain words": "आपका धन",
+    "Career, marriage and money": "करियर, विवाह और धन",
     "Remedies": "उपाय",
     "Numerology": "अंक ज्योतिष",
     "More about your life": "जीवन के और पहलू",
@@ -149,7 +150,7 @@ def pill(cell: str) -> Markup:
 
 def labelled(paragraph: str) -> Markup:
     """A reading paragraph as HTML, its label (if any) in bold. Everything is escaped."""
-    for label in LABELS:
+    for label in (*LABELS, OLD_BOOKS):
         if paragraph.startswith(f"{label}: "):
             rest = paragraph.removeprefix(f"{label}: ")
             return Markup("<strong>{}.</strong> {}").format(label, rest)

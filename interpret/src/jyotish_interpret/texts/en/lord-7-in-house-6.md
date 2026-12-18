@@ -9,3 +9,5 @@ roles and a willingness to forgive keep the bond healthy.
 
 Health and energy: A partner's wellbeing may call for your care at times. Sharing healthy habits
 benefits you both.
+
+In the old books: Parashara gives a partner whose health is weak, quarrels and a temper.

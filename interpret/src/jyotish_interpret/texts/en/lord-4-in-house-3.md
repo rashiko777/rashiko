@@ -10,3 +10,6 @@ neighbours and like a lively household.
 
 Mind and mood: Short trips and change of scene refresh you. A small corner of home that is truly
 yours keeps you grounded.
+
+In the old books: Parashara gives courage, generosity, virtue, good health and wealth you earn
+yourself.

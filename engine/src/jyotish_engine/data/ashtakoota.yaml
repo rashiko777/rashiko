@@ -7,8 +7,10 @@ variant: common-north-indian
 source:
   text: Muhurta Chintamani (vivaha prakarana); tables as reproduced by onlinejyotish.com
   chapter: "Vivaha prakarana (marriage), koota matching"
-  verse: "to be verified"
+  verse: "6.21-36"
   note: >-
+    The kootas, their weights, the nadi lists and the exceptions follow the verses. The points
+    inside Vashya, Yoni and Gana are the variant's: the verses give an order, not a table.
     Vashya, Gana and Varna tables as printed by onlinejyotish.com (bride rows, groom columns).
     The Yoni 14x14 table is the one most matching software uses (same 4, friendly 3, neutral 2,
     hostile 1, sworn enemies 0); its friendly/neutral/hostile split is to be verified.

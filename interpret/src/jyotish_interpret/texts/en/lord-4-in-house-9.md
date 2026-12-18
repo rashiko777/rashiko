@@ -9,3 +9,6 @@ important sources of support.
 
 Mind and mood: Faith and gratitude bring you contentment. You find peace in tradition and meaningful
 rituals.
+
+In the old books: Parashara gives popularity, devotion, virtue, honour and every kind of
+happiness.

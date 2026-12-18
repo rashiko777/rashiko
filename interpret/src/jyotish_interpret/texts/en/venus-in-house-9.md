@@ -8,3 +8,6 @@ Relationships: You value a partner who shares your ideals and love of culture.
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Travel and culture
 refresh you.
+
+In the old books: Phaladeepika gives a loving partner, friends, children and prosperity through
+people in power.

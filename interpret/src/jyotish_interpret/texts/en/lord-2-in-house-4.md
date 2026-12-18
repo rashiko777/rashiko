@@ -9,3 +9,6 @@ those you love and to keep the household well provided.
 
 Mind and mood: A settled home is your source of peace. When things feel uncertain, small comforts at
 home restore you.
+
+In the old books: Parashara gives every kind of wealth, and a king's fortune if the planet is
+exalted and with Jupiter.

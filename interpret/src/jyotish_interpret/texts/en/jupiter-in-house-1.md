@@ -9,3 +9,5 @@ Relationships: You are kind and generous, and you attract good partners and frie
 
 Health and energy: Classical texts link the 1st house with the head and general constitution.
 Generally good health; moderation in food protects it.
+
+In the old books: Phaladeepika gives good looks, good fortune, long life, courage and children.

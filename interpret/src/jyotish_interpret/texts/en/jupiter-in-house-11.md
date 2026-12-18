@@ -10,3 +10,5 @@ opportunities, and your loyalty keeps them close.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Social
 life supports your wellbeing.
+
+In the old books: Phaladeepika gives wealth, courage, long life and vehicles, with few children.

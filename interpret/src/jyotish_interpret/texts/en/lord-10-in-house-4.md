@@ -9,3 +9,6 @@ Make sure the household does not become an office.
 
 Mind and mood: A comfortable home lets you work at your best; peace in one supports success in the
 other.
+
+In the old books: Parashara gives happiness, care for the mother, vehicles, land and houses,
+virtue and wealth.

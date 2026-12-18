@@ -7,3 +7,6 @@ may add up to a good return.
 Relationships: Siblings and friends are a source of support. You enjoy a wide social circle.
 
 Mind and mood: Being with friends lifts your spirits. Shared goals give you motivation.
+
+In the old books: Parashara gives steady gains in trade, adventure, and good sense even without
+much schooling.

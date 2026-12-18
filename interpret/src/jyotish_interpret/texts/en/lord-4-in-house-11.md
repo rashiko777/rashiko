@@ -8,3 +8,6 @@ Relationships: Your home is often open to friends. Your mother and elder sibling
 
 Mind and mood: Being surrounded by friends brings you happiness. Your wishes for a comfortable life
 tend to be fulfilled over time.
+
+In the old books: Parashara gives generosity, virtue and help given to others, with a hidden
+ailment to watch for.

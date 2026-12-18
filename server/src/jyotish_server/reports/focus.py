@@ -11,16 +11,17 @@ from jyotish_engine.facts import ChartFacts
 from jyotish_interpret.chart import ChartView
 from jyotish_interpret.findings import Finding
 from jyotish_interpret.rules import Kind
-from jyotish_server.reports.chapters import LABELS, Chapter, Passage, ordinal, the
+from jyotish_server.reports.chapters import LABELS, OLD_BOOKS, Chapter, Passage, ordinal, the
 from jyotish_server.reports.chart_readings import aspect_text, chart_readings
 from jyotish_server.reports.config import FocusConfig
 from jyotish_server.reports.context import KundliContext
 from jyotish_server.reports.good_times import GoodTimes
+from jyotish_server.reports.story import Story
 
 _LORD_KEY = re.compile(r"^lord-(\d+)$")
 _LORD_OF = re.compile(r"^Lord of the (\d+)", re.IGNORECASE)
 _KEPT_FACTS = ("Sign", "House", "Dignity", "Rules", "Combust", "Motion", "In the same sign",
-               "Lord", "Planets in it", "Aspected by", "Ashtakavarga")  # fmt: skip
+               "Lord", "Planets in it", "Aspected by", "Points")  # fmt: skip
 _GENERAL = ("deity, symbol and pada", "When it comes into focus", "for your Lagna")
 """Composed passages that say nothing of one part of life (or that "Good times" says better)."""
 
@@ -36,8 +37,9 @@ def _labelled(paragraph: str) -> bool:
 
 
 def narrow(passage: Passage, label: str, *, whole: bool = False) -> Passage | None:
-    """The passage with only this part of life: its labelled paragraph, after the opening if
-    ``whole``. None when it has paragraphs for other parts of life but not for this one."""
+    """The passage with only this part of life: its labelled paragraph; if ``whole``, between the
+    opening and what the old books say. None when it has paragraphs for other parts of life but
+    not for this one."""
     if not any(map(_labelled, passage.paragraphs)):
         # Our own chapters (houses, divisional charts) and yogas are narrowed by the caller; any
         # other reading without labels is about the whole person.
@@ -45,8 +47,10 @@ def narrow(passage: Passage, label: str, *, whole: bool = False) -> Passage | No
     own = [text for p in passage.paragraphs if (text := _own(p, label))]
     if not own:
         return None
-    opening = [p for p in passage.paragraphs if not _labelled(p)] if whole else []
-    return passage.model_copy(update={"paragraphs": (*opening, *own)})
+    rest = [p for p in passage.paragraphs if not _labelled(p)] if whole else []
+    verse = [p for p in rest if p.startswith(f"{OLD_BOOKS}: ")]
+    opening = [p for p in rest if p not in verse]
+    return passage.model_copy(update={"paragraphs": (*opening, *own, *verse)})
 
 
 def _on_topic(paragraph: str, focus: FocusConfig) -> str:
@@ -57,8 +61,8 @@ def _on_topic(paragraph: str, focus: FocusConfig) -> str:
             f"{ordinal(house)} house, {general[house]} are", f"{ordinal(house)} house, {topics} are"
         ).replace(f" to {general[house]}.", f" to {topics}.")
     return paragraph.replace(
-        "the periods listed below are when", "its periods (see Good times ahead) are when"
-    ).replace("in the periods listed below", "in its periods (see Good times ahead)")
+        "the periods listed below are when", "its periods (see Part 1) are when"
+    ).replace("in the periods listed below", "in its periods (see Part 1)")
 
 
 def _aspects(chapter: Chapter, view: ChartView, focus: FocusConfig) -> Passage | None:
@@ -151,43 +155,27 @@ def focus_chapters(
     return out
 
 
-def focus_glance(
-    kundli: KundliContext, facts: ChartFacts, times: tuple[GoodTimes, ...], house: int | None
-) -> tuple[tuple[str, str, str], ...]:
-    """The opening cards: who you are in brief, then this part of life and its best period."""
+def focus_kundli(
+    kundli: KundliContext, times: tuple[GoodTimes, ...], stories: tuple[Story, ...]
+) -> KundliContext:
+    """The Kundli pages without what belongs to the whole life, and the opening cards for this part
+    of it: who you are in brief, how strong it is, and when."""
     keep = ("Lagna (rising sign)", "Moon sign (rashi)", "Birth nakshatra", "Manglik")
     rows = [r for r in kundli.glance if r[0] in keep]
+    for story in stories:
+        rows += [
+            (
+                f"Strength of {m.thing}",
+                f"{m.points} points",
+                f"{m.verdict} Average is 28.",
+            )
+            for m in story.meters
+        ]
     if kundli.current_dasha:
         rows.append(
-            ("Running dasha", kundli.current_dasha, "The planetary period shaping these years.")
+            ("Running dasha", kundli.current_dasha, "The planets ruling this chapter of your life.")
         )
-    if house is None:  # the birth time is not known, so neither are the houses
-        return tuple(rows)
-    view = ChartView.from_facts(facts)
-    lord = view.lord_of_house(house)
-    where = ordinal(view.house_of(lord.value))
-    rows.append(
-        (
-            f"Your {ordinal(house)} house",
-            view.sign_of_house(house).english,
-            f"Ruled by {the(lord)}, which stands in your {where} house.",
-        )
-    )
-    rows += [
-        ("Good times ahead", t.headline, "See the good times, with the reasons.") for t in times
-    ]
-    return tuple(rows)
-
-
-def focus_kundli(
-    kundli: KundliContext, facts: ChartFacts, times: tuple[GoodTimes, ...], house: int | None
-) -> KundliContext:
-    """The Kundli pages without the tables that belong to the whole life."""
+    rows += [("When", t.short, "The reasons and all dates are inside.") for t in times]
     return kundli.model_copy(
-        update={
-            "glance": focus_glance(kundli, facts, times, house),
-            "bhavas": None,
-            "ashtakavarga": None,
-            "vargas": None,
-        }
+        update={"glance": tuple(rows), "bhavas": None, "ashtakavarga": None, "vargas": None}
     )

@@ -9,3 +9,6 @@ taking over time with your partner.
 
 Mind and mood: A varied working week keeps you engaged. When restless, start a small new project
 rather than abandoning a large one.
+
+In the old books: Parashara gives happiness through brothers and helpers, courage, virtue and
+truthfulness.

@@ -9,3 +9,6 @@ you can be critical; generous praise balances that tendency.
 
 Mind and mood: An over-busy mind can fret over details. Games, music or a creative pastime give your
 thinking a lighter outlet.
+
+In the old books: Parashara gives money that comes and goes, and quarrels with children and
+friends, with a kind heart all the same.

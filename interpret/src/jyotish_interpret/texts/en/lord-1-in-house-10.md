@@ -9,3 +9,6 @@ relationship close. Respect is important to you on both sides.
 
 Mind and mood: A sense of accomplishment steadies you. Remember to rest between goals so ambition
 stays a pleasure.
+
+In the old books: Parashara gives happiness through the father, honour from the state, fame and
+wealth you earn yourself.

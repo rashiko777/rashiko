@@ -9,3 +9,6 @@ your circle may lean on you during a difficult transition.
 
 Mind and mood: Unexpected windfalls bring relief, but security comes from planning. Treat surprises
 as a bonus rather than the plan.
+
+In the old books: Parashara gives a hard childhood and happiness later when a harsh planet is
+involved, and long life when a kind one is.

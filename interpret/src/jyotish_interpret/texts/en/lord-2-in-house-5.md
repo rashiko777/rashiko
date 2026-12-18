@@ -9,3 +9,5 @@ you to them. You speak with warmth to those you love.
 
 Mind and mood: Learning something new lifts your spirits. Creative hobbies balance the practical
 side of life.
+
+In the old books: Parashara gives wealth, and children who also set their minds on earning.

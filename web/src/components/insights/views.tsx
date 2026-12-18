@@ -41,8 +41,10 @@ function DashaView({ d }: { d: Insight["dasha"] }) {
               </summary>
               <div className="grid gap-4 border-t border-border px-5 py-5">
                 <p className="text-[15px] font-medium">{p.placement}</p>
+                {p.unfolds ? <p className="max-w-3xl text-[16px] leading-relaxed">{p.unfolds}</p> : null}
                 {p.paragraphs.map((para, i) => <p key={i} className="max-w-3xl text-[16px] leading-relaxed text-muted-foreground">{para}</p>)}
                 <h3 className="mt-2 text-[15px] font-semibold">Sub-periods</h3>
+                <p className="max-w-3xl text-[14px] leading-relaxed text-muted-foreground">“For you” is judged from your own chart, by where the sub-period’s planet stands from your rising sign and from the main period’s planet (Brihat Parashara Hora Shastra, chapters 52 to 60). “In general” is what the two planets bring to anyone; where they differ, go by the first.</p>
                 <ul className="grid gap-2">
                   {p.subs.map((s) => (
                     <li key={s.title} className={cn("rounded-lg px-4 py-3", s.running ? "bg-primary/10" : "bg-muted/50")}>
@@ -50,7 +52,9 @@ function DashaView({ d }: { d: Insight["dasha"] }) {
                         <span className="font-semibold">{s.title}{s.running ? " (now)" : ""}</span>
                         <span className="text-[13px] text-muted-foreground">{s.dates}</span>
                       </div>
-                      <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{s.text}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed"><strong>For you: {s.outlook.toLowerCase()}.</strong> {s.judged}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground"><strong>In general:</strong> {s.text}</p>
+                      {s.care && <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{s.care}</p>}
                     </li>
                   ))}
                 </ul>

@@ -9,3 +9,6 @@ about.
 
 Health and energy: Rest and good sleep are important for you. Quiet time restores energy spent on
 effort.
+
+In the old books: Parashara gives money spent on the wrong things, trouble through the father,
+and fortune through a partner.

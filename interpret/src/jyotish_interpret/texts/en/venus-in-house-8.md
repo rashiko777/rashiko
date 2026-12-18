@@ -9,3 +9,5 @@ and feelings protects them.
 
 Health and energy: Classical texts link the 8th house with longevity and the reproductive organs.
 Moderation in pleasures supports your health.
+
+In the old books: Phaladeepika gives long life, riches and land.

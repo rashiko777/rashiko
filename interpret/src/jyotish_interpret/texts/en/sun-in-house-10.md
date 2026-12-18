@@ -9,3 +9,6 @@ Relationships: Work may take priority; planning time for family keeps your succe
 
 Health and energy: Your energy is strong; burnout is the risk. Rest is part of sustained
 achievement.
+
+In the old books: Phaladeepika praises this place: intelligence, strength, wealth, fame, children
+and high position.

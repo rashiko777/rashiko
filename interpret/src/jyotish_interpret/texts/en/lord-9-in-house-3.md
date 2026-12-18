@@ -10,3 +10,6 @@ Conversations about beliefs and ideas bring you closer to people.
 
 Mind and mood: Learning something new and sharing it gives you energy. A purposeful short journey
 restores your spirits.
+
+In the old books: Parashara gives happiness through brothers and sisters, wealth, virtue and
+charm.

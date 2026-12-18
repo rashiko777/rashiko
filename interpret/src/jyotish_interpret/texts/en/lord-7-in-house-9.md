@@ -10,3 +10,6 @@ strengthens what you have.
 
 Mind and mood: A shared sense of purpose with your partner brings deep contentment. Gratitude for
 each other keeps the bond fresh.
+
+In the old books: Parashara gives many undertakings and goodwill towards your partner, with a
+warning against affairs.

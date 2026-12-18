@@ -9,3 +9,6 @@ helps you through demanding phases.
 
 Health and energy: Long hours are the chief risk to your wellbeing. Short breaks during the day and
 a firm stopping time protect you.
+
+In the old books: Parashara gives skill that brings little money, trouble from rivals, and little
+from the father.

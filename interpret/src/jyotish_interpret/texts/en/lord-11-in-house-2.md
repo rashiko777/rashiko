@@ -8,3 +8,6 @@ Relationships: Your family may benefit from your gains, and friends may become l
 words win you friends.
 
 Mind and mood: Financial security gives you confidence. Generosity with what you save brings joy.
+
+In the old books: Parashara gives every kind of wealth and accomplishment, generosity, faith and
+constant happiness.

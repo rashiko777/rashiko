@@ -9,3 +9,5 @@ who can make a home anywhere with you brings stability.
 
 Mind and mood: You care less for possessions than for a quiet heart. Silent places and contemplative
 practice restore you.
+
+In the old books: Parashara gives less comfort at home, and idleness to guard against.

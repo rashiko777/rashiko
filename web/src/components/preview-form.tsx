@@ -295,7 +295,7 @@ export function PreviewForm() {
               <p className="leading-relaxed">
                 The Detailed Horoscope adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
                 nakshatra and dignity, readings on every area of life, all dasha periods with dates and
-                Ashtakavarga, as a printable PDF of about 140 pages.
+                Ashtakavarga, as a printable PDF of about 150 pages.
               </p>
               <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-[10px] bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
                 {SITE.free ? "Get the Detailed Horoscope, free" : "Get the Detailed Horoscope"}

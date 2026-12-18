@@ -9,3 +9,6 @@ relationship of equals brings out the best in both.
 
 Mind and mood: Harmony in partnership gives you stability. You find peace when give and take are
 equal.
+
+In the old books: Parashara gives happiness through your partner, courage, skill and
+intelligence, with wind ailments.

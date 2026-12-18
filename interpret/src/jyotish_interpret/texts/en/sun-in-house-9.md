@@ -9,3 +9,6 @@ Relationships: You respect elders and principles, and you value a partner who sh
 
 Health and energy: Your health is generally supported by this placement; long journeys and
 overwork are the main drains on your energy.
+
+In the old books: Phaladeepika gives children, good relations and respect for the gods and the
+learned, with worry or distance over the father.

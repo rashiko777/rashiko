@@ -9,3 +9,5 @@ transitions.
 
 Health and energy: Uncertainty at work can affect your health. Steady habits and regular rest keep
 you resilient.
+
+In the old books: Parashara gives a lack of good work, long life, and a habit of blaming others.

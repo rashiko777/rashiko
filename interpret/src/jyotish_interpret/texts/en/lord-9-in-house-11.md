@@ -9,3 +9,5 @@ generously.
 
 Mind and mood: Your hopes tend to be fulfilled over time. Remembering those who helped you keeps you
 content.
+
+In the old books: Parashara gives gains that grow day by day, devotion to elders and good deeds.

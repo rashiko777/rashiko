@@ -111,3 +111,19 @@ houses:
     The 12th house (vyaya bhava) is letting go: expenses, losses, sleep, solitude, foreign lands,
     hospitals and retreats, charity and liberation. It is a dusthana, yet it also shows spiritual
     release and life far from home.
+# What a high (30 or more) or low (under 25) score means, house by house (BPHS 72.3-6; house meanings
+# from BPHS 11). In the 6th, 8th and 12th the low score is the good one (notes to BPHS 72.6).
+house_middle: Neither a gift nor a problem; it gives back what you put in.
+house_points:
+  1: {about: You and your body, high: Good energy and confidence; people notice you., low: "You may tire or doubt yourself sooner; rest and routine help."}
+  2: {about: Savings and family, high: Money tends to stay with you and family support is good., low: "Money tends to go out as it comes; save a fixed part first."}
+  3: {about: Courage and siblings, high: You dare to begin things and your effort pays., low: "Starting is the hard part; a partner or a deadline helps."}
+  4: {about: Home and mother, high: Comfort at home and luck with property., low: "Peace at home takes attention; be careful with property papers."}
+  5: {about: Children and learning, high: A quick mind and joy through children., low: "Studies or plans for children may take more patience."}
+  6: {about: "Debts, illness and rivals", high: "Rivals, debts or small illnesses may ask for attention; deal with them early.", low: "Fewer troubles of this kind, and they pass sooner."}
+  7: {about: Marriage and partners, high: Partners support you and differences heal., low: "Marriage or partnership takes more time and understanding."}
+  8: {about: Sudden changes, high: "More ups and downs than most; keep savings and insurance.", low: "Fewer shocks; life moves more evenly."}
+  9: {about: Luck and father, high: Help comes when you need it., low: "Do not count on chance; keep a second plan."}
+  10: {about: Career and reputation, high: Work is noticed and position grows., low: "Recognition comes slowly; show your work."}
+  11: {about: Income and friends, high: Gains come more easily than for most., low: "Income grows slowly; payments may be late."}
+  12: {about: Expenses and foreign places, high: "Expenses run high; plan them, and travel or life abroad may be one of them.", low: "Expenses stay under control."}

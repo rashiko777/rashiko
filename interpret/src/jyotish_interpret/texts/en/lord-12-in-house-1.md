@@ -10,3 +10,6 @@ for privacy and occasional solitude brings out your best.
 
 Health and energy: Sleep, rest and periods of retreat matter greatly for your health. A calm bedtime
 routine protects your energy.
+
+In the old books: Parashara gives free spending, a weak constitution, phlegm, and little wealth
+or learning.

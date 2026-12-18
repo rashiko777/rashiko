@@ -9,3 +9,6 @@ partner prevents misunderstandings from growing in silence.
 
 Health and energy: Traditional texts advise care with health and avoiding needless risks. Regular
 rest and moderation protect your stamina through life's changes.
+
+In the old books: Parashara gives deep learning, but weak health, a temper and a pull towards
+gambling.

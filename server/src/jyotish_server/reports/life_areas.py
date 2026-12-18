@@ -7,7 +7,8 @@ The weighing is a simple, transparent tally of classical factors (each listed in
 - Jupiter, Venus, Mercury and the Moon in the house, or Jupiter's or Venus's aspect, help; the
   Sun, Mars, Saturn, Rahu and Ketu in it, or Mars's or Saturn's aspect, ask for effort, except
   in the 3rd, 6th, 10th and 11th (upachaya houses), where they help;
-- 30 or more Ashtakavarga points help; fewer than 25 ask for effort;
+- 30 or more Ashtakavarga points help; fewer than 25 ask for effort (the other way round in the
+  6th, 8th and 12th);
 - each karaka's dignity, its house and whether it is combust;
 - the divisional chart's Lagna lord in an angle or trine helps; in the 6th, 8th or 12th it asks
   for effort.
@@ -26,7 +27,14 @@ from jyotish_engine.domain import Graha
 from jyotish_engine.facts import LAGNA, ChartFacts
 from jyotish_interpret.chart import ChartView
 from jyotish_server.reports import format as fmt
-from jyotish_server.reports.chapters import Chapter, Passage, composed_passage, ordinal, the
+from jyotish_server.reports.chapters import (
+    Chapter,
+    Passage,
+    composed_passage,
+    ordinal,
+    points_in_words,
+    the,
+)
 from jyotish_server.reports.chart_readings import chart_readings
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
@@ -114,10 +122,12 @@ def _weigh(facts: ChartFacts, view: ChartView, area: Area) -> tuple[list[str], l
                 (helps if upachaya else effort).append(f"{g.value} aspects {name}.")
         if facts.ashtakavarga is not None:
             points = facts.ashtakavarga.sav[int(sign)]
+            said = f"{_cap(name)} scores {points_in_words(h, points)}."
+            hard = h in DUSTHANA  # there fewer points are the better ones
             if points >= 30:
-                helps.append(f"{_cap(name)} has {points} Ashtakavarga points, above average.")
+                (effort if hard else helps).append(said)
             elif points < 25:
-                effort.append(f"{_cap(name)} has {points} Ashtakavarga points, below average.")
+                (helps if hard else effort).append(said)
     lords = [view.lord_of_house(h) for h in area.houses]
     for g in dict.fromkeys([*lords, *area.karakas]):  # each planet weighed once
         row = facts.planet_table.planets[g]

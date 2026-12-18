@@ -9,3 +9,6 @@ understanding. Your lively talk wins people over.
 
 Mind and mood: You are energised by being busy. Keeping a little routine around money keeps
 restlessness from becoming spending.
+
+In the old books: Parashara gives courage, wisdom, virtue and a careful hand with money when a
+kind planet is involved; with a harsh one, doubt about religion.

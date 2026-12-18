@@ -9,3 +9,5 @@ Relationships: You respect tradition and elders; flexibility with others' belief
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Long journeys tire
 you; plan rest.
+
+In the old books: Phaladeepika gives little help from luck, the father, money or children.

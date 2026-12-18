@@ -10,3 +10,6 @@ many disagreements.
 
 Health and energy: Classical texts link the second house with the mouth and speech; caring for
 your voice and diet helps.
+
+In the old books: Phaladeepika gives wealth earned by your own talent, a gift for poetry, sincere
+speech and good food.

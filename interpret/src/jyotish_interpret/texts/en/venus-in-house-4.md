@@ -9,3 +9,5 @@ Relationships: A beautiful, harmonious home and a loving bond with your mother.
 
 Health and energy: Classical texts link the 4th house with the chest and heart. Comfort at home
 supports your health.
+
+In the old books: Phaladeepika gives good vehicles and a good house.

@@ -2823,6 +2823,11 @@
             "title": "Paragraphs",
             "type": "array"
           },
+          "past": {
+            "default": false,
+            "title": "Past",
+            "type": "boolean"
+          },
           "placement": {
             "title": "Placement",
             "type": "string"
@@ -2841,12 +2846,17 @@
           "title": {
             "title": "Title",
             "type": "string"
+          },
+          "unfolds": {
+            "title": "Unfolds",
+            "type": "string"
           }
         },
         "required": [
           "title",
           "dates",
           "placement",
+          "unfolds",
           "paragraphs",
           "running",
           "subs"
@@ -4361,8 +4371,25 @@
       },
       "SubPeriodReading": {
         "properties": {
+          "care": {
+            "title": "Care",
+            "type": "string"
+          },
           "dates": {
             "title": "Dates",
+            "type": "string"
+          },
+          "judged": {
+            "title": "Judged",
+            "type": "string"
+          },
+          "outlook": {
+            "enum": [
+              "Mostly good",
+              "Mixed",
+              "Take it steady"
+            ],
+            "title": "Outlook",
             "type": "string"
           },
           "placement": {
@@ -4387,6 +4414,9 @@
           "dates",
           "placement",
           "text",
+          "outlook",
+          "judged",
+          "care",
           "running"
         ],
         "title": "SubPeriodReading",

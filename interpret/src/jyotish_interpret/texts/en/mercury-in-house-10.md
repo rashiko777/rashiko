@@ -9,3 +9,6 @@ Relationships: Make time for relationships alongside a busy work life.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Mental overload
 is the main risk; plan rest.
+
+In the old books: Phaladeepika gives success in whatever you undertake, with learning, strength,
+intelligence, happiness and truthfulness.

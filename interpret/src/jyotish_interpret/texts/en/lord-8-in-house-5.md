@@ -9,3 +9,5 @@ intense, loyal and slow to change your mind.
 
 Mind and mood: You think deeply and can brood; light reading, music and company help. Meditation
 quiets persistent thoughts.
+
+In the old books: Parashara gives few children, a slow mind, long life and wealth.

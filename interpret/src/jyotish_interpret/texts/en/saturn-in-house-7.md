@@ -8,3 +8,5 @@ Relationships: You may marry later or choose a mature, responsible partner; comm
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Balance
 between duty and rest supports your health.
+
+In the old books: Phaladeepika gives an unhappy match, shortage of money, wandering and distress.

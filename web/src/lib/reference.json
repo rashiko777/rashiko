@@ -50,21 +50,21 @@
   {
    "from": 18.0,
    "label": "Acceptable",
-   "text": "Within the range tradition accepts for marriage (18 to 24 of 36)."
+   "text": "Within the range tradition accepts for marriage (18 to 24 of 36). Look at the kootas that scored low and at any dosha that still stands."
   },
   {
    "from": 25.0,
    "label": "Good",
-   "text": "A good match by the traditional count (25 to 32 of 36)."
+   "text": "A good match by the traditional count (25 to 32 of 36): strong in most areas, with a few to be aware of."
   },
   {
    "from": 33.0,
    "label": "Excellent",
-   "text": "An excellent match by the traditional count (33 to 36 of 36)."
+   "text": "An excellent match by the traditional count (33 to 36 of 36), in agreement across nearly every area."
   }
  ],
  "nadi_dosha": "Both Moons are in the same nadi, so Nadi gives 0 of 8. Tradition treats this as the most important single point to look at; it is also one of the most common results, and classical texts name several situations in which it does not apply.",
- "bhakoot_dosha": "The two Moon signs are 2 and 12, 5 and 9, or 6 and 8 signs apart, so Bhakoot gives 0 of 7. Classical texts name situations in which this is set aside, chiefly when the two signs share a lord or their lords are friends.",
+ "bhakoot_dosha": "The two Moon signs are 2 and 12, 5 and 9, or 6 and 8 signs apart, so Bhakoot gives 0 of 7. Muhurta Chintamani (6.32) sets this aside when the two signs share a lord, when their lords are friends, or when the lords of the two navamsas are friends, but only if there is no Nadi dosha as well.",
  "nakshatras": [
   {
    "number": 1,

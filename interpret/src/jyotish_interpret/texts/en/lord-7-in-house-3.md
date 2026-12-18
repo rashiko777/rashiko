@@ -9,3 +9,5 @@ going, even about small things, is what holds your relationship together.
 
 Mind and mood: Lively exchange keeps you cheerful. When you feel restless, a short trip with your
 partner can refresh you both.
+
+In the old books: Parashara gives worry over children, with a daughter more likely to thrive.

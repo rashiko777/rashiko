@@ -9,3 +9,6 @@ Relationships: Responsibility towards children is strong; lightness and play bal
 
 Health and energy: Classical texts link the 5th house with the stomach. Manage worry; steady
 routines help.
+
+In the old books: Phaladeepika gives wandering, confusion, and worry over children, money and
+happiness.

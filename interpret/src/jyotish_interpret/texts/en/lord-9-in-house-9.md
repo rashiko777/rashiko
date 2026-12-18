@@ -9,3 +9,6 @@ your values and your love of learning.
 
 Mind and mood: A hopeful, philosophical outlook is indicated. Gratitude and generosity keep your
 spirits bright.
+
+In the old books: Parashara gives abundant fortune, virtue, beauty and much happiness through
+brothers and sisters.

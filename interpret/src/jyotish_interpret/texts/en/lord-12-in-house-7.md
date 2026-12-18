@@ -8,3 +8,6 @@ Relationships: Your relationship may have a private, spiritual or devoted qualit
 deal to your partner and appreciate quiet time together.
 
 Mind and mood: Respecting each other's need for space brings peace to the partnership.
+
+In the old books: Parashara gives money spent on your partner, with less happiness in marriage,
+learning and strength.

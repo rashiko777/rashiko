@@ -9,3 +9,5 @@ Relationships: Home is a place of books and conversation; you are attentive to y
 
 Health and energy: Classical texts link the 4th house with the chest and heart. Mental peace at
 home supports your health.
+
+In the old books: Phaladeepika gives learning, wit, friends, land, wealth and happiness.

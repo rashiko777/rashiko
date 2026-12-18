@@ -9,3 +9,6 @@ joy in life.
 
 Mind and mood: A loving relationship keeps your spirits high. Sharing ideas with a partner brings
 you happiness.
+
+In the old books: Parashara gives honour, faith, happiness through children and help given to
+others.

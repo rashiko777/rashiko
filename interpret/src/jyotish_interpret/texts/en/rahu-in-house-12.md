@@ -9,3 +9,6 @@ privacy can strain.
 
 Health and energy: Classical texts link the 12th house with the feet, sleep and rest. Sleep and
 meditation calm the mind.
+
+In the old books: Phaladeepika gives heavy spending and things done in secret that are better not
+done.

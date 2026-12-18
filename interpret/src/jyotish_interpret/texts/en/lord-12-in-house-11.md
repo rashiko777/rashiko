@@ -8,3 +8,5 @@ Relationships: Friends may live in other countries, and your circle may be inter
 generously to friends and causes you believe in.
 
 Mind and mood: Giving brings you joy. Knowing your finances are planned lets you give without worry.
+
+In the old books: Parashara gives losses, upbringing by others, and gains at times through them.

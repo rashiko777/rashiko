@@ -9,3 +9,6 @@ Relationships: You enjoy clever conversation in romance and encourage your child
 
 Health and energy: Classical texts link the 5th house with the stomach. Avoid worry and mental
 overwork; play and hobbies refresh you.
+
+In the old books: Phaladeepika gives learning, happiness, courage, a good number of children and
+knowledge of mantras.

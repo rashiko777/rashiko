@@ -8,3 +8,6 @@ Relationships: Children and friends are a source of joy. Romance may begin throu
 
 Mind and mood: Being part of a creative community lifts you. Your hopes tend to be fulfilled over
 time.
+
+In the old books: Parashara gives learning, popularity, books written, great skill, many children
+and wealth.

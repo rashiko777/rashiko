@@ -9,3 +9,6 @@ to a partner and are happiest when it is returned in kind.
 
 Mind and mood: Your sense of balance depends partly on your relationships. Keeping some time and
 goals that are only your own steadies you.
+
+In the old books: Parashara gives strain in marriage when the planet is a harsh one; when it is
+kind, wandering and low spirits, or else high position if it is strong.

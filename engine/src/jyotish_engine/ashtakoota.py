@@ -301,14 +301,26 @@ def _exceptions(
             found.append(Parihara(dosha="Nadi", reason="same nakshatra, different Moon signs"))
         if groom.nakshatra == bride.nakshatra and groom.pada != bride.pada:
             found.append(Parihara(dosha="Nadi", reason="same nakshatra, different padas"))
-    if bhakoot_dosha:
+    # Muhurta Chintamani 6.32 sets a bad bhakoot aside only when the nadi is clear (or its own fault
+    # is set aside, 6.36).
+    if bhakoot_dosha and (not nadi_dosha or found):
         gl, bl = sign_lord(groom.sign), sign_lord(bride.sign)
         if gl is bl:
             found.append(Parihara(dosha="Bhakoot", reason=f"both Moon signs ruled by {gl.value}"))
         elif {natural_relationship(gl, bl), natural_relationship(bl, gl)} == {Relationship.FRIEND}:
             reason = f"the sign lords {gl.value} and {bl.value} are friends"
             found.append(Parihara(dosha="Bhakoot", reason=reason))
+        elif _friends(_navamsa_lord(groom), _navamsa_lord(bride)):
+            reason = "the lords of the Moons' navamsas are friends, and the nadi is clear"
+            found.append(Parihara(dosha="Bhakoot", reason=reason))
     return tuple(found)
+
+
+def _friends(a: Graha, b: Graha) -> bool:
+    """One and the same planet, or friends both ways."""
+    return a is b or (
+        {natural_relationship(a, b), natural_relationship(b, a)} == {Relationship.FRIEND}
+    )
 
 
 def _navamsa_lord(moon: MoonFacts) -> Graha:
@@ -317,13 +329,16 @@ def _navamsa_lord(moon: MoonFacts) -> Graha:
 
 
 def _gana_exceptions(groom: MoonFacts, bride: MoonFacts) -> tuple[Parihara, ...]:
-    """Muhurta Chintamani, vivaha prakarana: no gana dosha when the lords of the two Moon signs, or
-    of the two navamsas, are friends (or one and the same)."""
+    """Muhurta Chintamani 6.33: no gana dosha when the lords of the two Moon signs, or of the two
+    navamsas, are friends (or one and the same); 6.36: nor with the same Moon sign and different
+    nakshatras."""
     pairs = (
         ("Moon signs", sign_lord(groom.sign), sign_lord(bride.sign)),
         ("Moons' navamsas", _navamsa_lord(groom), _navamsa_lord(bride)),
     )
     found: list[Parihara] = []
+    if groom.sign == bride.sign:  # gana dosha already means different nakshatras
+        found.append(Parihara(dosha="Gana", reason="same Moon sign, different nakshatras"))
     for what, a, b in pairs:
         if a is b:
             found.append(Parihara(dosha="Gana", reason=f"both {what} ruled by {a.value}"))

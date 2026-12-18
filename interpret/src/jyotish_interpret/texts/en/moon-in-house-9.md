@@ -9,3 +9,6 @@ Relationships: You respect your mother and teachers, and value a partner who sha
 
 Health and energy: Classical texts link the 9th house with the hips and thighs. Your outlook is
 hopeful, which supports your health; travel refreshes you.
+
+In the old books: Phaladeepika gives prosperity, virtue, children and success from the very start
+of what you undertake.

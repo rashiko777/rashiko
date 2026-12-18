@@ -9,3 +9,6 @@ Relationships: You are serious and loyal; letting your warmth show helps others 
 
 Health and energy: Classical texts link Saturn with the bones and joints; regular exercise and
 rest support you.
+
+In the old books: Phaladeepika gives the rank of a leader when Saturn is in Libra, Capricorn or
+Aquarius. In any other sign it speaks of a hard childhood, shortage and slowness.

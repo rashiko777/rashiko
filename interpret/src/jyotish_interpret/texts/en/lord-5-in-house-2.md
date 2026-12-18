@@ -9,3 +9,5 @@ kindness to those you love.
 
 Mind and mood: Learning and sharing knowledge bring you satisfaction. A calm, wise manner is one of
 your strengths.
+
+In the old books: Parashara gives many children, wealth, honour, fame and love for your partner.

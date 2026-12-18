@@ -9,3 +9,5 @@ Relationships: You are practical and resourceful; keep work stress apart from yo
 
 Health and energy: Classical texts link the 6th house with the digestion and resistance to
 illness. Your resistance is good; look after your digestion.
+
+In the old books: Phaladeepika gives wealth and long life, though rivals trouble you.

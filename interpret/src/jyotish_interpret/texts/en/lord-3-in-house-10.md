@@ -9,3 +9,5 @@ close to you.
 
 Mind and mood: Achievement through hard work satisfies you. Remember to celebrate progress along the
 way.
+
+In the old books: Parashara gives every kind of happiness and wealth you make yourself.

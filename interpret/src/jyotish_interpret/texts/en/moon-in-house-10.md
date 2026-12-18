@@ -8,3 +8,5 @@ direction over time.
 Relationships: Balancing public life and family is the key; your mother may influence your career.
 
 Health and energy: Keep your emotional energy from being consumed by work; rest restores you.
+
+In the old books: Phaladeepika gives good deeds and help given to good people.

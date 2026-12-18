@@ -9,3 +9,6 @@ distance.
 
 Mind and mood: Worry about money eases when you have a plan. Keeping spending deliberate gives you
 peace.
+
+In the old books: Parashara gives money always spent on good causes, faith, kind speech, virtue
+and happiness.

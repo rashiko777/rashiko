@@ -8,3 +8,5 @@ Relationships: A happy home and a close bond with your mother are indicated.
 
 Health and energy: Classical texts link the 4th house with the chest and heart. Contentment at
 home supports your health.
+
+In the old books: Phaladeepika gives a happy life with mother, friends, family and plenty.

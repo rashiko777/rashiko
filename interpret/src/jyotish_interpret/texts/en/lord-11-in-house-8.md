@@ -9,3 +9,5 @@ count on your support through a change.
 
 Mind and mood: Uneven income can unsettle you; a plan restores calm. Treat unexpected gains as a
 gift rather than an expectation.
+
+In the old books: Parashara gives setbacks in what you undertake, and long life.

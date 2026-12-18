@@ -9,3 +9,6 @@ strengthen the bond.
 
 Health and energy: Looking after each other's wellbeing is part of your bond. Shared rest days and
 check-ups suit you both.
+
+In the old books: Parashara gives trouble in marriage, and a fall in business if a harsh planet
+joins.

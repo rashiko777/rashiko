@@ -9,3 +9,6 @@ letting small irritations pass, keeps closeness from turning into friction.
 
 Health and energy: Classical texts link this placement with a body that needs looking after. A fixed
 daily routine, honest rest and early attention to minor complaints keep you robust.
+
+In the old books: Parashara gives fame, wealth, honour and adventure, with weak health and
+trouble among your own people.

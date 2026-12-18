@@ -7,5 +7,7 @@ you. Building a reserve for the unexpected is wise.
 Relationships: Family matters can sometimes be private or complicated. Thoughtful speech keeps
 relationships with relatives on an even keel.
 
-Health and energy: Care with diet and the mouth and throat is advised traditionally. Moderation
-serves you well.
+Health and energy: Energy can run low, so eat simply, rest well and keep moderate habits.
+
+In the old books: Parashara gives low energy and little wealth, and lost money that does not come
+back.

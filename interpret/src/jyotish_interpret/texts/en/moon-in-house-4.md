@@ -8,3 +8,5 @@ suit you, and you value security.
 Relationships: Mother and home are central to your happiness. You create a nurturing home.
 
 Health and energy: Emotional contentment is your key to health; a peaceful home matters most.
+
+In the old books: Phaladeepika gives happiness, friends, vehicles, generosity and a good name.

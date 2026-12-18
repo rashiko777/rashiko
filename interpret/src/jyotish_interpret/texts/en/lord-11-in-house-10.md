@@ -9,3 +9,6 @@ social side of your work.
 
 Mind and mood: Professional success brings real satisfaction. Remembering who helped you along keeps
 your circle strong.
+
+In the old books: Parashara gives honour from the state, virtue, intelligence, truthfulness and
+mastery over the senses.

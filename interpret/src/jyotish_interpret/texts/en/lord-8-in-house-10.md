@@ -9,3 +9,6 @@ alone. Shared plans make sudden changes easier for both of you.
 
 Health and energy: Work pressure can build quietly. Regular breaks, a reliable sleep pattern and an
 occasional complete holiday help you stay well.
+
+In the old books: Parashara gives less from the father and from work, and gossip; if a kind
+planet looks on, this does not happen.

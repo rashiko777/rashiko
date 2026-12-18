@@ -9,3 +9,6 @@ household is what you most want to create with a partner.
 
 Mind and mood: Your mood follows your surroundings; a calm, orderly home restores you. Time in
 familiar places helps when life feels uncertain.
+
+In the old books: Parashara gives happiness through both parents, many brothers and sisters,
+virtue and charm.

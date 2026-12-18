@@ -11,10 +11,16 @@ from jyotish_engine.domain import Graha, Rashi
 from jyotish_engine.facts import ChartFacts
 from jyotish_interpret.periods import HOUSE_THEMES, antar_text, maha_text
 from jyotish_server.reports import format as fmt
+from jyotish_server.reports.antardasha import Outlook, judge
 
 _FROZEN = ConfigDict(frozen=True)
 NOTABLE = {Dignity.EXALTED: "exalted", Dignity.MOOLATRIKONA: "in its moolatrikona sign",
            Dignity.OWN: "in its own sign", Dignity.DEBILITATED: "debilitated"}  # fmt: skip
+
+
+_BACK_FIRST = (Rashi.ARIES, Rashi.TAURUS, Rashi.CANCER, Rashi.CAPRICORN)
+"""Signs that rise back first (BPHS 4, Phaladeepika 1.8). Sagittarius is left out: BPHS says head
+first, the others back first."""
 
 
 class SubPeriodReading(BaseModel):
@@ -24,6 +30,11 @@ class SubPeriodReading(BaseModel):
     dates: str
     placement: str
     text: str
+    outlook: Outlook
+    judged: str
+    """What helps and what slows it in this chart (BPHS 52-60)."""
+    care: str
+    """Care with health and the book's remedy, or empty."""
     running: bool
 
 
@@ -33,8 +44,12 @@ class PeriodReading(BaseModel):
     title: str
     dates: str
     placement: str
+    unfolds: str
+    """In which part of the period its results show most, or empty (BPHS 50.88-89)."""
     paragraphs: tuple[str, ...]
     running: bool
+    past: bool = False
+    """Over before the report was made."""
     subs: tuple[SubPeriodReading, ...]
 
 
@@ -71,10 +86,28 @@ def placement(facts: ChartFacts, g: Graha, *, sub: bool = False) -> str:
         where += f" and rules the {houses} house{'s' if len(ruled) > 1 else ''}"
     else:
         where += (f"; it rules no sign and acts through its house and the lord of its sign, "
-                  f"{sign_lord(sign).value}")  # fmt: skip
+                  f"{_name(sign_lord(sign))}")  # fmt: skip
     themes = [HOUSE_THEMES[h] for h in dict.fromkeys([house, *ruled])]
     brings = "This sub-period brings forward" if sub else "Its periods bring forward"
     return f"In your chart {where}. {brings} {'; '.join(themes)}."
+
+
+def unfolds(facts: ChartFacts, g: Graha) -> str:
+    """When in its main period a planet gives most, from how its sign rises: head first at the
+    start, both ways in the middle, back first at the end (BPHS 50.88-89; Jataka Parijata 18.24
+    agrees on all but Pisces, which it lets work all through)."""
+    sign = facts.planet_table.planets[g].rashi
+    if sign is Rashi.SAGITTARIUS:
+        return ""
+    part = (
+        "towards its end" if sign in _BACK_FIRST
+        else "in its middle years" if sign is Rashi.PISCES
+        else "early on"
+    )  # fmt: skip
+    return (
+        f"{_name(g, capital=True)} stands in {sign.english}, so expect this period to show most of "
+        f"what it brings {part} (BPHS 50.88-89)."
+    )
 
 
 def _dates(start: dt.datetime, end: dt.datetime, zone: dt.tzinfo) -> str:
@@ -93,10 +126,10 @@ def dasha_readings(
     texts (Rule Studio edits); default: the repository's."""
     vim = facts.vimshottari
     running = {p.path for p in vim.current}
-    first = 0
+    now = next((m for m in vim.mahadashas if m.path in running), None)
     limit = facts.birth.utc + dt.timedelta(days=365.25 * until_age)
     readings = []
-    for maha in vim.mahadashas[first:]:
+    for maha in vim.mahadashas:
         if maha.start >= limit:
             break
         subs = tuple(
@@ -105,6 +138,9 @@ def dasha_readings(
                 dates=_dates(a.start, a.end, zone),
                 placement=placement(facts, a.lord, sub=True),
                 text=antar_text(maha.lord, a.lord, texts),
+                outlook=(judged := judge(facts, maha.lord, a.lord)).outlook,
+                judged=judged.text,
+                care=judged.care,
                 running=a.path in running,
             )
             for a in vim.antardashas
@@ -115,10 +151,12 @@ def dasha_readings(
                 title=f"{maha.lord.value} mahadasha",
                 dates=_dates(maha.start, maha.end, zone),
                 placement=placement(facts, maha.lord),
+                unfolds=unfolds(facts, maha.lord),
                 paragraphs=tuple(
                     p.replace("\n", " ") for p in maha_text(maha.lord, texts).split("\n\n")
                 ),
                 running=maha.path in running,
+                past=now is not None and maha.start_jd < now.start_jd,
                 subs=subs,
             )
         )

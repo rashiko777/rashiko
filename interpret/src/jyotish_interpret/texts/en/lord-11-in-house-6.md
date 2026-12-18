@@ -9,3 +9,6 @@ faithful to those who stand by you.
 
 Health and energy: You may push yourself hard to reach goals. Regular rest and attention to small
 health complaints keep you going.
+
+In the old books: Parashara gives illness, a hard streak, life in other countries and trouble
+from rivals.

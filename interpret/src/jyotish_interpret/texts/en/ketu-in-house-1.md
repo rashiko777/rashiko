@@ -9,3 +9,6 @@ Relationships: You are self-contained; sharing your thoughts helps others unders
 
 Health and energy: Classical texts link the 1st house with the head and general constitution.
 Listen to your body's signals; rest restores you.
+
+In the old books: Phaladeepika gives unhappiness, loss of position, poor company and carrying
+tales.

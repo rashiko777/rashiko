@@ -9,3 +9,6 @@ Relationships: You are close to siblings and neighbours and enjoy lively friends
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath. Your
 mind is restless; physical activity balances mental work.
+
+In the old books: Phaladeepika gives courage and good brothers and sisters, with tiredness and
+low spirits at times.

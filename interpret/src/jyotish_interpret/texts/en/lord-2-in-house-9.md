@@ -8,3 +8,6 @@ Relationships: You tend to inherit good values from your family and pass them on
 carry wisdom that others appreciate.
 
 Mind and mood: Generosity and faith bring you contentment. Gratitude keeps your outlook bright.
+
+In the old books: Parashara gives wealth, hard work and skill; poor health in childhood,
+happiness later, and visits to holy places.

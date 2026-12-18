@@ -9,3 +9,5 @@ Relationships: Tension at home is possible; calm discussion keeps the household 
 
 Health and energy: Classical texts link the fourth house with the chest; managing stress at home
 supports your health.
+
+In the old books: Phaladeepika gives less ease from home, land, vehicles, friends and the mother.

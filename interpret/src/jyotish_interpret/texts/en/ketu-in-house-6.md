@@ -9,3 +9,6 @@ available for those you love.
 
 Health and energy: Classical texts link the 6th house with the digestion and resistance to
 illness. Your resistance is good; listening to your body's early signals keeps it strong.
+
+In the old books: Phaladeepika praises this place: generosity, lasting fame, firmness, authority,
+rivals defeated and wishes fulfilled.

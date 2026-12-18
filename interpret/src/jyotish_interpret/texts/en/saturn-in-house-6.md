@@ -10,3 +10,6 @@ calm.
 
 Health and energy: Classical texts link the 6th house with the digestion and resistance to
 illness. Your endurance is good; attention to joints and long-term conditions helps.
+
+In the old books: Phaladeepika gives wealth, a good appetite, self-respect and stubbornness.
+Phaladeepika warns of rivals, while Saravali (30.79) says many of them are defeated.

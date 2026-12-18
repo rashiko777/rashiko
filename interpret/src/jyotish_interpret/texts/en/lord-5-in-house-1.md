@@ -8,3 +8,6 @@ Relationships: Children are central to your happiness, and you are an affectiona
 warmth and humour into love.
 
 Mind and mood: A cheerful, curious outlook is indicated. Learning keeps you young in spirit.
+
+In the old books: Parashara gives learning and happiness through children, with a miserly and
+crooked streak.

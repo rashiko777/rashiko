@@ -9,3 +9,6 @@ Relationships: You are affectionate and devoted to children, and romantic by nat
 
 Health and energy: Emotional ups and downs affect your digestion; creative outlets keep you
 balanced.
+
+In the old books: Phaladeepika gives good children, fine intelligence, a gentle manner and a post
+of trust.

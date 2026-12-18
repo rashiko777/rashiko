@@ -1,0 +1,297 @@
+# The plain answer for each part of life (career, marriage and money first): what a family astrologer would say across the table,
+# in everyday words, with the reason and its book. Content, not code. DRAFT: to be reviewed by the
+# jyotishi. Rules used, all read in the books themselves:
+# - BPHS 72.3-6: a house with more than 30 points gives good results, 25 to 30 middling ones, fewer
+#   than 25 and its results suffer. All twelve houses share 337 points, so 28 is an average house.
+# - BPHS 13.1-5 (2nd house), 18.1-5, 16, 22 and 30-34 (7th house), 21.2-4 (10th house), 22.1-2 (11th).
+# - BPHS 11.6 (the 5th house for learning), 11.14-16 (when any house flourishes or suffers), 12.1-7 (the
+#   body), 15 (home), 16.1-16 (children, told calmly: our texts never say that they are denied), 20 (luck).
+# - Phaladeepika 26: transits counted from the Moon (used in good_times.py).
+# {planet} and {sign} are filled in; {thing} is the house in everyday words ("marriage", "savings").
+points:
+  how: >-
+    Think of it as a score for each part of life. The whole chart shares 337 points between twelve
+    houses, so an average house has 28. Brihat Parashara Hora Shastra (chapter 72) reads more than 30 as
+    strong, 25 to 30 as middling, and fewer than 25 as weak.
+  high: "{points} is a strong score."
+  middle: "{points} is in the middle: neither a gift nor a problem."
+  low: "{points} is on the weak side, {short} below average."
+when:
+  intro: "Each planet has its years. This part of life comes forward most in these:"
+  none: None of the planets in charge of it has its own period in the next twenty years, so this part of life runs quietly in the background.
+  after: These dates say when it is busy, not whether it is good or bad.
+words:
+  - [House, "One of the twelve parts of the chart. Each stands for a part of life: the 7th for marriage, the 10th for career."]
+  - [Ruler (lord), "The planet in charge of a house. Where it stands and how strong it is tells how that part of life goes."]
+  - [Mahadasha and antardasha, "Your life runs in chapters, each ruled by a planet (mahadasha), and each chapter in shorter sections (antardasha)."]
+  - [Transit, "Where a planet is in the sky now, compared with your birth chart. It decides when things happen."]
+  - [Shani dhaiya, "About two and a half years when Saturn passes the 4th or the 8th sign from your Moon. Things tend to move slowly."]
+  - [Sade Sati, "The seven and a half years when Saturn passes over your Moon and the signs on either side of it."]
+  - [Yoga, "A helpful (or difficult) combination of planets. Its results come mostly in the periods of the planets that form it."]
+areas:
+  career:
+    title: Your career, in plain words
+    nature: The work that suits you
+    things: {10: career}
+    book: {10: "BPHS chapter 21"}
+    verdict:
+      strong: Career is one of the stronger parts of your chart. Work can take you far, and effort usually gets noticed.
+      steady: Your career is steady. There is real support, and a few points where you will have to push harder than others.
+      effort: Career asks more of you than of most people. Success is possible, but it comes by persistence rather than by luck.
+    points:
+      high: Work and reputation tend to hold up well, even after a setback. People with a strong career house usually find that recognition comes to them in the end.
+      middle: Your career gives back about what you put in. Timing and effort decide more than luck does.
+      low: Effort may go unnoticed for a while, changes of job or direction are more common, and a steady position can take longer to find. It does not mean failure; it means building it yourself.
+    lord_strong: The planet in charge of your career is at its best, so you have staying power at work and can rise to a position of trust.
+    lord_weak: The planet in charge of your career is at its weakest, so obstacles at work are more common, especially early on. Skills and patience make up for it.
+    lord_enemy: The planet in charge of your career is in a sign where it is not comfortable. You may work under people or in places that do not suit you before you find the right one.
+    lord_combust: The planet in charge of your career is hidden in the Sun's glare. Your work may be overlooked or credited to others, so make it visible.
+    lord_good_house: The planet in charge of your career stands in a helpful place. Seniors and people in authority tend to support you.
+    lord_hard_house: The planet in charge of your career stands in a difficult place. Expect delays, transfers or breaks before things settle. Work abroad, in service or in research often turns this to advantage.
+    with_benefic: A kindly planet stands beside the ruler of your career, which the classics link with steady gains from work.
+    karaka_strong: "{planet}, which stands for work in every chart, is strong in yours. It adds ability and confidence."
+    karaka_weak: "{planet}, which stands for work in every chart, needs support in yours. Confidence or recognition may need time to build."
+    jupiter: Jupiter, the planet of good fortune, looks at your career house. Help tends to come when it is needed most.
+    yoga: "Your chart has a {yoga}, a combination the classics link with rising in life. It gives most in the periods of {planets}."
+    do:
+      - Make your big moves in the good windows given here, and use the quieter months to learn, prepare and apply.
+  marriage:
+    title: Your marriage, in plain words
+    nature: You in a relationship, and the partner you may find
+    things: {7: marriage}
+    book: {7: "BPHS chapter 18"}
+    verdict:
+      strong: Marriage is well supported in your chart. A caring partner and a stable home are likely.
+      steady: Marriage looks good on the whole, with a few points that need patience and understanding from both sides.
+      effort: Marriage needs more care than most parts of your life. It can be happy, but it is helped by not rushing and by choosing well.
+    points:
+      high: Relationships tend to recover from difficult phases, and support from the partner and both families comes more easily.
+      middle: Marriage gives back what the two of you put into it. Neither luck nor trouble stands out.
+      low: With a low score people usually notice that proposals take longer to work out, that there are more misunderstandings or differences between families, or that the relationship needs steady effort. It does not mean that marriage is denied.
+    lord_strong: The planet in charge of your marriage is at its best. The classics promise happiness through the spouse.
+    lord_weak: The planet in charge of your marriage is at its weakest, so finding the right person, or settling down together, can take time.
+    lord_enemy: The planet in charge of your marriage is in a sign where it is not comfortable. Delays, or one or two disappointments before the right match, are common with this.
+    lord_combust: The planet in charge of your marriage is hidden in the Sun's glare. Ego or work can come between two people, and talks of marriage can stall.
+    lord_good_house: The planet in charge of your marriage stands in a helpful place, which supports a good match and a lasting bond.
+    lord_hard_house: The planet in charge of your marriage stands in a difficult place. Distance, health or family matters can test the relationship, so give it time and attention.
+    with_benefic: A kindly planet stands beside the ruler of your marriage, which the classics link with a happy and fortunate match.
+    karaka_strong: "{planet}, which stands for love and marriage in every chart, is strong in yours. Affection comes naturally to you."
+    karaka_weak: "{planet}, which stands for love and marriage in every chart, needs support in yours. Expectations in love need care, and it can take time to feel secure."
+    jupiter: Jupiter, the planet of good fortune, looks at your marriage house. It protects the bond and often brings a good match through family or elders.
+    malefic_in: "{planet} stands in your marriage house. The classics treat this as a strain on married life, so differences need to be talked through early."
+    yoga: "Your chart has a {yoga}, which also touches marriage. It gives most in the periods of {planets}."
+    do:
+      - Do not decide under pressure. Use the good windows given here for meetings and decisions.
+      - Match both charts before the wedding (Kundli Milan); a supportive chart on the other side makes up for a lot.
+  wealth:
+    title: Your money, in plain words
+    nature: How money comes to you
+    things: {2: savings, 11: income}
+    book: {2: "BPHS chapter 13", 11: "BPHS chapter 22"}
+    verdict:
+      strong: Money is one of the stronger parts of your chart. You can earn well and build something that lasts.
+      steady: Money is steady. You can do well, provided that you plan and do not count on luck.
+      effort: Money asks for discipline. Earning is possible, but keeping it takes more care than for most people.
+    points:
+      high: Money tends to come back even after a loss, and you can build on what you have.
+      middle: You keep about what you plan for. Habits decide more than luck does.
+      low: Money tends to come late or go out again quickly, through family needs, unplanned costs or poor timing. Regular saving matters more for you than a high income.
+    lord_strong: The planet in charge of your {thing} is at its best, which the classics link with real and lasting wealth.
+    lord_weak: The planet in charge of your {thing} is at its weakest, so progress is slower and needs a plan.
+    lord_enemy: The planet in charge of your {thing} is in a sign where it is not comfortable. Money may come with conditions, or through work you do not enjoy at first.
+    lord_combust: The planet in charge of your {thing} is hidden in the Sun's glare. Keep your own records, and do not leave money matters to others.
+    lord_good_house: The planet in charge of your {thing} stands in a helpful place, which the classics link with growing wealth.
+    lord_hard_house: The planet in charge of your {thing} stands in a difficult place. Watch loans, hidden costs and hasty investments.
+    with_benefic: A kindly planet stands beside the ruler of your {thing}, which eases the way for money.
+    karaka_strong: "{planet}, which stands for prosperity in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for prosperity in every chart, needs support in yours. Avoid overspending to impress others."
+    jupiter: Jupiter, the planet of good fortune, looks at your house of {thing}. It protects your money and helps it to grow.
+    yoga: "Your chart has a {yoga}, a combination for prosperity. It gives most in the periods of {planets}."
+    do:
+      - Save a fixed part of every income, and make large commitments in the good windows given here.
+  health:
+    title: Your health and energy
+    nature: Your constitution
+    main: [1]
+    karakas: [Sun, Moon]
+    things: {1: health}
+    book: {1: "BPHS 12.1-7"}
+    note: This is a traditional reading of energy and balance, not medical advice. For any health concern, see a doctor.
+    verdict:
+      strong: Your body is one of your strengths. You tend to recover well, provided that you look after the basics.
+      steady: Your health is steady on the whole. Regular habits do more for you than any cure.
+      effort: Your energy needs more care than most people's. Rest, food and routine are worth taking seriously.
+    points:
+      high: Vitality tends to be good, and you come back quickly after illness or a hard spell.
+      middle: Your energy follows your habits. Look after them and they look after you.
+      low: You may tire sooner than others, or take longer to get over things. It is a reason to keep a routine, not a reason to worry.
+    lord_strong: The planet in charge of your body is at its best, which the classics link with vitality and a long life.
+    lord_weak: The planet in charge of your body is at its weakest, so your energy can rise and fall. Routine steadies it.
+    lord_enemy: The planet in charge of your body is in a sign where it is not comfortable. Stress may show in the body before you notice it in the mind.
+    lord_combust: The planet in charge of your body is hidden in the Sun's glare. You may push past your limits, so plan your rest.
+    lord_good_house: The planet in charge of your body stands in a helpful place. The classics promise bodily comfort with this.
+    lord_hard_house: The planet in charge of your body stands in a difficult place. The classics say that bodily comfort is less, so regular check-ups and early care are wise.
+    with_benefic: A kindly planet stands beside the ruler of your body, which protects your health.
+    karaka_strong: "{planet}, which stands for vitality and peace of mind in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for vitality and peace of mind in every chart, needs support in yours. Sleep, sunlight and quiet time help."
+    jupiter: Jupiter, the planet of good fortune, looks after your first house. The classics call this a strong remedy for troubles of health.
+    do:
+      - Keep fixed times for sleep and meals, and have small complaints looked at early.
+  education:
+    title: Your studies and learning
+    nature: How you learn
+    main: [5]
+    karakas: [Mercury, Jupiter]
+    things: {5: learning}
+    book: {5: "BPHS 11.6 and 11.14-16"}
+    verdict:
+      strong: Learning is one of the stronger parts of your chart. Study repays you well.
+      steady: Your studies are steady. You do well in what interests you and need discipline for the rest.
+      effort: Study asks for patience. You can go far, but by regular work rather than by last-minute effort.
+    points:
+      high: You tend to understand quickly and to remember, and exams often go better than you feared.
+      middle: Results follow the hours that you put in.
+      low: Concentration may come and go, or studies may be interrupted or change direction. A good teacher and a fixed routine make a real difference.
+    lord_strong: The planet in charge of learning is at its best in your chart, so your mind is a real asset.
+    lord_weak: The planet in charge of learning is at its weakest in your chart, so understanding may come slowly at first. It stays once it has come.
+    lord_enemy: The planet in charge of learning is in a sign where it is not comfortable. The first subject or school may not be the right one.
+    lord_combust: The planet in charge of learning is hidden in the Sun's glare. Doubt or pressure can hide what you know, so practise under exam conditions.
+    lord_good_house: The planet in charge of learning stands in a helpful place, which supports study and good judgement.
+    lord_hard_house: The planet in charge of learning stands in a difficult place. Breaks or changes in study are possible. Research, or study far from home, can suit you.
+    with_benefic: A kindly planet stands beside the ruler of learning, which supports study.
+    karaka_strong: "{planet}, which stands for intellect and wisdom in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for intellect and wisdom in every chart, needs support in yours. Write things down and revise in small steps."
+    jupiter: Jupiter, the planet of wisdom, looks at your house of learning. Good teachers tend to appear when you need them.
+    do:
+      - Study a little every day, and learn from a person as well as from a book.
+  children:
+    title: Children
+    nature: You and your children
+    main: [5]
+    karakas: [Jupiter]
+    things: {5: children}
+    book: {5: "BPHS chapter 16"}
+    note: A chart cannot say whether someone will have children. For questions of health or fertility, see a doctor.
+    verdict:
+      strong: Happiness through children is well supported in your chart.
+      steady: The signs for children are good on the whole, with a point or two that ask for patience.
+      effort: This part of life asks for patience. The classics read it as joy that comes with time and effort.
+    points:
+      high: Children tend to be a source of pride, and the bond with them is warm.
+      middle: The bond with children grows with the time that you give it.
+      low: Children may come later than planned, or may need more of your time and patience. It does not mean that they are denied.
+    lord_strong: The planet in charge of children is at its best. The classics promise happiness through them.
+    lord_weak: The planet in charge of children is at its weakest. The classics read this as a wish that takes patience.
+    lord_enemy: The planet in charge of children is in a sign where it is not comfortable. The classics say that the wish is met with some effort.
+    lord_combust: The planet in charge of children is hidden in the Sun's glare, which the classics read as a cause of delay.
+    lord_good_house: The planet in charge of children stands in a helpful place. The classics link this with happiness through them.
+    lord_hard_house: The planet in charge of children stands in a difficult place, which the classics read as delay or effort.
+    with_benefic: A kindly planet stands beside the ruler of this house, which softens difficulties.
+    karaka_strong: "{planet}, which stands for children in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for children in every chart, needs support in yours. Patience helps more than worry."
+    jupiter: Jupiter, which stands for children, looks at this house itself. The classics count this among the best signs.
+    do:
+      - Read this together with your partner's chart. One chart alone never gives the whole answer.
+  home:
+    title: Your home, property and mother
+    nature: You and your home
+    main: [4]
+    karakas: [Moon, Venus]
+    things: {4: home}
+    book: {4: "BPHS chapter 15"}
+    verdict:
+      strong: Home is one of the stronger parts of your chart. Property, comfort and a warm family are well supported.
+      steady: Your home life is steady. Comfort and property come with planning.
+      effort: A settled home takes more work for you than for most people. It comes step by step.
+    points:
+      high: You tend to find comfort and support at home, and property matters usually go your way.
+      middle: Home gives back the care that you put into it.
+      low: You may move house more often, or it may take longer to buy a place of your own. Check the papers carefully before you buy property or a vehicle.
+    lord_strong: The planet in charge of your home is at its best, which the classics link with a good house and its comforts.
+    lord_weak: The planet in charge of your home is at its weakest, so peace at home may need more attention.
+    lord_enemy: The planet in charge of your home is in a sign where it is not comfortable. Your first home may not be the one that you keep.
+    lord_combust: The planet in charge of your home is hidden in the Sun's glare. Work can crowd out family time.
+    lord_good_house: The planet in charge of your home stands in a helpful place, which supports property and family happiness.
+    lord_hard_house: The planet in charge of your home stands in a difficult place. Living away from your birthplace, or repairs and delays with property, are common with this.
+    with_benefic: A kindly planet stands beside the ruler of your home, which the classics link with comfort and safe travel.
+    karaka_strong: "{planet}, which stands for mother and comfort in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for mother and comfort in every chart, needs support in yours. Give your home and your mother time."
+    jupiter: Jupiter, the planet of good fortune, looks at your house of home. It protects the family and its property.
+    do:
+      - Have the papers of any property or vehicle checked before you pay.
+  fortune:
+    title: Your luck and faith
+    nature: Where your luck comes from
+    main: [9]
+    karakas: [Jupiter]
+    things: {9: luck}
+    book: {9: "BPHS chapter 20"}
+    verdict:
+      strong: Luck is on your side more often than not. The right person or chance tends to appear when you need it.
+      steady: Your luck is steady. It helps those plans that you have prepared well.
+      effort: You make your own luck. What you build, you build by work, and it is yours.
+    points:
+      high: Things tend to work out, often through your father, a teacher or an elder.
+      middle: Luck helps when the preparation is there.
+      low: Help may come late, or from fewer people than you hoped. Do not count on chance; keep a second plan ready.
+    lord_strong: The planet in charge of your luck is at its best. The classics call such a person fortunate.
+    lord_weak: The planet in charge of your luck is at its weakest, so effort counts for more than chance.
+    lord_enemy: The planet in charge of your luck is in a sign where it is not comfortable. Advice from elders may not always fit you.
+    lord_combust: The planet in charge of your luck is hidden in the Sun's glare. Chances can pass unseen, so ask instead of waiting.
+    lord_good_house: The planet in charge of your luck stands in a helpful place. Support from your father, teachers or elders is likely.
+    lord_hard_house: The planet in charge of your luck stands in a difficult place. Luck may come late, or far from home.
+    with_benefic: A kindly planet stands beside the ruler of your luck, which strengthens it.
+    karaka_strong: "{planet}, which stands for grace and good counsel in every chart, is strong in yours."
+    karaka_weak: "{planet}, which stands for grace and good counsel in every chart, needs support in yours. Choose your advisers with care."
+    jupiter: Jupiter, the planet of good fortune, looks at your house of luck. The classics count this among the best blessings in a chart.
+    do:
+      - Keep in touch with a teacher or elder whom you trust, and give a little of your time or money regularly.
+marriage_timing:
+  title: Will marriage be early or late?
+  late: >-
+    Your chart leans towards a later marriage. "Later" here means later than others in your family or
+    circle, not never.
+  mixed: >-
+    Your chart gives both signs. Some point to delay and some to an easy marriage, so talks may start
+    early and take longer than expected to settle.
+  slight: >-
+    One sign in your chart points to some delay. On its own it is mild, so think of months of patience
+    rather than years.
+  early: Your chart leans towards a timely or early marriage. Nothing in it points to a long delay.
+  open: Your chart shows no strong sign either way, so marriage tends to come at the usual age for your family.
+  enemy: "{planet}, in charge of your marriage, is in {sign}, an enemy's sign. The notes to BPHS 18.4-5 say this brings delays and disappointments before marriage."
+  weak: "{planet}, in charge of your marriage, is debilitated. The notes to BPHS 18.4-5 link this with delay."
+  combust: "{planet}, in charge of your marriage, is too close to the Sun. The notes to BPHS 18.4-5 link this with delay."
+  points: "Your marriage house has only {points} points. BPHS 72.6 says a house under 25 does not give its results easily."
+  malefic: "{planet} stands in your marriage house. BPHS 18.16 counts this as a strain on marriage."
+  early_yoga: "{planet}, in charge of your marriage, is in a kindly planet's sign while Venus is strong in its own or exalted sign. BPHS 18.22 gives this as a sign of an early marriage."
+  late_yoga: "BPHS 18.{verse} describes your placement of {planets} and names the ages {ages}. Its notes read this group of verses as signs of a later marriage; take the ages as a pointer, not a date."
+# Kinds of work: Phaladeepika 5.2-8 and Jataka Parijata 15.44-50, with today's work of the same kind as
+# the translator's notes give it. Sources of income: Jataka Parijata 15.67-71. DRAFT, for review.
+sources:
+  career:
+    title: The kind of work that suits you
+    intro: >-
+      The old books find your kind of work from three places at once, your rising sign, your Moon and your
+      Sun, so most people have more than one. Where two of them name the same planet, that line counts
+      most. Read these as directions, not as a fixed list.
+    planets:
+      Sun: Government or a post of responsibility, medicine, metals, or work beside a person of standing.
+      Moon: Work with the public, food and water, farming, clothes, travel, or care such as nursing.
+      Mars: Engineering, machines, metals, land and building, cooking, the forces, or surgery and other work with tools.
+      Mercury: Writing, accounts, teaching, translation, law, trade, or any work that runs on words and numbers.
+      Jupiter: Teaching, advising, law and ethics, banking and lending, or work for a trust or a temple.
+      Venus: Music, design and the arts, clothes and jewellery, vehicles, hotels, or dairy.
+      Saturn: Patient, hands-on work, such as wood, stone and crafts, farming, or work that looks after many workers.
+  wealth:
+    title: Where your income comes from
+    intro: The old books read the source of gains from the 11th house. This is where doors tend to open for you.
+    planets:
+      Sun: From your father's side, from people in authority, or from government.
+      Moon: From your mother's side, from the public, or through people in authority.
+      Mars: From your own effort and daring, from land, or with a brother's help.
+      Mercury: From knowledge and good advice, such as an employer, a wise friend or a relative on your mother's side.
+      Jupiter: From learning, from good work honestly done, and later through your children.
+      Venus: From the arts and from comforts that people enjoy, and often through a woman's help.
+      Saturn: From steady hard work, from farming or land, and through the people who work with you.
+remedy: "If you follow remedies: {planet}, {why}, is the planet to support. Its day is {day}. {worship} To give: {gifts} {conduct}"

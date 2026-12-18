@@ -9,3 +9,6 @@ Keeping work worries out of the home protects the warmth you want there.
 
 Mind and mood: Your peace of mind is sensitive to domestic tension. A tidy space and a set evening
 routine help you unwind.
+
+In the old books: Parashara gives intelligence and great wealth, but a changeable mind and less
+happiness through the mother.

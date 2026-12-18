@@ -10,3 +10,6 @@ them matures as a result. A partner open to deep questions keeps you engaged.
 
 Mind and mood: Uncertainty is easier for you when it has meaning. A personal practice of study or
 prayer steadies you in unsettled times.
+
+In the old books: Parashara gives doubt about religion, an unhappy match and an eye on what
+others own.

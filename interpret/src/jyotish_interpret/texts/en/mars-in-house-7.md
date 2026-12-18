@@ -10,3 +10,5 @@ the relationship strong.
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Keep
 conflicts from becoming stressful; balance supports your wellbeing.
+
+In the old books: Phaladeepika gives strain in marriage, illness, wandering and hasty acts.

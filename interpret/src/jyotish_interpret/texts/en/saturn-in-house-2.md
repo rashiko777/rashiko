@@ -10,3 +10,6 @@ duties, brings you closer.
 
 Health and energy: Classical texts link the 2nd house with the face, eyes and mouth. Care of teeth
 and a simple diet help.
+
+In the old books: Phaladeepika gives little wealth at first; later in life, comfort, vehicles and
+wealth in another country.

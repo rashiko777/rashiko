@@ -9,3 +9,6 @@ enjoyment and a little romance in everyday life keep the bond fresh.
 
 Health and energy: Classical texts link the 7th house with the lower back and kidneys. Harmony in
 partnership supports your wellbeing.
+
+In the old books: Phaladeepika gives a good partner and wealth, with a warning against affairs,
+which cost the marriage.

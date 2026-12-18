@@ -10,3 +10,5 @@ difficulty.
 
 Health and energy: You tend to bounce back from illness quickly. A disciplined routine with enough
 rest keeps you well.
+
+In the old books: Parashara gives quarrels with your own people, a temper and unhappiness.

@@ -9,3 +9,6 @@ private, devoted quality.
 
 Mind and mood: Spiritual study and creative imagination bring you peace. Dreams and intuition can be
 meaningful for you.
+
+In the old books: Parashara gives less from children and learning, with money spent on children
+and on visits to holy places.

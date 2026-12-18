@@ -9,3 +9,5 @@ misunderstandings.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Balance work and
 enjoyment.
+
+In the old books: Phaladeepika gives wide fame, friends, a high position and happy work.

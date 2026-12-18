@@ -10,3 +10,6 @@ shared with the people you love.
 
 Health and energy: Classical texts link the 10th house with the knees and joints. Your energy is
 strong; avoid burnout and injuries from haste.
+
+In the old books: Phaladeepika praises this place: command, generosity and praise from important
+people, with a hard streak.

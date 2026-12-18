@@ -9,3 +9,6 @@ Relationships: You are practical and loyal; keep a combative tone out of persona
 
 Health and energy: Classical texts link the 6th house with the digestion and resistance to
 illness. Your resistance is good; watch for inflammation and overwork.
+
+In the old books: Phaladeepika praises this place: wealth, fame, strong desire and victory over
+rivals.

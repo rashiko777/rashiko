@@ -4,8 +4,8 @@ name: Lord of the 11th in the 9th house
 kind: placement
 source:
   text: Brihat Parashara Hora Shastra
-  chapter: "Effects of the house lords (chapter number to be verified)"
-  verse: "to be verified"
+  chapter: "Effects of the house lords (chapter 24)"
+  verse: "129"
   note: Houses are whole-sign houses counted from the Lagna.
 when:
   block: house_lord_in_house

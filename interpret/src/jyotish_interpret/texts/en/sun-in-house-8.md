@@ -10,3 +10,5 @@ partner builds the security you need.
 
 Health and energy: Regular health check-ups are wise with this placement, and rest helps you
 recover from intense periods.
+
+In the old books: Phaladeepika gives care with money, friendships and the eyes.

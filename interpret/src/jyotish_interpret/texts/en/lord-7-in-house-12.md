@@ -9,3 +9,6 @@ marriage and give freely to your partner.
 
 Mind and mood: Quiet time together restores you. Understanding each other's need for solitude brings
 peace.
+
+In the old books: Parashara gives shortage of money, a tight hand, work connected with cloth, and
+a partner who spends freely.

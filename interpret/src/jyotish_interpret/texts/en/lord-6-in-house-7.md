@@ -9,3 +9,6 @@ matters. Agreeing on how household tasks and money are shared removes most of th
 
 Mind and mood: You feel steadier when there is fairness in a relationship. Talking problems through
 early stops them hardening.
+
+In the old books: Parashara gives less happiness in marriage, but fame, virtue, honour, adventure
+and wealth.

@@ -10,3 +10,5 @@ confidences well.
 
 Health and energy: Traditional texts ask for steadiness with health and caution with risky ventures.
 Periodic check-ups and moderate habits suit you well.
+
+In the old books: Parashara gives illness, enmity, and a pull towards what belongs to others.

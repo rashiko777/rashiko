@@ -8,3 +8,5 @@ Relationships: Siblings may live nearby or share in family property; clear arran
 peace. Your mother is a source of support.
 
 Mind and mood: Comfort at home soothes you. Short trips can refresh you when routine becomes heavy.
+
+In the old books: Parashara gives happiness, wealth and intelligence, but a difficult partner.

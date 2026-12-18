@@ -8,3 +8,6 @@ Relationships: A partner who shares your ambitions suits you. Making time for ea
 work keeps the relationship warm.
 
 Mind and mood: Success shared with a partner satisfies you. Balance public life with private time.
+
+In the old books: Parashara gives faith, wealth and children, and a partner who does not simply
+obey.

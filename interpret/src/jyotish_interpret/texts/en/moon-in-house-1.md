@@ -10,3 +10,6 @@ understands your sensitivity suits you.
 
 Health and energy: Your wellbeing follows your emotions; rest, regular meals and calm surroundings
 keep you balanced.
+
+In the old books: Phaladeepika gives strength, wealth and freedom from fear when the Moon is
+waxing at birth, and the reverse when it is waning.

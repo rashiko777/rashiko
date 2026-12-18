@@ -9,3 +9,6 @@ marriage. Your mother may influence your choice of spouse.
 
 Mind and mood: A harmonious relationship is the root of your contentment. Shared domestic routines
 bring you calm.
+
+In the old books: Parashara gives a high degree of education, the giving up of family property,
+and silence in company.

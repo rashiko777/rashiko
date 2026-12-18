@@ -9,3 +9,6 @@ interests bring you closer.
 
 Health and energy: Classical texts link the 3rd house with the arms, shoulders and breath.
 Creative hobbies refresh you.
+
+In the old books: Phaladeepika gives less happiness in love, a close hand on money and fewer
+admirers.

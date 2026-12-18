@@ -9,3 +9,6 @@ hand on traditions to the next generation with care.
 
 Mind and mood: Contentment grows from gratitude for what you have. Shared meals and family rituals
 bring you calm.
+
+In the old books: Parashara gives learning, popularity, wealth and happiness through your partner
+and children.

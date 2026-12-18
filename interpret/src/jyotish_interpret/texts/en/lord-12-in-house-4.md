@@ -9,3 +9,6 @@ You like a home with a calm, almost retreat-like feel.
 
 Mind and mood: Meditation, prayer or simply a quiet room at home restore you. Letting go of clutter
 clears your mind.
+
+In the old books: Parashara gives less happiness through the mother, and losses over land,
+vehicles and houses.

@@ -9,3 +9,5 @@ Discussing money openly keeps the relationship comfortable.
 
 Mind and mood: Working things out together gives you peace. Shared goals with a partner bring
 reassurance.
+
+In the old books: Parashara gives a healer's profession, with a warning against affairs.

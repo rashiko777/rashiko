@@ -8,3 +8,5 @@ public. Your income may vary but you save well.
 Relationships: Family matters greatly to you, and you speak kindly. Your home is welcoming.
 
 Health and energy: The second house relates to the face and mouth; a balanced diet supports you.
+
+In the old books: Phaladeepika gives wealth, learning, soft speech and a love of pleasure.

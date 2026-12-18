@@ -9,3 +9,6 @@ Relationships: Home life may feel unsettled at times. Building inner peace makes
 
 Health and energy: Classical texts link the 4th house with the chest and heart. Calm surroundings
 support your health.
+
+In the old books: Phaladeepika gives friends, but happiness only from time to time, and foolish
+choices that cause sorrow.

@@ -9,3 +9,5 @@ and you give freely to those you love.
 
 Mind and mood: Letting go of possessions can bring you peace. Plan ahead so spending stays a choice
 rather than a worry.
+
+In the old books: Parashara gives adventure, shortage of money and an eye on what others own.

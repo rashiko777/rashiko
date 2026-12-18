@@ -9,3 +9,6 @@ Relationships: You may worry about others; keep work stress away from relationsh
 
 Health and energy: Classical texts advise care with digestion and emotional stress; routines and
 rest help.
+
+In the old books: Phaladeepika gives a weak stomach and moments of humiliation. Health needs
+attention here.

@@ -9,3 +9,5 @@ rather than distraction.
 
 Health and energy: Classical texts link the 11th house with the ankles and circulation. Your
 energy is good; balance socialising with rest.
+
+In the old books: Phaladeepika gives prosperity and long life, with few children and ear trouble.

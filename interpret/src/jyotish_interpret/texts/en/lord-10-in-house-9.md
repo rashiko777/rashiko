@@ -9,3 +9,6 @@ sense of duty.
 
 Mind and mood: Purposeful work gives you deep contentment. You feel steady when your career serves
 something larger.
+
+In the old books: Parashara gives a king's rank for one born to it and a king's equal otherwise,
+with wealth and happiness through children.

@@ -1,0 +1,84 @@
+# What BPHS names for each sub-period (antardasha) whose planet rules the 2nd or 7th house or is
+# badly placed: chapters 52 (Sun) to 60 (Venus), in the order of the dashas. DRAFT for review.
+# From our notes, docs/books/bphs/52-60-antardashas.md. A pair is left out when the book names
+# nothing, when the line is not legible in our copy, or when it names only a goat. The book's gift
+# of a cow or buffalo is given as a gift to a cow shelter: that wording is ours.
+chapters: {Sun: 52, Moon: 53, Mars: 54, Rahu: 55, Jupiter: 56, Saturn: 57, Mercury: 58, Ketu: 59, Venus: 60}
+remedies:
+  Sun:
+    Sun: Mahamrityunjaya japa or worship of the Sun
+    Moon: a gift to a cow shelter
+    Mars: recitation of the Veda and japa
+    Rahu: worship of Durga and japa
+    Jupiter: a gift of gold or to a cow shelter, and worship of your own chosen deity
+    Saturn: Mahamrityunjaya japa and a gift to a cow shelter
+    Mercury: the Vishnu Sahasranama and a gift of grain
+    Ketu: worship of Durga
+  Moon:
+    Sun: worship of Shiva
+    Moon: a gift to a cow shelter
+    Rahu: Rahu's japa
+    Jupiter: the Shiva Sahasranama and a gift of gold
+    Saturn: Mahamrityunjaya japa and a gift to a cow shelter
+    Ketu: Mahamrityunjaya japa
+    Venus: Rudra japa, and a gift of silver or to a cow shelter
+  Mars:
+    Sun: worship of the Sun
+    Moon: the mantras of Durga and Lakshmi
+    Mars: Rudra japa and a gift to a cow shelter
+    Rahu: Naga puja and Mahamrityunjaya japa
+    Jupiter: the Shiva Sahasranama
+    Saturn: Mahamrityunjaya japa
+    Mercury: the Vishnu Sahasranama
+    Venus: a gift to a cow shelter
+  Rahu:
+    Sun: worship of the Sun
+    Moon: a gift to a cow shelter
+    Mars: a gift to a cow shelter
+    Rahu: Rahu's mantra
+    Jupiter: worship of Shiva
+    Saturn: a gift to a cow shelter
+    Mercury: the Vishnu Sahasranama
+    Venus: worship of Durga and Lakshmi
+  Jupiter:
+    Sun: the Aditya Hridaya
+    Mars: a gift to a cow shelter
+    Jupiter: Rudra japa
+    Saturn: the Vishnu Sahasranama and a gift to a cow shelter
+    Mercury: the Vishnu Sahasranama
+    Ketu: Mahamrityunjaya japa
+    Venus: a gift to a cow shelter
+  Saturn:
+    Sun: worship of the Sun
+    Moon: a gift of jaggery, ghee and curd rice, or to a cow shelter
+    Mars: a havan and a gift to a cow shelter
+    Rahu: Mahamrityunjaya japa
+    Jupiter: the Shiva Sahasranama and a gift of gold
+    Saturn: Mahamrityunjaya japa
+    Mercury: the Vishnu Sahasranama and a gift of grain
+    Venus: the Durga Saptashati and a gift to a cow shelter
+  Mercury:
+    Sun: worship of the Sun
+    Moon: the mantras of Durga and a gift of clothes
+    Mars: Mahamrityunjaya japa and a gift to a cow shelter
+    Rahu: the mantras of Durga and Lakshmi and a gift to a cow shelter
+    Jupiter: the Shiva Sahasranama, and a gift of gold or to a cow shelter
+    Saturn: Mahamrityunjaya japa and a gift to a cow shelter
+    Mercury: the Vishnu Sahasranama
+    Venus: the mantras of Durga
+  Ketu:
+    Sun: a gift of gold or to a cow shelter
+    Moon: the Moon's mantras
+    Mars: a gift to a cow shelter
+    Jupiter: Mahamrityunjaya japa and the Shiva Sahasranama
+    Saturn: a havan with sesame and a gift to a cow shelter
+    Ketu: the Durga Saptashati and Mahamrityunjaya japa
+    Venus: a gift to a cow shelter
+  Venus:
+    Sun: worship of the Sun
+    Rahu: Mahamrityunjaya japa
+    Jupiter: Mahamrityunjaya japa
+    Saturn: a havan with sesame, Mahamrityunjaya japa and the Durga Saptashati
+    Mercury: the Vishnu Sahasranama
+    Ketu: Mahamrityunjaya japa
+    Venus: a gift to a cow shelter

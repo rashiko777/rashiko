@@ -8,3 +8,6 @@ Relationships: Speak gently; you may feel apart from family patterns.
 
 Health and energy: Classical texts link the 2nd house with the face, eyes and mouth. Simple food
 suits you.
+
+In the old books: Phaladeepika gives gaps in learning and savings, rough speech and dependence on
+others for meals.

@@ -10,3 +10,6 @@ strong. A spouse who accepts your work's demands is a real support.
 
 Mind and mood: Focused work away from noise suits you. Time out of the public eye restores your
 energy.
+
+In the old books: Parashara gives money spent through people in power, and only a little
+happiness through the father.

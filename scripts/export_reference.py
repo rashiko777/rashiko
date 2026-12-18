@@ -55,7 +55,7 @@ def main() -> None:
     milan = milan_config()
     reference = {
         "kootas": [
-            {"name": name, "maximum": MAXIMUM[name], "about": milan.kootas[name]}
+            {"name": name, "maximum": MAXIMUM[name], "about": milan.kootas[name].about}
             for name in MAXIMUM
         ],
         "milan_bands": [{"from": b.start, "label": b.label, "text": b.text} for b in milan.bands],

@@ -35,6 +35,8 @@ from jyotish_server.reports.chart_readings import (
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
 LABELS = ("Work and money", "Relationships", "Health and energy", "Mind and mood")
 """Paragraph labels in readings ("Work and money: ..."), shown in bold."""
+OLD_BOOKS = "In the old books"
+"""The label of what the cited verse itself says, good and hard, in plain words."""
 _LORD_ID = re.compile(r"^lord-(\d+)-in-house-(\d+)$")
 
 
@@ -70,18 +72,60 @@ class Chapter(BaseModel):
     "area-career" (``life_areas.yaml``), "numerology"."""
 
 
+def points_in_words(house: int, points: int) -> str:
+    """A house's Ashtakavarga total, said so that anyone can place it. For the 6th, 8th and 12th
+    (troubles, losses) fewer points are the better ones (notes to BPHS 72.6)."""
+    if house in (6, 8, 12):
+        verdict = (
+            "low, which is good here: fewer troubles"
+            if points < 25
+            else "high, so this side of life asks for care"
+            if points >= 30
+            else "average"
+        )
+    else:
+        verdict = "strong" if points >= 30 else "average" if points >= 25 else "weak"
+    return f"{points}: {verdict} (an average house has 28)"
+
+
+class HouseText(BaseModel):
+    model_config = _FROZEN
+
+    about: str
+    high: str
+    low: str
+
+
+class HouseScore(BaseModel):
+    """A house's points in the table of all twelve."""
+
+    model_config = _FROZEN
+
+    house: str
+    about: str
+    points: int
+    verdict: str
+    good: bool | None
+    """True for the favourable side, False for the one that needs care, None in between."""
+    meaning: str
+
+
 class ChapterTexts(BaseModel):
     model_config = _FROZEN
 
     planets: dict[Graha, str]
     houses: dict[int, str]
+    house_points: dict[int, HouseText]
+    house_middle: str
 
 
 @cache
 def chapter_texts() -> ChapterTexts:
     data = yaml.safe_load((Path(__file__).parent / "chapters.yaml").read_text(encoding="utf-8"))
     texts = ChapterTexts.model_validate(data)
-    if set(texts.planets) != set(Graha) or set(texts.houses) != set(range(1, 13)):
+    if set(texts.planets) != set(Graha) or not (
+        set(texts.houses) == set(texts.house_points) == set(range(1, 13))
+    ):
         raise ValueError("chapters.yaml needs every planet and every house")
     return texts
 
@@ -374,8 +418,7 @@ def house_chapters(
         rows.append(("Aspected by", _cap(_list(aspecting)) if aspecting else "No planet"))
         if facts.ashtakavarga is not None:
             points = facts.ashtakavarga.sav[int(sign)]
-            verdict = "strong" if points >= 30 else "average" if points >= 25 else "needs effort"
-            rows.append(("Ashtakavarga", f"{points} points ({verdict}; 28 is the average)"))
+            rows.append(("Points", points_in_words(h, points)))
         lords = pool.take(re.compile(rf"^lord-{h}-in-house-\d+$"))
         chapters.append(
             Chapter(
@@ -394,6 +437,35 @@ def house_chapters(
             )
         )
     return chapters
+
+
+def house_scores(facts: ChartFacts) -> tuple[HouseScore, ...]:
+    """All twelve houses' points with what each means in life."""
+    if facts.ashtakavarga is None:
+        return ()
+    texts = chapter_texts()
+    view = ChartView.from_facts(facts)
+    out = []
+    for h in range(1, 13):
+        points = facts.ashtakavarga.sav[int(view.sign_of_house(h))]
+        side = "high" if points >= 30 else "low" if points < 25 else None
+        good = None if side is None else (side == "high") != (h in (6, 8, 12))
+        text = texts.house_points[h]
+        out.append(
+            HouseScore(
+                house=ordinal(h),
+                about=text.about,
+                points=points,
+                verdict="Average"
+                if good is None
+                else ("Good" if h in (6, 8, 12) else "Strong")
+                if good
+                else "Needs care",
+                good=good,
+                meaning=getattr(text, side) if side else texts.house_middle,
+            )
+        )
+    return tuple(out)
 
 
 def build_chapters(

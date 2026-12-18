@@ -9,3 +9,5 @@ for romance and family so that success at work does not come at their expense.
 
 Mind and mood: Achievement through your ideas brings satisfaction. Creative work keeps you
 motivated.
+
+In the old books: Parashara gives a Raja yoga: pleasures of many kinds and great fame.

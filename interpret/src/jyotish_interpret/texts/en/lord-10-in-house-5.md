@@ -9,3 +9,6 @@ be kept alive alongside your ambitions.
 
 Mind and mood: Creative work energises you. Recognition for your ideas gives you lasting
 satisfaction.
+
+In the old books: Parashara gives every kind of learning, constant good spirits, wealth and
+children.

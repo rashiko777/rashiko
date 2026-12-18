@@ -9,3 +9,6 @@ your privacy suits you.
 
 Health and energy: Strong powers of recovery are indicated. Steady habits protect your vitality
 through life.
+
+In the old books: Parashara gives long life; if the planet is weak, a middling one, with blame
+given and received.

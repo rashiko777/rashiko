@@ -9,3 +9,5 @@ You give partnership a central place, and a spouse often shapes your outlook.
 
 Mind and mood: You feel most like yourself in good company. Keep an interest that is yours alone so
 your mood does not depend entirely on others.
+
+In the old books: Parashara gives skill, but a wandering eye, failing courage and wind ailments.

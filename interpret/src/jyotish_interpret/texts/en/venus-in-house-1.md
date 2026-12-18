@@ -10,3 +10,5 @@ partners for character as well as charm brings lasting happiness.
 
 Health and energy: Classical texts link the 1st house with the head and general constitution.
 Generally good health; moderation in comforts keeps it.
+
+In the old books: Phaladeepika gives a healthy and beautiful body, happiness and long life.

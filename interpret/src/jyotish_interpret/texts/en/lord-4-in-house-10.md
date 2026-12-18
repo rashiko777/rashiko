@@ -9,3 +9,6 @@ keeps relationships happy.
 
 Mind and mood: Professional success brings you security. A comfortable home gives you a base from
 which to achieve.
+
+In the old books: Parashara gives honour from the state, pleasures, contentment and mastery over
+the senses.
