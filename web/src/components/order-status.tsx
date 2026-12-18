@@ -7,6 +7,7 @@ import { analyticsHeaders } from "@/lib/analytics";
 import { api, formatPrice, isApiError, type OrderView } from "@/lib/api/client";
 import { parseStatusFragment } from "@/lib/order-link";
 import { payWithRazorpay } from "@/lib/razorpay";
+import { downloadName } from "@/lib/file-name";
 
 type Link_ = { orderId: string; token: string };
 
@@ -129,7 +130,7 @@ export function OrderStatus() {
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement("a");
       a.href = url;
-      a.download = /filename="([^"]+)"/.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? "rashiko-report.pdf";
+      a.download = downloadName(response, "rashiko-report.pdf");
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {

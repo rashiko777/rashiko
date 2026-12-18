@@ -34,6 +34,7 @@ from jyotish_server.db import (
 )
 from jyotish_server.delivery import Attachment, Email, EmailSender, MailSettings
 from jyotish_server.delivery.templates import render as render_template
+from jyotish_server.file_names import report_filename
 from jyotish_server.jobs import JobKind, enqueue
 from jyotish_server.orders import (
     Catalog,
@@ -293,6 +294,9 @@ class Fulfilment:
         )
         session.add(AuditLog(actor="worker", action="resend_failed", order_id=job.order_id))
 
+    def report_filename(self, session: Session, order: Order) -> str:
+        return order_filename(session, self.envelope, order, self.catalog)
+
     def _check_daily_limit(self, session: Session, now: dt.datetime) -> None:
         if self.mail.daily_limit is not None:
             sent_today = session.scalar(
@@ -325,7 +329,7 @@ class Fulfilment:
             "delete_url": f"{self.mail.public_base_url.rstrip('/')}/delete-my-data",
             "brand": self.mail.brand,
         }
-        filename = f"{order.product_id}-{reference.lower()}.pdf"
+        filename = self.report_filename(session, order)
         email = Email(
             to=address,
             subject=f"Your {product_name} is ready",
@@ -374,6 +378,19 @@ def _birth(person: dict[str, Any]) -> BirthInput:
         timezone=place["timezone"],
         fold=person["fold"],
     )
+
+
+def order_filename(session: Session, envelope: Envelope, order: Order, catalog: Catalog) -> str:
+    """The report's file name: the given name (both, for a matching), then the report's name."""
+    row = session.get(OrderSubject, order.id)
+    names = []
+    if row is not None:
+        names.append(envelope.open_json(row.ciphertext, context=subject_context(order.id))["name"])
+        if row.partner_ciphertext is not None:
+            context = partner_context(order.id)
+            names.append(envelope.open_json(row.partner_ciphertext, context=context)["name"])
+    product = catalog.get(order.product_id)
+    return report_filename(names, product.name if product else "Report")
 
 
 def _report_subject(person: dict[str, Any]) -> ReportSubject:

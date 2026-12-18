@@ -106,6 +106,7 @@
 
 {#- The birth chart page: the main charts, birth details, panchanga and the Manglik check. -#}
 {% macro birth_chart(c) -%}
+{% if c.charts %}
 <section class="birth" id="birth-chart">
   <h2>Your birth chart <span class="hi">{{ "Your birth chart" | hindi }}</span></h2>
   {%- for chart in c.charts[:1] %}
@@ -116,7 +117,8 @@
   {%- endfor %}
   <p class="small-note chart-key">The shaded house is the first house, where the count begins{% if c.vargas %}. As is your Lagna{% endif %}. Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu; (R) moving backwards.</p>
 </section>
-<section class="birth">
+{% endif %}
+<section class="birth"{% if not c.charts %} id="birth-chart"{% endif %}>
   <h2>Your birth details</h2>
   <div class="two-col">
     <div>
@@ -269,4 +271,36 @@ where Rashiko has an interpretation method for it; the others are here for refer
 
 {% macro closing() -%}
 <div class="closing">{{ lotus() }}<p class="hi">आपका दिन शुभ हो</p><p class="small-note" style="max-width: none">Wishing you a good day. rashiko.com</p></div>
+{%- endmacro %}
+
+{#- The favourable periods ahead for one part of life, weighed, with the reasons. -#}
+{% macro good_times(t, intro) -%}
+{%- set PILL = {"strong": "good", "good": "mixed", "quiet": "plain"} -%}
+<section class="good-times" id="good-times-{{ t.key }}">
+<h2>{{ t.title }}</h2>
+{% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
+<p class="answer">{{ t.headline }}</p>
+{% if t.young_note %}<p class="note">{{ t.young_note }}</p>{% endif %}
+{% if t.yogas %}
+<h3>Yogas at work, and whose periods bring them forward</h3>
+<table class="facts">{% for name, planets in t.yogas %}<tr><th>{{ name }}</th><td>{{ planets }}</td></tr>{% endfor %}</table>
+{% endif %}
+<h3>{% if t.young_note %}{{ t.years }} years{% else %}The next {{ t.years }} years{% endif %} at a glance</h3>
+<table class="periods-table"><thead><tr><th>Dates</th><th>Mahadasha and antardasha</th><th>For this part of life</th></tr></thead><tbody>
+{% for p in t.periods %}<tr{% if p.running %} class="highlight"{% endif %}><td>{{ p.dates }}</td><td>{{ p.title }}{% if p.running %} (now){% endif %}</td><td><span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span></td></tr>
+{% endfor %}</tbody></table>
+<p>{{ t.quiet_note }}</p>
+<p class="small-note">{{ t.not_advice }}</p>
+{% for p in t.periods if p.grade != "quiet" %}
+<div class="passage card">
+  <h3>{{ p.dates }} <span class="pill {{ PILL[p.grade] }}">{{ p.label }}</span>{% if p.running %} <span class="badge">Running now</span>{% endif %}</h3>
+  <p class="dates">{{ p.title }}</p>
+  <p>{{ p.use }}</p>
+  <p><strong>Why</strong></p>
+  <ul>{% for r in p.reasons %}<li>{{ r }}.</li>{% endfor %}{% if p.jupiter %}<li>{{ p.jupiter }}.</li>{% endif %}</ul>
+  {% if p.months %}<p><strong>Best months within it:</strong> {{ p.months | join("; ") }}.</p>{% endif %}
+  {% if p.cautions %}<p><strong>Keep in mind:</strong> {{ p.cautions | join("; ") }}.</p>{% endif %}
+</div>
+{% endfor %}
+</section>
 {%- endmacro %}

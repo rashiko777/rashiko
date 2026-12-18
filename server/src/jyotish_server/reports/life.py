@@ -31,6 +31,8 @@ from jyotish_server.reports.context import (
     _display_zone,
     build_kundli_context,
 )
+from jyotish_server.reports.focus import focus_chapters, focus_kundli
+from jyotish_server.reports.good_times import GoodTimes, good_times, good_times_texts
 from jyotish_server.reports.life_areas import area_texts, life_area_chapters
 from jyotish_server.reports.numerology import numerology_chapter
 from jyotish_server.reports.tables import Row, Table
@@ -111,6 +113,11 @@ class LifeContext(BaseModel):
     """Readings no chapter took, by life area."""
     appendix: Table
     rule_set_version: str
+    good_times: tuple[GoodTimes, ...] = ()
+    """The favourable periods ahead, by part of life."""
+    good_times_intro: str = ""
+    abouts: dict[str, str] = {}
+    """What each part of a focused report holds, by its title."""
 
 
 def _order(finding: Finding) -> tuple[int, int, int, int, str]:
@@ -174,8 +181,13 @@ def _focused(
     now: dt.datetime,
     texts: Mapping[str, str] | None,
     subject: ReportSubject,
+    findings: tuple[Finding, ...],
 ) -> list[Chapter]:
     """The chapters a focused report keeps, then its transit chapters and remedies."""
+    if focus.parts:
+        return focus_chapters(
+            chapters, facts, focus, findings, lagna_known=not subject.time_unknown
+        )
     kept = [c for c in chapters if focus.chapters is None or c.key in focus.chapters]
     zone = _display_zone(facts)
     lagna_known = not subject.time_unknown
@@ -189,6 +201,29 @@ def _focused(
         view = ChartView.from_facts(facts)
         kept.append(remedies_chapter(remedy_reasons(facts, view, now, zone, lagna_known)))
     return kept
+
+
+ALL_AREAS = ("career", "marriage", "wealth")
+
+
+def _times(
+    facts: ChartFacts,
+    findings: Findings,
+    focus: FocusConfig | None,
+    now: dt.datetime,
+    *,
+    known: bool,
+) -> tuple[GoodTimes, ...]:
+    """The good times a report lists: all three areas, or a focused report's own."""
+    if not known:  # they rest on the houses
+        return ()
+    if focus is None:
+        areas: tuple[str, ...] = ALL_AREAS
+        years = 15
+    else:
+        areas, years = focus.good_times, focus.good_times_years
+    zone = _display_zone(facts)
+    return tuple(good_times(facts, findings.findings, k, zone, now, years) for k in areas)
 
 
 def build_life_context(
@@ -245,7 +280,9 @@ def build_life_context(
         chapters += varga_chapters(facts, sorted(svgs), svgs)  # only divisions with readings
     chapters.append(numerology_chapter(subject.name, facts.input.local_date))
     if focus is not None:  # a report on part of life: only its chapters and readings
-        chapters = _focused(chapters, facts, focus, generated_at, period_texts, subject)
+        chapters = _focused(
+            chapters, facts, focus, generated_at, period_texts, subject, findings.findings
+        )
         config = config.model_copy(
             update={
                 "sections": tuple(
@@ -253,6 +290,12 @@ def build_life_context(
                 ),
                 "introduction": focus.introduction,
             }
+        )
+    times = _times(facts, findings, focus, generated_at, known=not subject.time_unknown)
+    if focus is not None and focus.parts:
+        rest = []  # what no chapter took is about the rest of life
+        kundli = focus_kundli(
+            kundli, facts, times, None if subject.time_unknown else focus.main_houses[0]
         )
     by_domain: dict[Domain, list[Finding]] = {s.domain: [] for s in config.sections}
     for finding in rest:
@@ -294,4 +337,7 @@ def build_life_context(
         sections=sections,
         appendix=appendix,
         rule_set_version=findings.rule_set_version,
+        good_times=times,
+        good_times_intro=good_times_texts().intro if times else "",
+        abouts={p.title: p.about for p in focus.parts} if focus else {},
     )

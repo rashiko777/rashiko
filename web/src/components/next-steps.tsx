@@ -28,8 +28,8 @@ export function steps(me: MyChart | null): Item[] {
       key: "report",
       title: "The Detailed Horoscope",
       text: SITE.free
-        ? "About 130 pages: every chart, your dashas with dates and readings on every area of life. Free during beta."
-        : "About 130 pages: every chart, your dashas with dates and readings on every area of life.",
+        ? "About 140 pages: every chart, your dashas with dates and readings on every area of life. Free during beta."
+        : "About 140 pages: every chart, your dashas with dates and readings on every area of life.",
       href: "/order?product=janma-kundli",
     },
     {

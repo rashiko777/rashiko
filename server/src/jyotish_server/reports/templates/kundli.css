@@ -210,6 +210,14 @@ table.dtable { font-size: 8pt; width: auto; flex: 0 0 auto; margin: 0; }
 table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
 .dchart .convention { font-size: 8pt; color: #6b5344; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
 
+/* Good times */
+.good-times { page-break-before: always; }
+.part + .good-times { page-break-before: auto; }
+.good-times > h2 { margin-top: 0; font-size: 24pt; }
+.answer { background: #fdebd3; border-radius: 2.5mm; padding: 3mm 4.5mm; font-size: 12pt; font-weight: 500; }
+table.periods-table td:first-child { white-space: nowrap; }
+.pill.plain { color: #6b5344; background: #f3e6cf; }
+
 /* Kundli Milan */
 .first > h2 { margin-top: 0; }
 .passage.card { background: #fffefa; border: 0.5pt solid #e8b44a; border-radius: 2.5mm; padding: 3mm 4.5mm 2.5mm; margin-bottom: 3mm; }

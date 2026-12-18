@@ -10,6 +10,7 @@ import { SkySphere } from "@/components/sky-sphere";
 import { analyticsHeaders } from "@/lib/analytics";
 import { api, isApiError, type Place } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
+import { reportFileName } from "@/lib/file-name";
 import { forgetMyChart, placeName, saveMyChart, signSlug, useMyChart, westernSunOf } from "@/lib/me";
 import { takePreview } from "@/lib/preview-handoff";
 import { SITE } from "@/lib/site";
@@ -34,6 +35,8 @@ export function PreviewForm() {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [view, setView] = useState<"chart" | "sky">("chart");
   const [skyPick, setSkyPick] = useState<string | null>("Moon");
+  /** Only for the PDF's file name; it never leaves the browser. */
+  const [name, setName] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
   /** The details the shown chart was made from (the form may have changed since). */
@@ -126,7 +129,7 @@ export function PreviewForm() {
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement("a");
       a.href = url;
-      a.download = "rashiko-janma-kundali.pdf";
+      a.download = reportFileName(name, "Janma Kundli");
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch {
@@ -257,6 +260,11 @@ export function PreviewForm() {
               )}
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-4">
+              <label className="flex items-center gap-2 text-[15px]">
+                Name for the file (optional)
+                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="name"
+                  className="w-44 rounded-[10px] border border-gold/50 bg-transparent px-3 py-2" />
+              </label>
               <button type="button" onClick={downloadPdf} disabled={downloading}
                 className="rounded-full border border-gold/50 px-5 py-2.5 font-semibold text-gold hover:bg-gold/10 disabled:opacity-60">
                 {downloading ? "Preparing the PDF" : "Download as PDF"}
@@ -287,7 +295,7 @@ export function PreviewForm() {
               <p className="leading-relaxed">
                 The Detailed Horoscope adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
                 nakshatra and dignity, readings on every area of life, all dasha periods with dates and
-                Ashtakavarga, as a printable PDF of about 130 pages.
+                Ashtakavarga, as a printable PDF of about 140 pages.
               </p>
               <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-[10px] bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
                 {SITE.free ? "Get the Detailed Horoscope, free" : "Get the Detailed Horoscope"}

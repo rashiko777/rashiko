@@ -31,7 +31,8 @@ from jyotish_server.api.deps import (
 from jyotish_server.api.ratelimit import RateLimitedError, rate_limited
 from jyotish_server.api.ratelimit import check as check_rate
 from jyotish_server.db import Place, make_engine
-from jyotish_server.fulfilment import read_report
+from jyotish_server.file_names import content_disposition
+from jyotish_server.fulfilment import order_filename, read_report
 from jyotish_server.geo import PlaceResult, nearest_place, search_places
 from jyotish_server.logging import configure_logging
 from jyotish_server.orders import (
@@ -380,7 +381,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             pdf,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": 'attachment; filename="rashiko-janma-kundali.pdf"',
+                "Content-Disposition": content_disposition("Janma-Kundli.pdf"),
                 "Cache-Control": "no-store",
             },
         )
@@ -706,7 +707,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
         except LookupError:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "report not ready") from None
         product = svc.catalog.get(order.product_id)
-        name = (product.name if product else "report").lower().replace(" ", "-")
+        filename = order_filename(db, svc.envelope, order, svc.catalog)
         analytics.record(
             db,
             EventName.REPORT_DOWNLOAD,
@@ -718,7 +719,7 @@ def create_app(settings: Settings | None = None, *, svc: Services | None = None)
             pdf,
             media_type="application/pdf",
             headers={
-                "Content-Disposition": f'attachment; filename="rashiko-{name}.pdf"',
+                "Content-Disposition": content_disposition(filename),
                 "Cache-Control": "no-store",
             },
         )

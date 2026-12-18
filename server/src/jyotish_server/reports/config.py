@@ -116,6 +116,16 @@ def brihat_config() -> KundliConfig:
     return KundliConfig.model_validate(data)
 
 
+class FocusPart(BaseModel):
+    model_config = _STRICT
+
+    title: str
+    about: str
+    """One line on it, for the contents page."""
+    chapters: tuple[str, ...]
+    """Chapter keys; "lord-10" is the chapter of the planet ruling the 10th house."""
+
+
 class FocusConfig(BaseModel):
     """A report on part of life (career, marriage, wealth...): a lighter Kundli, then only the
     chapters and life-area readings that speak to it (``focused_reports.yaml``)."""
@@ -128,9 +138,25 @@ class FocusConfig(BaseModel):
     """The Kundli pages it starts from."""
     kundli: dict[str, Any] = {}
     """Changes to the base's settings (``KundliConfig`` fields), e.g. fewer charts."""
-    chapters: tuple[str, ...] | None
+    parts: tuple[FocusPart, ...] = ()
+    """For a report on one part of life: its own parts, each with its chapters in this order
+    (instead of ``chapters``). Its passages then keep only what speaks to that part of life."""
+    label: str | None = None
+    """The labelled paragraph kept from each reading ("Work and money"); the rest is left out."""
+    houses: tuple[int, ...] = ()
+    """The houses this part of life is read from; aspects on other houses are left out."""
+    main_houses: tuple[int, ...] = ()
+    """Of these, the ones whose lord is read in full; the first is on the opening page."""
+    topics: dict[int, str] = {}
+    """What each house stands for here, in place of everything it can mean."""
+    intros: dict[str, str] = {}
+    """What a chapter is read for here, by key, instead of its general introduction."""
+    good_times: tuple[str, ...] = ()
+    """The areas whose favourable periods are listed (``good_times.yaml``)."""
+    good_times_years: int = 15
+    chapters: tuple[str, ...] | None = None
     """The chapter keys kept (``Chapter.key``), in the report's usual order; None for all."""
-    domains: tuple[Domain, ...] | None
+    domains: tuple[Domain, ...] | None = None
     """The life-area readings kept (the rest of the findings); None for all."""
     introduction: str
     transits: tuple[Graha, ...] = ()

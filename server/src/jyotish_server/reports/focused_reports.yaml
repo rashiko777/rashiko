@@ -1,81 +1,162 @@
-# Reports on one part of life: a lighter Kundli (the base's pages with the changes under
-# ``kundli``), then only the chapters (by key, see Chapter.key) and life-area readings for it.
-# Content, not code: change here. The product's name is the report's title (products.yaml).
+# Reports on one part of life. Content, not code: change here. The product's name is the report's
+# title (products.yaml).
+#
+# A report with ``parts`` holds only that part of life: its own parts in this order, each with its
+# chapters (by key, see Chapter.key; "lord-10" is the planet ruling the 10th house); from every reading
+# only the paragraph under ``label``; only aspects on ``houses``; only yogas for ``domains``; and the
+# good times ahead for it (good_times.yaml) in place of the whole life's dashas and timeline.
+# The others are a lighter Kundli with the ``chapters`` kept.
 reports:
   - id: career-report
     base: janma-kundli
-    kundli:
+    kundli: &focused
       charts:
         - {division: 1, title: "Rasi (D1)", degrees: true}
         - {division: 9, title: "Navamsa (D9)"}
         - {division: 10, title: "Dasamsa (D10): career"}
       divisional_charts: []
       key_vargas: [9, 10]
+      antardasha_tables: 2
       varshaphal_years: 0
       manglik: false
-      timeline_years: 10
-      transit_years: 5
-    chapters: [lagna, moon-sign, nakshatra, yogas, planet-Sun, planet-Saturn, planet-Mercury,
-               planet-Mars, planet-Jupiter, house-10, house-6, house-7, house-2, house-11,
-               area-career, area-wealth, area-education, varga-10]
-    domains: [career, education]
+      sade_sati: false
+      dasha_readings: false
+      timeline_years: 0
+      transit_years: 0
+    label: Work and money
+    domains: [career]
+    houses: [10, 6, 11]
+    main_houses: [10]
+    good_times: [career]
+    parts:
+      - title: Your career
+        about: How the chart supports your work, the yogas for it, and the Dasamsa (D10).
+        chapters: [area-career, yogas, house-10, lagna, varga-10]
+      - title: The planets behind your work
+        about: The ruler of your 10th house, and the Sun, Saturn, Mercury and Mars.
+        chapters: [lord-10, planet-Sun, planet-Saturn, planet-Mercury, planet-Mars, house-6, house-11]
+    topics:
+      10: your profession, position, reputation and authority
+      6: daily work, service, competition and rivals
+      11: income from work, promotion and professional networks
+    intros:
+      area-career: >-
+        Career is read mainly from the 10th house, with the Sun for authority, Saturn for work and
+        service, and Mercury for skill and trade; the Dasamsa (D10) refines it.
+      lagna: Your Lagna shows the way you go about your work and the fields that suit you.
+      yogas: >-
+        The yogas in your chart that speak for career and position. Each gives its results most in the
+        periods of the planets that form it; "Good times" shows when those come.
+      house-10: >-
+        The 10th house is the highest point of the chart: your profession, your standing and what you are
+        known for.
+      house-6: >-
+        Here the 6th house is read for service and competition: daily work, employment, exams and rivals.
+      house-11: Here the 11th house is read for what your work brings in, and for networks and promotion.
+      planet-Sun: The Sun stands for authority, leadership, government and recognition at work.
+      planet-Saturn: Saturn stands for work itself; its discipline, its patience and the positions that last.
+      planet-Mercury: Mercury stands for skill, speech, trade, accounts and technology.
+      planet-Mars: Mars stands for drive, engineering, command and the nerve to compete.
     introduction: >-
-      Your chart read for work: the 10th house of career and status, the 6th of service and
-      competition, the 7th of business and partners, the 2nd and 11th of earnings and gains, the
-      planets that signify them, and the Dasamsa (D10), the divisional chart of career. The
-      dasha periods and the year-by-year timeline then show when these promises are most active.
-      Read them as tendencies: effort, choices and circumstances shape how they unfold.
+      Your chart read for work only: the 10th house and its ruler, the planets that stand for a career,
+      the yogas that raise it, and the Dasamsa (D10), the divisional chart of career. "Good times" then
+      weighs every period of the next fifteen years for your work, with the reasons. Read it as
+      tendencies: effort, choices and circumstances shape how they unfold.
 
   - id: marriage-report
     base: janma-kundli
     kundli:
+      <<: *focused
       charts:
         - {division: 1, title: "Rasi (D1)", degrees: true}
         - {division: 9, title: "Navamsa (D9): marriage"}
-        - {division: 7, title: "Saptamsa (D7): children"}
         - {division: 1, reference: Moon, title: "Chandra Lagna"}
-      divisional_charts: []
-      key_vargas: [7, 9]
-      varshaphal_years: 0
+      key_vargas: [9]
       manglik: true
-      timeline_years: 10
-      transit_years: 5
-    chapters: [lagna, moon-sign, nakshatra, yogas, doshas, planet-Venus, planet-Jupiter,
-               planet-Mars, planet-Moon, house-7, house-2, house-4, house-5, house-8, house-12,
-               area-marriage, area-children, area-home, varga-9, varga-7]
-    domains: [relationships, family]
+    label: Relationships
+    domains: [relationships]
+    houses: [7, 2, 5]
+    main_houses: [7]
+    good_times: [marriage]
+    parts:
+      - title: Your marriage and relationships
+        about: How the chart supports partnership, the Manglik question, and the Navamsa (D9).
+        chapters: [area-marriage, house-7, yogas, doshas, lagna, moon-sign, varga-9]
+      - title: The planets behind your relationships
+        about: The ruler of your 7th house, and Venus, Jupiter, the Moon and Mars.
+        chapters: [lord-7, planet-Venus, planet-Jupiter, planet-Moon, planet-Mars, house-5, house-2]
+    topics:
+      7: marriage, your partner and the bond between you
+      2: the family you build together and the way you speak to one another
+      5: romance, courtship and affection
+    intros:
+      area-marriage: >-
+        Marriage is read from the 7th house, with Venus as the significator of the spouse and of love
+        (Jupiter too, traditionally, for a husband); the Navamsa (D9) is the chart of marriage.
+      lagna: Your Lagna shows how you come across to a partner and what you need from one.
+      moon-sign: Your Moon sign shows how you feel and give affection.
+      yogas: The yogas in your chart that speak for love and partnership.
+      doshas: >-
+        Doshas that traditionally concern marriage, described calmly: one factor among many, often
+        softened by others in the same chart.
+      house-7: The 7th house is marriage itself; your partner, and the way the two of you meet.
+      house-5: Here the 5th house is read for romance and courtship.
+      house-2: Here the 2nd house is read for the family you build together.
+      planet-Venus: Venus stands for love, attraction and, in a man's chart, the wife.
+      planet-Jupiter: Jupiter stands for commitment and good counsel and, in a woman's chart, the husband.
+      planet-Moon: The Moon stands for tenderness and emotional understanding between two people.
+      planet-Mars: Mars stands for passion and for how you handle disagreement.
     introduction: >-
-      Your chart read for marriage and relationships: the 7th house of partnership, the 2nd of
-      family, the 4th of home, the 5th of love and children, the 8th of the marriage's continuity
-      and the 12th of intimacy; Venus, Jupiter and Mars; the Navamsa (D9), the chart of marriage,
-      and the Saptamsa (D7) of children; and the Manglik check with its classical exceptions. The
-      dasha periods and timeline show when these matters come forward. A single chart describes
-      tendencies; for matching two people, use Kundli Milan.
+      Your chart read for marriage and relationships only: the 7th house and its ruler, Venus, Jupiter and
+      Mars, the Manglik check with its classical exceptions, and the Navamsa (D9), the chart of marriage.
+      "Good times" then weighs every period of the next fifteen years for marriage, with the reasons. A
+      single chart describes tendencies; for matching two people, use Kundli Milan.
 
   - id: wealth-report
     base: janma-kundli
     kundli:
+      <<: *focused
       charts:
         - {division: 1, title: "Rasi (D1)", degrees: true}
         - {division: 9, title: "Navamsa (D9)"}
         - {division: 2, title: "Hora (D2): wealth"}
-        - {division: 4, title: "Chaturthamsa (D4): property"}
-      divisional_charts: []
-      key_vargas: [2, 4, 9]
-      varshaphal_years: 0
-      manglik: false
-      timeline_years: 10
-      transit_years: 5
-    chapters: [lagna, moon-sign, nakshatra, yogas, planet-Jupiter, planet-Venus,
-               planet-Mercury, planet-Moon, planet-Saturn, house-2, house-11, house-5, house-9,
-               house-4, house-8, area-wealth, area-home, area-career, varga-2, varga-4]
-    domains: [wealth, career]
+      key_vargas: [2, 9]
+    label: Work and money
+    domains: [wealth]
+    houses: [2, 11, 5, 9]
+    main_houses: [2, 11]
+    good_times: [wealth]
+    parts:
+      - title: Your wealth
+        about: How the chart supports money, the Dhana yogas, and the Hora (D2).
+        chapters: [area-wealth, yogas, house-2, house-11, varga-2]
+      - title: The planets behind your wealth
+        about: The rulers of your 2nd and 11th houses, and Jupiter and Venus.
+        chapters: [lord-2, lord-11, planet-Jupiter, planet-Venus, planet-Mercury, house-9, house-5]
+    topics:
+      2: money, savings and family resources
+      11: income, gains and the results of your efforts
+      5: investments, judgement and earnings from ideas
+      9: fortune and the luck behind your money
+    intros:
+      area-wealth: >-
+        Wealth is read from the 2nd house (savings and family resources) and the 11th (income and
+        gains), with Jupiter and Venus as the planets of prosperity; the Hora (D2) refines it.
+      yogas: >-
+        The yogas in your chart that speak for wealth, the Dhana yogas among them. Each gives its results
+        most in the periods of the planets that form it; "Good times" shows when those come.
+      house-2: The 2nd house is what you keep; savings, family resources and the value you put on things.
+      house-11: The 11th house is what comes in; income, gains and the fulfilment of aims.
+      house-9: Here the 9th house is read for fortune, the luck that comes without being chased.
+      house-5: Here the 5th house is read for investments and good judgement with money.
+      planet-Jupiter: Jupiter is the natural giver of wealth; growth, savings and sound advice.
+      planet-Venus: Venus stands for comfort, luxury and income from art, beauty and people.
+      planet-Mercury: Mercury stands for trade, accounts and the care money needs.
     introduction: >-
-      Your chart read for money: the 2nd house of savings and family wealth, the 11th of income
-      and gains, the 5th and 9th of fortune and investments, the 4th of property and the 8th of
-      inheritance and sudden gains or losses; Jupiter and Venus, the givers of wealth; the Dhana
-      yogas; and the Hora (D2) and Chaturthamsa (D4). The dashas and timeline show the periods
-      when these promises are most active. This is traditional guidance, not financial advice.
+      Your chart read for money only: the 2nd house of savings and the 11th of income and their rulers,
+      Jupiter and Venus, the Dhana yogas, and the Hora (D2), the divisional chart of wealth. "Good times"
+      then weighs every period of the next fifteen years for money, with the reasons. This is traditional
+      guidance, not financial advice.
 
   - id: dasha-report
     base: brihat-kundli
@@ -94,8 +175,9 @@ reports:
       avakhada: false
       friendships: false
       manglik: false
-    chapters: [lagna, moon-sign, nakshatra, yogas, doshas, area-career, area-wealth,
-               area-marriage, area-children, area-education, area-health, area-home,
+    good_times: [career, marriage, wealth]
+    chapters: [yogas, area-career, area-wealth, area-marriage,
+               area-children, area-education, area-health, area-home,
                area-fortune]
     domains: []
     introduction: >-
@@ -127,7 +209,7 @@ reports:
       ashtakavarga_readings: false
       sade_sati: false
       manglik: false
-    chapters: [lagna, moon-sign, varga-2, varga-3, varga-4, varga-5, varga-6, varga-7,
+    chapters: [varga-2, varga-3, varga-4, varga-5, varga-6, varga-7,
                varga-8, varga-9, varga-10, varga-11, varga-12, varga-16, varga-20, varga-24,
                varga-27, varga-30, varga-40, varga-45, varga-60]
     domains: []
@@ -148,6 +230,7 @@ reports:
       varshaphal_years: 10 # an annual chart for each of the next ten years
     chapters: null
     domains: null
+    good_times: [career, marriage, wealth]
     transits: [Jupiter, Saturn, Rahu]
     transit_years: 10
     remedies: true

@@ -33,6 +33,8 @@ from jyotish_server.reports.chart_readings import (
 )
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
+LABELS = ("Work and money", "Relationships", "Health and energy", "Mind and mood")
+"""Paragraph labels in readings ("Work and money: ..."), shown in bold."""
 _LORD_ID = re.compile(r"^lord-(\d+)-in-house-(\d+)$")
 
 

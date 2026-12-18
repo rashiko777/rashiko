@@ -1,5 +1,5 @@
 {% from "_macros.html.j2" import table %}
-{% from "_parts.html.j2" import running, cover, opener, glance, birth_chart, saturn, tables, dasha_bars %}
+{% from "_parts.html.j2" import running, cover, opener, glance, birth_chart, saturn, tables, dasha_bars, good_times %}
 {%- set c = l.kundli -%}
 {%- set ABOUT = {
   "You": "Your Lagna, your Moon and your nakshatra: the core of who you are.",
@@ -13,11 +13,18 @@
   "Month by month": "The months ahead, read from the transits and your running periods.",
   "Your annual charts": "Varshaphal: a chart for each birthday year, read for that year.",
   "For your astrologer": "Every table the readings are built on: planets, houses, divisional charts, dashas and more.",
+  "Good times ahead": "When the dashas, yogas and transits favour career, marriage and money, and why.",
 } -%}
+{%- do ABOUT.update(l.abouts) -%}
+{%- set focused = l.abouts | length > 0 -%}
+{%- set TIMES = "Good times ahead" -%}
+{%- set has_periods = c.dasha_readings or c.year_ahead or c.timeline or c.saturn or c.yogini_readings or c.pratyantar_readings -%}
+{%- if focused %}{% do ABOUT.update({TIMES: "Every period of the next fifteen years, weighed for this part of your life, with the reasons.", "For your astrologer": "The tables this reading is built on: the planets and the dashas."}) %}{% endif -%}
 {%- set parts = [] -%}
 {%- for ch in l.chapters if ch.group not in parts %}{% do parts.append(ch.group) %}{% endfor -%}
 {%- if l.sections %}{% do parts.append("More about your life") %}{% endif -%}
-{%- do parts.append("Your periods in time") -%}
+{%- if l.good_times %}{% do parts.append(TIMES) %}{% endif -%}
+{%- if has_periods %}{% do parts.append("Your periods in time") %}{% endif -%}
 {%- if c.months %}{% do parts.append("Month by month") %}{% endif -%}
 {%- if c.varshaphal %}{% do parts.append("Your annual charts") %}{% endif -%}
 {%- do parts.append("For your astrologer") -%}
@@ -71,7 +78,11 @@
 </div>
 {% endfor %}
 
-{{ opener("your-periods-in-time", parts.index("Your periods in time") + 1, "Your periods in time", ABOUT["Your periods in time"]) }}
+{% if l.good_times %}
+{{ opener(TIMES | slug, parts.index(TIMES) + 1, TIMES, ABOUT[TIMES]) }}
+{% for t in l.good_times %}{{ good_times(t, l.good_times_intro if loop.first else "") }}{% endfor %}
+{% endif %}
+{% if has_periods %}{{ opener("your-periods-in-time", parts.index("Your periods in time") + 1, "Your periods in time", ABOUT["Your periods in time"]) }}{% endif %}
 {% if l.kundli.dasha_readings %}
 <div class="periods">
 <h2>Your dasha periods</h2>

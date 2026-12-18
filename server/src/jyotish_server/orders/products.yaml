@@ -20,7 +20,7 @@ products:
       life, with all the calculations.
     amount: 49900
     list_amount: 99900
-    pages: About 130 pages
+    pages: About 140 pages
     report: janma-kundli
     available: true
     highlights:
@@ -37,7 +37,7 @@ products:
       month, and Varshaphal (annual charts) for five years.
     amount: 99900
     list_amount: 199900
-    pages: About 210 pages
+    pages: About 225 pages
     report: brihat-kundli
     available: false # on sale once Varshaphal and Shadbala are verified against JH
     free_release: true # offered on the free site meanwhile, with the note below
@@ -82,7 +82,7 @@ products:
       for ten years, and classical remedies for the planets that need support in your chart.
     amount: 120000
     list_amount: 210000
-    pages: About 265 pages
+    pages: About 275 pages
     report: comprehensive-horoscope
     available: false
     free_release: true
@@ -99,58 +99,59 @@ products:
   - id: career-report
     name: Career and Business Report
     description: >-
-      Your chart read for work: the houses of career, service, business and gains, the planets
-      that signify them, the Dasamsa (D10), and the dasha periods and years that bring your
-      career forward.
+      Your chart read for work only: the 10th house and its ruler, the planets that stand for a
+      career, the yogas that raise it, the Dasamsa (D10), and the good times for your career over
+      the next fifteen years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 70 pages
+    pages: About 25 pages
     report: career-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 10th, 6th, 7th, 2nd and 11th houses read
-      - Sun, Saturn, Mercury, Mars and Jupiter in your chart
-      - The Dasamsa (D10), the chart of career
-      - The dashas and next ten years for your work
+      - The 10th house and its ruler, service and gains
+      - Sun, Saturn, Mercury and Mars, read for work
+      - Raja and other yogas for career, and the Dasamsa (D10)
+      - Good times for your career, for the next fifteen years
     coming_note: Coming soon.
   - id: marriage-report
     name: Marriage and Relationship Report
     description: >-
-      Your chart read for marriage and relationships: the 7th house and its partners, Venus and
-      Jupiter, the Navamsa (D9) and Saptamsa (D7), the Manglik check with its exceptions, and the
-      periods that bring marriage and family forward.
+      Your chart read for marriage and relationships only: the 7th house and its ruler, Venus and
+      Jupiter, the Navamsa (D9), the Manglik check with its exceptions, and the good times for
+      marriage over the next fifteen years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 70 pages
+    pages: About 25 pages
     report: marriage-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 7th, 2nd, 4th, 5th, 8th and 12th houses read
-      - Venus, Jupiter, Mars and the Moon in your chart
-      - The Navamsa (D9) and Saptamsa (D7)
-      - Manglik check, and the timing of marriage
+      - The 7th house and its ruler, romance and family
+      - Venus, Jupiter, the Moon and Mars, read for love
+      - Manglik check, and the Navamsa (D9)
+      - Good times for marriage, for the next fifteen years
     coming_note: Coming soon.
   - id: wealth-report
     name: Wealth and Finance Report
     description: >-
-      Your chart read for money: the houses of savings, income, fortune and property, Jupiter and
-      Venus, the Dhana yogas, the Hora (D2) and Chaturthamsa (D4), and the periods of gain.
+      Your chart read for money only: the houses of savings and income and their rulers, Jupiter
+      and Venus, the Dhana yogas, the Hora (D2), and the good times for money over the next fifteen
+      years, with the reasons.
     amount: 69900
     list_amount: 149900
-    pages: About 70 pages
+    pages: About 25 pages
     report: wealth-report
     group: focused
     available: false
     free_release: true
     highlights:
-      - The 2nd, 11th, 5th, 9th, 4th and 8th houses read
-      - Jupiter, Venus and Mercury, and the Dhana yogas
-      - The Hora (D2) and Chaturthamsa (D4)
-      - The dashas and years of gain
+      - The 2nd and 11th houses and their rulers
+      - Jupiter, Venus and Mercury, read for money
+      - Dhana yogas, and the Hora (D2)
+      - Good times for money, for the next fifteen years
     coming_note: Coming soon.
   - id: dasha-report
     name: Dasha and Life Predictions
@@ -160,7 +161,7 @@ products:
       next twenty years, with each area of life and the periods that bring it forward.
     amount: 69900
     list_amount: 149900
-    pages: About 95 pages
+    pages: About 100 pages
     report: dasha-report
     group: focused
     available: false

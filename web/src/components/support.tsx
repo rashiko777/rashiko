@@ -8,6 +8,7 @@ import { useAdminGuard } from "@/components/studio";
 import { ADMIN_WRITE } from "@/lib/admin";
 import { formatPrice } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
+import { downloadName } from "@/lib/file-name";
 
 type OrderRow = components["schemas"]["OrderRow"];
 type OrderDetail = components["schemas"]["OrderDetail"];
@@ -155,7 +156,7 @@ export function OrderPage() {
     const url = URL.createObjectURL(await response.blob());
     const a = document.createElement("a");
     a.href = url;
-    a.download = /filename="([^"]+)"/.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? "report.pdf";
+    a.download = downloadName(response, "report.pdf");
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }

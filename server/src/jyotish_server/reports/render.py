@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Protocol
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup, escape
 
+from jyotish_server.reports.chapters import LABELS
 from jyotish_server.reports.context import KundliContext
 from jyotish_server.reports.life import LifeContext
 from jyotish_server.reports.milan import MilanContext
@@ -59,6 +60,10 @@ HINDI = {
     "Your life, area by area": "जीवन के क्षेत्र",
     "Your divisional charts": "आपकी वर्ग कुंडलियाँ",
     "Your transits": "आपके गोचर",
+    "Good times ahead": "आने वाला शुभ समय",
+    "Your career": "आपका करियर",
+    "Your marriage and relationships": "विवाह और संबंध",
+    "Your wealth": "आपका धन",
     "Remedies": "उपाय",
     "Numerology": "अंक ज्योतिष",
     "More about your life": "जीवन के और पहलू",
@@ -111,7 +116,7 @@ def _css() -> str:
 
 @cache
 def _ganesha() -> str:
-    """The cover's picture, or "" while there is no licensed one (the lotus stands in the ring)."""
+    """The cover's picture, or "" without the file (the lotus then stands in the ring)."""
     picture = ART / "ganesha.png"
     return _data_uri("image/png", picture.read_bytes()) if picture.exists() else ""
 
@@ -140,10 +145,6 @@ PILLS = {
 def pill(cell: str) -> Markup:
     kind = PILLS.get(cell)
     return Markup('<span class="pill {}">{}</span>').format(kind, cell) if kind else escape(cell)
-
-
-LABELS = ("Work and money", "Relationships", "Health and energy", "Mind and mood")
-"""Paragraph labels in readings ("Work and money: ..."), shown in bold."""
 
 
 def labelled(paragraph: str) -> Markup:
