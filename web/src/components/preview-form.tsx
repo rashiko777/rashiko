@@ -202,8 +202,8 @@ export function PreviewForm() {
         {error && <p role="alert" className="text-kumkum">{error}</p>}
         <div>
           <button type="submit" disabled={busy}
-            className="rounded-sm bg-gold px-6 py-3 text-lg font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
-            {busy ? "Calculating" : "Generate My Janma Kundali"}
+            className="rounded-[10px] bg-gold px-6 py-3 text-lg font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60">
+            {busy ? "Calculating" : "Get my free Kundli"}
           </button>
           <p className="mt-3 text-sm text-slate">Calculated on request and not stored. No name or email needed.</p>
         </div>
@@ -277,7 +277,7 @@ export function PreviewForm() {
                     Remember this chart on this device, and Rashiko shows you the day for your Moon sign, the
                     panchang for your city and fills in the report form for you. It stays in this browser only.
                   </p>
-                  <button type="button" onClick={remember} className="mt-3 rounded-sm bg-gold px-4 py-2 font-semibold text-void hover:bg-[#f7ab60]">
+                  <button type="button" onClick={remember} className="mt-3 rounded-[10px] bg-gold px-4 py-2 font-semibold text-void hover:bg-[#ffb627]">
                     Remember my birth details on this device
                   </button>
                 </>
@@ -287,9 +287,9 @@ export function PreviewForm() {
               <p className="leading-relaxed">
                 The Detailed Horoscope adds the Navamsa and 18 divisional charts, every planet&rsquo;s degree,
                 nakshatra and dignity, readings on every area of life, all dasha periods with dates and
-                Ashtakavarga, as a printable PDF of about 110 pages.
+                Ashtakavarga, as a printable PDF of about 130 pages.
               </p>
-              <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-sm bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
+              <Link href="/order?product=janma-kundli" className="mt-4 inline-block rounded-[10px] bg-turmeric px-5 py-2.5 font-semibold text-void hover:bg-turmeric-deep hover:text-ivory">
                 {SITE.free ? "Get the Detailed Horoscope, free" : "Get the Detailed Horoscope"}
               </Link>
             </div>

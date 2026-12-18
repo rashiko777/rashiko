@@ -28,7 +28,7 @@ interface Details {
 
 /**
  * Birth details in, one insight out. Details remembered on this device (from the free Janma
- * Kundali) are used straight away; anyone can change them.
+ * Kundli) are used straight away; anyone can change them.
  */
 const VISIT_KEY = "rashiko.insights.birth";
 
@@ -85,7 +85,7 @@ export function BirthGate<K extends InsightKind>({
     setError(
       isApiError(failure)
         ? failure.error.code === "ambiguous_local_time"
-          ? "That time happened twice on that day (clocks moved back). Use the free Janma Kundali page to choose which."
+          ? "That time happened twice on that day (clocks moved back). Use the free Janma Kundli page to choose which."
           : failure.error.message
         : "We could not reach Rashiko. Check your connection and try again.",
     );
@@ -150,7 +150,7 @@ export function BirthGate<K extends InsightKind>({
           {error && <p role="alert" className="text-kumkum">{error}</p>}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <button type="submit" disabled={busy}
-              className="rounded-md bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
+              className="rounded-[10px] bg-gold px-6 py-3 font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60">
               {busy ? "Calculating" : action}
             </button>
             <span className="text-sm text-slate">Calculated on request and not stored.</span>
@@ -166,7 +166,7 @@ export function BirthGate<K extends InsightKind>({
           )}
           {!me && (
             <p className="text-sm text-slate">
-              Tip: save your details from your <Link href="/preview" className="underline underline-offset-4">free Janma Kundali</Link> and
+              Tip: save your details from your <Link href="/preview" className="underline underline-offset-4">free Janma Kundli</Link> and
               every insight opens straight away.
             </p>
           )}

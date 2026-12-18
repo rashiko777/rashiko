@@ -1,81 +1,82 @@
 {#- Pieces of the Kundli, so each report can put them in reading order. -#}
 {% from "_macros.html.j2" import table %}
 
-{#- The edge of the Earth from orbit, lit by saffron and kumkum: the website's horizon. -#}
-{% macro limb(id) -%}
-<svg class="limb" viewBox="0 0 1000 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="limb-{{ id }}" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#e8356d" stop-opacity="0"/>
-      <stop offset="0.28" stop-color="#e8356d"/>
-      <stop offset="0.62" stop-color="#ff9a3c"/>
-      <stop offset="0.82" stop-color="#ffd2a6"/>
-      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="air-{{ id }}" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#ff9a3c" stop-opacity="0"/>
-      <stop offset="1" stop-color="#e8356d" stop-opacity="0.28"/>
-    </linearGradient>
-  </defs>
-  <path d="M-120 220 Q500 20 1120 220Z" fill="url(#air-{{ id }})"/>
-  <path d="M-120 232 Q500 70 1120 232Z" fill="#07050c"/>
-  <path d="M-120 232 Q500 70 1120 232" fill="none" stroke="url(#limb-{{ id }})" stroke-width="9" stroke-opacity="0.35"/>
-  <path d="M-120 232 Q500 70 1120 232" fill="none" stroke="url(#limb-{{ id }})" stroke-width="2.2"/>
-</svg>
+{#- The Rashiko mark. -#}
+{% macro lotus(colour="#f68b1f") -%}
+<svg class="mark" viewBox="0 4 132 114" xmlns="http://www.w3.org/2000/svg" fill="{{ colour }}"><path transform="translate(66 22) scale(1.2) translate(-66 -26)" d="M66 15Q67.5 23 78 26Q67.5 29 66 36.5Q64.5 29 55 26Q64.5 23 66 15Z"/><path d="M66 37.5C52 50 48 62 48.5 72C49 84 55 90 61.8 95C56 85 53.8 78 53.8 72C54 62 58 54 66 47C74 54 78 62 78 72C78 78 76 85 69.5 95C77 90 83 84 83.5 72C84 62 80 50 66 37.5Z"/><path d="M14.5 116Q64.5 98 114.5 116Q64.5 106 14.5 116Z"/><path d="M4.8 83.3C12 77 28 76 47 85L62.5 98.5L58.8 99.8C40 104.5 24 100 15 91C11 87 8 84.5 4.8 83.3Z"/><path transform="translate(132 0) scale(-1 1)" d="M4.8 83.3C12 77 28 76 47 85L62.5 98.5L58.8 99.8C40 104.5 24 100 15 91C11 87 8 84.5 4.8 83.3Z"/></svg>
 {%- endmacro %}
 
-{#- A faint zodiac ring: twelve signs, 27 nakshatras. -#}
-{% macro ring() -%}
-<svg class="ring" viewBox="-110 -110 220 220" xmlns="http://www.w3.org/2000/svg">
-  <circle r="104" fill="none" stroke="#ff9a3c" stroke-opacity="0.55" stroke-width="0.6"/>
-  <circle r="90" fill="none" stroke="#ff9a3c" stroke-opacity="0.3" stroke-width="0.4"/>
-  <circle r="80" fill="none" stroke="#ff9a3c" stroke-opacity="0.18" stroke-width="0.4"/>
-  {%- for i in range(12) %}
-  <line x1="0" y1="-90" x2="0" y2="-104" stroke="#ff9a3c" stroke-opacity="0.55" stroke-width="0.5" transform="rotate({{ i * 30 }})"/>
+{#- A marigold garland under a gold rail, as on the website. -#}
+{% macro garland() -%}
+<div class="garland"><svg viewBox="0 0 900 72" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="4" fill="#e8b44a"/>
+  {%- for i in range(18) %}
+  <g transform="translate({{ 25 + i * 50 }} 4)"><path d="M0 0V16" stroke="#e8b44a" stroke-width="1.5"/><circle cy="23" r="11" fill="#f68b1f"/><circle cy="23" r="6.8" fill="#ffb627"/><circle cy="23" r="2.4" fill="#c1272d"/><path d="M0 36Q8 47 0 59Q-8 47 0 36Z" fill="#2f7d4f"/></g>
   {%- endfor %}
-  {%- for i in range(27) %}
-  <line x1="0" y1="-80" x2="0" y2="-86" stroke="#ffd2a6" stroke-opacity="0.35" stroke-width="0.4" transform="rotate({{ (i * 360 / 27) | round(3) }})"/>
-  {%- endfor %}
-  <circle r="2.2" fill="#ff9a3c"/>
-  <circle cx="-73" cy="-50" r="2.6" fill="#ffd36b"/>
-  <circle cx="61" cy="-38" r="2" fill="#f3efe6"/>
-  <circle cx="22" cy="69" r="2.2" fill="#ff5a4f"/>
-</svg>
+</svg></div>
+{%- endmacro %}
+
+{% macro ornament() -%}
+<svg class="ornament" viewBox="0 0 50 3" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.5H21M29 1.5H50" stroke="#e8b44a" stroke-width="0.25"/><path d="M25 .2l1.3 1.3L25 2.8l-1.3-1.3z" fill="#f68b1f"/></svg>
+{%- endmacro %}
+
+{#- What every reading page carries: the mark, the report and its reader, and the date. -#}
+{% macro running(title, name, footer) -%}
+<div class="brand-line">{{ lotus() }}RASHIKO</div>
+<div class="runner">{{ title }}{% if name %} · {{ name }}{% endif %}</div>
+<div class="footer">rashiko.com · {{ footer }}</div>
+{%- endmacro %}
+
+{#- The cover. ``lines`` are the birth details under the name. -#}
+{% macro cover_page(title, kind, name, lines, footer) -%}
+<section class="cover">
+  <div class="mandala"></div>
+  <div class="frame"></div><div class="frame inner"></div>
+  <p class="invocation">॥ ॐ गणेशाय नमः ॥</p>
+  <div class="ring"></div>
+  {% if ganesha() %}<img class="ganesha" src="{{ ganesha() }}" alt="Shri Ganesha">{% else %}<div class="ring-mark">{{ lotus() }}</div>{% endif %}
+  <div class="cover-text{% if not ganesha() %} no-picture{% endif %}">
+    {% if ganesha() %}{{ lotus() }}{% endif %}
+    <p class="brand">RASHIKO</p>
+    <p class="brand-sub">VEDIC ASTROLOGY</p>
+    <p class="cover-kind">{{ kind }}</p>
+    <h1 class="cover-title{% if title | length > 24 %} long{% endif %}">{{ title }}</h1>
+    {% if title | hindi %}<p class="cover-hindi hi">{{ title | hindi }}</p>{% endif %}
+    {{ ornament() }}
+    <p class="cover-for">Prepared for</p>
+    <p class="cover-name">{{ name }}</p>
+    <p class="cover-birth">{% for line in lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+  </div>
+  {{ garland() }}
+  <p class="cover-foot">{{ footer }} · rashiko.com</p>
+</section>
 {%- endmacro %}
 
 {% macro cover(c, kind) -%}
-<section class="cover">
-  {{ ring() }}
-  <div class="cover-text">
-    <p class="brand">RASHIKO</p>
-    <h1 class="cover-title">{{ c.title }}</h1>
-    <p class="cover-kind">{{ kind }}</p>
-    <p class="cover-name">{{ c.name }}</p>
-    <p class="cover-birth">
-      {%- for k, v in c.birth if k in ("Date of birth", "Time of birth", "Place") %}{{ v }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
-    </p>
-  </div>
-  {{ limb("cover") }}
-</section>
+{%- set birth = dict(c.birth) -%}
+{{ cover_page(c.title, kind, c.name, ["Born " ~ birth["Date of birth"] ~ " · " ~ birth["Time of birth"], birth["Place"]], c.footer) }}
 {%- endmacro %}
 
 {#- A dark page opening a part of the report: what is in it, in one or two lines. -#}
 {% macro opener(id, number, title, about) -%}
 <section class="part" id="{{ id }}">
-  {{ ring() }}
+  <div class="mandala"></div>
+  <div class="frame"></div><div class="frame inner"></div>
+  {{ garland() }}
   <div class="part-text">
     <p class="part-number">Part {{ number }}</p>
     <h1 class="part-title">{{ title }}</h1>
+    {% if title | hindi %}<p class="part-hindi hi">{{ title | hindi }}</p>{% endif %}
+    {{ ornament() }}
     {% if about %}<p class="part-about">{{ about }}</p>{% endif %}
   </div>
-  {{ limb(id) }}
 </section>
 {%- endmacro %}
 
 {#- The opening page: the chart at a glance, how to read the report, and what is in it. -#}
 {% macro glance(c, introduction, contents, young_note=None) -%}
 <section class="glance" id="glance">
-  <h2>Your chart at a glance</h2>
+  <h2>Your chart at a glance <span class="hi">{{ "Your chart at a glance" | hindi }}</span></h2>
   {%- set short = c.glance | selectattr(1, "le_length", 40) | list %}
   {%- set long = c.glance | rejectattr(1, "le_length", 40) | list %}
   <table class="cards">
@@ -106,12 +107,17 @@
 {#- The birth chart page: the main charts, birth details, panchanga and the Manglik check. -#}
 {% macro birth_chart(c) -%}
 <section class="birth" id="birth-chart">
-  <h2>Your birth chart</h2>
-  <table class="charts-row"><tr>
-  {%- for chart in c.charts %}
-    <td class="chart"><h3>{{ chart.title }}</h3><div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div></td>
+  <h2>Your birth chart <span class="hi">{{ "Your birth chart" | hindi }}</span></h2>
+  {%- for chart in c.charts[:1] %}
+  <div class="chart-card main{% if chart.svgs | length > 1 %} both{% endif %}"><h3>{{ chart.title }}</h3><div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div></div>
   {%- endfor %}
-  </tr></table>
+  {%- for pair in c.charts[1:] | batch(2 if c.charts[0].svgs | length == 1 else 1) %}
+  <div class="chart-pair">{% for chart in pair %}<div class="chart-card{% if chart.svgs | length > 1 %} both{% endif %}"><h3>{{ chart.title }}</h3><div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endfor %}</div>
+  {%- endfor %}
+  <p class="small-note chart-key">The shaded house is the first house, where the count begins{% if c.vargas %}. As is your Lagna{% endif %}. Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu; (R) moving backwards.</p>
+</section>
+<section class="birth">
+  <h2>Your birth details</h2>
   <div class="two-col">
     <div>
       <h3>Birth details</h3>
@@ -248,4 +254,19 @@ where Rashiko has an interpretation method for it; the others are here for refer
 {% endif %}
 </section>
 {% endif %}
+{%- endmacro %}
+
+{#- The main periods of a life as bars, in proportion to their years. -#}
+{% macro dasha_bars(bars) -%}
+{% if bars %}
+<table class="bars">
+{%- for lord, dates, share, running in bars %}
+  <tr{% if running %} class="running"{% endif %}><td>{{ lord }}</td><td class="track"><div class="bar" style="width: {{ share }}%"></div></td><td>{{ dates }}</td><td>{% if running %}You are here{% endif %}</td></tr>
+{%- endfor %}
+</table>
+{% endif %}
+{%- endmacro %}
+
+{% macro closing() -%}
+<div class="closing">{{ lotus() }}<p class="hi">आपका दिन शुभ हो</p><p class="small-note" style="max-width: none">Wishing you a good day. rashiko.com</p></div>
 {%- endmacro %}

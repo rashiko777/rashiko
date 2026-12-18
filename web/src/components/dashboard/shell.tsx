@@ -88,7 +88,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    // One typeface in the dashboard: Geist, with lining, even-width figures.
+    // One typeface in the dashboard: Figtree, with lining, even-width figures.
     <SidebarProvider className="dashboard">
       <Sidebar collapsible="icon" variant="inset">
         <SidebarHeader>

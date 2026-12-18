@@ -10,8 +10,8 @@ prefer_country: IN # place search ranks this country first among equal matches
 # prime meridian of Indian astronomy.
 sky_place: {label: Ujjain, latitude: 23.18239, longitude: 75.77643, timezone: Asia/Kolkata}
 products:
-  # Three tiers: the free Janma Kundali on the site, the Detailed Horoscope and the Brihat Kundali
-  # (plus Kundali Milan for two people). Prices decided 2026-12-07.
+  # Three tiers: the free Janma Kundli on the site, the Detailed Horoscope and the Brihat Kundli
+  # (plus Kundli Milan for two people). Prices decided 2026-12-07.
   - id: janma-kundli
     name: Detailed Horoscope
     description: >-
@@ -20,7 +20,7 @@ products:
       life, with all the calculations.
     amount: 49900
     list_amount: 99900
-    pages: About 110 pages
+    pages: About 130 pages
     report: janma-kundli
     available: true
     highlights:
@@ -30,14 +30,14 @@ products:
       - Yogas, doshas, Manglik and Sade Sati, explained calmly
       - Every Mahadasha and Antardasha of your life, with dates
   - id: brihat-kundli
-    name: Brihat Kundali
+    name: Brihat Kundli
     description: >-
       The complete report: everything in the Detailed Horoscope plus all sixteen divisional charts read,
       Jaimini, Yogini dasha, your next ten years year by year, the next twelve months month by
       month, and Varshaphal (annual charts) for five years.
     amount: 99900
     list_amount: 199900
-    pages: About 200 pages
+    pages: About 210 pages
     report: brihat-kundli
     available: false # on sale once Varshaphal and Shadbala are verified against JH
     free_release: true # offered on the free site meanwhile, with the note below
@@ -52,38 +52,44 @@ products:
       - Varshaphal, Jaimini and Yogini dasha
     coming_note: Coming soon.
   - id: kundli-milan
-    name: Kundali Milan
+    name: Kundli Milan
     description: >-
-      Marriage matching of two birth charts: all eight kootas (36 gunas) with the working, Nadi,
-      Bhakoot and Mangal dosha with their classical exceptions, and both Rasi and Navamsa charts.
+      A detailed marriage matching of two birth charts: each of the eight kootas (36 gunas) read for
+      the two of you, Nadi, Bhakoot, Gana and Mangal dosha with the exceptions that cancel them,
+      Rajju and Vedha, the 7th house in each chart, and classical remedies.
     amount: 10000
+    pages: About 12 pages
     report: kundli-milan
     people: 2
     available: false # on sale after the koota tables are verified (docs/plans/kundli-milan-and-strength.md)
+    free_release: true
+    beta_note: >-
+      Beta: a few of the koota points tables differ between traditions and are still being checked against a printed panchang.
     highlights:
-      - Both charts, side by side
-      - All eight kootas with the working, out of 36 gunas
-      - Nadi, Bhakoot and Manglik, with classical exceptions
-      - Explained plainly, without alarm
+      - All eight kootas, each read for the two of you
+      - Nadi, Bhakoot, Gana and Mangal dosha, and what cancels them
+      - Rajju and Vedha, for families who follow them
+      - The 7th house, Venus and Jupiter in both charts
+      - Classical remedies and questions to talk over
     coming_note: Coming soon.
-  # The Comprehensive Vedic Horoscope (the menu sheet's reports, 2026-12-14): the Brihat Kundali
+  # The Comprehensive Vedic Horoscope (the menu sheet's reports, 2026-12-14): the Brihat Kundli
   # with ten annual charts, every dasha level, ten years of transits and remedies from BPHS.
   - id: comprehensive-horoscope
     name: Comprehensive Vedic Horoscope
     description: >-
-      The fullest report: everything in the Brihat Kundali, with an annual chart for each of the
+      The fullest report: everything in the Brihat Kundli, with an annual chart for each of the
       next ten years, every level of the dashas, the transits of Jupiter, Saturn, Rahu and Ketu
       for ten years, and classical remedies for the planets that need support in your chart.
     amount: 120000
     list_amount: 210000
-    pages: About 245 pages
+    pages: About 265 pages
     report: comprehensive-horoscope
     available: false
     free_release: true
     beta_note: >-
       Beta: the remedies are being reviewed by a traditional astrologer, and the annual charts (Varshaphal) and Shadbala pages are still being checked against reference software.
     highlights:
-      - Everything in the Brihat Kundali, every area of life read
+      - Everything in the Brihat Kundli, every area of life read
       - Ten annual charts (Varshaphal), and every level of the dashas
       - Jupiter, Saturn, Rahu and Ketu in transit for ten years
       - Classical remedies (BPHS) for the planets that need support
@@ -98,7 +104,7 @@ products:
       career forward.
     amount: 69900
     list_amount: 149900
-    pages: About 65 pages
+    pages: About 70 pages
     report: career-report
     group: focused
     available: false
@@ -117,7 +123,7 @@ products:
       periods that bring marriage and family forward.
     amount: 69900
     list_amount: 149900
-    pages: About 65 pages
+    pages: About 70 pages
     report: marriage-report
     group: focused
     available: false
@@ -135,7 +141,7 @@ products:
       Venus, the Dhana yogas, the Hora (D2) and Chaturthamsa (D4), and the periods of gain.
     amount: 69900
     list_amount: 149900
-    pages: About 65 pages
+    pages: About 70 pages
     report: wealth-report
     group: focused
     available: false
@@ -172,7 +178,7 @@ products:
       each is read for, its Lagna and every planet in it.
     amount: 49900
     list_amount: 99900
-    pages: About 55 pages
+    pages: About 60 pages
     report: divisional-charts-report
     group: focused
     available: false

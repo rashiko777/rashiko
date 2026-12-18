@@ -9,7 +9,7 @@ import { QuickFind } from "@/components/quick-find";
 import { signSlug, sunSign, useMyChart, type MyChart } from "@/lib/me";
 import { LIVE_MENU, sectionOf, type MenuItem, type MenuSection } from "@/lib/site-menu";
 
-const link = "text-[15px] text-ivory/80 transition-colors hover:text-gold";
+const link = "text-[15px] font-medium text-ivory transition-colors hover:text-primary-text";
 
 /** With a saved chart, the Horoscope menu starts with the visitor's own two signs. */
 function mine(section: MenuSection, me: MyChart | null): MenuItem[] {
@@ -30,11 +30,11 @@ function Chevron({ className = "" }: { className?: string }) {
 }
 
 /** The main navigation: a row of menus on wide screens; on small ones a menu button that opens
- * each section as an accordion. "Generate Free Kundli" stays in view at every width. */
+ * each section as an accordion. "Free Kundli" stays in view at every width. */
 export function MainNav() {
   const path = usePathname();
   const me = useMyChart();
-  const cta = me ? "My Kundali" : "Generate Free Kundli";
+  const cta = me ? "My Kundli" : "Get free Kundli";
   const here = sectionOf(path);
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -56,7 +56,7 @@ export function MainNav() {
                 href={section.href}
                 aria-haspopup="true"
                 aria-current={active ? "true" : undefined}
-                className={`${link} relative inline-flex items-center gap-1 py-2 ${active ? "text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-gold" : ""}`}
+                className={`${link} relative inline-flex items-center gap-1 py-2 ${active ? "text-primary-text after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-gold" : ""}`}
               >
                 {section.label}
                 <Chevron className="mt-0.5 opacity-70" />
@@ -86,14 +86,14 @@ export function MainNav() {
         <QuickFind />
         <Link
           href="/preview"
-          className="rounded-md bg-gold px-2.5 py-2 text-[14px] font-semibold whitespace-nowrap text-void transition-colors hover:bg-[#f7ab60] sm:px-5 sm:py-2.5 sm:text-[15px]"
+          className="rounded-md bg-gold px-2.5 py-2 text-[14px] font-semibold whitespace-nowrap text-void transition-colors hover:bg-[#ffb627] sm:px-5 sm:py-2.5 sm:text-[15px]"
         >
-          <span className="sm:hidden">{me ? "My Kundali" : "Free Kundli"}</span>
+          <span className="sm:hidden">{me ? "My Kundli" : "Free Kundli"}</span>
           <span className="hidden sm:inline">{cta}</span>
         </Link>
         <details ref={menu} className="group/menu relative lg:hidden">
           <summary
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-gold/40 text-gold [&::-webkit-details-marker]:hidden"
+            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-gold/40 text-primary-text [&::-webkit-details-marker]:hidden"
             aria-label="Menu"
           >
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -108,8 +108,8 @@ export function MainNav() {
                   {/* each section opens on its own; the one you are in starts open */}
                   <details className="group/section" open={section === here}>
                     <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-md px-3 text-[16px] font-semibold text-ivory [&::-webkit-details-marker]:hidden">
-                      <span className={section === here ? "text-gold" : undefined}>{section.label}</span>
-                      <Chevron className="text-gold transition-transform group-open/section:rotate-180" />
+                      <span className={section === here ? "text-primary-text" : undefined}>{section.label}</span>
+                      <Chevron className="text-primary-text transition-transform group-open/section:rotate-180" />
                     </summary>
                     <ul className="pb-2">
                       {[...mine(section, me), ...section.items].map((item) => (

@@ -1,5 +1,5 @@
 {% from "_macros.html.j2" import table %}
-{% from "_parts.html.j2" import cover, opener, glance, birth_chart, saturn, tables %}
+{% from "_parts.html.j2" import running, cover, opener, glance, birth_chart, saturn, tables, dasha_bars %}
 {%- set c = l.kundli -%}
 {%- set ABOUT = {
   "You": "Your Lagna, your Moon and your nakshatra: the core of who you are.",
@@ -31,8 +31,8 @@
 <style>{{ css | safe }}</style>
 </head>
 <body>
-<div class="footer">{{ c.footer }}</div>
-{{ cover(c, "A Vedic birth chart reading") }}
+{{ running(l.title, c.name, c.footer) }}
+{{ cover(c, "Your birth chart, explained") }}
 {{ glance(c, l.introduction, contents, l.young_note) }}
 {{ birth_chart(c) }}
 
@@ -45,7 +45,7 @@
   <p class="intro">{{ ch.intro }}</p>
   {% if ch.svgs %}<div class="chart"><div class="drawings">{% for svg in ch.svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endif %}
   {% if ch.note %}<p class="note">{{ ch.note }}</p>{% endif %}
-  {% if ch.facts %}<table class="facts chapter-facts">{% for k, v in ch.facts %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>{% endif %}
+  {% if ch.facts %}<table class="facts chapter-facts">{% for k, v in ch.facts %}<tr><th>{{ k }}</th><td>{{ v | pill }}</td></tr>{% endfor %}</table>{% endif %}
   {% for p in ch.passages %}
   <div class="passage">
     <h3>{{ p.heading }}{% if p.label %} <span class="badge">{{ p.label }}</span>{% endif %}</h3>
@@ -76,6 +76,7 @@
 <div class="periods">
 <h2>Your dasha periods</h2>
 <p class="intro">Each period brings forward the matters of the houses its planet occupies and rules in your chart, coloured by the planet's nature. Dates are for the Vimshottari dasha shown earlier.</p>
+{{ dasha_bars(c.dasha_bars) }}
 {% for p in l.kundli.dasha_readings %}
 <div class="period{% if p.running %} running{% endif %}">
   <h3>{{ p.title }}{% if p.running %} <span class="badge">Running now</span>{% endif %}</h3>

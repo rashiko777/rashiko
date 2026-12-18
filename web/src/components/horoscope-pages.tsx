@@ -57,7 +57,7 @@ async function Overview({ system, when }: { system: HoroscopeSystem; when: Horos
           <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-surface/75 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h2 className="flex items-center gap-3 font-display text-2xl font-bold">
-                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-gold" />
+                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-primary-text" />
                 <span>
                   {system === "vedic" ? s.name : s.sign}
                   <span className="block text-sm font-normal text-slate">{system === "vedic" ? s.sign : s.dates}</span>
@@ -117,7 +117,7 @@ async function Sign({ system, slug, when }: { system: HoroscopeSystem; slug: str
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="flex min-w-0 items-center gap-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface text-3xl text-gold" />
+          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface text-3xl text-primary-text" />
           <span>
             {system === "vedic" ? `${sign.name} rashiphal` : `${sign.sign} horoscope`}
             <span className="block text-lg font-normal tracking-normal text-slate">

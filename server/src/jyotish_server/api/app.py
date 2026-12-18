@@ -118,7 +118,7 @@ class ProductOut(BaseModel):
     beta_note: str | None = None
     """On the free site: what in this report is still being checked."""
     people: int
-    """How many people's birth details the order form asks for (2 for Kundali Milan)."""
+    """How many people's birth details the order form asks for (2 for Kundli Milan)."""
     list_amount: int | None
     """The usual price, shown struck through."""
     offer_amount: int

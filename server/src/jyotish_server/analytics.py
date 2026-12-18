@@ -57,7 +57,7 @@ BROWSER_EVENTS: Final = frozenset({EventName.PAGE_VIEW})
 FEATURES: Final[dict[EventName, str]] = {
     EventName.CHART_PREVIEW: "Free chart (on screen)",
     EventName.PREVIEW_PDF: "Free chart (PDF download)",
-    EventName.MILAN: "Kundali milan",
+    EventName.MILAN: "Kundli milan",
     EventName.INSIGHT: "Insights (dasha, yogas, transits, charts)",
     EventName.PANCHANG: "Panchang for a city",
     EventName.ORDER: "Report ordered",

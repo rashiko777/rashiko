@@ -30,6 +30,8 @@ class ChartStyle:
     text_color: str = "#111111"
     lagna_color: str = "#8a1c1c"
     muted_color: str = "#777777"
+    lagna_fill: str | None = None
+    """Fills the first house, so the eye finds the Lagna at once."""
     font_family: str = "DejaVu Sans, Arial, sans-serif"
     font_size: float = 12
     title_size: float = 16
@@ -80,6 +82,11 @@ def _line(parent: ET.Element, a: Point, b: Point, style: ChartStyle) -> None:
             "stroke-width": f"{style.stroke_width:g}",
         },
     )
+
+
+def _fill(parent: ET.Element, corners: Sequence[Point], colour: str) -> None:
+    points = " ".join(f"{x:.2f},{y:.2f}" for x, y in corners)
+    ET.SubElement(parent, "polygon", {"points": points, "fill": colour})
 
 
 def _text(
@@ -165,6 +172,11 @@ def south_indian_svg(data: ChartData, style: ChartStyle | None = None) -> str:
     style = style or ChartStyle()
     cell = style.size / 4
     root = _svg_root(style, data.title)
+    if style.lagna_fill:
+        col, row = _SOUTH_GRID[data.first_house]
+        x, y = col * cell, row * cell
+        corners = ((x, y), (x + cell, y), (x + cell, y + cell), (x, y + cell))
+        _fill(root, corners, style.lagna_fill)
     for k in (1, 2, 3):
         _line(root, (k * cell, 0), (k * cell, cell), style)
         _line(root, (k * cell, 3 * cell), (k * cell, style.size), style)
@@ -233,6 +245,8 @@ def north_indian_svg(data: ChartData, style: ChartStyle | None = None) -> str:
     style = style or ChartStyle()
     s = style.size
     root = _svg_root(style, data.title)
+    if style.lagna_fill:
+        _fill(root, [(x * s, y * s) for x, y in _NORTH_REGIONS[1]], style.lagna_fill)
     _line(root, (0, 0), (s, s), style)
     _line(root, (s, 0), (0, s), style)
     for a, b in (((0.5, 0), (1, 0.5)), ((1, 0.5), (0.5, 1)), ((0.5, 1), (0, 0.5)),

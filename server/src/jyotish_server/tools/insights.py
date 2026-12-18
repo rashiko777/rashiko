@@ -1,5 +1,5 @@
 """Insights: one part of a person's chart at a time, on the website, from the birth details
-alone (the menu's Dasha, Yogas, Transits and Divisional charts, and the Free Kundali's chart
+alone (the menu's Dasha, Yogas, Transits and Divisional charts, and the Free Kundli's chart
 pages and Sade Sati calculator). The same calculations and
 readings as the reports; computed on request and returned, nothing stored."""
 
@@ -137,7 +137,7 @@ class VargasInsight(BaseModel):
 
 class ChartInsight(BaseModel):
     """The birth chart itself: the planets' positions, the signs and the nakshatra, with the
-    personality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages)."""
+    personality readings (the Free Kundli's chart, positions, Lagna, Rashi, nakshatra pages)."""
 
     model_config = _FROZEN
 

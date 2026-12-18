@@ -1,4 +1,4 @@
-{% from "_parts.html.j2" import cover, glance, birth_chart, saturn, tables %}
+{% from "_parts.html.j2" import running, cover, glance, birth_chart, saturn, tables %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,8 +7,8 @@
 <style>{{ css | safe }}</style>
 </head>
 <body>
-<div class="footer">{{ c.footer }}</div>
-{{ cover(c, "A Vedic birth chart") }}
+{{ running(c.title, c.name, c.footer) }}
+{{ cover(c, "Your birth chart") }}
 {{ glance(c, None, None) }}
 {{ birth_chart(c) }}
 {{ saturn(c) }}

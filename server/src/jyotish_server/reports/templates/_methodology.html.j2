@@ -1,6 +1,7 @@
 {# The last page of every report: how it was calculated, then the disclaimer. #}
+{% from "_parts.html.j2" import closing %}
 <div class="section methodology">
-<h2>How this report is calculated</h2>
+<h2>How this report is calculated <span class="hi">{{ "How this report is calculated" | hindi }}</span></h2>
 <table class="facts">{% for k, v in c.methodology %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
 <p>{{ c.methodology_note }}</p>
 {% if c.precise_positions is defined and c.precise_positions %}
@@ -11,4 +12,5 @@ calculation (signs, nakshatras and padas, the divisional charts D2 to D60 and th
 full-precision longitude; values are rounded only for display.</p>
 {% endif %}
 <p class="disclaimer">{{ c.disclaimer }}</p>
+{{ closing() }}
 </div>

@@ -234,7 +234,7 @@ export function QuickReading() {
               </div>
             </fieldset>
             <p className="text-sm text-slate md:col-span-2">
-              It appears in the Life Report and Brihat Kundali under &ldquo;{area?.title}&rdquo;, for every chart where it applies.
+              It appears in the Life Report and Brihat Kundli under &ldquo;{area?.title}&rdquo;, for every chart where it applies.
             </p>
           </section>
 
@@ -268,7 +268,7 @@ export function QuickReading() {
             )}
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" disabled={saving || !ready}
-                className="rounded-sm bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60" onClick={save}>
+                className="rounded-[10px] bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60" onClick={save}>
                 Save draft
               </button>
               {!parts.opening.trim() && <span className="text-sm text-slate">Write what it means first.</span>}

@@ -97,7 +97,7 @@ export function SignDial({ day, system, when = "today" }: { day: Horoscope; syst
               <ToneBar key={a.key} score={a.score} tone={a.tone} label={a.title} dark compact />
             ))}
           </div>
-          <Link href={horoscopeHref(system, when, sign.slug)} className="mt-3 rounded-full bg-gold px-4 py-1.5 text-[13px] font-semibold text-void hover:bg-[#f7ab60] sm:text-[14px]">
+          <Link href={horoscopeHref(system, when, sign.slug)} className="mt-3 rounded-[10px] bg-gold px-4 py-1.5 text-[13px] font-semibold text-void hover:bg-[#ffb627] sm:text-[14px]">
             Read {name(sign)} in full
           </Link>
         </div>

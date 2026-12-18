@@ -1,8 +1,8 @@
 """Ashtakoota (Guna Milan) marriage matching from the Moon of each person: eight kootas, 36 points.
 
 Tables are data (``data/ashtakoota.yaml``, a named variant). The score is the classical raw score;
-recognised exceptions (parihara) for Nadi and Bhakoot dosha are reported next to it, not applied,
-because schools disagree on whether and how they change the score.
+recognised exceptions (parihara) for Nadi, Bhakoot and Gana dosha are reported next to it, not
+applied, because schools disagree on whether and how they change the score.
 """
 
 from functools import cache
@@ -137,7 +137,7 @@ R = Relationship
 class Parihara(BaseModel):
     model_config = _STRICT
 
-    dosha: Literal["Nadi", "Bhakoot"]
+    dosha: Literal["Nadi", "Bhakoot", "Gana"]
     reason: str
 
 
@@ -152,12 +152,14 @@ class Matching(BaseModel):
     """Both Moons in the same Nadi (0 of 8)."""
     bhakoot_dosha: bool
     """The Moon signs are 2/12, 5/9 or 6/8 from each other (0 of 7)."""
+    gana_dosha: bool
+    """One Moon in a Rakshasa nakshatra and the other not (0 or 1 of 6)."""
     exceptions: tuple[Parihara, ...]
     """Classical exceptions (parihara) that apply; reported, not added to the score."""
 
 
 class MoonQualities(BaseModel):
-    """The koota qualities of one person's Moon (shown in a Kundali's birth summary)."""
+    """The koota qualities of one person's Moon (shown in a Kundli's birth summary)."""
 
     model_config = _STRICT
 
@@ -273,13 +275,18 @@ def match(groom: MoonFacts, bride: MoonFacts) -> Matching:
     add("Nadi", 0 if gn == bn else 8, gn, bn)
 
     nadi_dosha, bhakoot_dosha = gn == bn, bhakoot == 0
+    gana_dosha = (gg == "Rakshasa") != (bg == "Rakshasa")
     return Matching(
         variant=t.variant,
         kootas=tuple(kootas),
         total=sum(k.points for k in kootas),
         nadi_dosha=nadi_dosha,
         bhakoot_dosha=bhakoot_dosha,
-        exceptions=_exceptions(groom, bride, nadi_dosha=nadi_dosha, bhakoot_dosha=bhakoot_dosha),
+        gana_dosha=gana_dosha,
+        exceptions=(
+            *_exceptions(groom, bride, nadi_dosha=nadi_dosha, bhakoot_dosha=bhakoot_dosha),
+            *(_gana_exceptions(groom, bride) if gana_dosha else ()),
+        ),
     )
 
 
@@ -301,4 +308,26 @@ def _exceptions(
         elif {natural_relationship(gl, bl), natural_relationship(bl, gl)} == {Relationship.FRIEND}:
             reason = f"the sign lords {gl.value} and {bl.value} are friends"
             found.append(Parihara(dosha="Bhakoot", reason=reason))
+    return tuple(found)
+
+
+def _navamsa_lord(moon: MoonFacts) -> Graha:
+    """The lord of the Moon's navamsa: each pada is one navamsa, counted from Aries."""
+    return sign_lord(Rashi((moon.nakshatra * 4 + moon.pada - 1) % 12))
+
+
+def _gana_exceptions(groom: MoonFacts, bride: MoonFacts) -> tuple[Parihara, ...]:
+    """Muhurta Chintamani, vivaha prakarana: no gana dosha when the lords of the two Moon signs, or
+    of the two navamsas, are friends (or one and the same)."""
+    pairs = (
+        ("Moon signs", sign_lord(groom.sign), sign_lord(bride.sign)),
+        ("Moons' navamsas", _navamsa_lord(groom), _navamsa_lord(bride)),
+    )
+    found: list[Parihara] = []
+    for what, a, b in pairs:
+        if a is b:
+            found.append(Parihara(dosha="Gana", reason=f"both {what} ruled by {a.value}"))
+        elif {natural_relationship(a, b), natural_relationship(b, a)} == {Relationship.FRIEND}:
+            reason = f"the lords of the {what}, {a.value} and {b.value}, are friends"
+            found.append(Parihara(dosha="Gana", reason=reason))
     return tuple(found)

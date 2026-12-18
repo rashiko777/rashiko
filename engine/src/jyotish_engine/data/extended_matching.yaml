@@ -1,0 +1,28 @@
+# Rajju and Vedha: two checks from the South Indian ten-point matching (dasha porutham), shown beside
+# the Ashtakoota and never added to its 36 points.
+# STATUS: to be verified by the verifier against a printed panchang, like ashtakoota.yaml.
+source:
+  text: South Indian matching tradition (dasha porutham), as printed in Tamil and Kerala panchangs
+  chapter: "Rajju porutham and Vedha porutham"
+  verse: "to be verified"
+  note: Schools differ on how much weight each carries; both are reported, not scored.
+
+rajju: # the part of the body each nakshatra belongs to; Ashwini..Revati, up and down three times
+  [Pada, Kati, Nabhi, Kantha, Shira, Kantha, Nabhi, Kati, Pada,
+   Pada, Kati, Nabhi, Kantha, Shira, Kantha, Nabhi, Kati, Pada,
+   Pada, Kati, Nabhi, Kantha, Shira, Kantha, Nabhi, Kati, Pada]
+
+vedha: # nakshatras that obstruct one another
+  - [Ashwini, Jyeshtha]
+  - [Bharani, Anuradha]
+  - [Krittika, Vishakha]
+  - [Rohini, Swati]
+  - [Ardra, Shravana]
+  - [Punarvasu, Uttara Ashadha]
+  - [Pushya, Purva Ashadha]
+  - [Ashlesha, Mula]
+  - [Magha, Revati]
+  - [Purva Phalguni, Uttara Bhadrapada]
+  - [Uttara Phalguni, Purva Bhadrapada]
+  - [Hasta, Shatabhisha]
+  - [Mrigashira, Chitra, Dhanishta]

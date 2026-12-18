@@ -51,7 +51,7 @@ export function MySign({ day, system, when = "today" }: { day: Horoscope; system
   const overall = sign.areas[0]?.text;
   return (
     <div className="plasma-edge grid items-start gap-5 rounded-2xl bg-paper-deep p-5 sm:grid-cols-[auto_1fr_minmax(12rem,16rem)] sm:p-6">
-      <span aria-hidden className="zodiac-glyph flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-3xl text-gold">{GLYPH[sign.slug]}︎</span>
+      <span aria-hidden className="zodiac-glyph flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-3xl text-primary-text">{GLYPH[sign.slug]}︎</span>
       <div className="grid gap-2">
         <span className="text-[13px] font-medium text-turmeric-deep">Your day {when}</span>
         <span className="font-display text-[1.7rem] leading-tight font-bold text-ink">{sign.headline}</span>

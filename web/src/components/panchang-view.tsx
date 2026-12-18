@@ -37,7 +37,7 @@ const span = (a: string, b: string) => {
 /** One part of the day, large, above the full panchang (the Tithi, Nakshatra, Rahu Kaal and
  * Sunrise pages). */
 function Focus({ day, focus }: { day: Panchang; focus: PanchangFocus }) {
-  const big = "font-display text-[2rem] leading-tight font-bold text-gold sm:text-[2.4rem]";
+  const big = "font-display text-[2rem] leading-tight font-bold text-primary-text sm:text-[2.4rem]";
   const rows: [string, string, string?][] =
     focus === "tithi"
       ? day.tithi.map((l, i) => [i === 0 ? "Tithi at sunrise" : "Then", l.name, `until ${l.until}`])
@@ -132,7 +132,7 @@ export function PanchangView({ initial, focus }: { initial: Panchang | null; foc
             value={date} onChange={(e) => setDate(e.target.value)} />
         </div>
         <button type="submit" disabled={busy}
-          className="rounded-md bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
+          className="rounded-[10px] bg-gold px-6 py-3 font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60">
           {busy ? "Calculating" : "Show panchang"}
         </button>
       </form>
@@ -184,7 +184,7 @@ export function PanchangView({ initial, focus }: { initial: Panchang | null; foc
                 {timings.map(([name, when, note]) => (
                   <div key={name} className="border-l border-gold/40 pl-4">
                     <dt className="text-sm text-ivory/70">{name}</dt>
-                    <dd className="font-display text-2xl font-bold text-gold">{when}</dd>
+                    <dd className="font-display text-2xl font-bold text-primary-text">{when}</dd>
                     <dd className="text-sm text-ivory/60">{note}</dd>
                   </div>
                 ))}

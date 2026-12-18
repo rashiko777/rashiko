@@ -1,52 +1,65 @@
-/* Rashiko reports: warm ivory reading pages, dark cover and part pages, the website's fonts
-   (Cormorant Garamond for headings, Hind for text; embedded by render.py). */
+/* Rashiko reports: cream reading pages with a faint mandala, a dark cover with Ganesha and dark
+   part pages, the website's fonts (Cormorant Garamond for headings, Figtree for text, Tiro
+   Devanagari for the Hindi lines; embedded by render.py, which also fills in MANDALA). */
 
 @page {
   size: A4;
-  margin: 18mm 17mm 20mm 17mm;
-  background: #fffaf2;
+  margin: 25mm 17mm 18mm 17mm;
+  background: #fff8ee url("FAINT") right -24mm bottom 16mm / 112mm 112mm no-repeat;
+  @top-left { content: element(brand); width: 40%; vertical-align: top; padding-top: 10mm; }
+  @top-right { content: element(runner); width: 60%; vertical-align: top; padding-top: 11mm; }
   @bottom-left { content: element(footer); width: 75%; }
   @bottom-right {
-    content: counter(page) " / " counter(pages);
-    width: 25%; text-align: right; font-family: "Hind", sans-serif; font-size: 7.5pt; color: #8a7c6a;
+    content: counter(page);
+    width: 25%; text-align: right; font-family: "Cormorant Garamond", serif; font-size: 12pt; color: #a94c08;
   }
 }
 @page dark {
   margin: 0;
-  background: #07050c;
+  background: #150a08;
+  @top-left { content: none; }
+  @top-right { content: none; }
   @bottom-left { content: none; }
   @bottom-right { content: none; }
 }
 
-html { font-family: "Hind", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #241b14; }
-h1, h2, h3, h4 { font-family: "Cormorant Garamond", serif; font-weight: 700; color: #1d1510; line-height: 1.15; }
+html { font-family: "Figtree", "Tiro Devanagari Hindi", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #2a120c; }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: "Cormorant Garamond", serif; font-weight: 600; color: #2a120c; line-height: 1.15; }
 h1 { font-size: 30pt; margin: 0 0 2mm; }
 h2 { font-size: 19pt; margin: 9mm 0 3mm; page-break-after: avoid; }
-h2::after { content: ""; display: block; width: 14mm; height: 0.9pt; background: #e07a1f; margin-top: 2mm; }
+h2::after { content: ""; display: block; height: 3mm; margin-top: 2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 3'%3E%3Cpath d='M0 1.5H84M92 1.5H176' stroke='%23e8b44a' stroke-width='.35'/%3E%3Cpath d='M88 .1l1.4 1.4L88 2.9l-1.4-1.4z' fill='%23f68b1f'/%3E%3C/svg%3E") left center / 176mm 3mm no-repeat; }
+.hi { font-family: "Tiro Devanagari Hindi", serif; font-weight: 400; color: #946313; }
+h2 .hi { display: block; font-size: 11pt; margin-top: 0.5mm; line-height: 1.3; }
 h3 { font-size: 13.5pt; margin: 4mm 0 1.5mm; page-break-after: avoid; }
 h4 { font-size: 12pt; page-break-after: avoid; }
 p { margin: 0 0 2mm; orphans: 3; widows: 3; }
-strong { font-weight: 600; }
-.subtitle { font-size: 13pt; color: #5f5548; margin: 0 0 6mm; }
-.note { border-left: 2pt solid #e07a1f; background: #fbefdc; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 0 2mm 2mm 0; }
-.footer { position: running(footer); font-size: 7.5pt; color: #8a7c6a; }
+strong { font-weight: 700; }
+.subtitle { font-size: 13pt; color: #5f463a; margin: 0 0 6mm; }
+.note { border-left: 2pt solid #f68b1f; background: #fdebd3; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 0 2mm 2mm 0; }
+.footer { position: running(footer); font-size: 7.5pt; color: #8a6f5c; }
+.brand-line { position: running(brand); font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 10pt; letter-spacing: 2pt; color: #2a120c; }
+.brand-line svg { width: 6mm; height: 5.2mm; vertical-align: -0.8mm; margin-right: 1.5mm; }
+.runner { position: running(runner); font-size: 8pt; color: #6b5344; text-align: right; }
 .lead { font-size: 11.5pt; line-height: 1.65; max-width: 160mm; }
-.intro { color: #5f5548; }
-.small-note { font-size: 8pt; color: #6f6456; line-height: 1.45; max-width: 170mm; }
-.disclaimer { font-size: 8pt; color: #6f6456; margin-top: 4mm; }
-.badge { font-family: "Hind", sans-serif; font-size: 7.5pt; font-weight: 600; color: #b8430f; background: #fde6cc;
+.intro { color: #5f463a; page-break-after: avoid; }
+.small-note { font-size: 8pt; color: #6b5344; line-height: 1.45; max-width: 170mm; }
+.disclaimer { font-size: 8pt; color: #6b5344; margin-top: 4mm; }
+.badge { font-family: "Figtree", sans-serif; font-size: 7.5pt; font-weight: 700; color: #a94c08; background: #fdebd3;
          border-radius: 6pt; padding: 0.3mm 2mm; vertical-align: 2pt; }
 .verdict, .manglik .verdict { font-size: 12pt; font-weight: 600; margin: 1mm 0 2mm; }
 
-/* Tables: light rules, no boxes. */
+/* Tables: a dark heading row, light rules, no boxes. */
 table { border-collapse: collapse; width: 100%; margin-bottom: 4mm; page-break-inside: auto; font-size: 9pt; }
-th, td { border: none; border-bottom: 0.4pt solid #ead9c2; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
-thead th { font-weight: 600; color: #6f6456; border-bottom: 0.8pt solid #d9bf9c; font-size: 8.5pt; }
-tbody th { font-weight: 600; }
+th, td { border: none; border-bottom: 0.4pt solid #f0dcb8; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+thead th { font-weight: 700; color: #fbf1df; background: #150a08; border-bottom: none; font-size: 7.5pt; letter-spacing: 0.5pt; padding-top: 1.8mm; padding-bottom: 1.8mm; }
+tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #fdf1de; }
+tbody th { font-weight: 700; }
 tr { page-break-inside: avoid; }
-tr.highlight td { background: #fde6cc; font-weight: 600; }
+tbody tr.highlight td { background: #ffe3ae; font-weight: 700; }
 .tbl h3 { font-size: 12pt; }
-table.facts th { width: 34%; color: #5f5548; font-weight: 500; }
+table.facts th { width: 34%; color: #946313; font-weight: 700; font-size: 8.5pt; }
 table.compact { page-break-inside: auto; }
 .tbl > h3 { page-break-after: avoid; }
 table.compact td, table.compact th { text-align: center; padding: 1mm; }
@@ -56,7 +69,9 @@ table.appendix td { font-size: 8pt; }
 .two-col { display: flex; gap: 8mm; }
 .two-col > div { flex: 1; }
 .section { page-break-before: always; }
+.section > h2:first-child { margin-top: 0; }
 .section.flow { page-break-before: auto; }
+.section.flow > h2:first-child { margin-top: 9mm; }
 
 /* Chart drawings */
 .chart { page-break-inside: avoid; margin-bottom: 3mm; }
@@ -67,59 +82,109 @@ table.appendix td { font-size: 8pt; }
 /* ---------------------------------------------------------------- dark pages */
 .cover, .part {
   page: dark; page-break-before: always; page-break-after: always;
-  position: relative; height: 297mm; width: 210mm; overflow: hidden; color: #f3efe6;
-  background: #07050c;
+  position: relative; height: 297mm; width: 210mm; overflow: hidden; color: #fbf1df; text-align: center;
+  background: radial-gradient(ellipse 100mm 150mm at 50% 45%, #4a260c, #150a08);
 }
 .cover:first-child { page-break-before: auto; }
-.cover svg.ring, .part svg.ring { position: absolute; width: 150mm; height: 150mm; left: 30mm; top: 34mm; }
-.cover svg.limb, .part svg.limb { position: absolute; left: 0; bottom: 0; width: 210mm; height: 62mm; }
-.cover-text, .part-text { position: absolute; left: 22mm; right: 22mm; top: 82mm; text-align: center; }
-.cover .brand { font-family: "Hind", sans-serif; letter-spacing: 6pt; font-size: 10pt; color: #ff9a3c; margin: 0 0 8mm; }
-.cover-title { font-size: 44pt; color: #f3efe6; margin: 0; }
-.cover-kind { font-size: 11pt; color: #c9bfae; margin: 3mm 0 18mm; }
-.cover-name { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 24pt; color: #ffd2a6; margin: 0 0 3mm; }
-.cover-birth { font-size: 10pt; color: #c9bfae; line-height: 1.6; }
-.part-number { font-size: 10pt; letter-spacing: 3pt; color: #ff9a3c; margin: 0 0 4mm; }
-.part-title { font-size: 38pt; color: #f3efe6; margin: 0; }
-.part-about { font-size: 11.5pt; color: #c9bfae; max-width: 120mm; margin: 6mm auto 0; line-height: 1.6; }
+.frame { position: absolute; left: 9mm; top: 9mm; right: 9mm; bottom: 9mm; border: 0.5pt solid #e8b44a; }
+.frame.inner { left: 11.2mm; top: 11.2mm; right: 11.2mm; bottom: 11.2mm; border: 0.3pt solid #8a6420; }
+.mandala { position: absolute; background: url("MANDALA") center / contain no-repeat; opacity: 0.2; }
+.cover .mandala { left: 12mm; top: 40mm; width: 186mm; height: 186mm; }
+.garland { position: absolute; left: 11.2mm; right: 11.2mm; }
+.garland svg { display: block; width: 187.6mm; height: 15mm; }
+.cover .garland { top: 243mm; }
+.part .garland { top: 11.2mm; }
+.invocation { position: absolute; top: 13.5mm; left: 0; right: 0; font-family: "Tiro Devanagari Hindi", serif; font-size: 13pt; color: #e8b44a; margin: 0; }
+.ring { position: absolute; left: 76mm; top: 26mm; width: 58mm; height: 58mm; border-radius: 50%; border: 0.7pt solid #e8b44a; background: radial-gradient(circle, #6b3c12, #33190a); }
+.ganesha { position: absolute; left: 73.5mm; top: 23mm; width: 63mm; height: 63mm; }
+.ring-mark { position: absolute; left: 76mm; top: 26mm; width: 59mm; text-align: center; }
+.ring-mark svg { width: 36mm; height: 31mm; margin-top: 13mm; }
+.cover-text { position: absolute; left: 30mm; right: 30mm; top: 90mm; }
+.cover-text.no-picture { top: 96mm; }
+.cover-text > svg.mark { width: 14mm; height: 12.1mm; color: #f68b1f; }
+.cover .brand { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: 4pt; font-size: 15pt; line-height: 1; color: #fbf1df; margin: 2mm 0 1mm; }
+.cover .brand-sub { font-size: 6.5pt; letter-spacing: 2.2pt; color: #f68b1f; margin: 0 0 4mm; }
+.cover-kind { font-size: 7.5pt; font-weight: 700; letter-spacing: 2pt; text-transform: uppercase; color: #e8b44a; margin: 0 0 3mm; }
+.cover-title { font-size: 38pt; line-height: 1.02; color: #fbf1df; margin: 0; }
+.cover-title.long { font-size: 31pt; }
+.cover-hindi { font-size: 15pt; color: #e8b44a; margin: 2mm 0 0; }
+.ornament { display: block; width: 50mm; height: 3mm; margin: 6mm auto 5mm; }
+.cover-for { font-size: 7pt; font-weight: 700; letter-spacing: 2pt; text-transform: uppercase; color: #cdb89b; margin: 0 0 2mm; }
+.cover-name { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 25pt; line-height: 1.1; color: #ffb627; margin: 0 0 2mm; }
+.cover-birth { font-size: 9.5pt; color: #e6d6bd; line-height: 1.55; margin: 0; }
+.cover-foot { position: absolute; left: 0; right: 0; top: 272mm; font-size: 8pt; letter-spacing: 0.4pt; color: #cdb89b; margin: 0; }
+.part .mandala { left: 15mm; top: 58.5mm; width: 180mm; height: 180mm; }
+.part-text { position: absolute; left: 25mm; right: 25mm; top: 112mm; }
+.part-number { font-size: 8.5pt; font-weight: 700; letter-spacing: 2.4pt; text-transform: uppercase; color: #f68b1f; margin: 0 0 3mm; }
+.part-title { font-size: 38pt; color: #fbf1df; margin: 0; }
+.part-hindi { font-size: 16pt; color: #e8b44a; margin: 2mm 0 0; }
+.part-about { font-size: 11.5pt; color: #e6d6bd; max-width: 120mm; margin: 0 auto; line-height: 1.6; }
 
 /* ---------------------------------------------------------------- glance and contents */
 .glance h2 { margin-top: 0; }
 table.cards { border-collapse: separate; border-spacing: 2.5mm; margin: 0 -2.5mm 1mm; width: calc(100% + 5mm); table-layout: fixed; }
-table.cards td.card { background: #fbefdc; border: none; border-radius: 2.5mm; padding: 3mm 3.5mm; vertical-align: top; }
+table.cards td.card { background: #fffefa; border: 0.5pt solid #e8b44a; border-radius: 2.5mm; padding: 3mm 3.5mm; vertical-align: top; }
 table.cards td.blank { border: none; }
+table.cards tr:nth-child(even) td { background: #fffefa; }
+table.cards tr:nth-child(even) td.blank { background: none; }
 table.cards tr { page-break-inside: avoid; }
 .card-value.long { font-size: 12pt; }
-.card-label { font-size: 8pt; color: #8a5a2b; margin: 0; }
+.card-label { font-size: 6.8pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: #946313; margin: 0; }
 .card-value { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 14.5pt; line-height: 1.15; margin: 0.5mm 0 1mm; }
-.card-note { font-size: 7.8pt; color: #6f6456; line-height: 1.35; margin: 0; }
+.card-note { font-size: 7.8pt; color: #6b5344; line-height: 1.35; margin: 0; }
 .glance h3 { margin-top: 6mm; }
 ol.toc { list-style: none; padding: 0; margin: 2mm 0 0; }
-ol.toc li { border-bottom: 0.4pt solid #ead9c2; padding: 1.2mm 0; }
+ol.toc li { border-bottom: 0.4pt solid #f0dcb8; padding: 1.2mm 0; }
 ol.toc a { color: inherit; text-decoration: none; display: block; }
 /* (page numbers only resolve outside flex boxes in WeasyPrint) */
-ol.toc a::after { content: target-counter(attr(href), page); float: right; padding-left: 4mm; color: #b8430f; font-weight: 600; }
+ol.toc a::after { content: target-counter(attr(href), page); float: right; padding-left: 4mm; color: #a94c08; font-weight: 600; }
 .toc-title { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 13pt; }
-.toc-about { color: #6f6456; font-size: 8.5pt; margin-left: 3mm; padding-top: 1mm; }
+.toc-about { color: #6b5344; font-size: 8.5pt; margin-left: 3mm; padding-top: 1mm; }
 .birth { page-break-before: always; }
 .birth h2 { margin-top: 0; }
 table.charts-row { table-layout: fixed; margin-bottom: 2mm; }
-table.charts-row td.chart { border: none; padding: 0 3mm 0 0; }
+table.charts-row h3 { text-align: center; margin: 0 0 2mm; }
+.chart-card { background: #fffefa; border: 0.5pt solid #e8b44a; border-radius: 2.5mm; padding: 3mm 4mm 4mm; margin: 0 auto 4mm; page-break-inside: avoid; }
+.chart-card h3 { text-align: center; margin: 0 0 2mm; }
+.chart-card .drawings { display: flex; gap: 4mm; justify-content: center; }
+.chart-card.main { width: 112mm; }
+.chart-card.main svg { width: 104mm; height: 104mm; }
+.chart-pair { display: flex; gap: 5mm; }
+.chart-pair .chart-card { flex: 1; margin: 0; }
+.chart-pair svg { width: 72mm; height: 72mm; }
+.chart-card.both { width: auto; }
+.chart-card.both svg { width: 60mm; height: 60mm; }
+table.charts-row td.chart { border: none; background: none; padding: 0 3mm 0 0; }
 table.charts-row td.chart .drawings { display: block; }
 table.charts-row td.chart svg { width: 100%; height: auto; }
 
 /* ---------------------------------------------------------------- readings */
+.pill { font-size: 7pt; font-weight: 700; border-radius: 6pt; padding: 0.4mm 2mm; white-space: nowrap; color: #6b5344; background: #f3e6cf; }
+.pill.good { color: #1f6b3f; background: #dff1e2; }
+.pill.mixed { color: #8a4a06; background: #fde3bd; }
+.pill.care { color: #9c1c22; background: #fbe0dc; }
+table.bars td { vertical-align: middle; border-bottom: none; padding: 1.1mm 2mm; white-space: nowrap; }
+table.bars tbody tr:nth-child(even) td { background: none; }
+table.bars td.track { width: 78mm; }
+.bar { height: 3.4mm; border-radius: 1.7mm; background: #f0d29a; }
+.running .bar { background: #f68b1f; }
+table.bars tr.running td { font-weight: 700; color: #a94c08; }
+.closing { text-align: center; margin-top: 4mm; page-break-inside: avoid; }
+.closing svg { width: 13mm; height: 11.2mm; }
+.closing .hi { font-size: 15pt; margin: 1mm 0 0; }
 .chapter { margin-top: 10mm; }
 .part + .chapter, .chapter.first { margin-top: 0; }
-.chapter > h2 { font-size: 22pt; }
+.chapter > h2 { font-size: 24pt; }
 .chapter > .intro { font-size: 10.5pt; line-height: 1.6; max-width: 165mm; }
-.chapter-facts { margin: 3mm 0 5mm; }
+.chapter-facts { margin: 3mm 0 5mm; page-break-inside: avoid; }
 .chapter-facts th { width: 40mm; }
 .passage { page-break-inside: avoid; margin-bottom: 4mm; }
+.chapter > .passage, .life-section > .passage { background: #fffefa; border: 0.5pt solid #e8b44a; border-radius: 2.5mm; padding: 3mm 4.5mm 2.5mm; margin-bottom: 3mm; }
+.chapter > .passage h3, .life-section > .passage h3 { margin-top: 0; }
 .passage h3 { margin: 3mm 0 1mm; }
 .passage p { margin: 0 0 1.5mm; max-width: 165mm; }
 .chapter .passage p, .life-section .passage p { font-size: 10.5pt; line-height: 1.62; }
-.passage .placement, .period .placement { font-style: italic; color: #5f5548; }
+.passage .placement, .period .placement { font-style: italic; color: #5f463a; }
 .life-section { margin-top: 8mm; }
 .life-section .intro { font-style: italic; margin-bottom: 3mm; }
 
@@ -143,13 +208,37 @@ table.charts-row td.chart svg { width: 100%; height: auto; }
 .dchart .drawings.two svg { width: 46mm; height: 46mm; }
 table.dtable { font-size: 8pt; width: auto; flex: 0 0 auto; margin: 0; }
 table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
-.dchart .convention { font-size: 8pt; color: #6f6456; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
+.dchart .convention { font-size: 8pt; color: #6b5344; margin: 1.5mm 0 0; max-width: 170mm; line-height: 1.4; }
 
-/* Kundali Milan */
-.score { border-left: 3pt solid #e07a1f; padding: 1mm 0 1mm 4mm; margin: 4mm 0; }
-.score .total { font-family: "Cormorant Garamond", serif; font-size: 30pt; font-weight: 700; margin: 0; }
+/* Kundli Milan */
+.first > h2 { margin-top: 0; }
+.passage.card { background: #fffefa; border: 0.5pt solid #e8b44a; border-radius: 2.5mm; padding: 3mm 4.5mm 2.5mm; margin-bottom: 3mm; }
+.passage.card h3 { margin-top: 0; }
+.passage.card ul, .questions { margin: 0 0 1.5mm; padding-left: 5mm; }
+.passage.card li, .questions li { margin-bottom: 1mm; }
+.passage.card .pill { font-family: "Figtree", sans-serif; vertical-align: 2pt; margin-left: 1.5mm; }
+.passage.card .points { float: right; color: #a94c08; }
+h3 .hi { font-size: 11pt; }
+.keep { page-break-inside: avoid; }
+.milan .score { background: #fdebd3; border-radius: 2.5mm; padding: 4mm 5mm 3mm; margin: 0 0 4mm; }
+.milan .score .total { font-family: "Cormorant Garamond", serif; font-size: 34pt; line-height: 1; font-weight: 700; margin: 0; }
+.milan .score .of { font-size: 16pt; font-weight: 600; }
+.milan .score .tier { font-size: 12pt; font-weight: 700; color: #a94c08; margin: 1mm 0 2.5mm; }
+.meter { position: relative; height: 4mm; border-radius: 2mm; background: #fffefa; margin-bottom: 1.5mm; }
+.meter .fill { height: 4mm; border-radius: 2mm; background: #f68b1f; }
+.meter .mark { position: absolute; top: -1mm; width: 0.5mm; height: 6mm; background: #2a120c; }
+.rail { background: #f7ead2; border-radius: 1.7mm; }
+.bar.good { background: #3f8f5c; }
+.bar.mixed { background: #f2a53a; }
+.bar.care { background: #cf5a4e; }
+.kootabars td:first-child { font-weight: 700; }
+table.pair th:first-child { width: 42mm; }
 .kootas td:nth-child(2) { width: 62mm; }
-.person { page-break-before: always; }
+.milan .chart-pair { margin-top: 5mm; }
+.milan .chart-card.person-chart { width: 100mm; }
+.milan .chart-card.person-chart svg { width: 92mm; height: 92mm; }
+.milan .chart-card.person-chart.both { width: auto; }
+.milan .chart-card.person-chart.both svg { width: 78mm; height: 78mm; }
 
 /* Free chart preview */
 .preview-top { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; }
@@ -157,7 +246,7 @@ table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
 .preview-chart { width: 82mm; padding-right: 6mm !important; }
 .preview-chart svg { width: 78mm; height: 78mm; }
 
-/* Brihat Kundali */
+/* Brihat Kundli */
 .avakhada th { width: 52mm; }
 .friendship td, .friendship th { font-size: 8pt; text-align: center; }
 .friendship td:first-child { text-align: left; }
@@ -170,23 +259,23 @@ table.dtable th, table.dtable td { padding: 0.6mm 2mm; }
 /* Periods in time */
 .period { margin: 8mm 0 6mm; }
 .period > h3 { font-size: 17pt; margin-bottom: 0; }
-.period .dates, .dates { color: #8a5a2b; font-size: 9.5pt; }
+.period .dates, .dates { color: #946313; font-size: 9.5pt; }
 .period .dates { margin: 0 0 1.5mm; }
-.subperiod { page-break-inside: avoid; border-left: 1.5pt solid #ead9c2; padding-left: 3.5mm; margin: 2.5mm 0; }
-.subperiod.running { border-left-color: #e07a1f; }
+.subperiod { page-break-inside: avoid; border-left: 1.5pt solid #f0dcb8; padding-left: 3.5mm; margin: 2.5mm 0; }
+.subperiod.running { border-left-color: #f68b1f; }
 .subperiod h4 { font-size: 12pt; margin: 0 0 1mm; }
-.subperiod h4 .dates { font-family: "Hind", sans-serif; font-weight: 400; margin-left: 2mm; }
+.subperiod h4 .dates { font-family: "Figtree", sans-serif; font-weight: 400; margin-left: 2mm; }
 .subperiod p { margin: 0.8mm 0; }
 .manglik { page-break-inside: avoid; }
 table.saturn td:last-child { font-size: 8pt; }
 table.saturn td:nth-child(-n+2) { white-space: nowrap; }
 .timeline .year { margin-top: 8mm; }
 .timeline .year > h3 { font-size: 16pt; margin-bottom: 0.5mm; }
-.timeline .year > h3 .dates, .yogini-period h3 .dates, .passage h3 .dates { font-family: "Hind", sans-serif; font-weight: 400; font-size: 9.5pt; margin-left: 2mm; }
-.running-now { font-size: 9pt; color: #6f6456; margin: 0 0 2mm; }
+.timeline .year > h3 .dates, .yogini-period h3 .dates, .passage h3 .dates { font-family: "Figtree", sans-serif; font-weight: 400; font-size: 9.5pt; margin-left: 2mm; }
+.running-now { font-size: 9pt; color: #6b5344; margin: 0 0 2mm; }
 .timeline .subperiod h4 .dates { margin: 0 2mm 0 0; }
-.timeline .event-saturn h4, .timeline .event-return h4 { color: #b8430f; }
-.timeline .score { font-size: 8.5pt; color: #6f6456; border: none; padding: 0; margin: 0; }
+.timeline .event-saturn h4, .timeline .event-return h4 { color: #a94c08; }
+.timeline .score { font-size: 8.5pt; color: #6b5344; border: none; padding: 0; margin: 0; }
 .yogini-period { page-break-inside: avoid; margin-top: 4mm; }
 .month, .varsha { margin-top: 10mm; }
 h3.sub { font-size: 15pt; margin-top: 6mm; }

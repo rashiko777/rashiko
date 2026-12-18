@@ -134,7 +134,7 @@ export function MilanForm({ focus }: { focus?: MilanFocus } = {}) {
         {error && <p role="alert" className="text-kumkum">{error}</p>}
         <div>
           <button type="submit" disabled={busy}
-            className="rounded-md bg-gold px-7 py-3 text-lg font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
+            className="rounded-[10px] bg-gold px-7 py-3 text-lg font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60">
             {busy ? "Matching" : "Match the charts"}
           </button>
           <p className="mt-3 text-sm text-slate">Calculated on request and not stored. No names or email needed.</p>
@@ -218,8 +218,9 @@ export function MilanForm({ focus }: { focus?: MilanFocus } = {}) {
             <p><strong className="text-ink">Mangal dosha.</strong> {score.mangal}</p>
             <p className="text-sm text-slate">
               Matching is a traditional starting point for a conversation, not a verdict; family,
-              character and choice matter more than any score. The full Kundali Milan report, with
-              both charts and the working in a PDF, is <Link href="/#reports" className="text-ink underline underline-offset-4">coming soon</Link>.
+              character and choice matter more than any score. The <Link href="/reports/kundli-milan" className="text-ink underline underline-offset-4">detailed
+              Kundli Milan report</Link> reads each koota for the two of you, shows what cancels a
+              dosha, and adds both charts and the classical remedies in a PDF.
             </p>
           </div>
         </section>

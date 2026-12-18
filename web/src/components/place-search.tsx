@@ -10,10 +10,12 @@ interface Props {
   onChange: (place: Place | null) => void;
   invalid?: boolean;
   describedBy?: string;
+  /** The box's classes, where it is not the usual form field. */
+  className?: string;
 }
 
 /** Birth-place search: type a few letters, pick the town from the list (arrow keys work). */
-export function PlaceSearch({ id = "place", value, onChange, invalid, describedBy }: Props) {
+export function PlaceSearch({ id = "place", value, onChange, invalid, describedBy, className = "field" }: Props) {
   const listId = useId();
   const [query, setQuery] = useState(value?.label ?? "");
   const [results, setResults] = useState<Place[]>([]);
@@ -95,13 +97,13 @@ export function PlaceSearch({ id = "place", value, onChange, invalid, describedB
         }}
         onKeyDown={onKeyDown}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className="field"
+        className={className}
       />
       {showList && (
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-sm border border-rule bg-paper shadow-lg"
+          className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-[10px] border border-rule bg-paper text-base font-normal text-ink shadow-lg"
         >
           {failed && <li className="px-4 py-3 text-slate">Place search is unavailable. Please try again.</li>}
           {!failed && results.length === 0 && (

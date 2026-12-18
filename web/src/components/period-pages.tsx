@@ -197,7 +197,7 @@ async function Overview({ kind }: { kind: PeriodKind }) {
           <li key={s.slug} id={s.slug} className="scroll-mt-24 rounded-xl border border-gold-soft bg-surface/75 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h2 className="flex items-center gap-3 font-display text-2xl font-bold">
-                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-gold" />
+                <Glyph slug={s.slug} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-primary-text" />
                 <span>
                   {s.name}
                   <span className="block text-sm font-normal text-slate">{s.sign}</span>
@@ -255,7 +255,7 @@ async function Sign({ kind, slug }: { kind: PeriodKind; slug: string }) {
     <div className="grid grid-cols-1 gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="flex min-w-0 items-center gap-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface text-3xl text-gold" />
+          <Glyph slug={slug} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface text-3xl text-primary-text" />
           <span>
             {sign.name} {NOUN[kind]}ly rashiphal
             <span className="block text-lg font-normal tracking-normal text-slate">

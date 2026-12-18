@@ -9,7 +9,7 @@ export function PersonalCta({ slug }: { slug?: string }) {
   const me = useMyChart();
   const mine = me ? signSlug(me.moonSign) : null;
   const box = "on-dark flex flex-col items-start gap-4 rounded-2xl bg-surface p-6 text-ivory sm:flex-row sm:items-center sm:justify-between sm:p-8";
-  const button = "shrink-0 rounded-md bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60]";
+  const button = "shrink-0 rounded-[10px] bg-gold px-6 py-3 font-semibold text-void hover:bg-[#ffb627]";
 
   if (me && mine) {
     const here = slug === mine;
@@ -36,12 +36,12 @@ export function PersonalCta({ slug }: { slug?: string }) {
       <div>
         <p className="font-display text-2xl font-bold text-ivory">Not sure of your Moon sign?</p>
         <p className="mt-1 max-w-xl text-ivory/75">
-          A sign horoscope is the same for everyone with that sign. Your free Janma Kundali shows your own Moon
+          A sign horoscope is the same for everyone with that sign. Your free Janma Kundli shows your own Moon
           sign, nakshatra and the dasha you are in now, in under a minute.
         </p>
       </div>
       <Link href="/preview" className={button}>
-        Generate My Free Kundali
+        Get my free Kundli
       </Link>
     </div>
   );

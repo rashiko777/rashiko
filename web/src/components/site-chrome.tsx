@@ -1,28 +1,29 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { LotusMark } from "@/components/art";
+import { LotusMark, Toran } from "@/components/art";
 import { MainNav } from "@/components/main-nav";
 import { ThemeSwitch } from "@/components/theme";
 import { SITE } from "@/lib/site";
 
-export function Logo({ small = false }: { small?: boolean }) {
+export function Logo({ footer = false }: { footer?: boolean }) {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2 text-ivory sm:gap-2.5" aria-label="Rashiko home">
-      <LotusMark size={small ? 30 : 38} className="h-[30px] w-[30px] text-gold sm:h-auto sm:w-auto" />
+    <Link href="/" className="flex shrink-0 items-center gap-2 text-ivory sm:gap-3" aria-label="Rashiko home">
+      <LotusMark size={46} className="h-auto w-7 text-gold sm:w-[46px]" />
       {/* in the header on a phone: the name only, so the menu button keeps its place */}
-      <span className={`flex flex-col leading-none ${small ? "" : "max-[359px]:hidden"}`}>
-        <span className={`flex gap-1 sm:flex-row sm:items-center sm:gap-2 ${small ? "flex-row items-center" : "flex-col items-start"}`}>
-          <span className={`font-logo text-ivory ${small ? "text-xl tracking-[0.08em]" : "text-[1.15rem] tracking-[0.04em] sm:text-[1.6rem] sm:tracking-[0.08em]"}`}>RASHIKO</span>
-          {SITE.free && (
+      <span className={footer ? "flex flex-col" : "flex flex-col max-[359px]:hidden"}>
+        <span className={footer ? "flex items-center gap-3" : "flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-3"}>
+          <span className={`font-logo leading-none font-semibold tracking-[0.08em] sm:tracking-[0.16em] ${footer ? "text-[1.6rem]" : "text-[1.1rem] sm:text-[1.6rem]"}`}>RASHIKO</span>
+          {SITE.free && !footer && (
             <span
-              className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px font-sans text-[0.55rem] leading-[1.3] font-semibold tracking-normal text-primary-text sm:text-[0.66rem]"
+              className="rounded-full bg-secondary px-1.5 py-px text-[0.58rem] leading-[1.4] font-bold text-primary-text sm:px-2.5 sm:py-0.5 sm:text-[0.7rem]"
               title="Rashiko is in beta: free while we check every report"
             >
               Beta
             </span>
           )}
         </span>
-        <span className={`mt-1 text-[0.62rem] tracking-[0.32em] text-gold/90 ${small ? "" : "hidden sm:block"}`}>VEDIC ASTROLOGY</span>
+        <span className={`mt-1 text-[0.62rem] font-medium tracking-[0.3em] text-primary-text ${footer ? "" : "hidden sm:block"}`}>VEDIC ASTROLOGY</span>
       </span>
     </Link>
   );
@@ -30,8 +31,8 @@ export function Logo({ small = false }: { small?: boolean }) {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 mb-6 border-b border-border bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70" style={{ viewTransitionName: "site-header" }}>
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-8 sm:py-3.5">
+    <header className="sticky top-0 z-40 mb-6 border-b-4 border-gold-line bg-background" style={{ viewTransitionName: "site-header" }}>
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:gap-6 sm:px-8 sm:py-3.5">
         <Logo />
         <MainNav />
       </div>
@@ -39,44 +40,65 @@ export function SiteHeader() {
   );
 }
 
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <nav aria-label={title} className="flex flex-col items-start gap-2.5 text-[15px] text-ivory/90 [&_a:hover]:text-[#ffb627]">
+      <p className="mb-1 text-[13px] font-bold tracking-[0.14em] text-gold-line uppercase">{title}</p>
+      {children}
+    </nav>
+  );
+}
+
+const SHARE = `https://wa.me/?text=${encodeURIComponent(`Free Vedic Kundli, calculated precisely and explained simply: ${SITE.url}`)}`;
+
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-muted/50 text-muted-foreground">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="max-w-md space-y-3">
-          <Logo small />
-          <p className="pt-2">
-            Reports are calculations made with classical Vedic (Parashari) methods, offered for
-            guidance and interest. They are not medical, legal, financial or psychological advice.
-          </p>
-          <p>
-            {SITE.free && "Free during beta. "}Rashiko is open source under the{" "}
-            <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-gold">GNU AGPL v3</a>
-            ; it uses the Swiss Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
-          </p>
-          <ThemeSwitch className="mt-2" />
+    <footer className="on-dark bg-[#0d0504] text-ivory">
+      <Toran />
+      <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-8 sm:px-8">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
+          <div className="col-span-2 flex max-w-sm flex-col items-start gap-4 lg:col-span-1">
+            <Logo footer />
+            <p className="text-[15px] leading-relaxed text-muted-foreground">Vedic birth charts, calculated precisely and explained in plain words.</p>
+            <a href={SHARE} className="font-semibold text-[#ffb627] underline-offset-4 hover:underline">Share Rashiko on WhatsApp →</a>
+            <ThemeSwitch />
+          </div>
+          <Column title="Free tools">
+            <Link href="/preview">Free Kundli</Link>
+            <Link href="/rashiphal">Daily rashiphal</Link>
+            <Link href="/horoscope">Western horoscope</Link>
+            <Link href="/panchang">Panchang and Rahu Kaal</Link>
+            <Link href="/milan">Kundli matching</Link>
+          </Column>
+          <Column title="Reports">
+            <Link href="/reports/janma-kundli">Detailed Horoscope</Link>
+            <Link href="/reports/brihat-kundli">Brihat Kundli</Link>
+            <Link href="/reports/comprehensive-horoscope">Comprehensive Horoscope</Link>
+            <Link href="/reports">All reports</Link>
+            <a href="/samples/detailed-horoscope.pdf">Sample report (PDF)</a>
+          </Column>
+          <Column title="Rashiko">
+            <Link href="/how-we-check">How we check</Link>
+            <Link href="/#faq">Common questions</Link>
+            <a href={SITE.sourceUrl}>Source code</a>
+            <Link href="/contact">Contact</Link>
+            <Link href="/delete-my-data">Delete my data</Link>
+          </Column>
         </div>
-        <nav aria-label="Free tools and reports" className="flex flex-col gap-2.5">
-          <p className="mb-1 font-display text-lg text-gold">Free tools and reports</p>
-          <Link href="/preview" className="hover:text-gold">Free Janma Kundali</Link>
-          <Link href="/rashiphal" className="hover:text-gold">Daily rashiphal (Vedic)</Link>
-          <Link href="/horoscope" className="hover:text-gold">Daily horoscope (Western)</Link>
-          <Link href="/panchang" className="hover:text-gold">Panchang and Rahu Kaal</Link>
-          <Link href="/milan" className="hover:text-gold">Guna milan</Link>
-          <Link href="/order?product=janma-kundli" className="hover:text-gold">Detailed Horoscope</Link>
-          <Link href="/order?product=brihat-kundli" className="hover:text-gold">Brihat Kundali</Link>
-          <Link href="/#start" className="hover:text-gold">How it works</Link>
-        </nav>
-        <nav aria-label="Footer" className="flex flex-col gap-2.5">
-          <p className="mb-1 font-display text-lg text-gold">Rashiko</p>
-          <Link href="/privacy" className="hover:text-gold">Privacy policy</Link>
-          <Link href="/terms" className="hover:text-gold">Terms</Link>
-          {!SITE.free && <Link href="/refunds" className="hover:text-gold">Refunds</Link>}
-          <Link href="/contact" className="hover:text-gold">Contact us</Link>
-          <Link href="/delete-my-data" className="hover:text-gold">Delete my data</Link>
-          <Link href="/credits" className="hover:text-gold">Credits</Link>
-          <a href={SITE.sourceUrl} className="hover:text-gold">Source code</a>
-        </nav>
+        <div className="mt-10 flex flex-wrap items-start justify-between gap-x-10 gap-y-4 border-t border-border pt-5 text-[13px] leading-relaxed text-muted-foreground">
+          <p className="max-w-3xl">
+            © 2026 Rashiko. Astrology is traditional guidance, not a substitute for medical, legal, financial or psychological
+            advice. Open source under the{" "}
+            <a href={SITE.sourceUrl} className="underline underline-offset-4 hover:text-gold">GNU AGPL v3</a>, with the Swiss
+            Ephemeris under the same licence. Place data © GeoNames, CC BY 4.0.
+          </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 [&_a:hover]:text-gold">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            {!SITE.free && <Link href="/refunds">Refunds</Link>}
+            <Link href="/credits">Credits</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );

@@ -77,7 +77,7 @@ export function HerePicker({ tone = "light", label = "Change place" }: { tone?: 
             type="button"
             disabled={busy}
             onClick={async () => (await run()) && setOpen(false)}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-[15px] font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gold px-4 py-2.5 text-[15px] font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60"
           >
             <PinIcon /> {busy ? "Finding your town" : "Use my location"}
           </button>
@@ -150,7 +150,7 @@ export function LocationPrompt() {
             type="button"
             disabled={busy}
             onClick={() => void run()}
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[15px] font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-gold px-5 py-2.5 text-[15px] font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60"
           >
             <PinIcon /> {busy ? "Finding your town" : "Use my location"}
           </button>

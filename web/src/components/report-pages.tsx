@@ -179,7 +179,7 @@ async function ReportBody({ id }: { id: Promise<string> }) {
           <OrderButton product={product} className="mt-6 w-full" />
           {!product.orderable && (
             <Button asChild variant="outline" size="lg" className="mt-6 w-full">
-              <Link href="/preview">Make your free Kundali meanwhile</Link>
+              <Link href="/preview">Make your free Kundli meanwhile</Link>
             </Button>
           )}
         </aside>

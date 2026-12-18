@@ -422,7 +422,7 @@ export function RuleEditor({ mode = "edit" }: { mode?: "edit" | "new" }) {
         )}
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={saving || !problems || problems.length > 0 || (isNew && !text.trim())}
-            className="rounded-sm bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60" onClick={save}>
+            className="rounded-[10px] bg-gold px-5 py-2.5 font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60" onClick={save}>
             Save draft
           </button>
           <Link href={back} className="px-2 py-2.5 text-slate underline underline-offset-4">Cancel</Link>

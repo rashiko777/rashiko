@@ -519,7 +519,7 @@
         "type": "object"
       },
       "ChartInsight": {
-        "description": "The birth chart itself: the planets' positions, the signs and the nakshatra, with the\npersonality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages).",
+        "description": "The birth chart itself: the planets' positions, the signs and the nakshatra, with the\npersonality readings (the Free Kundli's chart, positions, Lagna, Rashi, nakshatra pages).",
         "properties": {
           "bodies": {
             "items": {
@@ -2356,7 +2356,7 @@
       },
       "OrderRequest": {
         "additionalProperties": false,
-        "description": "The order: the first person's details at the top level (for Kundali Milan, the groom),\nplus ``partner`` for products about two people (for Kundali Milan, the bride).",
+        "description": "The order: the first person's details at the top level (for Kundli Milan, the groom),\nplus ``partner`` for products about two people (for Kundli Milan, the bride).",
         "properties": {
           "accept_terms": {
             "const": true,

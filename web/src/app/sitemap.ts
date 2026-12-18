@@ -19,6 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   for (const star of STAR_SLUGS) pages.add(`/rashiphal/nakshatra/${star}`);
   for (const id of REPORT_IDS) pages.add(`/reports/${id}`);
-  for (const path of ["/privacy", "/terms", "/refunds", "/contact", "/credits"]) pages.add(path);
+  for (const path of ["/how-we-check", "/privacy", "/terms", "/refunds", "/contact", "/credits"]) pages.add(path);
   return [...pages].map((path) => ({ url: at(path) }));
 }

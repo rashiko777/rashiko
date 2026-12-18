@@ -24,11 +24,11 @@ export interface MenuSection {
 
 export const MENU: MenuSection[] = [
   {
-    label: "Free Kundali",
+    label: "Free Kundli",
     href: "/preview",
     paths: ["/preview", "/kundli", "/manglik", "/insights/yogas", "/insights/dasha", "/insights/divisional-charts"],
     items: [
-      { label: "Generate Free Kundli", href: "/preview", note: "Create your Janma Kundali", words: "kundli birth chart janam kundali" },
+      { label: "Get my free Kundli", href: "/preview", note: "Create your Janma Kundli", words: "kundli birth chart janam kundali" },
       { label: "North Indian Chart", href: "/kundli/north-indian-chart", note: "View North Indian birth chart", words: "diamond chart kundli" },
       { label: "South Indian Chart", href: "/kundli/south-indian-chart", note: "View South Indian birth chart", words: "square chart kundli" },
       { label: "Planetary Positions", href: "/kundli/planetary-positions", note: "Graha positions, degrees and Nakshatras", words: "planets degrees longitude graha retrograde" },
@@ -85,7 +85,7 @@ export const MENU: MenuSection[] = [
       { label: "Manglik Compatibility", href: "/milan/manglik", note: "Manglik comparison", words: "manglik mangal dosha matching" },
       { label: "Nadi Dosha", href: "/milan/nadi-dosha", note: "Nadi compatibility", words: "nadi dosha" },
       { label: "Bhakoot Dosha", href: "/milan/bhakoot-dosha", note: "Bhakoot assessment", words: "bhakoot bhakut rashi koota dosha" },
-      { label: "Detailed Compatibility Report", href: "/order?product=kundli-milan", note: "Comprehensive matching analysis", words: "report pdf milan matching" },
+      { label: "Detailed Compatibility Report", href: "/reports/kundli-milan", note: "Comprehensive matching analysis", words: "report pdf milan matching" },
     ],
   },
   {
@@ -93,9 +93,9 @@ export const MENU: MenuSection[] = [
     href: "/reports",
     paths: ["/reports", "/order"],
     items: [
-      { label: "Janma Kundali", href: "/reports/janma-kundli", note: "Complete D1 birth chart", words: "report pdf detailed horoscope" },
+      { label: "Janma Kundli", href: "/reports/janma-kundli", note: "Complete D1 birth chart", words: "report pdf detailed horoscope" },
       { label: "Comprehensive Vedic Horoscope", href: "/reports/comprehensive-horoscope", note: "Detailed life analysis", words: "report pdf full complete remedies upaya" },
-      { label: "Brihat Kundali", href: "/reports/brihat-kundli", note: "Extended divisional chart analysis", words: "report pdf varshaphal" },
+      { label: "Brihat Kundli", href: "/reports/brihat-kundli", note: "Extended divisional chart analysis", words: "report pdf varshaphal" },
       { label: "Career & Business Report", href: "/reports/career-report", note: "Career and professional insights", words: "report job profession d10" },
       { label: "Marriage & Relationship Report", href: "/reports/marriage-report", note: "Marriage and relationship analysis", words: "report love spouse d9 manglik" },
       { label: "Wealth & Finance Report", href: "/reports/wealth-report", note: "Financial astrology", words: "report money dhana d2" },

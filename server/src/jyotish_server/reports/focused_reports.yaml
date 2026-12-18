@@ -1,4 +1,4 @@
-# Reports on one part of life: a lighter Kundali (the base's pages with the changes under
+# Reports on one part of life: a lighter Kundli (the base's pages with the changes under
 # ``kundli``), then only the chapters (by key, see Chapter.key) and life-area readings for it.
 # Content, not code: change here. The product's name is the report's title (products.yaml).
 reports:
@@ -50,7 +50,7 @@ reports:
       and the 12th of intimacy; Venus, Jupiter and Mars; the Navamsa (D9), the chart of marriage,
       and the Saptamsa (D7) of children; and the Manglik check with its classical exceptions. The
       dasha periods and timeline show when these matters come forward. A single chart describes
-      tendencies; for matching two people, use Kundali Milan.
+      tendencies; for matching two people, use Kundli Milan.
 
   - id: wealth-report
     base: janma-kundli
@@ -137,7 +137,7 @@ reports:
       (D10) for career, the Saptamsa (D7) for children, and so on to the Shashtiamsa (D60). This
       report draws every one of them and reads, for each, its Lagna and every planet in it.
 
-  # The fullest report (the menu's "Comprehensive Vedic Horoscope"): the Brihat Kundali with
+  # The fullest report (the menu's "Comprehensive Vedic Horoscope"): the Brihat Kundli with
   # every chapter and reading, the slow planets' transits for ten years, and remedies for the
   # planets that need support (remedies.yaml, from BPHS).
   - id: comprehensive-horoscope
@@ -152,7 +152,7 @@ reports:
     transit_years: 10
     remedies: true
     introduction: >-
-      This is the fullest reading of your chart: every calculation of the Brihat Kundali, then
+      This is the fullest reading of your chart: every calculation of the Brihat Kundli, then
       your Lagna, Moon and nakshatra, each planet and house, every divisional chart and each area
       of life read in turn, with the dasha periods, the next twenty years, the transits of
       Jupiter, Saturn, Rahu and Ketu for the next ten years, and, at the end, the classical

@@ -1,4 +1,4 @@
-"""Everything the Kundali template shows, already formatted. The template only lays it out.
+"""Everything the Kundli template shows, already formatted. The template only lays it out.
 
 Keeping formatting here (not in the template) makes every value testable without rendering a PDF.
 """
@@ -55,7 +55,7 @@ from jyotish_server.reports.varshaphal import Varshaphal, build_varshaphal
 from jyotish_server.reports.yogini_readings import YoginiReadings, yogini_readings
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
-_CHART_STYLE = ChartStyle(size=300)
+_CHART_STYLE = ChartStyle(size=300, stroke_width=1.5, lagna_fill="#ffe3ae")
 
 
 class ChartStyleChoice(StrEnum):
@@ -122,6 +122,8 @@ class KundliContext(BaseModel):
     sidereal longitude, as used in every calculation."""
     disclaimer: str
     footer: str
+    dasha_bars: tuple[tuple[str, str, int, bool], ...] = ()
+    """The main periods for a drawing: lord, years, length (% of the longest), running now."""
 
 
 def _display_zone(facts: ChartFacts) -> dt.tzinfo:
@@ -380,6 +382,21 @@ def _dashas(facts: ChartFacts, config: KundliConfig) -> tuple[str | None, Table,
     return current, maha, tuple(tables)
 
 
+def _dasha_bars(facts: ChartFacts) -> tuple[tuple[str, str, int, bool], ...]:
+    vim, zone = facts.vimshottari, _display_zone(facts)
+    running = {p.path for p in vim.current}
+    longest = max(m.end - m.start for m in vim.mahadashas)
+    return tuple(
+        (
+            m.lord.value,
+            f"{m.start.astimezone(zone).year} to {m.end.astimezone(zone).year}",
+            round(100 * (m.end - m.start) / longest),
+            m.path in running,
+        )
+        for m in vim.mahadashas
+    )
+
+
 def _ashtakavarga(facts: ChartFacts) -> Table:
     av = facts.ashtakavarga
     rows = [
@@ -501,6 +518,7 @@ def build_kundli_context(
         precise_positions=precise_positions(facts),
         disclaimer=config.disclaimer,
         footer=footer,
+        dasha_bars=_dasha_bars(facts),
     )
     context = context.model_copy(update={"glance": _glance(facts, context, known=known)})
     return context if known else _without_birth_time(context, facts, config, chart_style)
@@ -588,6 +606,7 @@ def _without_birth_time(
             "vargas": None,
             "current_dasha": None,
             "mahadashas": None,
+            "dasha_bars": (),
             "antardashas": (),
             "pratyantardashas": (),
             "yogini": (),

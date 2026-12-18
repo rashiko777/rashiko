@@ -160,7 +160,7 @@ export function QuickFind() {
               onClick={() => go(e)}
               className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ${i === active ? "bg-gold/15" : ""}`}
             >
-              <span aria-hidden className="zodiac-glyph flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 text-gold">
+              <span aria-hidden className="zodiac-glyph flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 text-primary-text">
                 {e.glyph ? e.glyph + "︎" : "✦"}
               </span>
               <span className="min-w-0">

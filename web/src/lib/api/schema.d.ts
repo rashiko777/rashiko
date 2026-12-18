@@ -1277,7 +1277,7 @@ export interface components {
         /**
          * ChartInsight
          * @description The birth chart itself: the planets' positions, the signs and the nakshatra, with the
-         *     personality readings (the Free Kundali's chart, positions, Lagna, Rashi, nakshatra pages).
+         *     personality readings (the Free Kundli's chart, positions, Lagna, Rashi, nakshatra pages).
          */
         ChartInsight: {
             /** Bodies */
@@ -1985,8 +1985,8 @@ export interface components {
         };
         /**
          * OrderRequest
-         * @description The order: the first person's details at the top level (for Kundali Milan, the groom),
-         *     plus ``partner`` for products about two people (for Kundali Milan, the bride).
+         * @description The order: the first person's details at the top level (for Kundli Milan, the groom),
+         *     plus ``partner`` for products about two people (for Kundli Milan, the bride).
          */
         OrderRequest: {
             /**

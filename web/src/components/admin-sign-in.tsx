@@ -95,7 +95,7 @@ export function AdminSignIn() {
           </div>
           <div>
             <button type="submit" disabled={state === "sending"}
-              className="rounded-sm bg-gold px-6 py-3 font-semibold text-void hover:bg-[#f7ab60] disabled:opacity-60">
+              className="rounded-[10px] bg-gold px-6 py-3 font-semibold text-void hover:bg-[#ffb627] disabled:opacity-60">
               Email me a sign-in link
             </button>
           </div>

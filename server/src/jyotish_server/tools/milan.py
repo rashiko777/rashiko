@@ -1,6 +1,6 @@
 """The free guna milan: the Ashtakoota score of two birth charts with each koota's working, Nadi and
 Bhakoot dosha with the classical exceptions, and Mangal dosha on both sides. The same
-calculation and wording as the Kundali Milan report (``reports/milan.yaml``); computed on request,
+calculation and wording as the Kundli Milan report (``reports/milan.yaml``); computed on request,
 not stored."""
 
 import datetime as dt
@@ -151,7 +151,7 @@ def guna_milan(
         kootas=tuple(
             KootaOut(
                 name=k.name,
-                about=config.kootas[k.name],
+                about=config.kootas[k.name].about,
                 groom=k.groom,
                 bride=k.bride,
                 points=k.points,
@@ -164,6 +164,7 @@ def guna_milan(
             for flag, text in (
                 (result.nadi_dosha, config.nadi_dosha),
                 (result.bhakoot_dosha, config.bhakoot_dosha),
+                (result.gana_dosha, config.gana_dosha),
             )
             if flag
         ),

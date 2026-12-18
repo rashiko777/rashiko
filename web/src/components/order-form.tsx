@@ -292,7 +292,7 @@ export function OrderForm({ productId, price, free = false, people = 1 }: {
 
       <div>
         <button type="submit" disabled={submitting}
-          className="rounded-sm bg-turmeric px-6 py-3 text-lg font-semibold text-void hover:bg-turmeric-deep hover:text-ivory disabled:opacity-60">
+          className="rounded-[10px] bg-turmeric px-6 py-3 text-lg font-semibold text-void hover:bg-turmeric-deep hover:text-ivory disabled:opacity-60">
           {submitting ? "Saving your details" : free ? "Make my report" : `Continue to payment (${price})`}
         </button>
         <p className="mt-3 text-sm text-slate">

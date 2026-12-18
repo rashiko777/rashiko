@@ -1,13 +1,15 @@
+{% from "_parts.html.j2" import running %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Your Janma Kundali</title>
+<title>Your Janma Kundli</title>
 <style>{{ css | safe }}</style>
 </head>
 <body>
-<div class="footer">{{ d.footer }}</div>
-<h1>Your Janma Kundali</h1>
+{{ running("Free Janma Kundli", "", d.footer) }}
+<h1>Your Janma Kundli</h1>
+<p class="hi">{{ "Your Janma Kundli" | hindi }}</p>
 <p class="subtitle">{{ d.preview.birth }}, {{ d.preview.place }}</p>
 
 <table class="preview-top"><tr>

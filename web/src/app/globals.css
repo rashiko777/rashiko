@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Rashiko: graphite and saffron, light and dark (shadcn-style variables below; the class "dark"
+/* Rashiko: cream paper, temple brown, marigold and saffron, light and dark (shadcn-style variables below; the class "dark"
    on <html> switches). The older token names (paper, ink, gold...) point at the same variables, so
    every page follows the theme. Instrument panels (.night-sky, .on-dark) are always dark. */
 @theme inline {
@@ -25,9 +25,11 @@
   --color-kumkum: var(--destructive);
   --color-plasma: var(--destructive);
   --color-success: var(--success);
+  --color-gold-line: var(--gold-line);
+  --color-primary-text: var(--primary-text);
 
   --font-display: var(--font-cormorant), Georgia, serif;
-  --font-logo: var(--font-cinzel), var(--font-cormorant), Georgia, serif;
+  --font-logo: var(--font-cormorant), Georgia, serif;
   --font-deva: var(--font-tiro), serif;
 }
 
@@ -92,8 +94,8 @@ html {
   }
   .field {
     width: 100%;
-    border: 1px solid var(--color-rule);
-    border-radius: 2px;
+    border: 1px solid var(--input);
+    border-radius: 10px;
     background: var(--color-surface);
     padding: 0.65rem 0.8rem;
     font-size: 1rem;
@@ -128,12 +130,13 @@ html {
   text-underline-offset: 4px;
 }
 
-/* Headings in navy (in the base layer, so a utility such as text-ivory overrides it). */
+/* Headings in the ink of the panel they sit on (--foreground itself, not --color-ink, which is
+   fixed at the page's root), in the base layer so that a utility overrides it. */
 @layer base {
   h1,
   h2,
   h3 {
-    color: var(--color-ink);
+    color: var(--foreground);
   }
   * {
     @apply border-border outline-ring/50;
@@ -154,16 +157,52 @@ html {
   background: radial-gradient(closest-side, rgb(255 154 60 / 0.2), rgb(232 53 109 / 0.07) 60%, transparent);
 }
 
-/* ---- Home page hero: the night sky behind the instrument ---- */
+/* ---- Dark panels ---- */
 .night-sky {
-  background-color: #0c0c10;
+  background-color: #150a08;
   background-image:
-    radial-gradient(ellipse 60% 38% at 50% 115%, rgb(232 53 109 / 0.32), transparent 70%),
-    radial-gradient(ellipse 45% 30% at 70% 108%, rgb(255 154 60 / 0.28), transparent 70%),
-    repeating-radial-gradient(circle at 72% 46%, transparent 0 79px, rgb(255 154 60 / 0.06) 79px 80px),
-    radial-gradient(circle at 72% 46%, rgb(255 154 60 / 0.07), transparent 45%),
-    radial-gradient(rgb(245 237 225 / 0.07) 1px, transparent 1.2px);
-  background-size: auto, auto, auto, auto, 28px 28px;
+    radial-gradient(ellipse 70% 55% at 50% 115%, rgb(246 139 31 / 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 85% 0%, rgb(122 74 18 / 0.28), transparent 70%);
+}
+
+/* ---- The heritage ornaments (art.tsx) ---- */
+.toran {
+  height: 44px;
+  background: url("/toran.svg") 50% 0 / 48px 44px repeat-x;
+}
+.mandala {
+  background: url("/mandala.svg") center / contain no-repeat;
+}
+
+/* The main call to action. */
+@layer components {
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f68b1f, #ffb627);
+  padding: 0.8rem 1.75rem;
+  color: #2a120c;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: center;
+  transition: filter 0.15s;
+}
+.cta:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.cta:disabled {
+  opacity: 0.6;
+}
+.cta-quiet {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+.cta-quiet:hover {
+  border-color: var(--gold-line);
+}
 }
 
 /* A thin edge of saffron-to-kumkum light around a panel. */
@@ -367,7 +406,7 @@ html {
 
 @theme inline {
   --font-heading: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-geist), var(--font-tiro), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), var(--font-tiro), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -410,40 +449,41 @@ html {
 
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.002 80);
-  --foreground: oklch(0.19 0.006 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.006 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.006 265);
-  --primary: oklch(0.76 0.165 60);
-  --primary-foreground: oklch(0.2 0.02 55);
-  --primary-text: oklch(0.55 0.15 50);
-  --secondary: oklch(0.955 0.003 80);
-  --secondary-foreground: oklch(0.21 0.006 265);
-  --muted: oklch(0.962 0.003 80);
-  --muted-foreground: oklch(0.49 0.012 265);
-  --accent: oklch(0.955 0.03 70);
-  --accent-foreground: oklch(0.21 0.006 265);
-  --destructive: oklch(0.57 0.21 15);
-  --success: oklch(0.56 0.13 155);
-  --border: oklch(0.915 0.004 80);
-  --input: oklch(0.89 0.004 80);
-  --ring: oklch(0.76 0.165 60);
+  --background: #fff6e8;
+  --foreground: #2a120c;
+  --card: #fffefa;
+  --card-foreground: #2a120c;
+  --popover: #fffefa;
+  --popover-foreground: #2a120c;
+  --primary: #f68b1f;
+  --primary-foreground: #2a120c;
+  --primary-text: #a94c08;
+  --secondary: #fdebd3;
+  --secondary-foreground: #2a120c;
+  --muted: #fceeda;
+  --muted-foreground: #5f463a;
+  --accent: #fdebd3;
+  --accent-foreground: #2a120c;
+  --destructive: #b3202a;
+  --success: #2f7d4f;
+  --border: #ecd9b4;
+  --input: #dcc493;
+  --ring: #f68b1f;
+  --gold-line: #e8b44a;
   --chart-1: oklch(0.72 0.17 55);
   --chart-2: oklch(0.52 0.12 255);
   --chart-3: oklch(0.6 0.12 165);
   --chart-4: oklch(0.6 0.19 15);
   --chart-5: oklch(0.55 0.14 305);
   --radius: 0.75rem;
-  --sidebar: oklch(0.975 0.002 80);
-  --sidebar-foreground: oklch(0.19 0.006 265);
-  --sidebar-primary: oklch(0.76 0.165 60);
-  --sidebar-primary-foreground: oklch(0.2 0.02 55);
-  --sidebar-accent: oklch(0.945 0.006 80);
-  --sidebar-accent-foreground: oklch(0.19 0.006 265);
-  --sidebar-border: oklch(0.915 0.004 80);
-  --sidebar-ring: oklch(0.76 0.165 60);
+  --sidebar: #fdf1df;
+  --sidebar-foreground: #2a120c;
+  --sidebar-primary: #f68b1f;
+  --sidebar-primary-foreground: #2a120c;
+  --sidebar-accent: #fdebd3;
+  --sidebar-accent-foreground: #2a120c;
+  --sidebar-border: #ecd9b4;
+  --sidebar-ring: #f68b1f;
 }
 
 /* Dark: the whole site in dark mode, and always for the instrument panels. */
@@ -451,46 +491,47 @@ html {
 .night-sky,
 .on-dark {
   color-scheme: dark;
-  --background: oklch(0.155 0.004 265);
-  --foreground: oklch(0.965 0.004 80);
-  --card: oklch(0.2 0.005 265);
-  --card-foreground: oklch(0.965 0.004 80);
-  --popover: oklch(0.205 0.005 265);
-  --popover-foreground: oklch(0.965 0.004 80);
-  --primary: oklch(0.79 0.155 62);
-  --primary-foreground: oklch(0.19 0.02 55);
-  --primary-text: oklch(0.8 0.14 62);
-  --secondary: oklch(0.255 0.005 265);
-  --secondary-foreground: oklch(0.965 0.004 80);
-  --muted: oklch(0.235 0.005 265);
-  --muted-foreground: oklch(0.71 0.01 265);
-  --accent: oklch(0.28 0.02 60);
-  --accent-foreground: oklch(0.965 0.004 80);
-  --destructive: oklch(0.68 0.19 15);
-  --success: oklch(0.74 0.14 155);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.79 0.155 62);
+  --background: #150a08;
+  --foreground: #fbf1df;
+  --card: #1e100c;
+  --card-foreground: #fbf1df;
+  --popover: #1e100c;
+  --popover-foreground: #fbf1df;
+  --primary: #f68b1f;
+  --primary-foreground: #2a120c;
+  --primary-text: #ffb627;
+  --secondary: #2a1812;
+  --secondary-foreground: #fbf1df;
+  --muted: #24140f;
+  --muted-foreground: #cdb89b;
+  --accent: #3a2113;
+  --accent-foreground: #fbf1df;
+  --destructive: #f0808c;
+  --success: #6cc08b;
+  --border: #4a3320;
+  --input: #6b4a2e;
+  --ring: #f68b1f;
+  --gold-line: #e8b44a;
   --chart-1: oklch(0.79 0.155 62);
   --chart-2: oklch(0.68 0.12 250);
   --chart-3: oklch(0.72 0.12 165);
   --chart-4: oklch(0.68 0.19 15);
   --chart-5: oklch(0.68 0.13 305);
-  --sidebar: oklch(0.18 0.005 265);
-  --sidebar-foreground: oklch(0.965 0.004 80);
-  --sidebar-primary: oklch(0.79 0.155 62);
-  --sidebar-primary-foreground: oklch(0.19 0.02 55);
-  --sidebar-accent: oklch(0.25 0.006 265);
-  --sidebar-accent-foreground: oklch(0.965 0.004 80);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.79 0.155 62);
+  --sidebar: #1a0d0a;
+  --sidebar-foreground: #fbf1df;
+  --sidebar-primary: #f68b1f;
+  --sidebar-primary-foreground: #2a120c;
+  --sidebar-accent: #3a2113;
+  --sidebar-accent-foreground: #fbf1df;
+  --sidebar-border: #4a3320;
+  --sidebar-ring: #f68b1f;
 }
 
-/* The dashboard uses one typeface, Geist, with lining, even-width figures. In the utilities
+/* The dashboard uses one typeface, Figtree, with lining, even-width figures. In the utilities
    layer, where its higher specificity wins over .font-heading and .font-display. */
 @layer utilities {
   .dashboard :is(h1, h2, h3, .font-heading, .font-display) {
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
     letter-spacing: -0.01em;
   }
   .dashboard [data-slot="card-title"] {
@@ -498,7 +539,7 @@ html {
   }
 }
 
-/* The home page's sky: no box around it; it fades out at its edges into the night. */
+/* The home page's sky: it fades out at its edges into the panel. */
 .sky-stage .sky-3d {
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 90%, transparent 100%);
 }

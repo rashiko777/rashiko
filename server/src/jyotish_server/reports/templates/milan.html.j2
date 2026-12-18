@@ -1,57 +1,126 @@
 {% from "_macros.html.j2" import table %}
+{% from "_parts.html.j2" import running, cover_page, closing %}
+{%- set STATUS = {"Not present": "good", "Cancelled": "mixed", "Present": "care"} -%}
+{%- set LEVEL = {"High": "good", "Moderate": "mixed", "Low": "care"} -%}
+{%- set names = m.people[0].name ~ " and " ~ m.people[1].name -%}
+{%- macro born(p) -%}{%- set d = dict(p.details) -%}{{ p.name }}: {{ d["Date of birth"] }}, {{ d["Time of birth"] }}, {{ d["Place"] }}{%- endmacro -%}
+{%- macro heading(title) -%}<h2>{{ title }} <span class="hi">{{ title | hindi }}</span></h2>{%- endmacro -%}
+{%- macro dosha(d) -%}
+<div class="passage card">
+  <h3>{{ d.name }} <span class="pill {{ STATUS[d.status] }}">{{ d.status }}</span></h3>
+  <p>{{ d.text }}</p>
+  {% if d.reasons %}<p><strong>Why it is set aside</strong></p><ul>{% for r in d.reasons %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{%- endmacro -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>{{ m.title }} — {{ m.people[0].name }} and {{ m.people[1].name }}</title>
+<title>{{ m.title }} — {{ names }}</title>
 <style>{{ css | safe }}</style>
 </head>
-<body>
-<div class="footer">{{ m.footer }}</div>
+<body class="milan">
+{{ running(m.title, names, m.footer) }}
+{{ cover_page(m.title, "Marriage matching of two charts", names, [born(m.people[0]), born(m.people[1])], m.footer) }}
 
-<h1>{{ m.title }}</h1>
-<p class="subtitle">{{ m.people[0].name }} and {{ m.people[1].name }}</p>
-{% if m.time_unsure_note %}<p class="note">{{ m.time_unsure_note }}</p>{% endif %}
-
+<section class="first">
+{{ heading("Your match at a glance") }}
 <div class="score">
-  <p class="total">{{ m.total }}</p>
-  <p><strong>{{ m.band_label }}.</strong> {{ m.band_text }}</p>
+  <p class="total">{{ m.total }} <span class="of">gunas</span></p>
+  <p class="tier">{{ m.tier }} <span class="hi">{{ m.tier_hindi }}</span> {{ m.band_label }}</p>
+  <div class="meter"><div class="fill" style="width: {{ m.total_share }}%"></div><div class="mark" style="left: 50%"></div></div>
+  <p class="small-note">The line marks 18, the traditional minimum.</p>
+  <p>{{ m.band_text }}</p>
 </div>
-<p class="lead">{{ m.introduction }}</p>
+{% for line in m.summary %}<p>{{ line }}</p>{% endfor %}
+<table class="bars kootabars">
+{% for c in m.cards %}  <tr><td>{{ c.name }}</td><td>{{ c.area }}</td><td class="track"><div class="rail"><div class="bar {{ LEVEL[c.level] }}" style="width: {{ c.share }}%"></div></div></td><td>{{ c.points }}</td></tr>
+{% endfor %}</table>
+{% if m.time_unsure_note %}<p class="note">{{ m.time_unsure_note }}</p>{% endif %}
+<h3>How to read this report</h3>
+<p>{{ m.introduction }}</p>
+</section>
 
-{{ table(m.kootas, "kootas") }}
+<section class="section">
+{{ heading("The two of you") }}
+<table class="pair"><thead><tr><th></th><th>{{ m.people[0].name }}</th><th>{{ m.people[1].name }}</th></tr></thead><tbody>
+{% for k, v in m.people[0].details %}<tr><th>{{ k }}</th><td>{{ v }}</td><td>{{ m.people[1].details[loop.index0][1] }}</td></tr>{% endfor %}
+</tbody></table>
+<div class="chart-pair">{% for p in m.people %}<div class="chart-card{% if p.charts[0].svgs | length > 1 %} both{% endif %}"><h3>{{ p.role }}: {{ p.name }}</h3><div class="drawings">{% for svg in p.charts[0].svgs %}{{ svg | themed }}{% endfor %}</div></div>{% endfor %}</div>
+<p class="small-note chart-key">{{ m.people[0].charts[0].title }} of each person. The shaded house is the Lagna.</p>
+</section>
 
-<div class="section">
-<h2>Doshas</h2>
-{% for d in m.doshas %}<p>{{ d }}</p>{% endfor %}
-{% if not m.doshas %}<p>Neither Nadi nor Bhakoot dosha is present.</p>{% endif %}
-{% if m.exceptions %}
-<p>{{ m.exceptions_intro }}</p>
-<ul>{% for e in m.exceptions %}<li>{{ e }}</li>{% endfor %}</ul>
-{% endif %}
-<h3>Mangal dosha</h3>
-<p>{{ m.mangal }}</p>
-</div>
-
-{% for p in m.people %}
-<div class="section person">
-<h2>{{ p.role }}: {{ p.name }}</h2>
-<table class="facts">{% for k, v in p.details %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
-<tr><th>Mangal dosha</th><td>{{ "Present (by the definition used)" if p.mangal_dosha else "Not present" }}</td></tr></table>
-{% for chart in p.charts %}
-<div class="vchart">
-  <h3>{{ chart.title }}</h3>
-  <div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div>
+<section class="section">
+{{ heading("The eight kootas") }}
+{% for c in m.cards %}
+<div class="passage card">
+  <h3>{{ c.name }} <span class="hi">{{ c.hindi }}</span> <span class="pill {{ LEVEL[c.level] }}">{{ c.level }}</span> <span class="points">{{ c.points }}</span></h3>
+  <p class="small-note">{{ c.about }}</p>
+  <p class="sides"><strong>{{ m.people[0].name }}:</strong> {{ c.groom }} &nbsp; <strong>{{ m.people[1].name }}:</strong> {{ c.bride }}</p>
+  <p>{{ c.text }}</p>
 </div>
 {% endfor %}
+{{ table(m.kootas, "kootas") }}
+</section>
+
+<section class="section">
+{{ heading("Doshas and their exceptions") }}
+<p class="intro">A dosha is a point the tradition asks you to look at twice. Classical texts also name when one no longer applies (parihara); where that is so, it is marked Cancelled and the reason given.</p>
+{% for d in m.doshas %}{{ dosha(d) }}{% endfor %}
+<h3>How Mangal dosha was checked</h3>
+<table class="pair"><thead><tr><th></th><th>{{ m.people[0].name }}</th><th>{{ m.people[1].name }}</th></tr></thead><tbody>
+{% for k, v in m.people[0].manglik.rows %}<tr><th>{{ k }}</th><td>{{ v }}</td><td>{{ m.people[1].manglik.rows[loop.index0][1] }}</td></tr>{% endfor %}
+</tbody></table>
+</section>
+
+<section class="section">
+{{ heading("Extended matching: Rajju and Vedha") }}
+<p class="intro">{{ m.extended_intro }}</p>
+{% for d in m.extended %}{{ dosha(d) }}{% endfor %}
+</section>
+
+<section class="section flow">
+{{ heading("Beyond the score") }}
+<p class="intro">{{ m.beyond_intro }}</p>
+{% for p in m.people %}
+<div class="keep">
+<h3>{{ p.name }}</h3>
+<table class="facts">{% for k, v in p.beyond %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<p>{{ p.strengths }}</p>
 </div>
+{% endfor %}
+</section>
+
+<section class="section">
+{{ heading("Remedies") }}
+<p class="intro">{{ m.remedies_intro }}</p>
+{% for name, lines in m.remedies %}
+<div class="passage card"><h3>For {{ name }} dosha</h3><ul>{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul></div>
+{% else %}
+<p class="note">{{ m.no_remedies }}</p>
+{% endfor %}
+<div class="keep">
+<h3>Questions to talk over together</h3>
+<p>{{ m.questions_intro }}</p>
+<ul class="questions">{% for q in m.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+</div>
+</section>
+
+{% for p in m.people %}
+<section class="section person">
+<h2>{{ p.role }}: {{ p.name }}</h2>
+{% for chart in p.charts %}
+<div class="chart-card person-chart{% if chart.svgs | length > 1 %} both{% endif %}"><h3>{{ chart.title }}</h3><div class="drawings">{% for svg in chart.svgs %}{{ svg | themed }}{% endfor %}</div></div>
+{% endfor %}
+</section>
 {% endfor %}
 
 <div class="section methodology">
-<h2>How this report is calculated</h2>
+{{ heading("How this report is calculated") }}
 <table class="facts">{% for k, v in m.methodology %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
 <p>{{ m.methodology_note }}</p>
 <p class="disclaimer">{{ m.disclaimer }}</p>
+{{ closing() }}
 </div>
 </body>
 </html>

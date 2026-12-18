@@ -20,7 +20,7 @@ SKY_STYLE = ChartStyle(
     text_color="#2E1D16",
     lagna_color="#B85600",
     muted_color="#8A7360",
-    font_family="Hind, Arial, sans-serif",
+    font_family="Figtree, Arial, sans-serif",
     font_size=13,
     title_size=16,
 )

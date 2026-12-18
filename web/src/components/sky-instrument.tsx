@@ -275,7 +275,7 @@ export function BodyReadout({ body }: { body: SkyBody | undefined }) {
   }
   return (
     <p className="text-[15px] text-ivory/85" aria-live="polite">
-      <span className="font-semibold text-gold">{body.name}</span>
+      <span className="font-semibold text-primary-text">{body.name}</span>
       {body.retrograde ? " (retrograde)" : ""} at {dms(body.degree)} {body.sign}, in {body.nakshatra} pada {body.pada}
       {(body.distance_km || body.name === "Rahu" || body.name === "Ketu") && (
         <span className="block text-[13px] text-ivory/60">{distanceWords(body)}</span>

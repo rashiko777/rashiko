@@ -38,7 +38,7 @@ class KundliConfig(BaseModel):
     """Drawn smaller, several to a row."""
     key_vargas: tuple[int, ...]
     antardasha_tables: int = Field(ge=0, le=9)
-    # Brihat (complete) Kundali sections; the Detailed Horoscope leaves them off.
+    # Brihat (complete) Kundli sections; the Detailed Horoscope leaves them off.
     avakhada: bool = False
     """The traditional birth summary (avakhada chakra)."""
     friendships: bool = False
@@ -111,13 +111,13 @@ def kundli_config() -> KundliConfig:
 
 @cache
 def brihat_config() -> KundliConfig:
-    """The Brihat (complete) Kundali: every calculation page (``brihat_kundli.yaml``)."""
+    """The Brihat (complete) Kundli: every calculation page (``brihat_kundli.yaml``)."""
     data = yaml.safe_load((_HERE / "brihat_kundli.yaml").read_text(encoding="utf-8"))
     return KundliConfig.model_validate(data)
 
 
 class FocusConfig(BaseModel):
-    """A report on part of life (career, marriage, wealth...): a lighter Kundali, then only the
+    """A report on part of life (career, marriage, wealth...): a lighter Kundli, then only the
     chapters and life-area readings that speak to it (``focused_reports.yaml``)."""
 
     model_config = _STRICT
@@ -125,7 +125,7 @@ class FocusConfig(BaseModel):
     id: str
     """The product's ``report``."""
     base: Literal["janma-kundli", "brihat-kundli"]
-    """The Kundali pages it starts from."""
+    """The Kundli pages it starts from."""
     kundli: dict[str, Any] = {}
     """Changes to the base's settings (``KundliConfig`` fields), e.g. fewer charts."""
     chapters: tuple[str, ...] | None

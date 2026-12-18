@@ -80,7 +80,7 @@ export function SignGrid({ day, system }: { day: Horoscope; system: HoroscopeSys
             href={`${SYSTEM[system].path}/${s.slug}`}
             className="group flex h-full flex-col items-start gap-2 rounded-lg border border-gold-soft bg-surface/75 p-3 transition-colors hover:border-gold hover:bg-surface min-[400px]:flex-row min-[400px]:gap-3 min-[400px]:p-3.5"
           >
-            <Glyph slug={s.slug} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-gold" />
+            <Glyph slug={s.slug} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-xl text-primary-text" />
             <span className="min-w-0 leading-tight break-words">
               <span className="block font-semibold text-ink group-hover:underline group-hover:underline-offset-4">
                 {system === "vedic" ? s.name : s.sign}
@@ -101,7 +101,7 @@ export function SignGrid({ day, system }: { day: Horoscope; system: HoroscopeSys
 export function DateLine({ day }: { day: Horoscope }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-slate">
-      <time dateTime={day.date} className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-gold">
+      <time dateTime={day.date} className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-primary-text">
         {day.date_label}
       </time>
       <span>Updated every day at midnight, India time</span>

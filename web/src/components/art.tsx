@@ -25,15 +25,46 @@ function Icon({ size = 28, children, ...rest }: IconProps & { children: ReactNod
   );
 }
 
-/** A lotus: the Rashiko mark. */
-export function LotusMark(props: IconProps) {
+/** The Rashiko mark: a lotus on water under a star. Takes the text colour. */
+export function LotusMark({ size = 40, ...rest }: IconProps) {
   return (
-    <Icon {...props}>
-      <path d="M16 6c-3 3.5-3.6 8-1.6 12.5L16 22l1.6-3.5C19.6 14 19 9.5 16 6Z" />
-      <path d="M16 22c-2.6-1.8-4.4-4.8-4.6-8.6-2.5 1-4.4 3.4-4.8 6.4 2.4.9 5.6 2 9.4 2.2Z" />
-      <path d="M16 22c2.6-1.8 4.4-4.8 4.6-8.6 2.5 1 4.4 3.4 4.8 6.4-2.4.9-5.6 2-9.4 2.2Z" />
-      <path d="M16 22c-4 .2-8-.7-11-2.6.6 3.3 3.6 5.6 7.4 5.6H19.6c3.8 0 6.8-2.3 7.4-5.6-3 1.9-7 2.8-11 2.6Z" />
-    </Icon>
+    <svg viewBox="0 4 132 114" width={size} height={Math.round((size * 114) / 132)} fill="currentColor" aria-hidden="true" {...rest}>
+      <path transform="translate(66 22) scale(1.2) translate(-66 -26)" d="M66 15Q67.5 23 78 26Q67.5 29 66 36.5Q64.5 29 55 26Q64.5 23 66 15Z"/>
+      <path d="M66 37.5C52 50 48 62 48.5 72C49 84 55 90 61.8 95C56 85 53.8 78 53.8 72C54 62 58 54 66 47C74 54 78 62 78 72C78 78 76 85 69.5 95C77 90 83 84 83.5 72C84 62 80 50 66 37.5Z"/>
+      <path d="M14.5 116Q64.5 98 114.5 116Q64.5 106 14.5 116Z"/>
+      <path d="M4.8 83.3C12 77 28 76 47 85L62.5 98.5L58.8 99.8C40 104.5 24 100 15 91C11 87 8 84.5 4.8 83.3Z"/>
+      <path transform="translate(132 0) scale(-1 1)" d="M4.8 83.3C12 77 28 76 47 85L62.5 98.5L58.8 99.8C40 104.5 24 100 15 91C11 87 8 84.5 4.8 83.3Z"/>
+    </svg>
+  );
+}
+
+/** A marigold garland (toran) hung across the full width, under a gold rail. */
+export function Toran({ className = "" }: { className?: string }) {
+  return <div aria-hidden className={`toran ${className}`} />;
+}
+
+/** The lotus mandala behind a section; place and size it with utility classes. */
+export function Mandala({ className = "" }: { className?: string }) {
+  return <div aria-hidden className={`mandala pointer-events-none absolute ${className}`} />;
+}
+
+/** The small saffron diamond that marks the start of a dark section. */
+export function Diamond({ className = "" }: { className?: string }) {
+  return <span aria-hidden className={`absolute left-1/2 size-3.5 -translate-x-1/2 rotate-45 bg-gold ${className}`} />;
+}
+
+/** A panel's four corner ornaments (the panel must be positioned). */
+export function Corners() {
+  return (
+    <>
+      {["top-2 left-2", "top-2 right-2 -scale-x-100", "bottom-2 left-2 -scale-y-100", "right-2 bottom-2 -scale-100"].map((at) => (
+        <svg key={at} viewBox="0 0 30 30" width="30" height="30" aria-hidden="true" className={`pointer-events-none absolute ${at}`}>
+          <path d="M3 28V3H28" fill="none" stroke="#E8B44A" strokeWidth="2" />
+          <circle cx="3" cy="3" r="3.2" fill="#E8B44A" />
+          <path d="M10 10l4 4-4 4-4-4z" fill="#F68B1F" />
+        </svg>
+      ))}
+    </>
   );
 }
 
@@ -139,34 +170,5 @@ export function ArrowRight(props: IconProps) {
     <Icon {...props}>
       <path d="M6 16h20M19 9l7 7-7 7" />
     </Icon>
-  );
-}
-
-/** Hills and a temple on the horizon at the foot of the hero, with a lamp's glow. */
-export function Horizon({ className }: { className?: string }) {
-  // The edge of the Earth seen from orbit, lit by a thin line of saffron-to-kumkum light.
-  return (
-    <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="limb" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#e8356d" stopOpacity="0" />
-          <stop offset="0.3" stopColor="#e8356d" />
-          <stop offset="0.6" stopColor="#ff9a3c" />
-          <stop offset="0.8" stopColor="#ffd2a6" />
-          <stop offset="1" stopColor="#ff9a3c" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="limb-air" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#ff9a3c" stopOpacity="0" />
-          <stop offset="1" stopColor="#e8356d" stopOpacity="0.22" />
-        </linearGradient>
-        <filter id="limb-blur" x="-10%" y="-200%" width="120%" height="500%">
-          <feGaussianBlur stdDeviation="7" />
-        </filter>
-      </defs>
-      <path d="M-200 160 Q720 40 1640 160Z" fill="url(#limb-air)" />
-      <path d="M-200 168 Q720 72 1640 168Z" fill="#0c0b0d" />
-      <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="6" filter="url(#limb-blur)" />
-      <path d="M-200 168 Q720 72 1640 168" fill="none" stroke="url(#limb)" strokeWidth="1.4" />
-    </svg>
   );
 }
